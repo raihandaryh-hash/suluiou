@@ -1,7 +1,7 @@
 // Uji mesin Peta Bekal Rancanganku: perapian keluaran model (dari uji perilaku 29 Nov) dan pesan.
 import { describe, it, expect, vi } from "vitest";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }) }, rpc: async () => ({ data: false }) } }));
-import { rapikanKeluaran, cocokSimpul, susunPesan } from "@/lib/petaBekalAI";
+import { rapikanKeluaran, cocokSimpul, susunPesan, bacaSimpanan, simpanDiPerangkat } from "@/lib/petaBekalAI";
 import { PETA_BEKAL_AI_TERBUKA } from "@/data/flags";
 
 describe("cocokSimpul", () => {
@@ -11,6 +11,7 @@ describe("cocokSimpul", () => {
     expect(cocokSimpul("Manajemen Proyek dan Sumber Daya")).toBe("manajemen-proyek");
     expect(cocokSimpul("Ilmu Nahwu dan Sharaf")).toBeUndefined();
     expect(cocokSimpul("Berpikir")).toBeUndefined();
+    expect(cocokSimpul("Etika AI")).toBeUndefined();
   });
 });
 
@@ -41,8 +42,23 @@ describe("pesan dan sakelar", () => {
     expect(m).toContain("Empati dan Mendengarkan Aktif");
     expect(m).toContain("tanpa angka statistik");
     expect(m).toContain("terkenal atau kaya");
+    expect(m).toContain("tanpa nama orang nyata");
+    expect(m).toContain("jangan menilai rancangan layak atau tidak layak");
   });
   it("fitur AI baru mati sampai Raihan menyalakannya", () => {
     expect(PETA_BEKAL_AI_TERBUKA).toBe(false);
+  });
+});
+
+describe("simpanan per akun", () => {
+  it("hasil satu akun tidak terbaca akun lain atau tamu", () => {
+    localStorage.clear();
+    const peta = { dariPeta: [{ skill: "Empati", kenapa: "a", simpul: "empati" }], diLuarPeta: [], urutan: [], tanyaSiapa: [], kataKunci: [], cekRealita: "" };
+    simpanDiPerangkat("u1", { bangun: "x", untuk: "y", peta, pada: 1 });
+    expect(bacaSimpanan("u1")?.bangun).toBe("x");
+    expect(bacaSimpanan("u2")).toBeNull();
+    expect(bacaSimpanan(null)).toBeNull();
+    simpanDiPerangkat(null, { bangun: "tamu", untuk: "", peta, pada: 1 });
+    expect(bacaSimpanan(null)).toBeNull();
   });
 });

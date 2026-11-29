@@ -6,6 +6,7 @@
 // dijawab server dengan rujukan tanpa memanggil model; kasus "terkenal dan kaya" diarahkan merumuskan siapa yang dibantu.
 import { api } from "@/services/api";
 import { NODES } from "@/data/skillMapContent";
+import { bacaPerangkat, tulisPerangkat } from "@/lib/perangkat";
 
 export interface BekalButir { skill: string; kenapa: string; caraMulai?: string; simpul?: string }
 export interface PetaBekalRancangan {
@@ -48,7 +49,7 @@ export function cocokSimpul(nama: string): string | undefined {
   if (SINONIM[n]) return SINONIM[n];
   // Awalan hanya untuk nama dua kata atau lebih, supaya "Berpikir" saja tidak ditebak.
   if (n.split(" ").length < 2) return undefined;
-  const awalan = SIMPUL_UMUM.find((x) => normal(x.name).startsWith(n + " ") || n.startsWith(normal(x.name)));
+  const awalan = SIMPUL_UMUM.find((x) => normal(x.name).startsWith(n + " ") || n === normal(x.name));
   return awalan?.id;
 }
 
@@ -58,7 +59,7 @@ export function susunPesan(bangun: string, untuk: string): string {
 Daftar skill di Peta Bekal Sulu: ${daftar}.
 Susun peta bekal khusus untuk rancangan ini. Balas HANYA satu objek JSON yang ringkas, tanpa teks lain dan tanpa blok kode, bentuknya:
 {"dariPeta":[{"skill":"","kenapa":""}],"diLuarPeta":[{"skill":"","kenapa":"","caraMulai":""}],"urutan":["","",""],"tanyaSiapa":[""],"kataKunci":[""],"cekRealita":""}
-Aturan: dariPeta 3 sampai 4 butir, nama skill disalin persis dari daftar; diLuarPeta 3 sampai 4 skill yang khas untuk rancangan ini dan tidak ada di daftar; tiap "kenapa" dan "caraMulai" paling banyak 18 kata; urutan tepat 3 langkah; tanyaSiapa 2 sampai 3; kataKunci 3 sampai 4; cekRealita satu pertanyaan riset untuk mencari data dan berita terbaru tentang rancangan ini; tanpa angka statistik; tanpa janji penghasilan; bahasa sederhana untuk remaja. Bila rancangan hanya mengejar terkenal atau kaya, langkah pertama di urutan mengajak merumuskan siapa yang ingin ia bantu dan masalah apa yang ingin ia selesaikan.`;
+Aturan: dariPeta 3 sampai 4 butir, nama skill disalin persis dari daftar; diLuarPeta 3 sampai 4 skill yang khas untuk rancangan ini dan tidak ada di daftar; tiap "kenapa" dan "caraMulai" paling banyak 18 kata; urutan tepat 3 langkah; tanyaSiapa 2 sampai 3; kataKunci 3 sampai 4; cekRealita satu pertanyaan riset untuk mencari data dan berita terbaru tentang rancangan ini; tanyaSiapa berisi jenis orang (guru, orang tua, praktisi, komunitas atau lembaga resmi), tanpa nama orang nyata dan tanpa ajakan menghubungi orang asing lewat pesan pribadi; jangan menilai rancangan layak atau tidak layak dan jangan menilai kemampuan penggunanya; tanpa angka statistik; tanpa janji penghasilan; bahasa sederhana untuk remaja. Bila rancangan hanya mengejar terkenal atau kaya, langkah pertama di urutan mengajak merumuskan siapa yang ingin ia bantu dan masalah apa yang ingin ia selesaikan.`;
 }
 
 const teks = (v: unknown, maks = 220) => (typeof v === "string" ? v.trim().slice(0, maks) : "");
@@ -133,21 +134,15 @@ export async function mintaPetaBekal(bangun: string, untuk: string): Promise<Has
   return peta ? { jenis: "ok", peta } : { jenis: "galat", pesan: "format" };
 }
 
-// Simpanan di perangkat saja (seperti mode perangkat); ikut terhapus oleh "Hapus dari perangkat ini".
-export const KUNCI_RANCANGAN = "sulu_peta_bekal_rancangan_v1";
+// Simpanan di perangkat per akun (mode perangkat: kedaluwarsa 30 hari, ikut terhapus "Hapus dari perangkat ini"),
+// supaya di HP atau lab yang dipakai bergantian hasil seseorang tidak tampil ke orang lain.
+const NAMA_SIMPANAN = "peta_bekal_rancangan";
 export interface Simpanan { bangun: string; untuk: string; peta: PetaBekalRancangan; pada: number }
-export function bacaSimpanan(): Simpanan | null {
-  try {
-    const v = JSON.parse(localStorage.getItem(KUNCI_RANCANGAN) || "null");
-    return v && v.peta ? (v as Simpanan) : null;
-  } catch {
-    return null;
-  }
+export function bacaSimpanan(uid: string | null | undefined): Simpanan | null {
+  if (!uid) return null;
+  const v = bacaPerangkat<Simpanan>(NAMA_SIMPANAN, uid);
+  return v && v.peta ? v : null;
 }
-export function simpanDiPerangkat(s: Simpanan) {
-  try {
-    localStorage.setItem(KUNCI_RANCANGAN, JSON.stringify(s));
-  } catch {
-    /* penuh */
-  }
+export function simpanDiPerangkat(uid: string | null | undefined, s: Simpanan) {
+  if (uid) tulisPerangkat(NAMA_SIMPANAN, uid, s);
 }

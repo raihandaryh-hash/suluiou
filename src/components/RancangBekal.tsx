@@ -15,17 +15,25 @@ import { track } from "@/lib/track";
 
 export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]; n: number }) => void }) {
   const { user, loading } = useAuth();
-  const awal = bacaSimpanan();
-  const [bangun, setBangun] = useState(awal?.bangun ?? "");
-  const [untuk, setUntuk] = useState(awal?.untuk ?? "");
-  const [peta, setPeta] = useState<PetaBekalRancangan | null>(awal?.peta ?? null);
+  const [bangun, setBangun] = useState("");
+  const [untuk, setUntuk] = useState("");
+  const [peta, setPeta] = useState<PetaBekalRancangan | null>(null);
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState(false);
   const [distress, setDistress] = useState<TingkatDistress | null>(null);
 
-  // Isi awal dari rumusan Jalan Bakti bila kolom masih kosong.
+  // Muat simpanan milik akun ini; bila belum ada, isi awal dari rumusan Jalan Bakti.
   useEffect(() => {
-    if (loading || awal) return;
+    if (loading) return;
+    setPeta(null);
+    const awal = bacaSimpanan(user?.id);
+    if (awal) {
+      setBangun(awal.bangun);
+      setUntuk(awal.untuk);
+      setPeta(awal.peta);
+      return;
+    }
+    if (!user) return;
     let batal = false;
     muatPerjalanan(user?.id ?? null)
       .then((m) => {
@@ -55,7 +63,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
     setSibuk(false);
     if (h.jenis === "ok") {
       setPeta(h.peta);
-      simpanDiPerangkat({ bangun, untuk, peta: h.peta, pada: Date.now() });
+      simpanDiPerangkat(user?.id, { bangun, untuk, peta: h.peta, pada: Date.now() });
       track("peta_bekal_ai", { method: "ok" });
     } else if (h.jenis === "distress") {
       setDistress(h.tingkat);
@@ -95,14 +103,15 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
         </div>
       )}
 
-      {peta && (
-        <div className="mt-5 space-y-4" aria-live="polite">
+      <div aria-live="polite" className="sr-only">{sibuk ? T.memuat : peta ? T.judulDariPeta : ""}</div>
+      {user && peta && (
+        <div className="mt-5 space-y-4">
           {peta.dariPeta.length > 0 && (
             <div>
               <h3 className="text-sm font-semibold text-foreground/85">{T.judulDariPeta}</h3>
               <ul className="mt-1 space-y-1">
-                {peta.dariPeta.map((b) => (
-                  <li key={b.skill} className="text-sm text-foreground/80">
+                {peta.dariPeta.map((b, i) => (
+                  <li key={`${i}-${b.skill}`} className="text-sm text-foreground/80">
                     <span className="font-medium">{b.skill}</span>: {b.kenapa}
                   </li>
                 ))}
@@ -120,8 +129,8 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
             <div>
               <h3 className="text-sm font-semibold text-foreground/85">{T.judulLuar}</h3>
               <ul className="mt-1 space-y-2">
-                {peta.diLuarPeta.map((b) => (
-                  <li key={b.skill} className="rounded-lg border border-border px-3 py-2 text-sm text-foreground/80">
+                {peta.diLuarPeta.map((b, i) => (
+                  <li key={`${i}-${b.skill}`} className="rounded-lg border border-border px-3 py-2 text-sm text-foreground/80">
                     <p className="font-medium text-foreground">{b.skill}</p>
                     {b.kenapa && <p>{b.kenapa}</p>}
                     {b.caraMulai && <p className="text-xs text-muted-foreground mt-1"><span className="font-semibold">{T.caraMulai}:</span> {b.caraMulai}</p>}
@@ -134,7 +143,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
             <div>
               <h3 className="text-sm font-semibold text-foreground/85">{T.judulUrutan}</h3>
               <ol className="mt-1 list-decimal pl-5 space-y-1 text-sm text-foreground/80">
-                {peta.urutan.map((u) => <li key={u}>{u}</li>)}
+                {peta.urutan.map((u, i) => <li key={`${i}-${u}`}>{u}</li>)}
               </ol>
             </div>
           )}
@@ -148,8 +157,8 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
             <div>
               <h3 className="text-sm font-semibold text-foreground/85">{T.judulCari}</h3>
               <div className="mt-1 flex flex-wrap gap-2">
-                {peta.kataKunci.map((k) => (
-                  <a key={k} href={cari(k)} target="_blank" rel="noopener noreferrer" className="text-xs px-3 py-1 rounded-full border border-border hover:border-primary/50">{k} ↗</a>
+                {peta.kataKunci.map((k, i) => (
+                  <a key={`${i}-${k}`} href={cari(k)} target="_blank" rel="noopener noreferrer" className="text-xs px-3 py-1 rounded-full border border-border hover:border-primary/50">{k} ↗</a>
                 ))}
               </div>
             </div>
