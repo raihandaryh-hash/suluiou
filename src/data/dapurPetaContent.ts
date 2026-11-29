@@ -25,7 +25,7 @@ export const dapurPetaSeksiA = {
 
 export const dapurPetaSeksiB = {
   title: "Dari mana isinya",
-  bodyBefore: "Peta ini disusun dari sumber kerangka skill World Economic Forum (Global Skills Taxonomy dan Future of Jobs Report), basis data okupasi O*NET milik Departemen Tenaga Kerja AS, serta data ketenagakerjaan Indonesia (BPS, ILO). Hasil kurasinya adalah 25 kotak dalam empat lapis yang Anda lihat di peta.\n\nSetiap kotak bisa dilacak. Tabel di bawah menunjukkan padanan tiap kotak di lima kerangka rujukan. Tanda strip (—) berarti kotak itu tidak punya padanan langsung di kerangka tersebut.",
+  bodyBefore: "Peta ini disusun dari sumber kerangka skill World Economic Forum (Global Skills Taxonomy dan Future of Jobs Report), basis data okupasi O*NET milik Departemen Tenaga Kerja AS, serta data ketenagakerjaan Indonesia (BPS, ILO). Hasil kurasinya adalah 25 kotak dalam empat lapis yang Anda lihat di peta.\n\nSetiap kotak bisa dilacak. Tabel di bawah menunjukkan padanan tiap kotak di lima kerangka rujukan. Tanda strip (—) berarti kotak itu belum dipetakan ke kerangka tersebut. Kolom O*NET dan NACE adalah padanan terdekat menurut kurasi Sulu.",
   bodyAfter: "Di luar peta ini, sudah ada peta-peta lain. Indonesia punya 8 Dimensi Profil Lulusan (Permendikdasmen 10/2025) dan SKKNI; Malaysia punya MQF yang eksplisit memuat pendidikan berbasis nilai; Arab Saudi punya HCDP dengan pilar identitas Islami. Peta Sulu tidak menggantikan satu pun dari itu — ia peta baca untuk satu kebutuhan spesifik: siswa SMA/MA yang sedang menjajaki arah, dengan jangkar dunia kerja (WEF) dan lensa pelajar (Education 4.0).",
 };
 
@@ -244,8 +244,13 @@ const EDU40_MAP: Record<string, string> = {
   "rasa-ingin-tahu": "Curiosity",
   "berpikir-kreatif": "Creativity",
   "berpikir-sistemik": "Systems analysis",
-  empati: "Empathy",
+  empati: "Empathy and kindness",
   "kepedulian-lingkungan": "Environmental stewardship",
+  // Ditambah atas pemeriksa 29 Nov (dicek ke laporan WEF 2023 lewat ringkasan halaman):
+  "berpikir-analitis": "Critical thinking; Problem solving",
+  "komunikasi-kompleks": "Communication",
+  resiliensi: "Adaptability; Grit",
+  "literasi-teknologi": "Digital skills and programming",
 };
 
 // O*NET (Content Model: Skills, Work Styles, Abilities, Knowledge; onetonline.org). Diisi 29 Nov 2026 (#80) sebagai
@@ -267,7 +272,7 @@ const ONET_MAP: Record<string, string> = {
   "manajemen-proyek": "Time Management; Management of Material Resources",
   "komunikasi-kompleks": "Speaking; Writing",
   mengajar: "Instructing; Learning Strategies",
-  "teknologi-digital": "Computers and Electronics; Programming",
+  "teknologi-digital": "Computers and Electronics (Knowledge); Programming (Skills)",
   pendidikan: "Education and Training (Knowledge)",
   kesehatan: "Medicine and Dentistry; Therapy and Counseling (Knowledge)",
   "keuangan-syariah": "Economics and Accounting (Knowledge)",
