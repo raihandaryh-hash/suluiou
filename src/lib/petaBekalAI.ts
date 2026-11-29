@@ -105,8 +105,14 @@ export function rapikanKeluaran(mentah: string): PetaBekalRancangan | null {
   return peta.dariPeta.length + peta.diLuarPeta.length > 0 ? peta : null;
 }
 
-/** Panggil Tanya Sulu dengan pesan terstruktur, kumpulkan aliran SSE, lalu rapikan. */
+/** Panggil sekali; bila keluaran tidak terbaca (uji 29 Nov: 1 dari 9 kasus), coba sekali lagi. */
 export async function mintaPetaBekal(bangun: string, untuk: string): Promise<HasilAI> {
+  const h = await mintaSekali(bangun, untuk);
+  return h.jenis === "galat" && h.pesan === "format" ? mintaSekali(bangun, untuk) : h;
+}
+
+/** Panggil Tanya Sulu dengan pesan terstruktur, kumpulkan aliran SSE, lalu rapikan. */
+async function mintaSekali(bangun: string, untuk: string): Promise<HasilAI> {
   let resp: Response;
   try {
     resp = await api.careerChat([{ role: "user", content: susunPesan(bangun, untuk) }], { studentProfile: null });
