@@ -11,6 +11,8 @@ import SetelahPeta from "@/components/SetelahPeta";
 import { hadisHilm, petakuContent, susunPetaku, type Petaku } from "@/data/skillMapGel3Content";
 import { muatPerjalanan } from "@/lib/proposalDiri";
 import { useAuth } from "@/hooks/useAuth";
+import RancangBekal from "@/components/RancangBekal";
+import { PETA_BEKAL_AI_TERBUKA } from "@/data/flags";
 import { getNote, upsertNote } from "@/lib/notes";
 
 type NodeType = SkillNode;
@@ -976,6 +978,7 @@ export default function SkillMap() {
         </p>
         <PayungPeta />
         <PetakuPanel onSorot={setSorot} />
+        {PETA_BEKAL_AI_TERBUKA && <RancangBekal onSorot={setSorot} />}
       </div>
 
       <SkillMapView sorotLuar={sorot} />

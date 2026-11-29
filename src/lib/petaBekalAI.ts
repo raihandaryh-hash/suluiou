@@ -1,0 +1,153 @@
+// Peta Bekal Rancanganku: mesin AI yang menyusun bekal khusus untuk rancangan pengguna (Raihan 29 Nov 2026 12.56).
+// v1 memakai fungsi Tanya Sulu (career-chat) yang sudah tayang: lapis distress, samaran, gerbang akun ikut berlaku.
+// Keluaran model diminta berupa JSON; klien memvalidasi dan menormalkan (nama skill peta dicocokkan ke simpul).
+// Uji perilaku model 29 Nov (7 kasus lewat fungsi tayang): JSON utuh dengan batas panjang; "Kreativitas" muncul
+// sebagai nama peta (ditangani SINONIM); skill peta kadang masuk "di luar peta" (dipindah); kasus distress
+// dijawab server dengan rujukan tanpa memanggil model; kasus "terkenal dan kaya" diarahkan merumuskan siapa yang dibantu.
+import { api } from "@/services/api";
+import { NODES } from "@/data/skillMapContent";
+
+export interface BekalButir { skill: string; kenapa: string; caraMulai?: string; simpul?: string }
+export interface PetaBekalRancangan {
+  dariPeta: BekalButir[];
+  diLuarPeta: BekalButir[];
+  urutan: string[];
+  tanyaSiapa: string[];
+  kataKunci: string[];
+  cekRealita: string;
+}
+export type HasilAI =
+  | { jenis: "ok"; peta: PetaBekalRancangan }
+  | { jenis: "distress"; tingkat: "bahaya_langsung" | "tanda_berat" }
+  | { jenis: "galat"; pesan: "jaringan" | "status" | "format"; status?: number };
+
+const SIMPUL_UMUM = NODES.filter((n) => n.layer <= 2);
+// Sinonim yang lazim keluar dari model.
+const SINONIM: Record<string, string> = {
+  kreativitas: "berpikir-kreatif",
+  "berpikir kritis": "berpikir-analitis",
+  "problem solving": "berpikir-analitis",
+  "pemecahan masalah": "berpikir-analitis",
+  komunikasi: "komunikasi-kompleks",
+  kepemimpinan: "kepemimpinan",
+  "literasi digital": "literasi-teknologi",
+  "literasi ai": "literasi-ai",
+  adaptabilitas: "resiliensi",
+  empati: "empati",
+  "manajemen proyek": "manajemen-proyek",
+  mentoring: "mengajar",
+};
+const normal = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+
+/** Cocokkan nama skill ke simpul peta lapis 0 sampai 2: persis, sinonim, atau awalan nama simpul. */
+export function cocokSimpul(nama: string): string | undefined {
+  const n = normal(nama);
+  if (!n) return undefined;
+  const persis = SIMPUL_UMUM.find((x) => normal(x.name) === n);
+  if (persis) return persis.id;
+  if (SINONIM[n]) return SINONIM[n];
+  // Awalan hanya untuk nama dua kata atau lebih, supaya "Berpikir" saja tidak ditebak.
+  if (n.split(" ").length < 2) return undefined;
+  const awalan = SIMPUL_UMUM.find((x) => normal(x.name).startsWith(n + " ") || n.startsWith(normal(x.name)));
+  return awalan?.id;
+}
+
+export function susunPesan(bangun: string, untuk: string): string {
+  const daftar = SIMPUL_UMUM.map((n) => n.name).join("; ");
+  return `[PETA BEKAL RANCANGAN] Yang ingin kubangun: ${bangun.trim()}. Untuk siapa atau masalahnya: ${untuk.trim() || "belum kutentukan"}.
+Daftar skill di Peta Bekal Sulu: ${daftar}.
+Susun peta bekal khusus untuk rancangan ini. Balas HANYA satu objek JSON yang ringkas, tanpa teks lain dan tanpa blok kode, bentuknya:
+{"dariPeta":[{"skill":"","kenapa":""}],"diLuarPeta":[{"skill":"","kenapa":"","caraMulai":""}],"urutan":["","",""],"tanyaSiapa":[""],"kataKunci":[""],"cekRealita":""}
+Aturan: dariPeta 3 sampai 4 butir, nama skill disalin persis dari daftar; diLuarPeta 3 sampai 4 skill yang khas untuk rancangan ini dan tidak ada di daftar; tiap "kenapa" dan "caraMulai" paling banyak 18 kata; urutan tepat 3 langkah; tanyaSiapa 2 sampai 3; kataKunci 3 sampai 4; cekRealita satu pertanyaan riset untuk mencari data dan berita terbaru tentang rancangan ini; tanpa angka statistik; tanpa janji penghasilan; bahasa sederhana untuk remaja. Bila rancangan hanya mengejar terkenal atau kaya, langkah pertama di urutan mengajak merumuskan siapa yang ingin ia bantu dan masalah apa yang ingin ia selesaikan.`;
+}
+
+const teks = (v: unknown, maks = 220) => (typeof v === "string" ? v.trim().slice(0, maks) : "");
+const daftarTeks = (v: unknown, n: number) => (Array.isArray(v) ? v.map((x) => teks(x)).filter(Boolean).slice(0, n) : []);
+
+/** Validasi dan normalkan JSON model. Nama peta yang dikenali ditautkan ke simpul; "di luar peta" yang ternyata ada di peta dipindah. */
+export function rapikanKeluaran(mentah: string): PetaBekalRancangan | null {
+  const bersih = mentah.replace(/^\s*```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+  const awal = bersih.indexOf("{");
+  const akhir = bersih.lastIndexOf("}");
+  if (awal < 0 || akhir <= awal) return null;
+  let j: Record<string, unknown>;
+  try {
+    j = JSON.parse(bersih.slice(awal, akhir + 1));
+  } catch {
+    return null;
+  }
+  const butir = (v: unknown): BekalButir[] =>
+    Array.isArray(v)
+      ? v
+          .map((x) => (x && typeof x === "object" ? (x as Record<string, unknown>) : {}))
+          .map((x) => ({ skill: teks(x.skill, 80), kenapa: teks(x.kenapa), caraMulai: teks(x.caraMulai) || undefined }))
+          .filter((x) => x.skill)
+      : [];
+  const dari: BekalButir[] = [];
+  const luar: BekalButir[] = [];
+  for (const b of [...butir(j.dariPeta), ...butir(j.diLuarPeta)]) {
+    const simpul = cocokSimpul(b.skill);
+    if (simpul) {
+      if (!dari.some((d) => d.simpul === simpul)) dari.push({ ...b, skill: NODES.find((n) => n.id === simpul)?.name ?? b.skill, simpul });
+    } else if (!luar.some((l) => normal(l.skill) === normal(b.skill))) {
+      luar.push(b);
+    }
+  }
+  const peta: PetaBekalRancangan = {
+    dariPeta: dari.slice(0, 5),
+    diLuarPeta: luar.slice(0, 6),
+    urutan: daftarTeks(j.urutan, 4),
+    tanyaSiapa: daftarTeks(j.tanyaSiapa, 4),
+    kataKunci: daftarTeks(j.kataKunci, 5),
+    cekRealita: teks(j.cekRealita, 300),
+  };
+  return peta.dariPeta.length + peta.diLuarPeta.length > 0 ? peta : null;
+}
+
+/** Panggil Tanya Sulu dengan pesan terstruktur, kumpulkan aliran SSE, lalu rapikan. */
+export async function mintaPetaBekal(bangun: string, untuk: string): Promise<HasilAI> {
+  let resp: Response;
+  try {
+    resp = await api.careerChat([{ role: "user", content: susunPesan(bangun, untuk) }], { studentProfile: null });
+  } catch {
+    return { jenis: "galat", pesan: "jaringan" };
+  }
+  if (!resp.ok) return { jenis: "galat", pesan: "status", status: resp.status };
+  if (resp.headers.get("content-type")?.includes("application/json")) {
+    const j = await resp.json().catch(() => null);
+    if (j?.distress) return { jenis: "distress", tingkat: j.tingkat === "bahaya_langsung" ? "bahaya_langsung" : "tanda_berat" };
+    return { jenis: "galat", pesan: "format" };
+  }
+  const isi = await resp.text();
+  let out = "";
+  for (const baris of isi.split("\n")) {
+    if (!baris.startsWith("data: ")) continue;
+    try {
+      const p = JSON.parse(baris.slice(6));
+      out += p.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+    } catch {
+      /* baris tidak lengkap diabaikan */
+    }
+  }
+  const peta = rapikanKeluaran(out);
+  return peta ? { jenis: "ok", peta } : { jenis: "galat", pesan: "format" };
+}
+
+// Simpanan di perangkat saja (seperti mode perangkat); ikut terhapus oleh "Hapus dari perangkat ini".
+export const KUNCI_RANCANGAN = "sulu_peta_bekal_rancangan_v1";
+export interface Simpanan { bangun: string; untuk: string; peta: PetaBekalRancangan; pada: number }
+export function bacaSimpanan(): Simpanan | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(KUNCI_RANCANGAN) || "null");
+    return v && v.peta ? (v as Simpanan) : null;
+  } catch {
+    return null;
+  }
+}
+export function simpanDiPerangkat(s: Simpanan) {
+  try {
+    localStorage.setItem(KUNCI_RANCANGAN, JSON.stringify(s));
+  } catch {
+    /* penuh */
+  }
+}

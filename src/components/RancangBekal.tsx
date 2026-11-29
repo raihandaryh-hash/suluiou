@@ -1,0 +1,169 @@
+// Peta bekal untuk yang ingin kamu bangun (mesin AI di /skill-map). Logika: src/lib/petaBekalAI.ts.
+// Isi awal dari rumusan Jalan Bakti (siapa, masalah, bangun) bila ada. Hasil disimpan di perangkat saja.
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import RujukanDistress from "@/components/RujukanDistress";
+import { useAuth } from "@/hooks/useAuth";
+import { periksaDistress, type TingkatDistress } from "@/lib/distress";
+import { muatPerjalanan } from "@/lib/proposalDiri";
+import { mintaPetaBekal, bacaSimpanan, simpanDiPerangkat, type PetaBekalRancangan } from "@/lib/petaBekalAI";
+import { rancangBekalContent as T } from "@/data/skillMapGel3Content";
+import { track } from "@/lib/track";
+
+export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]; n: number }) => void }) {
+  const { user, loading } = useAuth();
+  const awal = bacaSimpanan();
+  const [bangun, setBangun] = useState(awal?.bangun ?? "");
+  const [untuk, setUntuk] = useState(awal?.untuk ?? "");
+  const [peta, setPeta] = useState<PetaBekalRancangan | null>(awal?.peta ?? null);
+  const [sibuk, setSibuk] = useState(false);
+  const [galat, setGalat] = useState(false);
+  const [distress, setDistress] = useState<TingkatDistress | null>(null);
+
+  // Isi awal dari rumusan Jalan Bakti bila kolom masih kosong.
+  useEffect(() => {
+    if (loading || awal) return;
+    let batal = false;
+    muatPerjalanan(user?.id ?? null)
+      .then((m) => {
+        if (batal) return;
+        const r = Object.values((m.j.rumusanByMedan ?? {}) as Record<string, { siapa?: string; masalah?: string; bangun?: string }>)[0];
+        if (r?.bangun) setBangun((v) => v || r.bangun || "");
+        const u = [r?.siapa, r?.masalah].filter(Boolean).join(", ");
+        if (u) setUntuk((v) => v || u);
+      })
+      .catch(() => undefined);
+    return () => { batal = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, loading]);
+
+  const susun = async () => {
+    if (!bangun.trim() || sibuk) return;
+    // Pemeriksa distress di klien, sebelum AI. Teks tidak dikirim bila cocok.
+    const cek = periksaDistress(`${bangun} ${untuk}`);
+    if (cek.cocok) {
+      setDistress(cek.tingkat);
+      return;
+    }
+    setDistress(null);
+    setGalat(false);
+    setSibuk(true);
+    const h = await mintaPetaBekal(bangun, untuk);
+    setSibuk(false);
+    if (h.jenis === "ok") {
+      setPeta(h.peta);
+      simpanDiPerangkat({ bangun, untuk, peta: h.peta, pada: Date.now() });
+      track("peta_bekal_ai", { method: "ok" });
+    } else if (h.jenis === "distress") {
+      setDistress(h.tingkat);
+    } else {
+      setGalat(true);
+      track("peta_bekal_ai", { method: h.pesan });
+    }
+  };
+
+  const cari = (q: string) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+
+  return (
+    <section aria-labelledby="judul-rancang-bekal" className="mt-4 rounded-2xl border border-[hsl(var(--torch-gold))]/40 bg-card px-5 py-4">
+      <h2 id="judul-rancang-bekal" className="font-heading font-semibold text-lg text-foreground">{T.judul}</h2>
+      <p className="text-sm text-foreground/75 mt-1 leading-relaxed">{T.pengantar}</p>
+
+      {!loading && !user ? (
+        <div className="mt-3 text-sm text-foreground/80">
+          {T.masuk}{" "}
+          <Link to="/login" className="font-medium text-primary underline underline-offset-2">{T.masukTombol}</Link>
+        </div>
+      ) : (
+        <div className="mt-3 space-y-3">
+          <div>
+            <label htmlFor="rb-bangun" className="text-sm font-semibold text-foreground/85">{T.labelBangun}</label>
+            <Textarea id="rb-bangun" rows={2} className="mt-1" placeholder={T.phBangun} value={bangun} onChange={(e) => setBangun(e.target.value)} maxLength={300} />
+          </div>
+          <div>
+            <label htmlFor="rb-untuk" className="text-sm font-semibold text-foreground/85">{T.labelUntuk}</label>
+            <Textarea id="rb-untuk" rows={2} className="mt-1" placeholder={T.phUntuk} value={untuk} onChange={(e) => setUntuk(e.target.value)} maxLength={300} />
+          </div>
+          <Button onClick={susun} disabled={sibuk || !bangun.trim()}>
+            {sibuk ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden /> {T.memuat}</> : peta ? T.ulang : T.tombol}
+          </Button>
+          {galat && <p role="alert" className="text-sm text-destructive">{T.galat}</p>}
+          {distress && <RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />}
+        </div>
+      )}
+
+      {peta && (
+        <div className="mt-5 space-y-4" aria-live="polite">
+          {peta.dariPeta.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-foreground/85">{T.judulDariPeta}</h3>
+              <ul className="mt-1 space-y-1">
+                {peta.dariPeta.map((b) => (
+                  <li key={b.skill} className="text-sm text-foreground/80">
+                    <span className="font-medium">{b.skill}</span>: {b.kenapa}
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => onSorot({ ids: peta.dariPeta.map((b) => b.simpul).filter((x): x is string => !!x), n: Date.now() })}
+                className="mt-1 text-xs font-medium text-primary underline underline-offset-2"
+              >
+                {T.sorot} →
+              </button>
+            </div>
+          )}
+          {peta.diLuarPeta.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-foreground/85">{T.judulLuar}</h3>
+              <ul className="mt-1 space-y-2">
+                {peta.diLuarPeta.map((b) => (
+                  <li key={b.skill} className="rounded-lg border border-border px-3 py-2 text-sm text-foreground/80">
+                    <p className="font-medium text-foreground">{b.skill}</p>
+                    {b.kenapa && <p>{b.kenapa}</p>}
+                    {b.caraMulai && <p className="text-xs text-muted-foreground mt-1"><span className="font-semibold">{T.caraMulai}:</span> {b.caraMulai}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {peta.urutan.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-foreground/85">{T.judulUrutan}</h3>
+              <ol className="mt-1 list-decimal pl-5 space-y-1 text-sm text-foreground/80">
+                {peta.urutan.map((u) => <li key={u}>{u}</li>)}
+              </ol>
+            </div>
+          )}
+          {peta.tanyaSiapa.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-foreground/85">{T.judulTanya}</h3>
+              <p className="text-sm text-foreground/80">{peta.tanyaSiapa.join(" · ")}</p>
+            </div>
+          )}
+          {peta.kataKunci.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-foreground/85">{T.judulCari}</h3>
+              <div className="mt-1 flex flex-wrap gap-2">
+                {peta.kataKunci.map((k) => (
+                  <a key={k} href={cari(k)} target="_blank" rel="noopener noreferrer" className="text-xs px-3 py-1 rounded-full border border-border hover:border-primary/50">{k} ↗</a>
+                ))}
+              </div>
+            </div>
+          )}
+          {peta.cekRealita && (
+            <div className="rounded-lg bg-secondary/40 px-3 py-2">
+              <h3 className="text-sm font-semibold text-foreground/85">{T.judulRealita}</h3>
+              <p className="text-xs text-muted-foreground">{T.realitaHint}</p>
+              <a href={cari(peta.cekRealita)} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-primary underline underline-offset-2">{peta.cekRealita} ↗</a>
+            </div>
+          )}
+          <p className="text-xs text-muted-foreground">{T.catatan}</p>
+        </div>
+      )}
+    </section>
+  );
+}

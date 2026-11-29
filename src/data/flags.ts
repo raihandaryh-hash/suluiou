@@ -31,3 +31,12 @@ export const BAGIKAN_ORANG_TUA_TERBUKA = false;
 
 /** Tonggak 2b A1: kartu kebutuhan daerah bersumber di Jalan Bakti. Dipasang atas perintah Raihan 16 Nov 2026 17.46. Mati = blok kartu tidak tampil; isi lain tidak berubah. */
 export const KARTU_DAERAH_TERBUKA = true;
+
+/**
+ * Peta Bekal Rancanganku (mesin AI di /skill-map): menyusun skill khusus untuk apa yang ingin pengguna bangun,
+ * termasuk skill di luar Peta Bekal. Memakai fungsi Tanya Sulu (career-chat) yang sudah tayang, dengan lapis
+ * distress, samaran, dan gerbang akun yang sama. Dibangun atas permintaan Raihan 29 Nov 2026 12.56
+ * («harus ada AI engines yang memang bisa help them explore more specific, tailored»).
+ * Fitur AI baru hanya dinyalakan Raihan: ubah ke true lewat PR yang ia tinjau.
+ */
+export const PETA_BEKAL_AI_TERBUKA = false;
