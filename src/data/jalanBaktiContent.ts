@@ -112,6 +112,7 @@ export const jalanBaktiContent = {
           id: "k2b",
           label: "Al-Qur'an yang belum terbaca",
           // Jejak: IIQ Jakarta 2022, 72,25%, n=3.111, 25 provinsi (Buku v1.4 §6a; KEPUTUSAN 8 Jun "kutip saja"); https://nu.or.id/nasional/rektor-iiq-jakarta-buta-aksara-al-qur-an-di-indonesia-masih-tinggi-vn5aa
+          detailCite: "iiq-buta-aksara-2022",
           detail: "Menurut riset IIQ Jakarta (2022), lebih dari 7 dari 10 Muslim Indonesia belum membaca Al-Qur'an dengan baik. Yang paling siap mengisi kekosongan ini adalah orang-orang seperti kamu yang punya bekal ilmu agama.",
         },
         { id: "k2c", label: "Murid yang belajar tanpa ada yang membimbing" },
@@ -261,6 +262,8 @@ export const jalanBaktiContent = {
     // Celio, Durlak & Dymnicki 2011 https://www.tamiu.edu/profcenter/documents/Meta-AnalysisoftheImpactofSLonStudentts_2011.pdf (meta-analisis 62 studi service-learning: kepemimpinan &
     // problem-solving naik terukur). Kalimat kunci ketegangan G3 dari lock 3 Jul:
     // "Langkah pertamamu boleh kecil. Tujuanmu tidak harus kecil."
+    // Sumber per paragraf intro (indeks sejajar); null = paragraf tanpa angka atau klaim riset.
+    introCite: ["goto-mitra-2024", null, "celio-service-learning-2011", null, null, null] as (string | null)[],
     intro: [
       "Sebelum merancang langkah, satu hal soal ukuran mimpi. Dulu, membantu jutaan orang butuh membangun perusahaan raksasa lebih dahulu. Hari ini, satu aplikasi yang lahir dari keresahan tentang tukang ojek yang menunggu penumpang telah tumbuh menjadi sumber penghasilan bagi lebih dari tiga juta mitra pengemudi.",
       "Teknologi, termasuk AI yang sedang kamu saksikan, terus menurunkan biaya membangun solusi. Karya yang menjangkau banyak orang tidak lagi hanya milik segelintir orang bermodal besar. Langkah pertamamu boleh kecil. Tujuanmu tidak harus kecil.",

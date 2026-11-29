@@ -1,3 +1,4 @@
+import Cite from "@/components/Cite";
 import { useEffect, useState } from "react";
 import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -634,6 +635,7 @@ export default function JalanBakti() {
                               {active && "detail" in s && s.detail && (
                                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground border-l-2 border-border pl-3">
                                   {s.detail}
+                                  {"detailCite" in s && s.detailCite && <Cite id={s.detailCite} />}
                                 </p>
                               )}
                             </div>
@@ -770,6 +772,7 @@ export default function JalanBakti() {
             {C.gerakan3.intro.map((p, i) => (
               <p key={`g3i-${i}`} className="text-base leading-relaxed text-foreground/90">
                 {p}
+                {C.gerakan3.introCite[i] && <Cite id={C.gerakan3.introCite[i] as string} />}
               </p>
             ))}
             {d.roles.length > 1 && (
