@@ -87,12 +87,14 @@ function SkillRating({
   value,
   onChange,
   petaIds,
+  onKePeta,
 }: {
   name: string;
   desc: string;
   value?: Pengalaman;
   onChange: (v: Pengalaman) => void;
   petaIds?: string[];
+  onKePeta?: (href: string) => void;
 }) {
   return (
     <div className="space-y-3">
@@ -100,7 +102,16 @@ function SkillRating({
         <p className="font-semibold text-foreground">{name}</p>
         <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{desc}</p>
         {petaIds && petaIds.length > 0 && (
-          <Link to={hrefPeta(petaIds)} className="mt-1 inline-block text-xs font-medium text-primary underline underline-offset-2">
+          <Link
+            to={hrefPeta(petaIds)}
+            aria-label={`${tautanPeta}: ${name}`}
+            onClick={(e) => {
+              if (!onKePeta) return;
+              e.preventDefault();
+              onKePeta(hrefPeta(petaIds));
+            }}
+            className="mt-1 inline-block text-xs font-medium text-primary underline underline-offset-2"
+          >
             {tautanPeta} →
           </Link>
         )}
@@ -132,7 +143,10 @@ function SkillRating({
 
 function MintaMasukan({ namaKompetensi, masukan, onMasukan }: { namaKompetensi: string[]; masukan: string; onMasukan: (v: string) => void }) {
   const M = mintaMasukan;
-  const pesan = pesanMasukan(namaKompetensi);
+  const bawaan = pesanMasukan(namaKompetensi);
+  // Pesan bisa disunting; selama belum disunting, ia ikut berubah bila pilihan kompetensi berubah.
+  const [suntingan, setSuntingan] = useState<string | null>(null);
+  const pesan = suntingan ?? bawaan;
   const salin = async () => {
     try {
       await navigator.clipboard.writeText(pesan);
@@ -145,7 +159,9 @@ function MintaMasukan({ namaKompetensi, masukan, onMasukan }: { namaKompetensi: 
   return (
     <section className="rounded-xl border border-border bg-card p-6 mb-8">
       <SectionHeader title={M.judul} subtitle={M.pengantar} />
-      <pre className="whitespace-pre-wrap rounded-md bg-secondary/40 px-4 py-3 text-sm leading-relaxed text-foreground/85 font-sans">{pesan}</pre>
+      <label htmlFor="kk-pesan" className="sr-only">Pesan minta masukan</label>
+      <p id="kk-pesan-hint" className="text-xs text-muted-foreground mb-2">{M.suntingHint}</p>
+      <Textarea id="kk-pesan" aria-describedby="kk-pesan-hint" value={pesan} onChange={(e) => setSuntingan(e.target.value)} className="min-h-[170px] text-sm" />
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         <Button asChild>
           <a href={`https://wa.me/?text=${encodeURIComponent(pesan)}`} target="_blank" rel="noopener noreferrer" onClick={() => track("minta_masukan_bagikan", { method: "wa" })}>
@@ -213,6 +229,17 @@ export default function KenaliDirimuSkill() {
       }
       return prev;
     });
+  }
+
+  // Sebelum pindah ke peta, isian disimpan dulu supaya tidak hilang (halaman ini tidak menyimpan otomatis).
+  async function kePeta(href: string) {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(d));
+      if (user) await simpanFase("phase_2b_skills", user.id, d);
+    } catch (e) {
+      console.error(e);
+    }
+    navigate(href);
   }
 
   async function handleSave() {
@@ -306,6 +333,7 @@ export default function KenaliDirimuSkill() {
               value={d.pengalaman?.[c.id]}
               onChange={(v) => setPengalaman(c.id, v)}
               petaIds={KOMPETENSI_KE_PETA[c.id]}
+              onKePeta={kePeta}
             />
           ))}
         </div>

@@ -511,18 +511,34 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
     if (embedded || typeof window === "undefined") return;
     const ada = (id: string) => NODES.some((n) => n.id === id);
     const sorot = (new URLSearchParams(window.location.search).get("sorot") ?? "").split(",").map((x) => x.trim()).filter(ada);
-    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    let hash = "";
+    try {
+      hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    } catch {
+      hash = ""; // tautan terpotong (mis. #%E0) diabaikan, halaman tetap tampil
+    }
     if (sorot.length) {
       setJembatanHighlightIds(new Set(sorot));
       setExpandedLayers(new Set([0, 1, 2, 3]));
     }
+    const tuju = ada(hash) ? hash : sorot[0];
     if (ada(hash)) {
       setActiveId(hash);
       if (!sorot.length) setSheetOpen(true);
-      const raf = requestAnimationFrame(() => document.getElementById(`node-${hash}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }));
+    }
+    if (tuju) {
+      const raf = requestAnimationFrame(() => document.getElementById(`node-${tuju}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }));
       return () => cancelAnimationFrame(raf);
     }
   }, [embedded]);
+
+  // Escape juga menghapus sorotan banyak simpul bila tidak ada simpul aktif.
+  useEffect(() => {
+    if (activeId || jembatanHighlightIds.size === 0) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setJembatanHighlightIds(new Set()); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeId, jembatanHighlightIds]);
 
   // Ganti antara mode panel/sheet (mis. putar layar): rapikan state sheet.
   useEffect(() => {
@@ -572,6 +588,7 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
     setActiveFilter("all");
     setSearchQuery("");
     setActiveId(ids.length === 1 ? ids[0] : null);
+    requestAnimationFrame(() => document.getElementById(`node-${ids[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }));
     if (view === "daftar") setExpandedLayers(new Set([0, 1, 2, 3]));
   }
   function toggleLayer(id: number) {
@@ -803,6 +820,7 @@ function PayungPeta() {
       <p dir="rtl" lang="ar" className="font-['Amiri',serif] text-xl leading-loose text-foreground mt-2 text-right">{payungPeta.ayatArab}</p>
       <p className="text-sm italic text-foreground/85 mt-1">{payungPeta.ayatTerjemah} <span className="not-italic text-muted-foreground">({payungPeta.ayatRujukan})</span></p>
       <p className="text-sm leading-relaxed text-foreground/80 mt-3">{payungPeta.isi}</p>
+      <p className="text-xs text-muted-foreground mt-2">{payungPeta.catatan}</p>
     </section>
   );
 }
@@ -815,7 +833,7 @@ function FaqSkillMap() {
       <div className="divide-y divide-border rounded-2xl border border-border">
         {faqSkillMap.butir.map((b) => (
           <details key={b.q} className="group px-5 py-3">
-            <summary className="cursor-pointer list-none flex items-start justify-between gap-3 text-sm font-medium text-foreground">
+            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3 text-sm font-medium text-foreground">
               <span>{b.q}</span>
               <ChevronDown className="w-4 h-4 shrink-0 mt-0.5 transition-transform group-open:rotate-180 text-muted-foreground" aria-hidden />
             </summary>
@@ -856,7 +874,10 @@ export default function SkillMap() {
       <SkillMapView />
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 mt-12 space-y-12">
-        <SetelahPeta tanpaJembatan />
+        <section aria-labelledby="judul-setelah-peta">
+          <h2 id="judul-setelah-peta" className="sr-only">Setelah membaca peta</h2>
+          <SetelahPeta tanpaJembatan />
+        </section>
         <FaqSkillMap />
         <Link to="/kenali-dirimu/skill" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2">
           Kenali kompetensimu sendiri <ArrowRight className="w-4 h-4" />
