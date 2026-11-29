@@ -8,6 +8,9 @@ import { LAYERS, AI_RISK, NODES, ISTILAH_BRIDGE, CONNECTION_MAP, type SkillNode 
 import { skillMapDeklarasi } from "@/data/skillMapNarasiContent";
 import { JALUR, WUJUD_PER_JALUR, wujudJudul, wujudCatatan, intiManusia, payungPeta, faqSkillMap } from "@/data/skillMapGel2Content";
 import SetelahPeta from "@/components/SetelahPeta";
+import { hadisHilm, petakuContent, susunPetaku, type Petaku } from "@/data/skillMapGel3Content";
+import { muatPerjalanan } from "@/lib/proposalDiri";
+import { useAuth } from "@/hooks/useAuth";
 import { getNote, upsertNote } from "@/lib/notes";
 
 type NodeType = SkillNode;
@@ -456,7 +459,7 @@ const FILTERS: { id: "all" | "growing" | "safe" | "layer0"; label: string }[] = 
 // ─────────────────────────────────────────────────────────────
 // SkillMapView — inti yang bisa dipakai standalone (/skill-map) & embed (Insight Babak 3)
 // ─────────────────────────────────────────────────────────────
-export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
+export function SkillMapView({ embedded = false, sorotLuar }: { embedded?: boolean; sorotLuar?: { ids: string[]; n: number } }) {
   const [view, setView] = useState<"peta" | "daftar">(() =>
     typeof window !== "undefined" && window.innerWidth < 768 ? "daftar" : "peta"
   );
@@ -527,10 +530,22 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
       if (!sorot.length) setSheetOpen(true);
     }
     if (tuju) {
-      const raf = requestAnimationFrame(() => document.getElementById(`node-${tuju}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }));
-      return () => cancelAnimationFrame(raf);
+      // ScrollToTop melewati alamat bertanda ?sorot atau #; jeda kecil menunggu isi peta tergambar.
+      const t = window.setTimeout(() => document.getElementById(`node-${tuju}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }), 150);
+      return () => window.clearTimeout(t);
     }
   }, [embedded]);
+
+  // Sorotan dari luar (Petaku): menyalakan himpunan simpul tanpa simpul aktif.
+  useEffect(() => {
+    if (!sorotLuar) return;
+    setActiveId(null);
+    setJembatanHighlightIds(new Set(sorotLuar.ids));
+    if (sorotLuar.ids.length) {
+      setExpandedLayers(new Set([0, 1, 2, 3]));
+      requestAnimationFrame(() => document.getElementById(`node-${sorotLuar.ids[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }));
+    }
+  }, [sorotLuar]);
 
   // Escape juga menghapus sorotan banyak simpul bila tidak ada simpul aktif.
   useEffect(() => {
@@ -825,6 +840,95 @@ function PayungPeta() {
   );
 }
 
+// Hadis ḥilm dan anāh (#29), tampil di jawaban FAQ soal sifat bawaan. Tinjau akhir Raihan.
+function HadisHilm() {
+  return (
+    <div className="mt-3 rounded-xl border-l-4 border-[hsl(var(--torch-gold))] bg-secondary/40 px-4 py-3">
+      <p className="text-sm text-foreground/80">{hadisHilm.pengantar}</p>
+      <p dir="rtl" lang="ar" className="font-['Amiri',serif] text-lg leading-loose text-foreground mt-1 text-right">{hadisHilm.arab}</p>
+      <p className="text-sm italic text-foreground/85">{hadisHilm.terjemah} <span className="not-italic text-muted-foreground">({hadisHilm.rujukan})</span></p>
+      <p className="text-sm text-foreground/80 mt-2">{hadisHilm.penutup}</p>
+    </div>
+  );
+}
+
+// Petaku (#77, #107, #36): peta yang menyala dari isian Kenali Kompetensimu dan Jalan Bakti.
+function PetakuPanel({ onSorot }: { onSorot: (s: { ids: string[]; n: number } | undefined) => void }) {
+  const { user, loading } = useAuth();
+  const [p, setP] = useState<Petaku | null>(null);
+  const [gagal, setGagal] = useState(false);
+  useEffect(() => {
+    if (loading) return;
+    let batal = false;
+    muatPerjalanan(user?.id ?? null)
+      .then((m) => { if (!batal) setP(susunPetaku(m.b, m.j)); })
+      .catch(() => { if (!batal) setGagal(true); });
+    return () => { batal = true; };
+  }, [user, loading]);
+  if (gagal) {
+    return <p className="mt-4 text-sm text-muted-foreground">{petakuContent.gagal}</p>;
+  }
+  if (!p) return null;
+  const nama = (id: string) => NODES.find((n) => n.id === id)?.name ?? id;
+  const T = petakuContent;
+  const semua = [...new Set([...p.sering, ...p.latih, ...p.medan])];
+  const Baris = ({ label, ids }: { label: string; ids: string[] }) =>
+    ids.length ? (
+      <p className="text-sm leading-relaxed text-foreground/80">
+        <span className="font-semibold text-foreground/85">{label}: </span>
+        {ids.map(nama).join(", ")}
+      </p>
+    ) : null;
+  return (
+    <section aria-labelledby="judul-petaku" className="mt-4 rounded-2xl border border-border bg-card px-5 py-4">
+      <h2 id="judul-petaku" className="text-xs font-bold tracking-[0.18em] uppercase text-muted-foreground">{T.judul}</h2>
+      {!p.adaIsi ? (
+        <>
+          <p className="text-sm text-foreground/80 mt-2">{T.kosong}</p>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm font-medium">
+            <Link to="/kenali-dirimu/skill" className="text-primary underline underline-offset-2">{T.kosongTombol1}</Link>
+            <Link to="/jalan-bakti" className="text-primary underline underline-offset-2">{T.kosongTombol2}</Link>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="text-sm text-foreground/75 mt-1">{T.pengantar}</p>
+          <div className="mt-3 space-y-1.5">
+            <Baris label={T.sering} ids={p.sering} />
+            <Baris label={T.latih} ids={p.latih} />
+            <Baris label={T.medan} ids={p.medan} />
+          </div>
+          {p.pintu.length > 0 && (
+            <div className="mt-3">
+              <p className="text-sm font-semibold text-foreground/85">{T.pintu}</p>
+              <p className="text-xs text-muted-foreground">{T.pintuHint}</p>
+              <ul className="mt-2 space-y-1.5">
+                {p.pintu.map((id) => {
+                  const n = NODES.find((x) => x.id === id);
+                  return (
+                    <li key={id} className="text-sm text-foreground/80">
+                      <a href={`#node-${id}`} onClick={(e) => { e.preventDefault(); onSorot({ ids: [id], n: Date.now() }); }} className="font-medium text-primary underline underline-offset-2">{n?.name}</a>
+                      {n?.cobaMingguIni ? <span className="block text-xs text-muted-foreground mt-0.5">{n.cobaMingguIni}</span> : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => onSorot({ ids: semua, n: Date.now() })}
+            className="mt-3 text-sm font-semibold rounded-full px-4 py-1.5 bg-primary text-primary-foreground"
+          >
+            {T.sorot}
+          </button>
+          <p className="text-xs text-muted-foreground mt-2">{T.catatan}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 // Pertanyaan yang mungkin muncul (#114), khusus halaman peta.
 function FaqSkillMap() {
   return (
@@ -838,6 +942,7 @@ function FaqSkillMap() {
               <ChevronDown className="w-4 h-4 shrink-0 mt-0.5 transition-transform group-open:rotate-180 text-muted-foreground" aria-hidden />
             </summary>
             <p className="mt-2 text-sm leading-relaxed text-foreground/80">{b.a}</p>
+            {b.hadis && <HadisHilm />}
             {b.tautan && (
               <Link to={b.tautan.href} className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-2">{b.tautan.label}</Link>
             )}
@@ -852,6 +957,7 @@ function FaqSkillMap() {
 // Halaman penuh /skill-map
 // ─────────────────────────────────────────────────────────────
 export default function SkillMap() {
+  const [sorot, setSorot] = useState<{ ids: string[]; n: number } | undefined>(undefined);
   return (
     <div className="min-h-screen bg-background pb-16">
       <header className="border-b border-border">
@@ -869,9 +975,10 @@ export default function SkillMap() {
           Skill apa yang membuatmu tetap dibutuhkan? Empat lapis, dari akar yang membentuk dirimu sampai sektor yang sedang tumbuh. Ketuk mana saja untuk melihat keterkaitannya.
         </p>
         <PayungPeta />
+        <PetakuPanel onSorot={setSorot} />
       </div>
 
-      <SkillMapView />
+      <SkillMapView sorotLuar={sorot} />
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 mt-12 space-y-12">
         <section aria-labelledby="judul-setelah-peta">

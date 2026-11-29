@@ -178,6 +178,7 @@ export const faqSkillMap = {
     },
     {
       q: "Aku merasa tidak sabar atau tidak kreatif dari sananya. Apakah bisa dilatih?",
+      hadis: true,
       a: "Umumnya bisa. Sebagian orang memang lebih mudah di sikap tertentu, tapi kebanyakan sikap dan kemampuan di peta ini tumbuh lewat latihan dan pengalaman. Caranya berbeda-beda dan tidak selalu lewat kursus, jadi lihat bagian cara melatih di tiap skill.",
     },
     {
@@ -193,7 +194,7 @@ export const faqSkillMap = {
       a: "Dari riset dunia kerja dan pendidikan yang kami telusuri sumbernya satu per satu. Daftar sumber, cara menyusun, dan catatan koreksinya terbuka di Dapur Peta.",
       tautan: { label: "Buka Dapur Peta", href: "/glossary?tab=dapurpeta" },
     },
-  ] as { q: string; a: string; tautan?: { label: string; href: string } }[],
+  ] as { q: string; a: string; tautan?: { label: string; href: string }; hadis?: boolean }[],
 };
 
 // ── #36 · Kenali Kompetensimu ↔ Peta Bekal ──
