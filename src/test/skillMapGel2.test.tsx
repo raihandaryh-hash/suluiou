@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }) }, rpc: async () => ({ data: false }) } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }) }, rpc: async () => ({ data: false }) } }));
 import { NODES, ISTILAH_BRIDGE } from "@/data/skillMapContent";
 import { WUJUD_PER_JALUR, KOMPETENSI_KE_PETA, hrefPeta, pesanMasukan, faqSkillMap, jalanBelumBernama, payungPeta, intiManusia, catatanAdaptability, mintaMasukan, JALUR } from "@/data/skillMapGel2Content";
 import { SkillMapView } from "@/pages/SkillMap";

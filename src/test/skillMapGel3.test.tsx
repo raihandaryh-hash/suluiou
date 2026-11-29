@@ -1,7 +1,7 @@
 // Uji skill map gelombang 3: Petaku menyala dari isian, kompas OECD, hadis ḥilm.
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }) }, rpc: async () => ({ data: false }) } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }) }, rpc: async () => ({ data: false }) } }));
 import { NODES } from "@/data/skillMapContent";
 import { susunPetaku, MEDAN_KE_PETA, kompasOecd, hadisHilm } from "@/data/skillMapGel3Content";
 import { jalanBaktiContent } from "@/data/jalanBaktiContent";
