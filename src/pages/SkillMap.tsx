@@ -6,6 +6,8 @@ import Logo from "@/components/Logo";
 import { cn } from "@/lib/utils";
 import { LAYERS, AI_RISK, NODES, ISTILAH_BRIDGE, CONNECTION_MAP, type SkillNode } from "@/data/skillMapContent";
 import { skillMapDeklarasi } from "@/data/skillMapNarasiContent";
+import { JALUR, WUJUD_PER_JALUR, wujudJudul, wujudCatatan, intiManusia, payungPeta, faqSkillMap } from "@/data/skillMapGel2Content";
+import SetelahPeta from "@/components/SetelahPeta";
 import { getNote, upsertNote } from "@/lib/notes";
 
 type NodeType = SkillNode;
@@ -160,6 +162,20 @@ function NodeDetail({ node, onClose, onNavigate, chrome = true }: { node: NodeTy
         {node.aiNote && <DataBox colorKey="amber" label="Posisi terhadap AI">{node.aiNote}</DataBox>}
         {node.caraMelatih && <DataBox colorKey="green" label={node.layer === 3 ? "Jalan masuknya" : "Cara melatihnya"}>{node.caraMelatih}</DataBox>}
         {node.cobaMingguIni && <DataBox colorKey="teal" label="Coba minggu ini">{node.cobaMingguIni}</DataBox>}
+        {WUJUD_PER_JALUR[node.id] && (
+          <div className="rounded-xl border border-border bg-secondary/30 p-4">
+            <p className="text-xs font-bold tracking-widest uppercase mb-2 text-muted-foreground">{wujudJudul}</p>
+            <dl className="space-y-2">
+              {JALUR.map((j) => (
+                <div key={j.id}>
+                  <dt className="text-xs font-semibold text-foreground/80">{j.label}</dt>
+                  <dd className="text-sm leading-relaxed text-foreground/80">{WUJUD_PER_JALUR[node.id][j.id]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-xs text-muted-foreground mt-2">{wujudCatatan}</p>
+          </div>
+        )}
         {node.wefData && <DataBox colorKey="blue" label="Data WEF Future of Jobs 2025">{node.wefData}</DataBox>}
         {node.indonesiaData && <DataBox colorKey="violet" label="Data Indonesia">{node.indonesiaData}</DataBox>}
         {node.causal && node.causal.length > 0 && (
@@ -261,14 +277,21 @@ const CAUSAL_EDGES = (() => {
   return out;
 })();
 
-function PetaView({ activeId, filteredIds, isFiltering, onSelect }: { activeId: string | null; filteredIds: Set<string>; isFiltering: boolean; onSelect: (n: NodeType) => void }) {
+function PetaView({ activeId, filteredIds, isFiltering, onSelect, sorotIds }: { activeId: string | null; filteredIds: Set<string>; isFiltering: boolean; onSelect: (n: NodeType) => void; sorotIds: Set<string> }) {
   const activeConns = activeId ? Array.from(CONNECTION_MAP[activeId] || []) : [];
+  // Sorotan banyak simpul (Jembatan Istilah, tautan dari halaman lain): berlaku selama tidak ada simpul aktif
+  // di luar himpunan sorotan (#13).
+  const adaSorot = sorotIds.size > 0 && (!activeId || sorotIds.has(activeId));
 
   function dimmed(id: string) {
     if (isFiltering && !filteredIds.has(id)) return true;
+    if (adaSorot) return !sorotIds.has(id) && !(activeId && (id === activeId || activeConns.includes(id)));
     if (activeId && id !== activeId && !activeConns.includes(id)) return true;
     return false;
   }
+  // Penanda lapis 0 dan 1 (#49): garis di sisi kanan yang merangkul dua lapis teratas.
+  const intiAtas = BANDS[0]?.top ?? 0;
+  const intiBawah = BANDS[1] ? BANDS[1].top + BANDS[1].height : 0;
 
   // kurva 'cable' (cubic bezier) — keluar/masuk node secara vertikal, lebih elegan dari garis lurus
   const edgePath = (a: NodePos, b: NodePos) => {
@@ -293,6 +316,12 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect }: { activeId: 
           </div>
         ))}
 
+        {intiBawah > 0 && (
+          <div className="absolute" style={{ top: intiAtas + 7, right: 20, zIndex: 2 }}>
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[hsl(var(--torch-gold))]/15 text-foreground/80">{intiManusia.label} · L0 + L1</span>
+          </div>
+        )}
+
         {/* SVG edges (px presisi, di antara band-bg dan node) */}
         <svg className="absolute inset-0 pointer-events-none" width={CANVAS_W} height={CANVAS_H} viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`} style={{ zIndex: 3 }}>
           {activeId && activeConns.map(cid => {
@@ -300,6 +329,9 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect }: { activeId: 
             if (!a || !b) return null;
             return <path key={`act-${cid}`} d={edgePath(a, b)} fill="none" stroke="#F59E0B" strokeWidth={1.8} strokeOpacity={0.6} strokeLinecap="round" />;
           })}
+          {intiBawah > 0 && (
+            <path d={`M ${CANVAS_W - 14} ${intiAtas + 10} H ${CANVAS_W - 6} V ${intiBawah - 10} H ${CANVAS_W - 14}`} fill="none" stroke="hsl(var(--torch-gold))" strokeWidth={2} strokeLinecap="round" />
+          )}
           {CAUSAL_EDGES.map((e, i) => {
             const a = POS[e.a], b = POS[e.b];
             if (!a || !b) return null;
@@ -314,7 +346,7 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect }: { activeId: 
           if (!p) return null;
           const colors = LAYERS[node.layer].colors;
           const isActive = activeId === node.id;
-          const isConn = activeId ? activeConns.includes(node.id) : false;
+          const isConn = (activeId ? activeConns.includes(node.id) : false) || (adaSorot && sorotIds.has(node.id) && node.id !== activeId);
           const sectorDot = node.sectorStatus === "growing" ? "#22C55E" : node.sectorStatus === "vulnerable" ? "#EF4444" : null;
           return (
             <button
@@ -474,6 +506,40 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
     return () => cancelAnimationFrame(raf);
   }, [activeId, sheetOpen, sidePanel]);
 
+  // Tautan dari halaman lain (#11, #13): /skill-map#simpul membuka simpul itu; ?sorot=a,b menyorot beberapa simpul.
+  useEffect(() => {
+    if (embedded || typeof window === "undefined") return;
+    const ada = (id: string) => NODES.some((n) => n.id === id);
+    const sorot = (new URLSearchParams(window.location.search).get("sorot") ?? "").split(",").map((x) => x.trim()).filter(ada);
+    let hash = "";
+    try {
+      hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    } catch {
+      hash = ""; // tautan terpotong (mis. #%E0) diabaikan, halaman tetap tampil
+    }
+    if (sorot.length) {
+      setJembatanHighlightIds(new Set(sorot));
+      setExpandedLayers(new Set([0, 1, 2, 3]));
+    }
+    const tuju = ada(hash) ? hash : sorot[0];
+    if (ada(hash)) {
+      setActiveId(hash);
+      if (!sorot.length) setSheetOpen(true);
+    }
+    if (tuju) {
+      const raf = requestAnimationFrame(() => document.getElementById(`node-${tuju}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [embedded]);
+
+  // Escape juga menghapus sorotan banyak simpul bila tidak ada simpul aktif.
+  useEffect(() => {
+    if (activeId || jembatanHighlightIds.size === 0) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setJembatanHighlightIds(new Set()); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeId, jembatanHighlightIds]);
+
   // Ganti antara mode panel/sheet (mis. putar layar): rapikan state sheet.
   useEffect(() => {
     if (sidePanel) setSheetOpen(false);
@@ -521,7 +587,8 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
     setJembatanHighlightIds(new Set(ids));
     setActiveFilter("all");
     setSearchQuery("");
-    if (ids.length === 1) setActiveId(ids[0]);
+    setActiveId(ids.length === 1 ? ids[0] : null);
+    requestAnimationFrame(() => document.getElementById(`node-${ids[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }));
     if (view === "daftar") setExpandedLayers(new Set([0, 1, 2, 3]));
   }
   function toggleLayer(id: number) {
@@ -590,7 +657,8 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
             <div className="mt-4">
         {view === "peta" ? (
           <>
-            <PetaView activeId={activeId} filteredIds={filteredIds} isFiltering={isFiltering} onSelect={handleSelect} />
+            <PetaView activeId={activeId} filteredIds={filteredIds} isFiltering={isFiltering} onSelect={handleSelect} sorotIds={jembatanHighlightIds} />
+            <p className="text-xs text-foreground/75 mt-2 leading-relaxed">{intiManusia.catatan}</p>
             <p className="text-xs text-muted-foreground mt-1">
               Ketuk skill untuk melihat keterkaitannya. Garis <span className="text-violet-600 font-semibold">ungu tebal</span> = hubungan sebab-akibat yang terbukti lewat eksperimen, bukan sekadar mirip.
             </p>
@@ -602,7 +670,8 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
               if (isFiltering && layerNodes.length === 0) return null;
               const open = expandedLayers.has(layer.id);
               return (
-                <div key={layer.id} className="rounded-2xl border" style={{ borderColor: layer.colors.border }}>
+                <div key={layer.id}>
+                <div className="rounded-2xl border" style={{ borderColor: layer.colors.border }}>
                   <button onClick={() => toggleLayer(layer.id)} className="w-full flex items-start justify-between gap-3 px-5 py-3 text-left" style={{ backgroundColor: layer.colors.bg }}>
                     <div>
                       <p className="font-bold text-sm" style={{ color: layer.colors.text }}>Layer {layer.id} · {layer.name}</p>
@@ -627,6 +696,12 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
                       </div>
                     </div>
                   )}
+                </div>
+                {layer.id === 1 && (
+                  <p className="mt-3 rounded-xl border-l-4 border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))]/10 px-4 py-2 text-xs leading-relaxed text-foreground/80">
+                    <span className="font-semibold">{intiManusia.label}.</span> {intiManusia.catatan}
+                  </p>
+                )}
                 </div>
               );
             })}
@@ -737,6 +812,42 @@ export function SkillMapView({ embedded = false }: { embedded?: boolean }) {
   );
 }
 
+// Payung peta (#19, #26, #27): kuat dan amanah, dari ayat yang sudah tayang di Rencana Aksi.
+function PayungPeta() {
+  return (
+    <section className="mt-6 rounded-2xl border border-[hsl(var(--torch-gold))]/40 bg-[hsl(var(--torch-gold))]/5 px-5 py-4">
+      <p className="text-xs font-bold tracking-[0.18em] uppercase text-muted-foreground">{payungPeta.kicker}</p>
+      <p dir="rtl" lang="ar" className="font-['Amiri',serif] text-xl leading-loose text-foreground mt-2 text-right">{payungPeta.ayatArab}</p>
+      <p className="text-sm italic text-foreground/85 mt-1">{payungPeta.ayatTerjemah} <span className="not-italic text-muted-foreground">({payungPeta.ayatRujukan})</span></p>
+      <p className="text-sm leading-relaxed text-foreground/80 mt-3">{payungPeta.isi}</p>
+      <p className="text-xs text-muted-foreground mt-2">{payungPeta.catatan}</p>
+    </section>
+  );
+}
+
+// Pertanyaan yang mungkin muncul (#114), khusus halaman peta.
+function FaqSkillMap() {
+  return (
+    <section>
+      <h2 className="font-heading font-semibold text-xl text-foreground tracking-tight mb-4">{faqSkillMap.judul}</h2>
+      <div className="divide-y divide-border rounded-2xl border border-border">
+        {faqSkillMap.butir.map((b) => (
+          <details key={b.q} className="group px-5 py-3">
+            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-3 text-sm font-medium text-foreground">
+              <span>{b.q}</span>
+              <ChevronDown className="w-4 h-4 shrink-0 mt-0.5 transition-transform group-open:rotate-180 text-muted-foreground" aria-hidden />
+            </summary>
+            <p className="mt-2 text-sm leading-relaxed text-foreground/80">{b.a}</p>
+            {b.tautan && (
+              <Link to={b.tautan.href} className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-2">{b.tautan.label}</Link>
+            )}
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────
 // Halaman penuh /skill-map
 // ─────────────────────────────────────────────────────────────
@@ -757,9 +868,21 @@ export default function SkillMap() {
         <p className="text-muted-foreground mt-2 leading-relaxed">
           Skill apa yang membuatmu tetap dibutuhkan? Empat lapis, dari akar yang membentuk dirimu sampai sektor yang sedang tumbuh. Ketuk mana saja untuk melihat keterkaitannya.
         </p>
+        <PayungPeta />
       </div>
 
       <SkillMapView />
+
+      <div className="max-w-4xl mx-auto px-4 md:px-8 mt-12 space-y-12">
+        <section aria-labelledby="judul-setelah-peta">
+          <h2 id="judul-setelah-peta" className="sr-only">Setelah membaca peta</h2>
+          <SetelahPeta tanpaJembatan />
+        </section>
+        <FaqSkillMap />
+        <Link to="/kenali-dirimu/skill" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2">
+          Kenali kompetensimu sendiri <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
     </div>
   );
 }

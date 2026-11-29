@@ -1,7 +1,7 @@
 import { keselamatanContent } from "@/data/keselamatanContent";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -12,6 +12,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { bacaFase, simpanFase } from "@/lib/perangkat";
 import { PILIHAN_PENGALAMAN, catatanSkalaBaru, pengantarKompetensi, type Pengalaman } from "@/data/kenaliSkillContent";
+import { KOMPETENSI_KE_PETA, hrefPeta, tautanPeta, mintaMasukan, pesanMasukan } from "@/data/skillMapGel2Content";
+import { track } from "@/lib/track";
 
 const LS_KEY = "sulu_phase2b";
 
@@ -24,9 +26,11 @@ type SkillData = {
   selected: string[];
   why: string;
   step: string;
+  /** Masukan dari orang tepercaya yang dicatat siswa sendiri (#165). */
+  masukan?: string;
 };
 
-const EMPTY: SkillData = { ratings: {}, pengalaman: {}, selected: [], why: "", step: "" };
+const EMPTY: SkillData = { ratings: {}, pengalaman: {}, selected: [], why: "", step: "", masukan: "" };
 
 const COMPETENCIES: { id: string; name: string; desc: string }[] = [
   {
@@ -82,17 +86,36 @@ function SkillRating({
   desc,
   value,
   onChange,
+  petaIds,
+  onKePeta,
 }: {
   name: string;
   desc: string;
   value?: Pengalaman;
   onChange: (v: Pengalaman) => void;
+  petaIds?: string[];
+  onKePeta?: (href: string) => void;
 }) {
   return (
     <div className="space-y-3">
       <div>
         <p className="font-semibold text-foreground">{name}</p>
         <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{desc}</p>
+        {petaIds && petaIds.length > 0 && (
+          <Link
+            to={hrefPeta(petaIds)}
+            aria-label={`${tautanPeta}: ${name}`}
+            onClick={(e) => {
+              // Ctrl/Cmd-klik atau klik tengah tetap membuka tab baru seperti biasa.
+              if (!onKePeta || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              e.preventDefault();
+              onKePeta(hrefPeta(petaIds));
+            }}
+            className="mt-1 inline-block text-xs font-medium text-primary underline underline-offset-2"
+          >
+            {tautanPeta} →
+          </Link>
+        )}
       </div>
       <div className="flex flex-col sm:flex-row gap-2">
         {PILIHAN_PENGALAMAN.map((opt) => {
@@ -116,6 +139,44 @@ function SkillRating({
         })}
       </div>
     </div>
+  );
+}
+
+function MintaMasukan({ namaKompetensi, masukan, onMasukan }: { namaKompetensi: string[]; masukan: string; onMasukan: (v: string) => void }) {
+  const M = mintaMasukan;
+  const bawaan = pesanMasukan(namaKompetensi);
+  // Pesan bisa disunting; selama belum disunting, ia ikut berubah bila pilihan kompetensi berubah.
+  const [suntingan, setSuntingan] = useState<string | null>(null);
+  const pesan = suntingan ?? bawaan;
+  const salin = async () => {
+    try {
+      await navigator.clipboard.writeText(pesan);
+      toast.success(M.tersalin);
+      track("minta_masukan_bagikan", { method: "salin" });
+    } catch {
+      toast.error(M.gagalSalin);
+    }
+  };
+  return (
+    <section className="rounded-xl border border-border bg-card p-6 mb-8">
+      <SectionHeader title={M.judul} subtitle={M.pengantar} />
+      <label htmlFor="kk-pesan" className="sr-only">Pesan minta masukan</label>
+      <p id="kk-pesan-hint" className="text-xs text-muted-foreground mb-2">{M.suntingHint}</p>
+      <Textarea id="kk-pesan" aria-describedby="kk-pesan-hint" value={pesan} onChange={(e) => setSuntingan(e.target.value)} className="min-h-[170px] text-sm" />
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <Button asChild>
+          <a href={`https://wa.me/?text=${encodeURIComponent(pesan)}`} target="_blank" rel="noopener noreferrer" onClick={() => track("minta_masukan_bagikan", { method: "wa" })}>
+            {M.tombolWa}
+          </a>
+        </Button>
+        <Button variant="outline" type="button" onClick={salin}>{M.tombolSalin}</Button>
+      </div>
+      <div className="mt-6">
+        <label htmlFor="kk-masukan" className="font-semibold text-foreground">{M.catatanLabel}</label>
+        <p id="kk-masukan-hint" className="text-xs text-muted-foreground mt-1">{M.catatanHint}</p>
+        <Textarea id="kk-masukan" aria-describedby="kk-masukan-hint" value={masukan} onChange={(e) => onMasukan(e.target.value)} placeholder={M.catatanPlaceholder} className="mt-2 min-h-[90px]" />
+      </div>
+    </section>
   );
 }
 
@@ -169,6 +230,24 @@ export default function KenaliDirimuSkill() {
       }
       return prev;
     });
+  }
+
+  // Sebelum pindah ke peta, isian disimpan dulu supaya tidak hilang (halaman ini tidak menyimpan otomatis).
+  async function kePeta(href: string) {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(d));
+      if (user) {
+        const { error } = await simpanFase("phase_2b_skills", user.id, d);
+        if (error) {
+          // Simpan gagal: tetap di halaman supaya isian tidak tertimpa versi lama saat kembali.
+          toast.error("Isianmu belum tersimpan. Tekan Simpan dulu, lalu buka peta.");
+          return;
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    navigate(href);
   }
 
   async function handleSave() {
@@ -261,6 +340,8 @@ export default function KenaliDirimuSkill() {
               desc={c.desc}
               value={d.pengalaman?.[c.id]}
               onChange={(v) => setPengalaman(c.id, v)}
+              petaIds={KOMPETENSI_KE_PETA[c.id]}
+              onKePeta={kePeta}
             />
           ))}
         </div>
@@ -331,6 +412,13 @@ export default function KenaliDirimuSkill() {
           </div>
         </div>
       </section>
+
+      {/* ── MINTA MASUKAN (#165) ── */}
+      <MintaMasukan
+        namaKompetensi={d.selected.map((id) => COMPETENCIES.find((c) => c.id === id)?.name).filter((x): x is string => !!x)}
+        masukan={d.masukan ?? ""}
+        onMasukan={(v) => setD((p) => ({ ...p, masukan: v }))}
+      />
 
       {/* ── SAVE + COMING SOON ── */}
       <div className="flex flex-col items-center gap-3 pt-2 pb-12">

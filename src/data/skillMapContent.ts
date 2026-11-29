@@ -11,6 +11,8 @@
 // yang sudah dibongkar 8 Jul karena sitasi kedua terbukti fabrikasi/salah-atribusi).
 // Lihat CONNECTION_BASIS di bawah untuk klasifikasi provenance tiap edge non-causal.
 
+import { catatanAdaptability } from "@/data/skillMapGel2Content";
+
 export interface SkillNode { id: string; layer: number; name: string; techName: string; description: string; aiRisk: "safe"|"augment"|"vulnerable"; aiNote: string; source: string; wefData?: string; indonesiaData?: string; connections: string[]; causal?: { to: string; direction: "to"|"from"|"bidirectional"; citation: string }[]; isProvenCausal?: boolean; sectorStatus?: "growing"|"vulnerable"; caraMelatih?: string; cobaMingguIni?: string; jalurAdaptasi?: string }
 
 export interface SkillLayer { id: number; name: string; subtitle: string; note: string; colors: { bg: string; border: string; text: string; pill: string; pillBorder: string; pillText: string; dot: string; ring: string } }
@@ -145,7 +147,15 @@ export const ISTILAH_BRIDGE: { popular: string; layer: string; nodes: { label: s
     { label: "Komunikasi Kompleks", id: "komunikasi-kompleks" },
     { label: "Empati", id: "empati" },
   ], primary: "komunikasi-kompleks" },
-  { popular: "Adaptability", layer: "Layer 0", nodes: [{ label: "Resiliensi", id: "resiliensi" }], primary: "resiliensi" },
+  { popular: "Kepemimpinan / Leadership", layer: "Layer 1", nodes: [
+    { label: "Kepemimpinan dan Pengaruh Sosial", id: "kepemimpinan" },
+    { label: "Empati", id: "empati" },
+  ], primary: "kepemimpinan" },
+  // Catatan sumber: skillMapGel2Content.ts (#32, #140).
+  { popular: "Adaptability", layer: "Layer 0", nodes: [
+    { label: "Resiliensi", id: "resiliensi" },
+    { label: "Rasa Ingin Tahu", id: "rasa-ingin-tahu" },
+  ], primary: "resiliensi", note: catatanAdaptability },
   { popular: "Growth mindset", layer: "Layer 0", nodes: [
     { label: "Rasa Ingin Tahu", id: "rasa-ingin-tahu" },
     { label: "Resiliensi", id: "resiliensi" },
