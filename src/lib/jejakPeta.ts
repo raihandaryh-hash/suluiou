@@ -8,7 +8,13 @@
 import { bacaPerangkat, intipPerangkat, kunciPerangkat, tulisPerangkat } from "@/lib/perangkat";
 
 export type StatusJejak = "mencoba" | "sudah";
-export interface JejakSimpul { status: StatusJejak; sejak: number; selesai?: number }
+/**
+ * Rencana percobaan berpola MCII (mental contrasting with implementation intentions): hasil terbaik, hambatan dari dalam
+ * diri, lalu rencana "kalau … maka aku …". Dasar: Gollwitzer & Sheeran (2006), 94 uji, d = 0,65; Duckworth dkk. (2011),
+ * remaja SMA: latihan soal 60% lebih banyak. Semua isian opsional; hanya di perangkat, tidak dikirim ke server mana pun.
+ */
+export interface RencanaPercobaan { hasil?: string; hambatan?: string; kalau?: string }
+export interface JejakSimpul { status: StatusJejak; sejak: number; selesai?: number; rencana?: RencanaPercobaan }
 export type Jejak = Record<string, JejakSimpul>;
 
 const NAMA = "peta_jejak";
@@ -34,10 +40,22 @@ export function kunciJejakCocok(kunci: string | null, uid: string | null | undef
   return kunci === null || kunci === kunciPerangkat(NAMA, pemilikJejak(uid));
 }
 
+/** Simpan rencana percobaan untuk satu simpul (memulai "mencoba" bila belum). Teks dipangkas 280 huruf per isian. */
+export function simpanRencana(uid: string | null | undefined, simpul: string, r: RencanaPercobaan, kini = Date.now()): Jejak {
+  const pangkas = (t?: string) => (t ?? "").trim().slice(0, 280) || undefined;
+  const rencana: RencanaPercobaan = { hasil: pangkas(r.hasil), hambatan: pangkas(r.hambatan), kalau: pangkas(r.kalau) };
+  const j = { ...bacaJejak(uid) };
+  const lama = j[simpul];
+  j[simpul] = { status: lama?.status ?? "mencoba", sejak: lama?.sejak ?? kini, ...(lama?.selesai ? { selesai: lama.selesai } : {}), rencana };
+  tulisPerangkat(NAMA, pemilikJejak(uid), j);
+  try { window.dispatchEvent(new CustomEvent(PERISTIWA_JEJAK)); } catch { /* lingkungan tanpa window */ }
+  return j;
+}
+
 /** Mulai ulang "mencoba" dari hari ini (tombol "Coba lagi"). */
 export function ulangJejak(uid: string | null | undefined, simpul: string, kini = Date.now()): Jejak {
   const j = { ...bacaJejak(uid) };
-  j[simpul] = { status: "mencoba", sejak: kini };
+  j[simpul] = { status: "mencoba", sejak: kini, ...(j[simpul]?.rencana ? { rencana: j[simpul].rencana } : {}) };
   tulisPerangkat(NAMA, pemilikJejak(uid), j);
   try { window.dispatchEvent(new CustomEvent(PERISTIWA_JEJAK)); } catch { /* lingkungan tanpa window */ }
   return j;
@@ -55,8 +73,8 @@ export function mencobaLama(j: Jejak, hari = 7, kini = Date.now()): string[] {
 export function aturJejak(uid: string | null | undefined, simpul: string, status: StatusJejak | null, kini = Date.now()): Jejak {
   const j = { ...bacaJejak(uid) };
   if (status === null) delete j[simpul];
-  else if (status === "mencoba") j[simpul] = { status, sejak: j[simpul]?.sejak ?? kini };
-  else j[simpul] = { status, sejak: j[simpul]?.sejak ?? kini, selesai: kini };
+  else if (status === "mencoba") j[simpul] = { status, sejak: j[simpul]?.sejak ?? kini, ...(j[simpul]?.rencana ? { rencana: j[simpul].rencana } : {}) };
+  else j[simpul] = { status, sejak: j[simpul]?.sejak ?? kini, selesai: kini, ...(j[simpul]?.rencana ? { rencana: j[simpul].rencana } : {}) };
   tulisPerangkat(NAMA, pemilikJejak(uid), j);
   try { window.dispatchEvent(new CustomEvent(PERISTIWA_JEJAK)); } catch { /* lingkungan tanpa window */ }
   return j;

@@ -4,9 +4,11 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }) }, rpc: async () => ({ data: false }) } }));
 import { NODES } from "@/data/skillMapContent";
-import { aturJejak, bacaJejak, ringkasJejak, intipJejak, kunciJejakCocok, mencobaLama, ulangJejak } from "@/lib/jejakPeta";
+import { aturJejak, bacaJejak, ringkasJejak, intipJejak, kunciJejakCocok, mencobaLama, simpanRencana, ulangJejak } from "@/lib/jejakPeta";
 import { jejakContent } from "@/data/skillMapGel4Content";
 import { SkillMapView } from "@/pages/SkillMap";
+import { track } from "@/lib/track";
+vi.mock("@/lib/track", () => ({ track: vi.fn(async () => {}) }));
 
 describe("isi gelombang 4", () => {
   it("tiap simpul punya langkah coba minggu ini, kecuali Literasi AI yang sengaja dikosongkan sampai ilmunya jelas", () => {
@@ -80,6 +82,7 @@ describe("alur di peta", () => {
     fireEvent.click(document.getElementById("node-resiliensi")!);
     fireEvent.click(screen.getByRole("button", { name: /Baca penjelasan/ }));
     fireEvent.click(screen.getByRole("button", { name: jejakContent.tombolMulai }));
+    fireEvent.click(screen.getByRole("button", { name: jejakContent.tombolLewati }));
     expect(screen.getByText(/Sedang kamu coba sejak/)).toBeTruthy();
     expect(document.getElementById("node-resiliensi")!.textContent).toContain(jejakContent.srMencoba);
     fireEvent.click(screen.getByRole("button", { name: jejakContent.tombolSudah }));
@@ -87,5 +90,48 @@ describe("alur di peta", () => {
     expect(document.getElementById("node-resiliensi")!.textContent).toContain(jejakContent.srSudah);
     // Catatanku terbuka untuk menulis satu kalimat
     expect(screen.getByRole("dialog").querySelector("textarea")).toBeTruthy();
+  });
+});
+
+describe("rancang percobaan (MCII)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    Element.prototype.scrollIntoView = vi.fn();
+    Object.defineProperty(window, "innerWidth", { value: 375, configurable: true });
+    window.history.replaceState(null, "", "/skill-map");
+  });
+  it("rencana tersimpan, dipangkas 280 huruf, dan bertahan saat status berganti", () => {
+    simpanRencana("u1", "resiliensi", { hasil: "a".repeat(400), kalau: "  kerjakan lima menit  " });
+    let j = bacaJejak("u1").resiliensi;
+    expect(j.status).toBe("mencoba");
+    expect(j.rencana?.hasil?.length).toBe(280);
+    expect(j.rencana?.kalau).toBe("kerjakan lima menit");
+    expect(j.rencana?.hambatan).toBeUndefined();
+    aturJejak("u1", "resiliensi", "sudah");
+    j = bacaJejak("u1").resiliensi;
+    expect(j.status).toBe("sudah");
+    expect(j.rencana?.kalau).toBe("kerjakan lima menit");
+    ulangJejak("u1", "resiliensi");
+    expect(bacaJejak("u1").resiliensi.rencana?.kalau).toBe("kerjakan lima menit");
+  });
+  it("tiga pertanyaan muncul, rencana tampil saat mencoba, dan isinya tidak dikirim ke analitik", async () => {
+    render(<MemoryRouter><SkillMapView /></MemoryRouter>);
+    await act(async () => {});
+    fireEvent.click(document.getElementById("node-resiliensi")!);
+    fireEvent.click(screen.getByRole("button", { name: /Baca penjelasan/ }));
+    fireEvent.click(screen.getByRole("button", { name: jejakContent.tombolMulai }));
+    const kalau = screen.getByLabelText(jejakContent.tanyaKalau);
+    expect(screen.getByLabelText(jejakContent.tanyaHasil)).toBeTruthy();
+    expect(screen.getByLabelText(jejakContent.tanyaHambatan)).toBeTruthy();
+    fireEvent.change(kalau, { target: { value: "aku tulis satu kalimat dulu" } });
+    fireEvent.click(screen.getByRole("button", { name: jejakContent.tombolSimpanRencana }));
+    expect(screen.getByText(/Sedang kamu coba sejak/)).toBeTruthy();
+    expect(screen.getByText(new RegExp("aku tulis satu kalimat dulu"))).toBeTruthy();
+    expect(screen.getByText(jejakContent.sulitItuWajar)).toBeTruthy();
+    const mentah = JSON.stringify(Object.fromEntries(Object.entries(localStorage)));
+    expect(mentah).toContain("aku tulis satu kalimat dulu");
+    const terkirim = JSON.stringify(vi.mocked(track).mock.calls);
+    expect(terkirim).toContain("rencana");
+    expect(terkirim).not.toContain("aku tulis satu kalimat dulu");
   });
 });

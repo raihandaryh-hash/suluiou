@@ -10,7 +10,7 @@ export const jejakContent = {
   tombolSudah: "Sudah kucoba",
   tombolBatal: "Tidak jadi",
   sudah: "Sudah kamu coba.",
-  ajakCatat: "Apa yang terjadi saat kamu mencobanya? Tulis satu kalimat di Catatanku di bawah. Catatan itu ikut masuk ke Surat Perjalananmu.",
+  ajakCatat: "Apa yang kamu pelajari tentang dirimu dari percobaan ini? Tulis satu kalimat di Catatanku di bawah. Catatan itu ikut masuk ke Surat Perjalananmu.",
   tombolUlang: "Coba lagi",
   srMencoba: "sedang kamu coba",
   srSudah: "sudah kamu coba",
@@ -26,6 +26,19 @@ export const jejakContent = {
   srStatusSudah: "Tersimpan: sudah kamu coba. Kotak catatan terbuka.",
   srStatusBatal: "Jejak dihapus.",
   menunggu: "Menyiapkan…",
+  // Percobaan berpola MCII (Oettingen; Gollwitzer & Sheeran 2006; Duckworth dkk. 2011)
+  rancangJudul: "Rancang percobaanmu",
+  rancangPengantar: "Tiga pertanyaan singkat. Remaja yang menuliskan rencana seperti ini lebih sering benar-benar menjalankannya.",
+  tanyaHasil: "Kalau berhasil, apa hasil terbaiknya bagimu?",
+  tanyaHambatan: "Apa yang paling mungkin menghalangimu, dari dalam dirimu sendiri?",
+  tanyaKalau: "Kalau hambatan itu muncul, apa yang akan kamu lakukan?",
+  contohKalau: "Contoh: kalau aku mulai menunda, maka aku kerjakan lima menit dulu.",
+  awalanKalau: "Kalau itu muncul, aku akan",
+  tombolSimpanRencana: "Mulai percobaan",
+  tombolLewati: "Mulai tanpa rencana",
+  rencanaku: "Rencanamu",
+  sulitItuWajar: "Kalau terasa sulit, anggap itu tanda langkah ini penting buatmu.",
+  tanyaRefleksi: "Apa yang kamu pelajari tentang dirimu dari percobaan ini? Tulis di Catatanku di bawah; catatan itu ikut masuk Surat Perjalananmu.",
   // Bar mengambang
   adaLangkah: "ada langkah untuk minggu ini",
 };

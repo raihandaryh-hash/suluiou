@@ -14,7 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import RancangBekal from "@/components/RancangBekal";
 import { PETA_BEKAL_AI_TERBUKA } from "@/data/flags";
 import { getNote, upsertNote } from "@/lib/notes";
-import { aturJejak, bacaJejak, intipJejak, kunciJejakCocok, mencobaLama, ringkasJejak, ulangJejak, PERISTIWA_JEJAK, type Jejak, type StatusJejak } from "@/lib/jejakPeta";
+import { aturJejak, bacaJejak, intipJejak, kunciJejakCocok, mencobaLama, ringkasJejak, simpanRencana, ulangJejak, PERISTIWA_JEJAK, type Jejak, type RencanaPercobaan, type StatusJejak } from "@/lib/jejakPeta";
 import { jejakContent, lompatKePeta, tanggalPendek } from "@/data/skillMapGel4Content";
 import { track } from "@/lib/track";
 
@@ -40,7 +40,7 @@ function useIsXl() {
 // useJejak — jejak "coba minggu ini" per akun (atau tamu) di perangkat. Semua komponen di halaman ikut segar
 // lewat peristiwa PERISTIWA_JEJAK, termasuk saat akun berganti.
 // ─────────────────────────────────────────────────────────────
-type JejakApi = { jejak: Jejak; siap: boolean; atur: (simpul: string, status: StatusJejak | null) => void; ulang: (simpul: string) => void };
+type JejakApi = { jejak: Jejak; siap: boolean; atur: (simpul: string, status: StatusJejak | null) => void; ulang: (simpul: string) => void; rencanakan: (simpul: string, r: RencanaPercobaan) => void };
 const JejakKonteks = createContext<JejakApi | null>(null);
 
 // Satu sumber jejak per halaman (pemeriksa gel. 4): useAuth dipanggil sekali, jadi lembar bawah yang baru terbuka
@@ -75,11 +75,17 @@ function JejakProvider({ children }: { children: ReactNode }) {
       setJejak(ulangJejak(uid, simpul));
       track("peta_jejak", { method: "ulang", value: simpul });
     },
+    // Isi rencana tidak pernah dikirim ke analitik; yang tercatat hanya bahwa rencana dibuat.
+    rencanakan: (simpul, r) => {
+      if (loading) return;
+      setJejak(simpanRencana(uid, simpul, r));
+      track("peta_jejak", { method: "rencana", value: simpul });
+    },
   };
   return <JejakKonteks.Provider value={api}>{children}</JejakKonteks.Provider>;
 }
 
-const JEJAK_KOSONG: JejakApi = { jejak: {}, siap: false, atur: () => {}, ulang: () => {} };
+const JEJAK_KOSONG: JejakApi = { jejak: {}, siap: false, atur: () => {}, ulang: () => {}, rencanakan: () => {} };
 function useJejak(): JejakApi {
   return useContext(JejakKonteks) ?? JEJAK_KOSONG;
 }
@@ -88,29 +94,63 @@ function useJejak(): JejakApi {
 // CobaMingguIni — satu langkah nyata per skill, lalu jejaknya: mencoba → sudah. Tanpa skor.
 // ─────────────────────────────────────────────────────────────
 function CobaMingguIni({ node, onSudah }: { node: NodeType; onSudah: () => void }) {
-  const { jejak, atur, ulang, siap } = useJejak();
+  const { jejak, atur, ulang, rencanakan, siap } = useJejak();
   const j = jejak[node.id];
   const T = jejakContent;
   const [kabar, setKabar] = useState("");
+  const [merancang, setMerancang] = useState(false);
+  const [isi, setIsi] = useState<RencanaPercobaan>({});
   const disentuh = useRef(false);
   const utama = useRef<HTMLButtonElement>(null);
+  const isianPertama = useRef<HTMLTextAreaElement>(null);
   // Tombol yang baru diketuk hilang; fokus dipindah ke tombol utama keadaan berikutnya (pemeriksa gel. 4).
   useEffect(() => { if (disentuh.current) utama.current?.focus(); }, [j?.status]);
+  useEffect(() => { if (merancang) isianPertama.current?.focus(); }, [merancang]);
   const tombol = "min-h-11 text-sm font-semibold rounded-full px-4 py-2 transition-colors disabled:opacity-50";
   const klik = (f: () => void, k: string) => () => { disentuh.current = true; f(); setKabar(k); };
+  const kolom = "mt-1 w-full rounded-lg border border-teal-700/30 bg-background p-2 text-sm text-foreground";
+  const mulai = (denganRencana: boolean) => {
+    disentuh.current = true;
+    if (denganRencana && (isi.hasil || isi.hambatan || isi.kalau)) rencanakan(node.id, isi);
+    else atur(node.id, "mencoba");
+    setMerancang(false);
+    setKabar(T.srStatusMencoba);
+  };
+  const r = j?.rencana;
   return (
     <DataBox colorKey="teal" label="Coba minggu ini">
       <span className="block">{node.cobaMingguIni}</span>
       <span className="sr-only" role="status">{kabar}</span>
+      {!j && merancang && (
+        <span className="mt-3 block rounded-lg bg-teal-700/5 p-3" role="group" aria-labelledby={`rancang-${node.id}`}>
+          <span id={`rancang-${node.id}`} className="block text-sm font-semibold">{T.rancangJudul}</span>
+          <span className="block text-xs mt-1">{T.rancangPengantar}</span>
+          <label className="mt-3 block text-xs font-medium">{T.tanyaHasil}
+            <textarea ref={isianPertama} rows={2} maxLength={280} className={kolom} value={isi.hasil ?? ""} onChange={(e) => setIsi((p) => ({ ...p, hasil: e.target.value }))} />
+          </label>
+          <label className="mt-2 block text-xs font-medium">{T.tanyaHambatan}
+            <textarea rows={2} maxLength={280} className={kolom} value={isi.hambatan ?? ""} onChange={(e) => setIsi((p) => ({ ...p, hambatan: e.target.value }))} />
+          </label>
+          <label className="mt-2 block text-xs font-medium">{T.tanyaKalau}
+            <textarea rows={2} maxLength={280} className={kolom} placeholder={T.contohKalau} value={isi.kalau ?? ""} onChange={(e) => setIsi((p) => ({ ...p, kalau: e.target.value }))} />
+          </label>
+          <span className="mt-3 flex flex-wrap gap-2">
+            <button type="button" className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={() => mulai(true)}>{T.tombolSimpanRencana}</button>
+            <button type="button" className={cn(tombol, "border border-teal-700/40 hover:bg-teal-700/10")} onClick={() => mulai(false)}>{T.tombolLewati}</button>
+          </span>
+        </span>
+      )}
       <span className="mt-3 flex flex-wrap items-center gap-2">
-        {!j && (
-          <button ref={utama} type="button" disabled={!siap} className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={klik(() => atur(node.id, "mencoba"), T.srStatusMencoba)}>
+        {!j && !merancang && (
+          <button ref={utama} type="button" disabled={!siap} className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={() => setMerancang(true)}>
             {siap ? T.tombolMulai : T.menunggu}
           </button>
         )}
         {j?.status === "mencoba" && (
           <>
             <span className="text-xs font-medium w-full">{T.mencobaSejak(tanggalPendek(j.sejak))}</span>
+            {r && <RencanaTampil r={r} />}
+            <span className="text-xs w-full">{T.sulitItuWajar}</span>
             <button ref={utama} type="button" className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={klik(() => { atur(node.id, "sudah"); onSudah(); }, T.srStatusSudah)}>
               {T.tombolSudah}
             </button>
@@ -122,6 +162,7 @@ function CobaMingguIni({ node, onSudah }: { node: NodeType; onSudah: () => void 
         {j?.status === "sudah" && (
           <>
             <span className="text-xs font-medium w-full"><span aria-hidden>✓ </span>{T.sudah} {T.ajakCatat}</span>
+            {r && <RencanaTampil r={r} />}
             <button ref={utama} type="button" className={cn(tombol, "border border-teal-700/40 hover:bg-teal-700/10")} onClick={klik(() => ulang(node.id), T.srStatusMencoba)}>
               {T.tombolUlang}
             </button>
@@ -129,6 +170,18 @@ function CobaMingguIni({ node, onSudah }: { node: NodeType; onSudah: () => void 
         )}
       </span>
     </DataBox>
+  );
+}
+
+function RencanaTampil({ r }: { r: RencanaPercobaan }) {
+  const T = jejakContent;
+  return (
+    <span className="block w-full rounded-lg bg-teal-700/5 p-2 text-xs">
+      <span className="block font-semibold">{T.rencanaku}</span>
+      {r.hasil && <span className="block mt-1">{r.hasil}</span>}
+      {r.hambatan && <span className="block mt-1">{r.hambatan}</span>}
+      {r.kalau && <span className="block mt-1">{T.awalanKalau}: {r.kalau}</span>}
+    </span>
   );
 }
 
