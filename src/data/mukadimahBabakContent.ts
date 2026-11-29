@@ -10,7 +10,7 @@ export const mukadimahBabak = {
   salam: { italic: "Assalāmu'alaikum", rest: ", Pemuda-pemudi bangsa!" },
 
   intro: [
-    "Tahukah kamu, bahwa Indonesia sedang menghadapi momen krusial? Kita sedang berada di masa **bonus demografi yang takkan terulang sepanjang masa**, dan jendelanya diperkirakan menutup sekitar tahun 2041.",
+    "Tahukah kamu, bahwa Indonesia sedang menghadapi momen krusial? Saat ini kita berada di masa **bonus demografi yang takkan terulang sepanjang masa.**",
     "Tahun 2030, sekitar 203 juta dari 297 juta penduduk kita berada di usia produktif (68 persen). Kita negara dengan penduduk terbanyak di ASEAN dan ke-4 di dunia!",
     "Jika Soekarno berkata, dengan 10 pemuda ia akan mengguncang dunia, bagaimana menurutmu jika ratusan juta pemuda Indonesia menjadi versi terbaik dirinya di momen tersebut? Yang beriman lagi berakhlak mulia, beridentitas kuat lagi berpikiran terbuka dan maju, bergotong royong dan peduli sekitar, mandiri lagi tangguh, bernalar kritis, serta kreatif dalam membuat inovasi-inovasi yang berdampak?",
   ],

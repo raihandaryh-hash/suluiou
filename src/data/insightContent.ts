@@ -65,7 +65,7 @@ export const hero = {
   } as Record<ContentPersona, string>,
   countdown: {
     targetIso: '2041-01-01',
-    years: { suffix: 'tahun sebelum jendela bonus demografi diperkirakan menutup' },
+    years: { suffix: 'tahun tersisa sebelum bonus demografi berakhir' },
     months: { suffix: 'bulan untuk bergerak' },
     fixed: { value: '203 juta', suffix: 'penduduk usia produktif (15–64 tahun) pada 2030' },
   },
@@ -337,11 +337,11 @@ export const worldSection = {
       } as Record<ContentPersona, string>,
     },
     {
-      value: 'sampai ±2041', label: 'jendela bonus demografi Indonesia masih terbuka',
-      detail: 'Rasio ketergantungan terendah sudah terjadi pada 2020 (44,33), lalu naik pelan: 46,46 pada 2030, dan melewati 50 pada 2041. Saat itulah jendela bonus demografi menutup. Jumlah penduduk usia produktif (15–64 tahun) masih bertambah, sekitar 203 juta jiwa pada 2030. Jadi yang menentukan bukan tahun puncaknya, tapi apa yang dikerjakan selama jendela masih terbuka.',
+      value: 'sampai 2041', label: 'masa bonus demografi Indonesia',
+      detail: 'Rasio ketergantungan terendah sudah lewat, pada 2020 (44,33). Angkanya naik pelan menjadi 46,46 pada 2030, lalu melewati 50 pada 2041. Di titik itu bonus demografi berakhir. Jumlah penduduk usia produktif (15–64 tahun) masih bertambah, sekitar 203 juta jiwa pada 2030.',
       source: 'BPS (2023), Proyeksi Penduduk Indonesia 2020–2050 Hasil SP2020, Tabel 1.2', tone: 'neutral' as Tone,
       artinya: {
-        siswa: 'Kamu masuk pasar kerja saat jendela ini masih terbuka. Ini bisa jadi keuntungan atau tekanan, tergantung persiapanmu.',
+        siswa: 'Kamu masuk dunia kerja saat bonus demografi masih berlangsung. Ini bisa jadi keuntungan atau tekanan, tergantung persiapanmu.',
         orangtua: 'Keputusan yang dibuat hari ini untuk anak Anda adalah bagian dari keputusan nasional yang lebih besar.',
         gurubk: 'Framing ini berguna untuk menjelaskan urgency kepada siswa tanpa terasa menakut-nakuti.',
       } as Record<ContentPersona, string>,

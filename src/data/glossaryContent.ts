@@ -188,8 +188,8 @@ export const glossaryCategories: GlossaryCategory[] = [
     entries: [
       {
         id: "bonus-demografi",
-        term: "Bonus Demografi (jendela sampai sekitar 2041)",
-        data: "Masa ketika rasio ketergantungan di bawah 50: penduduk usia produktif jauh lebih banyak daripada yang ditanggung. Menurut proyeksi BPS hasil SP2020, titik terendahnya 2020 dan jendelanya menutup sekitar 2041. Sekitar 203 juta penduduk usia 15–64 tahun pada 2030. Jendela ini tidak berulang.",
+        term: "Bonus Demografi (sampai sekitar 2041)",
+        data: "Masa ketika penduduk usia produktif jauh lebih banyak daripada yang mereka tanggung (rasio ketergantungan di bawah 50). Menurut proyeksi BPS hasil SP2020, rasio terendahnya terjadi pada 2020 dan masa ini berakhir sekitar 2041. Pada 2030 ada sekitar 203 juta penduduk usia 15–64 tahun. Masa ini tidak berulang.",
       },
       {
         id: "green-economy",
