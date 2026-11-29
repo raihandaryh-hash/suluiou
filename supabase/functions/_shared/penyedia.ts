@@ -16,7 +16,65 @@ export type KonfigAI = {
   baseUrl: string;
   /** Anthropic output_config.effort: low (bawaan), medium, high. */
   effort?: string;
+  /** Hemat AI (29 Nov 2026): prompt caching Anthropic pada arahan sistem. Bawaan hidup; SULU_AI_CACHE = "0" mematikan. */
+  cache?: boolean;
+  /** Hemat AI: penerima catatan pemakaian token per panggilan (meter). Tidak memuat isi atau identitas. */
+  catatPakai?: (p: PakaiAI) => void;
 };
+
+/** Pemakaian token satu panggilan, dari usage Anthropic atau usageMetadata Gemini. */
+export type PakaiAI = { masuk: number; keluar: number; cacheBaca: number; cacheTulis: number };
+
+/** Penanda awal bagian sistem yang berbeda per pengguna (career-chat). Titik cache diletakkan sebelum penanda ini. */
+const PENANDA_BAGIAN_PRIBADI = "<konteks_siswa>";
+
+/**
+ * Arahan sistem Anthropic sebagai blok teks dengan cache_control (platform.claude.com/docs/en/build-with-claude/
+ * prompt-caching, dibaca 29 Nov 2026). Bagian tetap (sebelum <konteks_siswa>) diberi titik cache sendiri supaya
+ * dipakai ulang lintas pengguna; seluruh sistem diberi titik kedua supaya giliran berikutnya dalam satu percakapan
+ * ikut terbaca dari cache. Prefiks di bawah batas minimum model tidak disimpan dan tidak dikenai biaya tulis.
+ */
+export function sistemAnthropic(system: string, cache: boolean): string | Array<Record<string, unknown>> {
+  if (!cache || !system) return system;
+  const tanda = { type: "ephemeral" };
+  const i = system.indexOf(PENANDA_BAGIAN_PRIBADI);
+  if (i > 0) {
+    return [
+      { type: "text", text: system.slice(0, i), cache_control: tanda },
+      { type: "text", text: system.slice(i), cache_control: tanda },
+    ];
+  }
+  return [{ type: "text", text: system, cache_control: tanda }];
+}
+
+/** Teks sistem dari badan Anthropic, berbentuk string atau larik blok. */
+export function teksSistem(sys: unknown): string {
+  if (typeof sys === "string") return sys;
+  if (Array.isArray(sys)) return sys.map((b) => (b as { text?: string })?.text ?? "").join("");
+  return "";
+}
+
+function angka(x: unknown): number {
+  return typeof x === "number" && Number.isFinite(x) ? x : 0;
+}
+
+/** Pemakaian dari objek usage Anthropic (jawaban penuh, message_start, atau message_delta). */
+export function pakaiDariAnthropic(u: unknown): PakaiAI {
+  const x = (u ?? {}) as Record<string, unknown>;
+  return { masuk: angka(x.input_tokens), keluar: angka(x.output_tokens), cacheBaca: angka(x.cache_read_input_tokens), cacheTulis: angka(x.cache_creation_input_tokens) };
+}
+
+/** Pemakaian dari usageMetadata Gemini. */
+export function pakaiDariGemini(u: unknown): PakaiAI {
+  const x = (u ?? {}) as Record<string, unknown>;
+  const cache = angka(x.cachedContentTokenCount);
+  return { masuk: Math.max(0, angka(x.promptTokenCount) - cache), keluar: angka(x.candidatesTokenCount), cacheBaca: cache, cacheTulis: 0 };
+}
+
+function catat(cfg: KonfigAI, p: PakaiAI) {
+  if (!cfg.catatPakai) return;
+  try { cfg.catatPakai(p); } catch { /* meter tidak boleh mengganggu jawaban */ }
+}
 
 export type Pesan = { role: "user" | "assistant"; content: string };
 
@@ -52,6 +110,7 @@ export function konfigDariEnv(get: (k: string) => string | undefined): KonfigAI 
     model: get("AI_MODEL_ANTHROPIC") || "claude-haiku-5-5",
     baseUrl: get("ANTHROPIC_BASE_URL") || "https://api.anthropic.com/v1",
     effort: get("AI_EFFORT") || "low",
+    cache: (get("SULU_AI_CACHE") || "").trim() !== "0",
   };
 }
 
@@ -63,13 +122,28 @@ export function sseGemini(teks: string, finishReason?: string): string {
 }
 
 /** Terjemahkan satu peristiwa SSE Anthropic menjadi teks (delta) atau tanda penolakan. */
-export function bacaPeristiwaAnthropic(ev: unknown): { teks?: string; tolak?: boolean; galat?: boolean } {
-  const e = ev as { type?: string; delta?: { type?: string; text?: string; stop_reason?: string } } | null;
+export function bacaPeristiwaAnthropic(ev: unknown): { teks?: string; tolak?: boolean; galat?: boolean; pakai?: PakaiAI } {
+  const e = ev as { type?: string; delta?: { type?: string; text?: string; stop_reason?: string }; usage?: unknown; message?: { usage?: unknown } } | null;
   if (!e) return {};
   if (e.type === "error") return { galat: true };
   if (e.type === "content_block_delta" && e.delta?.type === "text_delta") return { teks: e.delta.text ?? "" };
-  if (e.type === "message_delta" && e.delta?.stop_reason === "refusal") return { tolak: true };
+  if (e.type === "message_start" && e.message?.usage) return { pakai: pakaiDariAnthropic(e.message.usage) };
+  if (e.type === "message_delta") {
+    const pakai = e.usage ? pakaiDariAnthropic(e.usage) : undefined;
+    if (e.delta?.stop_reason === "refusal") return pakai ? { tolak: true, pakai } : { tolak: true };
+    return pakai ? { pakai } : {};
+  }
   return {};
+}
+
+/** Gabungkan pemakaian aliran: masuk dan cache dari message_start, keluar kumulatif dari message_delta. */
+function gabungPakai(a: PakaiAI, b: PakaiAI): PakaiAI {
+  return {
+    masuk: Math.max(a.masuk, b.masuk),
+    keluar: Math.max(a.keluar, b.keluar),
+    cacheBaca: Math.max(a.cacheBaca, b.cacheBaca),
+    cacheTulis: Math.max(a.cacheTulis, b.cacheTulis),
+  };
 }
 
 function badanAnthropic(cfg: KonfigAI, p: PermintaanAI, stream: boolean): string {
@@ -85,7 +159,7 @@ function badanAnthropic(cfg: KonfigAI, p: PermintaanAI, stream: boolean): string
     max_tokens: p.maxTokens,
     ...(haiku && dukungEffort ? { thinking: { type: "disabled" } } : {}),
     ...(dukungEffort ? { output_config: { effort } } : {}),
-    ...(p.system ? { system: p.system } : {}),
+    ...(p.system ? { system: sistemAnthropic(p.system, cfg.cache === true) } : {}),
     messages: p.pesan.map((m) => ({ role: m.role, content: m.content || "." })),
     stream,
   });
@@ -129,6 +203,7 @@ export async function panggilAI(
     const d = await r.json();
     teks = (d?.content ?? []).filter((b: { type?: string }) => b?.type === "text").map((b: { text?: string }) => b.text ?? "").join("");
     tolak = d?.stop_reason === "refusal";
+    catat(cfg, pakaiDariAnthropic(d?.usage));
   } else {
     const r = await f(`${cfg.baseUrl}/models/${cfg.model}:generateContent?key=${cfg.apiKey}`, {
       method: "POST",
@@ -140,6 +215,7 @@ export async function panggilAI(
     const d = await r.json();
     if (d?.promptFeedback?.blockReason || d?.candidates?.[0]?.finishReason === "SAFETY") tolak = true;
     teks = d?.candidates?.[0]?.content?.parts?.map((x: { text?: string }) => x?.text ?? "").join("") ?? "";
+    catat(cfg, pakaiDariGemini(d?.usageMetadata));
   }
   if (opsi.samaran) teks = opsi.samaran.buka(teks);
   return { candidates: [{ content: { parts: [{ text: teks }] }, ...(tolak ? { finishReason: "SAFETY" } : {}) }] };
@@ -174,6 +250,9 @@ export async function aliranAI(
   const reader = r.body.getReader();
   const buka = opsi.samaran?.pembukaAliran();
   let buf = "";
+  let pakai: PakaiAI = { masuk: 0, keluar: 0, cacheBaca: 0, cacheTulis: 0 };
+  let sudahDicatat = false;
+  const catatSekali = () => { if (!sudahDicatat) { sudahDicatat = true; catat(cfg, pakai); } };
 
   // Urai aliran penyedia menjadi daftar peristiwa {teks, tolak}.
   const ambilPeristiwa = async (): Promise<Array<{ teks?: string; tolak?: boolean; galat?: boolean }> | null> => {
@@ -186,14 +265,19 @@ export async function aliranAI(
         if (!data || data === "[DONE]") continue;
         let ev: unknown;
         try { ev = JSON.parse(data); } catch { continue; }
-        if (cfg.penyedia === "anthropic") return [bacaPeristiwaAnthropic(ev)];
-        const g = ev as { promptFeedback?: { blockReason?: unknown }; candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ text?: string }> } }> };
+        if (cfg.penyedia === "anthropic") {
+          const pa = bacaPeristiwaAnthropic(ev);
+          if (pa.pakai) pakai = gabungPakai(pakai, pa.pakai);
+          return [pa];
+        }
+        const g = ev as { usageMetadata?: unknown; promptFeedback?: { blockReason?: unknown }; candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ text?: string }> } }> };
+        if (g?.usageMetadata) pakai = pakaiDariGemini(g.usageMetadata);
         const tolak = Boolean(g?.promptFeedback?.blockReason) || g?.candidates?.[0]?.finishReason === "SAFETY";
         const teks = g?.candidates?.[0]?.content?.parts?.map((x) => x?.text ?? "").join("") ?? "";
         return [{ teks, tolak }];
       }
       const { done, value } = await reader.read();
-      if (done) return null;
+      if (done) { catatSekali(); return null; }
       buf += dec.decode(value, { stream: true });
     }
   };
