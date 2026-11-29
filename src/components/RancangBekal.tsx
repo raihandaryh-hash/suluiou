@@ -26,6 +26,8 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
   useEffect(() => {
     if (loading) return;
     setPeta(null);
+    setBangun("");
+    setUntuk("");
     const awal = bacaSimpanan(user?.id);
     if (awal) {
       setBangun(awal.bangun);
@@ -39,9 +41,9 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
       .then((m) => {
         if (batal) return;
         const r = Object.values((m.j.rumusanByMedan ?? {}) as Record<string, { siapa?: string; masalah?: string; bangun?: string }>)[0];
-        if (r?.bangun) setBangun((v) => v || r.bangun || "");
+        if (r?.bangun) setBangun(r.bangun);
         const u = [r?.siapa, r?.masalah].filter(Boolean).join(", ");
-        if (u) setUntuk((v) => v || u);
+        if (u) setUntuk(u);
       })
       .catch(() => undefined);
     return () => { batal = true; };
