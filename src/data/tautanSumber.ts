@@ -63,7 +63,72 @@ export const tautanPerSumber: Record<string, string[]> = {
   ],
   "BPS Jawa Barat 2025; Bank Indonesia Jawa Barat Q1 2026": [
     "https://www.bi.go.id/id/publikasi/laporan/lpp/Pages/Laporan-Perekonomian-Provinsi-Jawa-Barat-Mei-2026.aspx"
-  ]
+  ],
+  "BPS Sakernas 2025 (vertical mismatch)": [
+    "https://www.bps.go.id/id/publication/2025/10/31/c35e3066258c837175d3b097/cerita-data-statistik-untuk-indonesia--mismatch-pendidikan-pekerjaan-pemuda-indonesia--implikasi-bagi-bonus-demografi.html",
+    "https://www.cnbcindonesia.com/research/20251104154304-128-682220/pendidikan-tinggi-upah-rendah-35-pekerja-muda-salah-jurusan",
+    "https://data.goodstats.id/statistic/35-pemuda-ri-bekerja-tidak-sesuai-tingkat-pendidikan-YyNTc"
+  ],
+  "BPS Sakernas 2024-2025": [
+    "https://www.bps.go.id/id/pressrelease/2024/11/05/2373/",
+    "https://ekonomi.bisnis.com/read/20241105/12/1813508/bps-jumlah-pekerja-informal-tetap-tinggi-meski-pekerja-formal-melonjak",
+    "https://www.antaranews.com/berita/4814169/bps-proporsi-pekerja-informal-di-indonesia-naik-5940-persen"
+  ],
+  "BPS Sakernas 2023; IDN Media Indonesian Millennials & Gen Z Report 2024": [
+    "https://data.goodstats.id/index.php/statistic/1545-pekerja-indonesia-punya-side-hustle-tren-pekerjaan-sampingan-meningkat-pasca-pandemi-4t1xI",
+    "https://lpem.org/ketika-pekerja-harus-menambah-penghasilan-dari-pekerjaan-sampingan-labor-market-brief-agustus-2025"
+  ],
+  "BPS Sakernas November 2025": [
+    "https://www.bps.go.id/id/pressrelease/2026/02/05/2547/november-2025--tingkat-pengangguran-terbuka--tpt--sebesar-4-74-persen-dan-rata-rata-upah-buruh-sebesar-3-33-juta-rupiah-.html",
+    "https://money.kompas.com/read/2026/02/17/154000826/bps--upah-pekerja-lulusan-s1-rp-4-63-juta-tamatan-sd-rp-2-22-juta"
+  ],
+  "PB ABKIN, Muh Farozin — RDPU Komisi X DPR RI, 8 November 2023; Permendikbud No. 111/2014": [
+    "https://www.antaranews.com/berita/3813627/di-dpr-pb-abkin-paparkan-ri-kekurangan-242-ribu-guru-bk",
+    "https://www.tempo.co/politik/indonesia-kekurangan-242-ribu-guru-bk-rasio-saat-ini-1-570-123096"
+  ],
+  "Proyeksi Penduduk Indonesia 2020–2050, Bappenas/BPS; RPJPN 2025–2045": [
+    "https://indonesia.unfpa.org/sites/default/files/pub-pdf/2025-02/Proyeksi%20Penduduk%20Indonesia%202020-2050%20Hasil%20Sensus%20Penduduk%202020.pdf"
+  ],
+  "OJK Des 2024; KNEKS 2024": [
+    "https://www.ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Kinerja-Positif-Perbankan-Syariah-2024.aspx"
+  ],
+  "BPS Sakernas 2024; Kementan RI": [
+    "https://satudata.pertanian.go.id/assets/docs/publikasi/Analisis_Produktivitas_TKP_2025.pdf",
+    "https://goodstats.id/article/pertanian-sektor-dengan-serapan-tenaga-kerja-tertinggi-namun-pendapatan-rendah-zKLQg"
+  ],
+  "JPPI; Kemenag, November 2024": [
+    "https://www.tempo.co/politik/jppi-guru-madrasah-diperlakukan-seperti-anak-tiri-1172825"
+  ],
+  "BPS, Statistik Keuangan Pemerintah Desa 2021": [
+    "https://ejournal.ipdn.ac.id/JAPD/article/download/4468/1916/19384"
+  ],
+  "I-NAMHS 2022 (UGM, Kemenkes, Johns Hopkins, University of Queensland)": [
+    "https://qcmhr.org/outputs/reports/13-i-namhs-report-english/file",
+    "https://ugm.ac.id/id/berita/23086-hasil-survei-i-namhs-satu-dari-tiga-remaja-indonesia-memiliki-masalah-kesehatan-mental"
+  ],
+  "Microsoft 2025": [
+    "https://fortune.com/2025/07/24/satya-nadella-memo-microsoft-layoffs-enigma-of-success-artificial-intelligence",
+    "https://layoffs.fyi/2025-layoffs/",
+    "https://www.seattletimes.com/business/microsoft/microsoft-layoffs-continue-into-5th-consecutive-month"
+  ],
+  "Kemenkes/BKPK, SSGI 2024": [
+    "https://www.kemkes.go.id/id/ssgi-2024-prevalensi-stunting-nasional-turun-menjadi-198",
+    "https://www.badankebijakan.kemkes.go.id/capaian-ssgi-2024-ungkap-tren-positif"
+  ],
+  "BPS, rilis resmi Sakernas November 2025": [
+    "https://www.bps.go.id/id/pressrelease/2026/02/05/2547/november-2025--tingkat-pengangguran-terbuka--tpt--sebesar-4-74-persen-dan-rata-rata-upah-buruh-sebesar-3-33-juta-rupiah-.html"
+  ],
+  "BPS, rilis resmi Sakernas Februari 2025": [
+    "https://www.antaranews.com/berita/4814169/bps-proporsi-pekerja-informal-di-indonesia-naik-5940-persen"
+  ],
+  "Permana dkk. (2022), dikutip DPR RI — Pusaka Info Singkat, Maret 2025": [
+    "https://ppid.kemnaker.go.id/uploads/informasi_publik/551882144.pdf",
+    "https://www.dw.com/id/ekonomi-gig-pekerjaan-serabutan-penuh-ketidakpastian/a-71071164"
+  ],
+  "Data BPJS Ketenagakerjaan 2025, dikutip Kemnaker": [
+    "https://majalahsenta.kemnaker.go.id/artikel/pekerja-gig:-pilar-baru-penyerapan-tenaga-kerja-indonesia",
+    "https://www.bpjsketenagakerjaan.go.id/berita/29486/BPJS-Ketenagakerjaan-Catat-Jumlah-Peserta-Aktif-39"
+  ],
 };
 
 /** Simpul Peta Bekal (skillMapContent.ts id) → tautan. */

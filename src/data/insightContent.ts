@@ -98,8 +98,10 @@ export const indonesiaSection = {
       ],
     },
     {
-      value: '17,54%', label: 'tingkat pengangguran pemuda usia 15–24 tahun',
-      detail: 'Tiga kali lipat rata-rata nasional (4,91%). Lulusan SMK yang dirancang siap kerja justru punya angka tertinggi antar jenjang: 8,63%. Hanya 35% bekerja sesuai keahliannya.',
+      // Dibetulkan 29 Nov 2026 (riset URL Insight): TPT pemuda 17,54% → 17,32%; SMK 8,63% → 9,01%, https://www.bps.go.id/id/pressrelease/2024/11/05/2373/
+      value: '17,32%', label: 'tingkat pengangguran pemuda usia 15–24 tahun',
+      // 29 Nov 2026: kalimat "Hanya 35% bekerja sesuai keahliannya" dibuang; sumber menyebut kebalikannya (sekitar 35% pemuda bekerja tidak sesuai tingkat pendidikan), dan itu sudah ada di kartu berikut.
+      detail: 'Lebih dari tiga kali lipat rata-rata nasional (4,91%). Lulusan SMK yang dirancang siap kerja justru punya angka tertinggi antar jenjang: 9,01%.',
       source: 'BPS Sakernas Agustus 2024', tone: 'negative' as Tone,
       artinya: {
         siswa: 'Ijazah tanpa kecocokan arah tidak melindungi dari pengangguran.',
@@ -108,9 +110,10 @@ export const indonesiaSection = {
       } as Record<ContentPersona, string>,
     },
     {
-      value: '35,36% & 70%', label: 'mismatch pendidikan dan pekerjaan',
-      detail: '35,36% pemuda mengalami vertical mismatch, bekerja di bawah kualifikasi pendidikan yang sudah ditempuh. Sementara itu, 70% lulusan perguruan tinggi bekerja di bidang yang berbeda dari jurusannya.',
-      source: 'BPS Sakernas 2025 (vertical mismatch); Mandiri Institute (mismatch jurusan, catatan: bukan survei nasional representatif)', tone: 'negative' as Tone,
+      // 29 Nov 2026: klaim Mandiri Institute 70% dibuang (riset URL Insight: TIDAK DITEMUKAN); sisa kartu bersandar BPS.
+      value: '35,36%', label: 'mismatch pendidikan dan pekerjaan',
+      detail: '35,36% pemuda mengalami vertical mismatch, bekerja di bawah kualifikasi pendidikan yang sudah ditempuh.',
+      source: 'BPS Sakernas 2025 (vertical mismatch)', tone: 'negative' as Tone,
       artinya: {
         siswa: 'Kamu masih punya waktu untuk mengenal diri lebih baik sebelum memilih.',
         orangtua: 'Pilihan yang terburu-buru jauh lebih mahal dari waktu yang diambil untuk mengenal anak.',
@@ -144,7 +147,8 @@ export const indonesiaSection = {
 export const linkMatchSection = {
   tag: 'JEMBATAN YANG BELUM NYAMBUNG',
   headline: 'Pendidikan dan dunia kerja masih sering tidak nyambung.',
-  body: 'Pemerintah Indonesia melalui program Link and Match 8+i mendorong kerjasama SMK dengan industri. Namun realisasinya menghadapi tantangan nyata: tingkat pengangguran lulusan SMK masih 8,63%, banyak kerjasama bersifat formalitas, dan kurikulum sulit mengikuti perubahan teknologi. Yang paling sering terabaikan: pemahaman diri siswa terhadap kekuatan dan minat mereka sendiri.',
+  // Dibetulkan 29 Nov 2026 (riset URL Insight): SMK 8,63% → 9,01%, https://www.bps.go.id/id/pressrelease/2024/11/05/2373/
+  body: 'Pemerintah Indonesia melalui program Link and Match 8+i mendorong kerjasama SMK dengan industri. Namun realisasinya menghadapi tantangan nyata: tingkat pengangguran lulusan SMK masih 9,01%, banyak kerjasama bersifat formalitas, dan kurikulum sulit mengikuti perubahan teknologi. Yang paling sering terabaikan: pemahaman diri siswa terhadap kekuatan dan minat mereka sendiri.',
   source: 'BPS Sakernas 2024; Kemendikbudristek Evaluasi Program Link and Match 2023',
   artinya: {
     siswa: 'Link and Match akan lebih berhasil jika kamu memilih bidang yang sesuai dengan kekuatanmu, bukan hanya yang "sedang dibutuhkan industri" secara umum.',
@@ -165,7 +169,7 @@ export const laborRealitySection = {
   cards: [
     {
       value: '57,95%', label: 'tenaga kerja Indonesia bekerja di sektor informal',
-      detail: 'Tidak punya kontrak formal, tidak dapat BPJS dari majikan, tidak ada kepastian bulan depan masih ada pekerjaan. Ini bukan kelompok pinggiran, ini mayoritas. Tren ini naik, bukan turun.',
+      detail: 'Tidak punya kontrak formal, tidak dapat BPJS dari majikan, tidak ada kepastian bulan depan masih ada pekerjaan. Ini bukan kelompok pinggiran, ini mayoritas. Dalam tiga tahun terakhir angkanya naik-turun di sekitar 58 sampai 59 persen dan belum turun berarti.',
       source: 'BPS Sakernas 2024-2025',
       glossaryTerm: 'Gig-Proletariat: kondisi di mana semakin banyak pekerja, termasuk yang berpendidikan, bekerja tanpa ikatan formal dengan satu pemberi kerja. Bukan hanya ojek online, tapi juga desainer, konsultan, dan pendidik.',
       tone: 'negative' as Tone,
@@ -209,9 +213,11 @@ export const neetSection = {
   intro: 'Bukan untuk berkecil hati. Justru di sinilah ruang paling lebar yang menunggu kamu isi.',
   maxPercent: 25,
   data: [
-    { country: 'Indonesia', value: 21.36, year: '2023', colorClass: 'bg-destructive' },
+    // Dibetulkan 29 Nov 2026 (riset URL Insight): Indonesia 21,36 → 21,57 (2023), https://data.worldbank.org/indicator/SL.UEM.NEET.ZS
+    { country: 'Indonesia', value: 21.57, year: '2023', colorClass: 'bg-destructive' },
     { country: 'Thailand', value: 12.82, year: '2024', colorClass: 'bg-amber-500' },
-    { country: 'Filipina', value: 12.36, year: '2023', colorClass: 'bg-amber-500' },
+    // Dibetulkan 29 Nov 2026 (riset URL Insight): Filipina 12,36 (2023) → 16,46 (2024), https://data.worldbank.org/indicator/SL.UEM.NEET.ZS
+    { country: 'Filipina', value: 16.46, year: '2024', colorClass: 'bg-amber-500' },
     { country: 'Vietnam', value: 10.25, year: '2024', colorClass: 'bg-amber-500' },
     { country: 'Malaysia', value: 10.22, year: '2022', colorClass: 'bg-amber-500' },
     { country: 'Singapura', value: 6.45, year: '2024', colorClass: 'bg-primary' },
@@ -637,7 +643,8 @@ export const evanInsights = {
       { edu: 'Sarjana S1',  tpt: 5.4, highlight: false },
     ],
     eduChartTitle: 'Tingkat Pengangguran menurut Pendidikan (%)',
-    eduChartNote: 'Data Jawa Barat, pola BPS Sakernas Agustus 2024 · Justru lulusan SMK & SMA yang paling sulit terserap (angka nasional: SMK 8,63%).',
+    // Dibetulkan 29 Nov 2026 (riset URL Insight): SMK 8,63% → 9,01%, https://www.bps.go.id/id/pressrelease/2024/11/05/2373/
+    eduChartNote: 'Data Jawa Barat, pola BPS Sakernas Agustus 2024 · Justru lulusan SMK & SMA yang paling sulit terserap (angka nasional: SMK 9,01%).',
     apindoInsight: 'Mayoritas penganggur muda punya keterampilan umum, sementara industri membutuhkan keahlian teknis & vokasional yang spesifik.',
     supply: [
       'Lulusan banyak & terus bertambah',
@@ -666,7 +673,8 @@ export const evanInsights = {
     paradoksDesc: 'Banyak korporasi global mencatat rekor laba sambil memangkas ribuan posisi, investasi dialihkan ke AI dan infrastruktur data. Indonesia tidak kebal: gelombang PHK startup dan sektor tech 2025 sudah terasa.',
     paradoksStats: [
       { angka: '±72.000', sub: 'karyawan tech global terkena PHK semester I-2025', source: 'Layoffs.fyi' },
-      { angka: '12.000+', sub: 'posisi dipangkas Microsoft 2025, meski cetak laba rekor', source: 'Microsoft 2025' },
+      // Dibetulkan 29 Nov 2026 (riset URL Insight): 12.000+ → 15.000+, https://layoffs.fyi/2025-layoffs/
+      { angka: '15.000+', sub: 'posisi dipangkas Microsoft 2025, meski cetak laba rekor', source: 'Microsoft 2025' },
     ],
     mckinsey: {
       displaced: '23 juta',
