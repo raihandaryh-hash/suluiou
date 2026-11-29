@@ -106,7 +106,8 @@ function SkillRating({
             to={hrefPeta(petaIds)}
             aria-label={`${tautanPeta}: ${name}`}
             onClick={(e) => {
-              if (!onKePeta) return;
+              // Ctrl/Cmd-klik atau klik tengah tetap membuka tab baru seperti biasa.
+              if (!onKePeta || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
               e.preventDefault();
               onKePeta(hrefPeta(petaIds));
             }}
@@ -235,7 +236,14 @@ export default function KenaliDirimuSkill() {
   async function kePeta(href: string) {
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(d));
-      if (user) await simpanFase("phase_2b_skills", user.id, d);
+      if (user) {
+        const { error } = await simpanFase("phase_2b_skills", user.id, d);
+        if (error) {
+          // Simpan gagal: tetap di halaman supaya isian tidak tertimpa versi lama saat kembali.
+          toast.error("Isianmu belum tersimpan. Tekan Simpan dulu, lalu buka peta.");
+          return;
+        }
+      }
     } catch (e) {
       console.error(e);
     }
