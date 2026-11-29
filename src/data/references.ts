@@ -62,7 +62,7 @@ export const references: Reference[] = [
   { id: 'kneks-sgie-2024', label: 'KNEKS 2024; SGIE Report 2024/2025', category: 'Ekonomi Syariah & Halal' },
   { id: 'oecd-teenage-career-2025', label: 'OECD State of Global Teenage Career Preparation 2025 (data PISA 2022)', category: 'Pendidikan' },
   { id: 'irene-guntur-iccn', label: 'Irene Guntur, Psikolog Pendidikan IDF; Indonesia Career Center Network', category: 'Pendidikan' },
-  { id: 'abkin-upi-uny-guru-bk', label: 'ABKIN, RDPU Komisi X DPR RI Desember 2025 (data Dapodik): sekitar 67.000 guru BK dari kebutuhan 157.802, kekurangan ±90.700; standar Permendikbud 111/2014 satu guru BK untuk 150 siswa.', category: 'Pendidikan', url: 'https://www.detik.com/edu/sekolah/d-8242802/kebutuhan-mental-siswa-mendesak-tapi-ri-kekurangan-90-ribu-guru-bk' },
+  { id: 'abkin-upi-uny-guru-bk', label: 'ABKIN, RDPU Komisi X DPR RI Desember 2025 (data Dapodik): sekitar 67.000 guru BK dari kebutuhan 157.802, kekurangan ±90.700; kebutuhan dihitung dengan Permendikdasmen No. 11/2025 (satu guru BK untuk paling sedikit lima rombongan belajar).', category: 'Pendidikan', url: 'https://www.detik.com/edu/sekolah/d-8242802/kebutuhan-mental-siswa-mendesak-tapi-ri-kekurangan-90-ribu-guru-bk' },
   { id: 'permendikbud-111-dapodik-emis', label: 'Permendikbud No. 111/2014; Data Dapodik; EMIS Kemenag', category: 'Kebijakan' },
   { id: 'iesr-bappenas-hijau-2025', label: 'IESR (2025, via ANTARA): industri hijau berpeluang membuka 1,7 juta pekerjaan hingga 2045; Bappenas, Peta Jalan Tenaga Kerja Hijau 2025.', category: 'Ekonomi Hijau', url: 'https://iesr.or.id/antara-industri-hijau-bisa-buka-17-juta-pekerjaan-dan-sumbang-rp638-t-ke-pdb' },
   { id: 'kemnaker-rtkn-2025-2029', label: 'Kemnaker RTKN 2025-2029', category: 'Kebijakan' },

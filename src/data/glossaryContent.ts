@@ -46,7 +46,7 @@ export const glossaryCategories: GlossaryCategory[] = [
         indonesia: "Rasio Gini 0,363 (September 2025), turun dari 0,381 setahun sebelumnya. Kelas menengah menyusut dari 57,33 juta (2019) ke 47,85 juta (2024).",
         konsekuensi: "Posisi di mana kamu berdiri ditentukan jalur yang dipilih sekarang. Yang masuk ke K-atas butuh kombinasi skill tertentu, jaringan, dan portofolio. Yang terjebak di K-bawah bukan karena malas — tapi tidak punya navigasi yang cukup saat memilih jalur.",
         navigasi: "Identifikasi sektor tempat kamu masuk — apakah ia ada di K-atas (teknologi, keuangan syariah, green economy, pendidikan digital) atau K-bawah (ritel manual, administrasi rutin). Bangun skill yang dibutuhkan di K-atas bahkan dari sekolah.",
-        sumber: "BPS Sakernas 2024; World Bank Indonesia 2024; ISEAS Agustus 2025.",
+        sumber: "BPS, Gini Ratio September 2025; BPS, kelas menengah 2019–2024.",
       },
       {
         id: "premature-deindustrialization",
@@ -54,7 +54,7 @@ export const glossaryCategories: GlossaryCategory[] = [
         padanan: "Deindustrialisasi Dini",
         arti: "Penurunan sektor manufaktur sebelum negara cukup kaya dan sebelum menyerap cukup banyak tenaga kerja melalui industri. Negara maju dulu bisa pakai manufaktur sebagai mesin penyerapan TK besar-besaran 30-40 tahun. Indonesia kehilangan jendela itu lebih cepat.",
         indonesia: "Kontribusi manufaktur terhadap PDB turun struktural. Sektor yang tumbuh justru ekstraktif (nikel, kelapa sawit) — padat modal tapi minim penyerapan TK. Ratusan ribu lulusan SMA/SMK yang seharusnya terserap manufaktur tidak menemukan tempat.",
-        konsekuensi: "Jalur \"lulus SMK langsung kerja pabrik\" tidak semudah dulu. Angka pengangguran lulusan SMK Jabar (12,42%) lebih tinggi dari lulusan universitas (9,47%). Ini bukan kegagalan individual — ini pergeseran struktural.",
+        konsekuensi: "Jalur \"lulus SMK langsung kerja pabrik\" tidak semudah dulu. Angka pengangguran lulusan SMK Jabar (12,81%) lebih dari dua kali lulusan universitas (5,67%), Agustus 2025. Ini bukan kegagalan individual — ini pergeseran struktural.",
         navigasi: "Cari sektor yang sedang bertransformasi, bukan stagnan. Agritech, green energy, dan layanan profesional digital menyerap tenaga kerja yang dulu pergi ke manufaktur.",
         sumber: "Rodrik, Journal of Economic Growth 2016; Australian Institute of International Affairs Oktober 2025.",
       },
@@ -199,7 +199,7 @@ export const glossaryCategories: GlossaryCategory[] = [
       {
         id: "halal-economy",
         term: "Halal Economy",
-        data: "941.912 pelaku usaha di Jabar sudah bersertifikat halal (BPJPH, November 2026). Kebutuhan Auditor Halal dan Penyelia Halal ikut membesar.",
+        data: "941.912 pelaku usaha di Jabar sudah bersertifikat halal (BPJPH, November 2026).",
       },
       {
         id: "david-autor-thesis",

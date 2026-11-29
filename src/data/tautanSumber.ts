@@ -13,7 +13,7 @@ export const tautanPerSumber: Record<string, string[]> = {
   "BPS Sakernas Agustus 2024": [
     "https://www.bps.go.id/en/publication/2024/12/09/6f1fd1036968c8a28e4cfe26/keadaan-angkatan-kerja-di-indonesia-agustus-2024.html"
   ],
-  "Stanford AI Index 2026, bab Ekonomi": [
+  "Brynjolfsson dkk. (2025), dikutip Stanford AI Index 2026, bab Ekonomi": [
     "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
   ],
   "WEF Future of Jobs Report 2025": [
@@ -71,8 +71,7 @@ export const tautanPerSumber: Record<string, string[]> = {
     "https://ekonomi.bisnis.com/read/20241105/12/1813508/bps-jumlah-pekerja-informal-tetap-tinggi-meski-pekerja-formal-melonjak",
     "https://www.antaranews.com/berita/4814169/bps-proporsi-pekerja-informal-di-indonesia-naik-5940-persen"
   ],
-  "BPS Sakernas 2023; LPEM FEB UI, Labor Market Brief Agustus 2025": [
-    "https://lpem.org/ketika-pekerja-harus-menambah-penghasilan-dari-pekerjaan-sampingan-labor-market-brief-agustus-2025",
+  "BPS Sakernas 2023": [
     "https://data.goodstats.id/index.php/statistic/1545-pekerja-indonesia-punya-side-hustle-tren-pekerjaan-sampingan-meningkat-pasca-pandemi-4t1xI",
     "https://lpem.org/ketika-pekerja-harus-menambah-penghasilan-dari-pekerjaan-sampingan-labor-market-brief-agustus-2025"
   ],
@@ -81,10 +80,8 @@ export const tautanPerSumber: Record<string, string[]> = {
     "https://www.bps.go.id/id/pressrelease/2026/02/05/2547/november-2025--tingkat-pengangguran-terbuka--tpt--sebesar-4-74-persen-dan-rata-rata-upah-buruh-sebesar-3-33-juta-rupiah-.html",
     "https://money.kompas.com/read/2026/02/17/154000826/bps--upah-pekerja-lulusan-s1-rp-4-63-juta-tamatan-sd-rp-2-22-juta"
   ],
-  "ABKIN, RDPU Komisi X DPR RI, Desember 2025 (data Dapodik); Permendikbud No. 111/2014": [
-    "https://www.detik.com/edu/sekolah/d-8242802/kebutuhan-mental-siswa-mendesak-tapi-ri-kekurangan-90-ribu-guru-bk",
-    "https://www.antaranews.com/berita/3813627/di-dpr-pb-abkin-paparkan-ri-kekurangan-242-ribu-guru-bk",
-    "https://www.tempo.co/politik/indonesia-kekurangan-242-ribu-guru-bk-rasio-saat-ini-1-570-123096"
+  "ABKIN, RDPU Komisi X DPR RI, Desember 2025 (data Dapodik)": [
+    "https://www.detik.com/edu/sekolah/d-8242802/kebutuhan-mental-siswa-mendesak-tapi-ri-kekurangan-90-ribu-guru-bk"
   ],
   "BPS (2023), Proyeksi Penduduk Indonesia 2020–2050 Hasil SP2020, Tabel 1.2": [
     "https://indonesia.unfpa.org/sites/default/files/pub-pdf/2025-02/Proyeksi%20Penduduk%20Indonesia%202020-2050%20Hasil%20Sensus%20Penduduk%202020.pdf"
@@ -98,10 +95,9 @@ export const tautanPerSumber: Record<string, string[]> = {
   ],
   "Menteri Agama, Hari Guru Nasional 2026 (dikutip Okezone dan Sindonews)": [
     "https://news.okezone.com/read/2026/11/26/337/3256422/menag-nasaruddin-jumlah-guru-bersertifikat-kini-tembus-826-ribu",
-    "https://nasional.sindonews.com/newsread/1776477/15/peringati-hgn-2026-nasaruddin-umar-guru-kemenag-bersertifikat-tembus-826-ribu-1795669868",
-    "https://www.tempo.co/politik/jppi-guru-madrasah-diperlakukan-seperti-anak-tiri-1172825"
+    "https://nasional.sindonews.com/newsread/1776477/15/peringati-hgn-2026-nasaruddin-umar-guru-kemenag-bersertifikat-tembus-826-ribu-1795669868"
   ],
-  "BPS, Statistik Potensi Desa Indonesia 2025": [
+  "BPS, Podes 2025 (via GoodStats)": [
     "https://www.bps.go.id/id/publication/2025/12/11/df409d461277ba686888b7f6/statistik-potensi-desa-indonesia-2025.html",
     "https://data.goodstats.id/statistic/mayoritas-kepala-desa-di-indonesia-lulusan-sma-gzrXP",
     "https://ejournal.ipdn.ac.id/JAPD/article/download/4468/1916/19384"
@@ -133,15 +129,15 @@ export const tautanPerSumber: Record<string, string[]> = {
     "https://majalahsenta.kemnaker.go.id/artikel/pekerja-gig:-pilar-baru-penyerapan-tenaga-kerja-indonesia",
     "https://www.bpjsketenagakerjaan.go.id/berita/29486/BPJS-Ketenagakerjaan-Catat-Jumlah-Peserta-Aktif-39"
   ],
-  "BPJPH, Agustus 2026; Laporan Halal Value Chain, Bank Indonesia dan KNEKS 2024; SGIE Report 2024/2025": [
+  "BPJPH, data triwulan III 2025; SGIE Report 2024/2025": [
     "https://bpjph.halal.go.id/main/read/27-pdb-terkait-halal-value-chains-kepala-bpjph-potensinya-harus-dioptimalkan",
     "https://kneks.go.id/berita/703/"
   ],
   "BPJPH, November 2026": [
     "https://bpjph.halal.go.id/read/dorong-umkm-bandung-bersertifikat-halal-bpjph-dan-dpr-gelar-serap-aspirasi-dan-edukasi-halal"
   ],
-  "Kemnaker, Sakernas Agustus 2025": [
-    "https://majalahsenta.kemnaker.go.id/artikel/pekerja-gig:-pilar-baru-penyerapan-tenaga-kerja-indonesia"
+  "Kemnaker, Kondisi APK Nasional Semester II 2025 (data Sakernas Agustus 2025)": [
+    "https://satudata.kemnaker.go.id/satudata-public/2026/07/files/publikasi/1789629158650_Dokumen%2520APK%2520Nasional%2520(Kondisi%2520APK%2520Nasional)%2520Semester%2520II%2520Tahun%25202025.pdf"
   ],
   "British Council dan UNESCAP, The State of Social Enterprise in Indonesia (2018)": [
     "https://www.britishcouncil.org/sites/default/files/the_state_of_social_enterprise_in_indonesia_british_council_web_final.pdf"
@@ -152,9 +148,8 @@ export const tautanPerSumber: Record<string, string[]> = {
   "BPS, Susenas Maret 2025 (Statistik Pemuda Indonesia 2025)": [
     "https://www.bps.go.id/id/publication/2025/12/12/1a88777089ce471db17bb1fb/statistik-pemuda-indonesia-2025.html"
   ],
-  "Suara.com dan Tribun Batam, April 2025": [
-    "https://www.suara.com/news/2025/04/21/144547/bikin-nyes-perjuangan-para-pencari-kerja-di-batam-yang-berdesakan-hingga-jatuh-masuk-selokan",
-    "https://batam.tribunnews.com/2025/04/22/disnaker-batam-beri-teguran-ke-pt-letsolar-energy-indonesia-minta-rekrutmen-ikut-aturan"
+  "Suara.com, April 2025": [
+    "https://www.suara.com/news/2025/04/21/144547/bikin-nyes-perjuangan-para-pencari-kerja-di-batam-yang-berdesakan-hingga-jatuh-masuk-selokan"
   ],
   "Tribun Jateng, 21 Agustus 2025": [
     "https://jateng.tribunnews.com/2025/08/21/bukti-susahnya-dapat-kerja-meski-fresh-graduate-putri-alumnus-undip-kirim-80-lamaran-hasil-nihil"
@@ -275,7 +270,7 @@ export const tautanPerSimpul: Record<string, string[]> = {
 const DICEK_29NOV2026: string[] = [
   "IESR via ANTARA, 2025",
   "BPS Sakernas Agustus 2024",
-  "Stanford AI Index 2026, bab Ekonomi",
+  "Brynjolfsson dkk. (2025), dikutip Stanford AI Index 2026, bab Ekonomi",
   "WEF Future of Jobs Report 2025",
   "OECD State of Global Teenage Career Preparation 2025 (data PISA 2022)",
   "WEF Future of Jobs Report 2025; BAPPENAS-WEF Jobs and Skills Accelerator 2025",
@@ -289,14 +284,14 @@ const DICEK_29NOV2026: string[] = [
   "BPS Jawa Barat 2025; Bank Indonesia Jawa Barat Q1 2026",
   "BPS Sakernas 2025 (vertical mismatch)",
   "BPS Sakernas 2024-2025",
-  "BPS Sakernas 2023; LPEM FEB UI, Labor Market Brief Agustus 2025",
+  "BPS Sakernas 2023",
   "BPS Sakernas November 2025",
-  "ABKIN, RDPU Komisi X DPR RI, Desember 2025 (data Dapodik); Permendikbud No. 111/2014",
+  "ABKIN, RDPU Komisi X DPR RI, Desember 2025 (data Dapodik)",
   "BPS (2023), Proyeksi Penduduk Indonesia 2020–2050 Hasil SP2020, Tabel 1.2",
   "OJK Des 2024",
   "BPS Sakernas 2024; Kementan RI",
   "Menteri Agama, Hari Guru Nasional 2026 (dikutip Okezone dan Sindonews)",
-  "BPS, Statistik Potensi Desa Indonesia 2025",
+  "BPS, Podes 2025 (via GoodStats)",
   "I-NAMHS 2022 (UGM, Kemenkes, Johns Hopkins, University of Queensland)",
   "Microsoft 2025",
   "Kemenkes/BKPK, SSGI 2024",
@@ -304,13 +299,13 @@ const DICEK_29NOV2026: string[] = [
   "BPS, rilis resmi Sakernas Februari 2025",
   "Permana, Izzati & Askar (2023), data Sakernas Agustus 2019; dikutip Renstra Kemnaker",
   "Data BPJS Ketenagakerjaan 2025, dikutip Kemnaker",
-  "BPJPH, Agustus 2026; Laporan Halal Value Chain, Bank Indonesia dan KNEKS 2024; SGIE Report 2024/2025",
+  "BPJPH, data triwulan III 2025; SGIE Report 2024/2025",
   "BPJPH, November 2026",
-  "Kemnaker, Sakernas Agustus 2025",
+  "Kemnaker, Kondisi APK Nasional Semester II 2025 (data Sakernas Agustus 2025)",
   "British Council dan UNESCAP, The State of Social Enterprise in Indonesia (2018)",
   "WEF FoJ 2025; Kemenkes RI, September 2026",
   "BPS, Susenas Maret 2025 (Statistik Pemuda Indonesia 2025)",
-  "Suara.com dan Tribun Batam, April 2025",
+  "Suara.com, April 2025",
   "Tribun Jateng, 21 Agustus 2025",
   "Tracer Study UIN Jakarta lulusan 2025 (rilis Maret 2026); Data PBSB Kemenag",
   "BPS, Sakernas 2025"

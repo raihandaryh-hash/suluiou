@@ -123,7 +123,7 @@ export const indonesiaSection = {
     {
       value: '±20%', label: 'penurunan lapangan kerja developer software usia 22–25 tahun di AS sejak 2022',
       detail: 'Lapangan kerja developer software usia 22–25 tahun di Amerika Serikat turun hampir 20% dari puncaknya pada 2022. Angka ini khusus untuk pekerjaan yang paling terpapar AI generatif, belum untuk semua sektor.',
-      source: 'Stanford AI Index 2026, bab Ekonomi', tone: 'negative' as Tone,
+      source: 'Brynjolfsson dkk. (2025), dikutip Stanford AI Index 2026, bab Ekonomi', tone: 'negative' as Tone,
       artinya: {
         siswa: 'AI tidak hanya mengambil pekerjaan orang dewasa; ia mengambil titik masuk pertama ke karier.',
         orangtua: 'Skill yang membuat seseorang naik level berbeda dari skill yang cukup untuk masuk kerja dulu.',
@@ -181,7 +181,7 @@ export const laborRealitySection = {
     },
     {
       value: 'K-Shaped', label: 'pemulihan ekonomi yang tidak merata',
-      detail: 'Rasio Gini Indonesia 0,363 (September 2025), turun dari 0,381 setahun sebelumnya. Tapi kelas menengah menyusut 9,48 juta orang sejak 2019, dari 57,33 juta menjadi 47,85 juta. Pertumbuhan ekonomi terjadi, tapi tidak dirasakan merata.',
+      detail: 'Rasio Gini Indonesia 0,363 (September 2025), turun dari 0,381 setahun sebelumnya. Namun kelas menengah menyusut 9,48 juta orang sejak 2019, dari 57,33 juta menjadi 47,85 juta. Pertumbuhan ekonomi terjadi, tapi tidak dirasakan merata.',
       source: 'BPS, Gini Ratio September 2025; BPS, kelas menengah 2019–2024',
       glossaryTerm: 'K-Shaped Recovery: pemulihan ekonomi berbentuk huruf K: bagian atas tumbuh cepat, bagian bawah pekerja informal tertinggal.',
       tone: 'negative' as Tone,
@@ -193,8 +193,8 @@ export const laborRealitySection = {
     },
     {
       value: '15,45%', label: 'tenaga kerja Indonesia yang punya pekerjaan tambahan',
-      detail: 'Tertinggi dalam 5 tahun terakhir (BPS 2023). Sebagian besar dijalani karena penghasilan dari satu pekerjaan tidak cukup.',
-      source: 'BPS Sakernas 2023; LPEM FEB UI, Labor Market Brief Agustus 2025',
+      detail: 'Tertinggi dalam 5 tahun terakhir (BPS 2023).',
+      source: 'BPS Sakernas 2023',
       glossaryTerm: 'Portfolio Career / Poly-jobbing: memiliki beberapa sumber penghasilan dari beberapa klien atau pekerjaan sekaligus: bisa karena terpaksa (gaji tidak cukup) atau karena direncanakan sebagai strategi ketahanan.',
       tone: 'neutral' as Tone,
       artinya: {
@@ -271,7 +271,7 @@ export const roiSection = {
     },
     {
       value: 'Rp 4,63 jt', label: 'rata-rata gaji bulanan lulusan perguruan tinggi Indonesia',
-      detail: 'Lebih tinggi dari rata-rata nasional (Rp 3,33 juta). Tapi rata-rata upah buruh usia 20–24 tahun, dari semua jenjang pendidikan, baru Rp 2,67 juta per bulan. Awal karier biasanya jauh di bawah rata-rata lulusan.',
+      detail: 'Lebih tinggi dari rata-rata nasional (Rp 3,33 juta). Namun rata-rata upah buruh usia 20–24 tahun, dari semua jenjang pendidikan, baru Rp 2,67 juta per bulan.',
       source: 'BPS Sakernas November 2025', tone: 'neutral' as Tone,
     },
   ],
@@ -285,8 +285,8 @@ export const bkSection = {
   cards: [
     {
       value: '±90.700', label: 'kekurangan guru BK di SMP, SMA, dan SMK',
-      detail: 'Standar Permendikbud No. 111/2014: satu guru BK untuk 150 siswa. Menurut ABKIN dari data Dapodik, baru ada sekitar 67.000 guru BK, padahal kebutuhannya 157.802 (Desember 2025).',
-      source: 'ABKIN, RDPU Komisi X DPR RI, Desember 2025 (data Dapodik); Permendikbud No. 111/2014', tone: 'negative' as Tone,
+      detail: 'Menurut ABKIN dari data Dapodik, baru ada sekitar 67.000 guru BK, padahal kebutuhannya 157.802 (Desember 2025). Kebutuhan itu dihitung dengan aturan Permendikdasmen No. 11/2025: satu guru BK untuk paling sedikit lima rombongan belajar.',
+      source: 'ABKIN, RDPU Komisi X DPR RI, Desember 2025 (data Dapodik)', tone: 'negative' as Tone,
     },
     {
       value: '39%', label: 'remaja usia 15 tahun (rata-rata OECD) belum jelas arah kariernya',
@@ -327,9 +327,9 @@ export const worldSection = {
       } as Record<ContentPersona, string>,
     },
     {
-      value: '±27%', label: 'kontribusi Halal Value Chain ke PDB Indonesia',
-      detail: 'Sektor prioritas halal (makanan-minuman, fashion muslim, pariwisata halal) menopang sekitar 27% PDB nasional pada triwulan III 2025 (BPJPH), naik dari 23–25% pada laporan BI dan KNEKS 2024. Indonesia #1 dunia modest fashion, #2 halal tourism. SDM yang paham fikih muamalah sekaligus bisnis modern sangat sedikit.',
-      source: 'BPJPH, Agustus 2026; Laporan Halal Value Chain, Bank Indonesia dan KNEKS 2024; SGIE Report 2024/2025', tone: 'positive' as Tone,
+      value: '±27%', label: 'PDB Indonesia yang berkaitan dengan rantai nilai halal',
+      detail: 'Sekitar 27% PDB nasional berkaitan dengan rantai nilai halal (BPJPH, data triwulan III 2025). Indonesia #1 dunia modest fashion, #2 halal tourism. SDM yang paham fikih muamalah sekaligus bisnis modern sangat sedikit.',
+      source: 'BPJPH, data triwulan III 2025; SGIE Report 2024/2025', tone: 'positive' as Tone,
       artinya: {
         siswa: 'Ada sektor besar yang kekurangan orang yang tahu cara kerjanya dari dalam.',
         orangtua: 'Jalur pendidikan berbasis nilai Islam tidak harus menutup peluang karier.',
@@ -362,7 +362,7 @@ export const opportunitySection = {
     { number: '01', title: 'Sertifikasi dan Auditor Halal', body: 'BPJPH mewajibkan sertifikasi halal untuk jutaan UMKM. 941.912 pelaku usaha di Jawa Barat sudah bersertifikat halal (November 2026). Kebutuhan Penyelia Halal dan Auditor Halal sangat besar, supply sangat sedikit. Jalur yang sangat relevan untuk lulusan pendidikan Islam yang memahami sains.', badge: 'BPJPH, November 2026' },
     { number: '02', title: 'Keuangan Syariah', body: 'Aset perbankan syariah tumbuh 9,88% dalam setahun (Desember 2024). Kebutuhan analis yang paham fikih muamalah sekaligus instrumen keuangan modern sangat akut.', badge: 'OJK Des 2024' },
     { number: '03', title: 'Energi Terbarukan', body: 'Industri hijau berpeluang membuka lapangan kerja bagi sekitar 1,7 juta orang hingga 2045 (proyeksi IESR). Peluang ini terbuka bagi yang menyiapkan diri lebih awal.', badge: 'IESR via ANTARA, 2025' },
-    { number: '04', title: 'Kerja Lepas Digital', body: 'Kemnaker mencatat sekitar 24,6 juta pekerja gig di Indonesia (Sakernas Agustus 2025). Penghasilan aktual sangat bervariasi, ditentukan oleh spesialisasi, akses ke klien, dan reputasi yang dibangun. Untuk berlatar pendidikan Islam, bidang yang paling accessible: penerjemahan teks Arab-Indonesia, pengajaran bahasa Arab dan Al-Quran, dan penulisan konten berbasis kajian Islam.', badge: 'Kemnaker, Sakernas Agustus 2025' },
+    { number: '04', title: 'Kerja Lepas Digital', body: 'Kemnaker mencatat sekitar 24,6 juta pekerja gig di Indonesia (Sakernas Agustus 2025). Angka ini mencakup semua kerja lepas dan berbasis tugas, termasuk yang tidak lewat aplikasi, sehingga jauh lebih besar dari perkiraan 430 ribu sampai 2,3 juta pekerja gig daring (Permana dkk., data 2019). Penghasilan aktual sangat bervariasi, ditentukan oleh spesialisasi, akses ke klien, dan reputasi yang dibangun. Untuk berlatar pendidikan Islam, bidang yang paling accessible: penerjemahan teks Arab-Indonesia, pengajaran bahasa Arab dan Al-Quran, dan penulisan konten berbasis kajian Islam.', badge: 'Kemnaker, Kondisi APK Nasional Semester II 2025 (data Sakernas Agustus 2025)' },
     { number: '05', title: 'Wirausaha Sosial', body: '67% pemimpin wirausaha sosial di Indonesia berusia 18–34 tahun, dan lebih dari 70% baru berjalan dua tahun atau kurang (survei 2018). Model yang memadukan profitabilitas dengan pemecahan masalah sosial, selaras dengan konsep khairu ummah.', badge: 'British Council dan UNESCAP, The State of Social Enterprise in Indonesia (2018)' },
     { number: '06', title: 'Kesehatan dan Layanan Sosial', body: 'Perawat, konselor, social worker: pertumbuhan absolut tertinggi secara global (WEF). Indonesia baru punya 3.513 psikolog klinis dan 1.495 psikiater: satu psikiater untuk sekitar 180.000 penduduk, padahal acuan WHO satu untuk 30.000.', badge: 'WEF FoJ 2025; Kemenkes RI, September 2026' },
     { number: '07', title: 'Agritech dan Ketahanan Pangan', body: 'Sektor terbesar Indonesia (28% workforce, 40,76 juta orang) yang butuh generasi baru dengan literasi teknologi. Indonesia masih impor gandum, kedelai, bawang putih. SDM agritech modern sangat langka.', badge: 'BPS Sakernas 2024; Kementan RI' },
@@ -372,7 +372,7 @@ export const opportunitySection = {
 // ─── KONTEKS JAWA BARAT ───────────────────────────────────────────
 export const jabarSection = {
   tag: 'DI JAWA BARAT, LEBIH DEKAT LAGI',
-  headline: 'Paradoks provinsi dengan ekonomi terkuat sekaligus pengangguran pemuda tertinggi.',
+  headline: 'Ekonominya tumbuh, tapi lulusan SMK-nya paling rentan menganggur.',
   subtext: 'Ekonomi Jawa Barat tumbuh 5,79% di kuartal pertama 2026. Namun pengangguran lulusan SMK-nya 12,81% (Agustus 2025), lebih dari dua kali lulusan universitas. Pertumbuhan dan pengangguran bisa hidup berdampingan. Yang menentukan kamu ada di sisi mana adalah persiapan.',
   source: 'BPS Jawa Barat 2025; Bank Indonesia Jawa Barat Q1 2026',
   stats: [
@@ -480,7 +480,7 @@ export const faktorPenghambatSection = {
     },
     {
       judul: 'Investasi yang terasa tak sepadan',
-      body: 'Sudah keluar biaya banyak, kos bertahun-tahun di kota asing, tapi sulit dapat kerja. Kalaupun dapat, rata-rata upah pekerja usia 20 sampai 24 tahun baru sekitar Rp2,7 juta, kecil dibanding inflasi kebutuhan hidup. Sulitnya kerja juga mungkin bukan karena kita malas kirim CV; di antara kita ada yang sudah melamar ke ratusan perusahaan tapi dibalas pun tidak.',
+      body: 'Sudah keluar biaya banyak, kos bertahun-tahun di kota asing, tapi sulit dapat kerja. Kalaupun dapat, rata-rata upah buruh usia 20 sampai 24 tahun, dari semua jenjang pendidikan, baru sekitar Rp2,7 juta, kecil dibanding inflasi kebutuhan hidup. Sulitnya kerja juga mungkin bukan karena kita malas kirim CV; di antara kita ada yang sudah melamar ke ratusan perusahaan tapi dibalas pun tidak.',
       cite: 'gaji-fresh-grad-bps',
     },
   ],
@@ -558,7 +558,7 @@ export const penamparSection = {
     {
       id: 'pendidikan',
       title: 'Sepertiga Guru Madrasah Belum Tersertifikasi',
-      hook: 'Setiap pagi anak-anak madrasah datang dengan semangat utuh. Yang mengajar mereka, satu dari tiga belum bersertifikat pendidik, meski jumlah yang lulus sertifikasi terus naik tiap tahun.',
+      hook: 'Setiap pagi anak-anak madrasah datang dengan semangat utuh. Yang mengajar mereka, satu dari tiga belum bersertifikat pendidik.',
       statNumber: '278.069',
       statLabel: 'guru madrasah belum bersertifikat (33,8%), per November 2026',
       source: 'Menteri Agama, Hari Guru Nasional 2026 (dikutip Okezone dan Sindonews)',
@@ -571,7 +571,7 @@ export const penamparSection = {
       hook: 'Anak-anak muda paling cakap di desa pindah ke kota dan jarang pulang. Yang tinggal untuk memimpin, mayoritas kepala desa berhenti di bangku SMA. Desa justru kehilangan orang-orang yang paling bisa memajukannya.',
       statNumber: '56,4%',
       statLabel: 'kepala desa dan lurah berpendidikan terakhir SMA (42.929 dari 76.171)',
-      source: 'BPS, Statistik Potensi Desa Indonesia 2025',
+      source: 'BPS, Podes 2025 (via GoodStats)',
       peluang: 'Arus ini bisa dibalik. Satu pemuda terdidik yang memilih pulang dan membangun bisa mengubah arah satu desa seutuhnya.',
       klaster: 'Kepemimpinan & Tata Kelola',
     },
@@ -621,7 +621,7 @@ export const evanInsights = {
     ],
     ageChartNote: 'Jumlah penganggur per kelompok usia (juta jiwa) · BPS Sakernas Agustus 2025',
     kisah: [
-      { label: 'Batam, April 2025', story: 'Ratusan pelamar berdesakan di depan sebuah pabrik sampai ada yang jatuh ke selokan. Videonya viral di seluruh Indonesia.', source: 'Suara.com dan Tribun Batam, April 2025' },
+      { label: 'Batam, April 2025', story: 'Ribuan pencari kerja berdesakan di sebuah bursa kerja sampai ada yang jatuh ke selokan. Videonya viral di seluruh Indonesia.', source: 'Suara.com, April 2025' },
       { label: 'Putri, lulusan Undip', story: 'Lebih dari 80 lamaran sejak lulus. Beberapa sampai tahap wawancara dan psikotes, tapi belum ada yang menerima.', source: 'Tribun Jateng, 21 Agustus 2025' },
     ],
     neetNote: 'Sekitar 8,6 juta anak muda Indonesia usia 15–24 tahun berstatus NEET: tidak bekerja, tidak sekolah, tidak dalam pelatihan apa pun.',
@@ -799,7 +799,7 @@ export const sdgSection = {
     },
     {
       value: '77,86%', label: 'angka partisipasi sekolah usia 16-18 tahun (SDG 4)',
-      detail: 'Artinya sekitar 1 dari 5 remaja usia SMA di Indonesia sedang tidak bersekolah sama sekali (2025). Angkanya naik dari 73,42% pada 2023.',
+      detail: 'Artinya lebih dari 1 dari 5 remaja usia SMA di Indonesia sedang tidak bersekolah sama sekali (2025). Angkanya naik dari 73,42% pada 2023.',
       source: 'BPS, Susenas Maret 2025 (Statistik Pemuda Indonesia 2025)', tone: 'negative' as Tone,
       artinya: {
         siswa: 'Kalau kamu masih sekolah sekarang, kamu ada di kelompok yang lebih beruntung dari 1 dari 5 teman seusiamu.',

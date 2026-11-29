@@ -32,7 +32,7 @@ export const mukadimahBabak = {
       { c: "Malaysia",  w: 6,   label: "±0,5 jt", pct: "10,2" },
     ],
     note: "Laos, Kamboja, Timor-Leste, Singapura, Brunei: masing-masing di bawah 0,5 juta. Per persentase Indonesia ke-2 di antara 10 anggota lama ASEAN; per jumlah, terbanyak mutlak, sekitar 4× negara berikutnya.",
-    source: "Jumlah = NEET% terkini (World Bank WDI / ILO modelled est.) × populasi usia 15–24. Indonesia ±9 juta konsisten dengan BPS (Sakernas 2025: 19,44%).",
+    source: "Jumlah = NEET% terkini (World Bank WDI / ILO modelled est.) × populasi usia 15–24. Indonesia ±9 juta mendekati hitungan BPS: 19,44% atau sekitar 8,6 juta (Sakernas 2025).",
   },
 
   rentangUmur: "Padahal, ini rentang umur yang sangat menentukan dalam hidup seseorang.",
