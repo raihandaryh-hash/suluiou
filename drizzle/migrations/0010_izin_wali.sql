@@ -15,9 +15,10 @@ CREATE TABLE IF NOT EXISTS public.sulu_tautan_wali (
   dipakai_pada timestamptz,
   kunci_versi int NOT NULL DEFAULT 1           -- versi rahasia SULU_KODE_RAHASIA_V<n> (rotasi tanpa memutus tautan)
 );
--- Hak tepat sesudah CREATE TABLE, sebelum RLS (aturan migrasi proyek Lovable). Tidak bergantung pada hak bawaan.
-REVOKE ALL ON public.sulu_tautan_wali FROM anon, authenticated;
+-- Aturan migrasi proyek Lovable: GRANT adalah pernyataan pertama sesudah CREATE TABLE, sebelum RLS. Pencabutan
+-- hak bawaan (bila proyek masih memberinya) menyusul sesudah GRANT. Tidak bergantung pada hak bawaan.
 GRANT SELECT, INSERT, UPDATE ON public.sulu_tautan_wali TO service_role;   -- fungsi izin-wali
+REVOKE ALL ON public.sulu_tautan_wali FROM anon, authenticated;
 CREATE INDEX IF NOT EXISTS sulu_tautan_wali_user_idx ON public.sulu_tautan_wali (user_id);
 ALTER TABLE public.sulu_tautan_wali ENABLE ROW LEVEL SECURITY;
 
@@ -43,9 +44,10 @@ CREATE TABLE IF NOT EXISTS public.sulu_izin_wali (
 );
 -- Hak tepat sesudah CREATE TABLE, sebelum RLS. Klien hanya membaca (dibatasi policy di bawah); fungsi izin-wali
 -- membaca, menulis, dan menandai tarik; tanpa DELETE, karena bukti persetujuan tidak dihapus.
-REVOKE ALL ON public.sulu_izin_wali FROM anon, authenticated;
 GRANT SELECT ON public.sulu_izin_wali TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON public.sulu_izin_wali TO service_role;
+REVOKE ALL ON public.sulu_izin_wali FROM anon;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON public.sulu_izin_wali FROM authenticated;
 CREATE UNIQUE INDEX IF NOT EXISTS sulu_izin_wali_satu_aktif ON public.sulu_izin_wali (user_id, tujuan) WHERE dicabut_pada IS NULL;
 ALTER TABLE public.sulu_izin_wali ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Pemilik atau admin membaca izin wali" ON public.sulu_izin_wali;
