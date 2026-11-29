@@ -20,7 +20,7 @@ MOMENTUM SEJARAH (anchor narasi ke sini):
 
 KRISIS YANG BELUM TERPECAHKAN (= peluang nyata bagi yang siap):
 - 19,44% pemuda Indonesia NEET (BPS Sakernas 2025) — tidak bekerja, tidak sekolah, tidak pelatihan
-- Junior Squeeze: posisi entry-level turun 20% di sektor AI-exposed (Stanford AI Index 2026)
+- Junior Squeeze: lapangan kerja developer software usia 22-25 di AS turun hampir 20% dari puncak 2022 (Stanford AI Index 2026); data Indonesia setara belum ada
 - Ketahanan pangan: Indonesia masih impor gandum, kedelai, bawang putih — kemandirian pangan agenda strategis nasional
 
 SEKTOR YANG AKAN SHORTAGE SDM BERKUALITAS 2030:
