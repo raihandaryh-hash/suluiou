@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS public.sulu_pakai_ai (
   token_cache_tulis bigint NOT NULL DEFAULT 0,
   PRIMARY KEY (hari, fn, model)
 );
+-- Aturan migrasi proyek Lovable (insiden 0010, 29 Nov 2026): GRANT pernyataan pertama sesudah CREATE TABLE, sebelum RLS;
+-- pencabutan hak bawaan menyusul sesudahnya.
+GRANT SELECT, INSERT, UPDATE ON public.sulu_pakai_ai TO service_role;
 ALTER TABLE public.sulu_pakai_ai ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.sulu_pakai_ai FROM anon, authenticated;
 
@@ -63,4 +66,5 @@ CREATE OR REPLACE VIEW public.sulu_pakai_ai_ringkas WITH (security_invoker = tru
 SELECT hari, fn, model, panggilan, token_masuk, token_keluar, token_cache_baca, token_cache_tulis,
        round((token_masuk * 0.10 + token_keluar * 0.50 + token_cache_baca * 0.01 + token_cache_tulis * 0.125) / 1e6, 4) AS perkiraan_usd_haiku55
 FROM public.sulu_pakai_ai;
+GRANT SELECT ON public.sulu_pakai_ai_ringkas TO service_role;
 REVOKE ALL ON public.sulu_pakai_ai_ringkas FROM anon, authenticated;
