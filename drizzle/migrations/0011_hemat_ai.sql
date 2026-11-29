@@ -5,6 +5,8 @@
 --   2) sulu_catat_pakai_ai(): penambah agregat, hanya service_role (edge function).
 --   3) sulu_kuota_harian_ok(): hitungan harian per kunci di tabel sulu_batas_laju yang sudah ada (migrasi 0007),
 --      jendela = awal hari WIB. Pembersih 0007 menghapus jendela lebih tua dari 1 hari, jadi baris hari ini aman.
+--      Baris kuota memakai kunci uid:<id akun>, sama dengan batas 10 menit yang sudah ada, dan hilang dalam ±48 jam.
+--      "Tanpa user id" di butir 1 berlaku untuk meteran saja.
 -- Pembacaan agregat: admin lewat SQL editor atau dashboard; tidak ada akses anon atau authenticated.
 
 CREATE TABLE IF NOT EXISTS public.sulu_pakai_ai (

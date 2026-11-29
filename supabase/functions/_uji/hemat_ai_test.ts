@@ -3,7 +3,7 @@
 import { assertEquals, assert } from "jsr:@std/assert@1";
 import { aliranAI, panggilAI, sistemAnthropic, konfigDariEnv, type PakaiAI } from "../_shared/penyedia.ts";
 import { buatPencatatPakai, namaFungsiDari } from "../_shared/pakai.ts";
-import { kuotaHarianDari, kuotaHarianOk } from "../_shared/gerbang.ts";
+import { gerbangAI, kuotaHarianDari, kuotaHarianOk, periksaKuotaHarian } from "../_shared/gerbang.ts";
 
 const cfg = (catat: (p: PakaiAI) => void) => ({ penyedia: "anthropic" as const, apiKey: "x", model: "claude-haiku-5-5", baseUrl: "https://a", cache: true, catatPakai: catat });
 const permintaan = { system: "arah", pesan: [{ role: "user" as const, content: "hai" }], maxTokens: 50, temperature: 0 };
@@ -62,4 +62,42 @@ Deno.test("kuota harian: angka dari env, 0 mematikan, ditolak saat melewati bata
   assertEquals(await kuotaHarianOk(db as never, "uid:u1", 2), false);
   const rusak = { rpc: async () => ({ data: null, error: { message: "function does not exist" } }) };
   assert(await kuotaHarianOk(rusak as never, "uid:u1", 2), "gagal membaca = lolos, batas 10 menit tetap menjaga");
+});
+
+Deno.test("aliran dibatalkan pembaca (klien putus, penolakan awal): pemakaian tetap dicatat sekali", async () => {
+  const catatan: PakaiAI[] = [];
+  const sse = [
+    { type: "message_start", message: { usage: { input_tokens: 77, output_tokens: 1 } } },
+    { type: "content_block_delta", delta: { type: "text_delta", text: "Halo" } },
+    { type: "content_block_delta", delta: { type: "text_delta", text: " lagi" } },
+  ].map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join("");
+  const fetchFn = (async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(sse)); } }), { status: 200 })) as typeof fetch;
+  const { aliran } = await aliranAI(cfg((p) => catatan.push(p)), permintaan, { fetchFn });
+  const r = aliran.getReader();
+  await r.read();
+  await r.cancel();
+  await r.cancel().catch(() => {});
+  assertEquals(catatan.length, 1);
+  assertEquals(catatan[0].masuk, 77);
+});
+
+Deno.test("pengklasifikasi dicatat sebagai <fn>:klasifikasi", async () => {
+  const arg: Record<string, unknown>[] = [];
+  buatPencatatPakai("career-chat", "m", async (_n, a) => { arg.push(a); return { error: null }; })({ masuk: 1, keluar: 1, cacheBaca: 0, cacheTulis: 0, bagian: "klasifikasi" });
+  await new Promise((r) => setTimeout(r, 0));
+  assertEquals(arg[0].p_fn, "career-chat:klasifikasi");
+});
+
+Deno.test("kuota harian: admin dikecualikan, kuota 0 atau tanpa akun tidak dihitung, jatah habis -> pesan khusus", async () => {
+  const habis = { rpc: async () => ({ data: false, error: null }) };
+  assertEquals(await periksaKuotaHarian(habis as never, "u1", "uid:u1", 60, async () => false), "kuota");
+  assertEquals(await periksaKuotaHarian(habis as never, "u1", "uid:u1", 60, async () => true), true);
+  let dipanggil = 0;
+  const hitung = { rpc: async () => { dipanggil++; return { data: false, error: null }; } };
+  assertEquals(await periksaKuotaHarian(hitung as never, "u1", "uid:u1", 0), true);
+  assertEquals(await periksaKuotaHarian(hitung as never, null, "uid:tanpa-id", 60), true);
+  assertEquals(dipanggil, 0);
+  const r = await gerbangAI(new Request("https://x/career-chat"), "career-chat", {}, { anon: false, userId: "u1" }, async () => "kuota");
+  assertEquals(r?.status, 429);
+  assertEquals((await r!.json()).kode, "kuota_harian");
 });

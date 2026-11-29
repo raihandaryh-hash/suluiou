@@ -23,7 +23,7 @@ export type KonfigAI = {
 };
 
 /** Pemakaian token satu panggilan, dari usage Anthropic atau usageMetadata Gemini. */
-export type PakaiAI = { masuk: number; keluar: number; cacheBaca: number; cacheTulis: number };
+export type PakaiAI = { masuk: number; keluar: number; cacheBaca: number; cacheTulis: number; bagian?: string };
 
 /** Penanda awal bagian sistem yang berbeda per pengguna (career-chat). Titik cache diletakkan sebelum penanda ini. */
 const PENANDA_BAGIAN_PRIBADI = "<konteks_siswa>";
@@ -288,9 +288,9 @@ export async function aliranAI(
   while (pertama === null) {
     const evs = await ambilPeristiwa();
     // Aliran kosong atau galat sebelum teks pertama: gagal dengan status, bukan jawaban kosong 200.
-    if (evs === null) { reader.cancel().catch(() => {}); throw Object.assign(new Error("aliran kosong"), { status: 502 }); }
+    if (evs === null) { catatSekali(); reader.cancel().catch(() => {}); throw Object.assign(new Error("aliran kosong"), { status: 502 }); }
     for (const e of evs) {
-      if ((e as { galat?: boolean }).galat) { reader.cancel().catch(() => {}); throw Object.assign(new Error("galat penyedia"), { status: 503 }); }
+      if ((e as { galat?: boolean }).galat) { catatSekali(); reader.cancel().catch(() => {}); throw Object.assign(new Error("galat penyedia"), { status: 503 }); }
       tertunda.push(e);
       if (e.tolak) pertama = { candidates: [{ finishReason: "SAFETY" }] };
       else if (e.teks) pertama = { candidates: [{ content: { parts: [{ text: e.teks }] } }] };
@@ -322,7 +322,8 @@ export async function aliranAI(
         if (ada) return;
       }
     },
-    cancel() { return reader.cancel(); },
+    // Pembaca menutup aliran lebih awal (klien putus, atau penolakan di peristiwa pertama): token masuk sudah ditagih, tetap dicatat.
+    cancel() { catatSekali(); return reader.cancel(); },
   });
   return { pertama, aliran };
 }

@@ -21,19 +21,21 @@ type Rpc = (nama: string, arg: Record<string, unknown>) => PromiseLike<{ error: 
 
 /** Pencatat untuk KonfigAI.catatPakai. rpc bisa diganti di uji. */
 export function buatPencatatPakai(fn: string, model: string, rpc?: Rpc): (p: PakaiAI) => void {
-  return (p: PakaiAI) => {
-    console.log(JSON.stringify({ evt: "ai_pakai", fn, model, ...p, t: new Date().toISOString() }));
+  return (p0: PakaiAI) => {
+    const { bagian, ...p } = p0;
+    const fnBagian = bagian ? `${fn}:${bagian}`.slice(0, 40) : fn;
+    console.log(JSON.stringify({ evt: "ai_pakai", fn: fnBagian, model, ...p, t: new Date().toISOString() }));
     try {
       const panggil: Rpc = rpc ?? ((nama, arg) => klienLayanan().rpc(nama, arg));
       const janji = Promise.resolve(panggil("sulu_catat_pakai_ai", {
-        p_fn: fn, p_model: model, p_masuk: p.masuk, p_keluar: p.keluar, p_cache_baca: p.cacheBaca, p_cache_tulis: p.cacheTulis,
+        p_fn: fnBagian, p_model: model, p_masuk: p.masuk, p_keluar: p.keluar, p_cache_baca: p.cacheBaca, p_cache_tulis: p.cacheTulis,
       })).then((r) => {
-        if (r?.error) console.log(JSON.stringify({ evt: "ai_pakai_gagal_catat", fn }));
-      }, () => console.log(JSON.stringify({ evt: "ai_pakai_gagal_catat", fn })));
+        if (r?.error) console.log(JSON.stringify({ evt: "ai_pakai_gagal_catat", fn: fnBagian }));
+      }, () => console.log(JSON.stringify({ evt: "ai_pakai_gagal_catat", fn: fnBagian })));
       // Supabase Edge Runtime: jaga agar pencatatan selesai walau jawaban sudah terkirim.
       (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime?.waitUntil?.(janji);
     } catch {
-      console.log(JSON.stringify({ evt: "ai_pakai_gagal_catat", fn }));
+      console.log(JSON.stringify({ evt: "ai_pakai_gagal_catat", fn: fnBagian }));
     }
   };
 }

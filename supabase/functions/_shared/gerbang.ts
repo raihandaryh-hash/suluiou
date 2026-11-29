@@ -28,7 +28,7 @@ export async function gerbangAI(
   fn: string,
   corsHeaders: Record<string, string>,
   siap: { anon: boolean; userId?: string | null },
-  laju: (req: Request, aksi: string, userId?: string | null) => Promise<boolean> = lajuBawaan,
+  laju: (req: Request, aksi: string, userId?: string | null) => Promise<boolean | "kuota"> = lajuBawaan,
 ): Promise<Response | null> {
   if (siap.anon) {
     console.log(JSON.stringify({ evt: "ai_tolak_anon", fn, t: new Date().toISOString() }));
@@ -37,7 +37,15 @@ export async function gerbangAI(
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-  if (!(await laju(req, `ai:${fn}`, siap.userId))) {
+  const hasilLaju = await laju(req, `ai:${fn}`, siap.userId);
+  if (hasilLaju === "kuota") {
+    // Hemat AI: jatah harian habis. Pesan berbeda supaya pengguna tidak mencoba ulang percuma.
+    return new Response(JSON.stringify({ error: "Jatah AI kamu untuk hari ini sudah habis. Lanjut besok, ya.", kode: "kuota_harian" }), {
+      status: 429,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+  if (!hasilLaju) {
     console.log(JSON.stringify({ evt: "ai_tolak_laju", fn, t: new Date().toISOString() }));
     return new Response(JSON.stringify({ error: "Terlalu banyak permintaan, coba lagi nanti." }), {
       status: 429,
@@ -47,18 +55,18 @@ export async function gerbangAI(
   return null;
 }
 
-async function lajuBawaan(req: Request, aksi: string, userId?: string | null): Promise<boolean> {
+async function lajuBawaan(req: Request, aksi: string, userId?: string | null): Promise<boolean | "kuota"> {
   try {
     const layanan = klienLayanan();
     const ip = ipDari(req).ip;
     const kunciAkun = `uid:${userId && userId.trim() ? userId.trim() : "tanpa-id"}`;
-    const kuota = kuotaHarianDari();
-    const [okIp, okAkun, okHarian] = await Promise.all([
+    const [okIp, okAkun] = await Promise.all([
       lajuOk(layanan, aksi, BATAS_LAJU_AI, ip),
       lajuOk(layanan, `${aksi}:uid`, BATAS_LAJU_AI_AKUN, kunciAkun),
-      kuota > 0 && userId ? kuotaHarianOk(layanan, kunciAkun, kuota) : Promise.resolve(true),
     ]);
-    return okIp && okAkun && okHarian;
+    if (!(okIp && okAkun)) return false;
+    // Kuota harian dihitung hanya bila batas 10 menit lolos, supaya penolakan laju tidak memakan jatah harian.
+    return await periksaKuotaHarian(layanan, userId, kunciAkun);
   } catch {
     return false;
   }
@@ -110,4 +118,21 @@ export async function kuotaHarianOk(layanan: Pick<SupabaseClient, "rpc">, kunciA
     console.log(JSON.stringify({ evt: "ai_kuota_tak_terbaca", t: new Date().toISOString() }));
     return true;
   }
+}
+
+/**
+ * Langkah kuota harian di lajuBawaan, dipisah supaya bisa diuji. Admin (peninjauan Raihan dan SME) tidak dibatasi
+ * harian; cek admin hanya dijalankan saat jatah sudah lewat.
+ */
+export async function periksaKuotaHarian(
+  layanan: Pick<SupabaseClient, "rpc">,
+  userId: string | null | undefined,
+  kunciAkun: string,
+  kuota = kuotaHarianDari(),
+  cekAdmin: (uid: string) => Promise<boolean> = adminBawaan,
+): Promise<true | "kuota"> {
+  if (kuota <= 0 || !userId) return true;
+  if (await kuotaHarianOk(layanan, kunciAkun, kuota)) return true;
+  try { if (await cekAdmin(userId)) return true; } catch { /* bukan admin */ }
+  return "kuota";
 }
