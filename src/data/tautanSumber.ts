@@ -64,7 +64,7 @@ export const tautanPerSumber: Record<string, string[]> = {
   "BPS Jawa Barat 2025; Bank Indonesia Jawa Barat Q1 2026": [
     "https://www.bi.go.id/id/publikasi/laporan/lpp/Pages/Laporan-Perekonomian-Provinsi-Jawa-Barat-Mei-2026.aspx"
   ],
-  "BPS Sakernas 2025 (vertical mismatch); Mandiri Institute (mismatch jurusan, catatan: bukan survei nasional representatif)": [
+  "BPS Sakernas 2025 (vertical mismatch)": [
     "https://www.bps.go.id/id/publication/2025/10/31/c35e3066258c837175d3b097/cerita-data-statistik-untuk-indonesia--mismatch-pendidikan-pekerjaan-pemuda-indonesia--implikasi-bagi-bonus-demografi.html",
     "https://www.cnbcindonesia.com/research/20251104154304-128-682220/pendidikan-tinggi-upah-rendah-35-pekerja-muda-salah-jurusan",
     "https://data.goodstats.id/statistic/35-pemuda-ri-bekerja-tidak-sesuai-tingkat-pendidikan-YyNTc"
@@ -87,8 +87,7 @@ export const tautanPerSumber: Record<string, string[]> = {
     "https://www.tempo.co/politik/indonesia-kekurangan-242-ribu-guru-bk-rasio-saat-ini-1-570-123096"
   ],
   "Proyeksi Penduduk Indonesia 2020–2050, Bappenas/BPS; RPJPN 2025–2045": [
-    "https://indonesia.unfpa.org/sites/default/files/pub-pdf/2025-02/Proyeksi%20Penduduk%20Indonesia%202020-2050%20Hasil%20Sensus%20Penduduk%202020.pdf",
-    "https://www.kompas.id/artikel/bonus-demografi-tidak-terjadi-di-tahun-2030-2045"
+    "https://indonesia.unfpa.org/sites/default/files/pub-pdf/2025-02/Proyeksi%20Penduduk%20Indonesia%202020-2050%20Hasil%20Sensus%20Penduduk%202020.pdf"
   ],
   "OJK Des 2024; KNEKS 2024": [
     "https://www.ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Kinerja-Positif-Perbankan-Syariah-2024.aspx"
