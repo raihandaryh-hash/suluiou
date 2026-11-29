@@ -115,7 +115,7 @@ export const jalanBaktiContent = {
           // Dibetulkan 29 Nov 2026 (PUTUSAN ATAS DELEGASI Chief Sulu atas KEPUTUSAN 8 Jun «kutip saja»): kalimat lama
           // menggeneralisasi sampel 3.111 orang ke seluruh Muslim Indonesia; kini dikutip sesuai berita sumbernya.
           detailCite: "iiq-buta-aksara-2022",
-          detail: "Riset IIQ Jakarta terhadap 3.111 orang di 25 provinsi menemukan lebih dari 7 dari 10 di antaranya masih di tingkat cukup atau kurang dalam membaca Al-Qur'an. Yang paling siap mengisi kekosongan ini adalah orang-orang seperti kamu yang punya bekal ilmu agama.",
+          detail: "Riset IIQ Jakarta terhadap 3.111 orang di 25 provinsi menemukan lebih dari 7 dari 10 di antaranya masih di tingkat cukup atau kurang dalam membaca Al-Qur'an. Yang paling siap membantu mereka adalah orang-orang seperti kamu yang punya bekal ilmu agama.",
         },
         { id: "k2c", label: "Murid yang belajar tanpa ada yang membimbing" },
       ],
@@ -271,7 +271,7 @@ export const jalanBaktiContent = {
     intro: [
       "Sebelum merancang langkah, satu hal soal ukuran mimpi. Dulu, membantu jutaan orang butuh membangun perusahaan raksasa lebih dahulu. Hari ini, satu aplikasi yang lahir dari keresahan tentang tukang ojek yang menunggu penumpang telah tumbuh menjadi sumber penghasilan bagi lebih dari tiga juta mitra pengemudi.",
       "Teknologi, termasuk AI yang sedang kamu saksikan, terus menurunkan biaya membangun solusi. Karya yang menjangkau banyak orang tidak lagi hanya milik segelintir orang bermodal besar. Langkah pertamamu boleh kecil. Tujuanmu tidak harus kecil.",
-      "Langkah kecil itu sendiri bukan basa-basi. Sebuah meta-analisis atas 62 studi, kebanyakan pada mahasiswa, menemukan pelajar yang terjun melayani masyarakat rata-rata tumbuh dalam keterampilan sosial, sikap terhadap diri, dan prestasi belajar, terutama bila kegiatannya disertai refleksi. Bergerak, lalu merenungkannya, itulah yang menumbuhkan.",
+      "Langkah kecil itu sendiri bukan basa-basi. Sebuah meta-analisis atas 62 studi, kebanyakan pada mahasiswa, menemukan pelajar yang terjun melayani masyarakat rata-rata tumbuh dalam keterampilan sosial, sikap terhadap diri, dan prestasi belajar, apalagi bila kegiatannya dirancang baik, misalnya disertai refleksi. Bergerak, lalu merenungkannya, itulah yang menumbuhkan.",
       "Satu hal sebelum melangkah. Peran yang menarik hatimu bukan kotak yang mengurungmu. Jurusan atau keahlian yang nanti kamu ambil hanyalah satu fondasi. Di atasnya, kamu terus merakit dirimu: menambah keterampilan lain, membangun karya, terjun ke komunitas.",
       "Zaman ini justru paling membutuhkan orang yang punya kedalaman sekaligus keluasan. Jadi langkah pertama ini bukan untuk mengunci pilihan, melainkan untuk mulai bergerak.",
       "Cara tercepat mengenal sebuah peran bukan dengan memikirkannya lama-lama, tapi dengan mendekat. Berikut empat cara nyata untuk mulai. Pilih yang paling terjangkau untukmu.",
