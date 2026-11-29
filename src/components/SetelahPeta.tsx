@@ -1,6 +1,7 @@
 import Cite from '@/components/Cite';
 import { setelahPeta, tigaKompetensiOecd } from '@/data/skillMapNarasiContent';
 import { jalanBelumBernama } from '@/data/skillMapGel2Content';
+import KompasOecd from '@/components/KompasOecd';
 
 /**
  * Penutup SETELAH diagram skill-map: menjawab "apa yang harus dilakukan dengan
@@ -44,6 +45,10 @@ export default function SetelahPeta({ tanpaJembatan = false }: { tanpaJembatan?:
           Sumber: OECD Learning Compass 2030
           <Cite id={tigaKompetensiOecd.cite} />
         </p>
+      </div>
+      {/* #112, #100: kompas OECD digambar ulang, dengan padanan dan tambahan arah Sulu */}
+      <div className="mt-10">
+        <KompasOecd />
       </div>
       {/* #86: jalan yang belum ada di peta juga sah dirintis */}
       <div className="mt-10 rounded-2xl border border-dashed border-border px-5 py-5">

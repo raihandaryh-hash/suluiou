@@ -114,8 +114,11 @@ export const jalanBaktiContent = {
           // Jejak: IIQ Jakarta 2022, 72,25%, n=3.111, 25 provinsi (Buku v1.4 §6a; KEPUTUSAN 8 Jun "kutip saja"); https://nu.or.id/nasional/rektor-iiq-jakarta-buta-aksara-al-qur-an-di-indonesia-masih-tinggi-vn5aa
           // Dibetulkan 29 Nov 2026 (PUTUSAN ATAS DELEGASI Chief Sulu atas KEPUTUSAN 8 Jun «kutip saja»): kalimat lama
           // menggeneralisasi sampel 3.111 orang ke seluruh Muslim Indonesia; kini dikutip sesuai berita sumbernya.
+          // 29 Nov 12.4x: Raihan mengingatkan sampel bisa mewakili populasi. Sumber tidak menyebut cara sampling, dan survei
+          // nasional Kemenag 2023 (10.347 responden) memberi gambaran berbeda (indeks literasi 66,04, kategori tinggi) karena
+          // mengukur hal lain; jadi cakupan tetap ditulis. Empat parameter IIQ: makhārij, ṣifāt, aḥkām, mad (tajwid).
           detailCite: "iiq-buta-aksara-2022",
-          detail: "Riset IIQ Jakarta terhadap 3.111 orang di 25 provinsi menemukan lebih dari 7 dari 10 di antaranya masih di tingkat cukup atau kurang dalam membaca Al-Qur'an. Yang paling siap membantu mereka adalah orang-orang seperti kamu yang punya bekal ilmu agama.",
+          detail: "Riset IIQ Jakarta terhadap 3.111 orang di 25 provinsi menemukan lebih dari 7 dari 10 di antaranya masih di tingkat cukup atau kurang dalam membaca Al-Qur'an sesuai kaidah tajwid. Yang paling siap membantu mereka adalah orang-orang seperti kamu yang punya bekal ilmu agama.",
         },
         { id: "k2c", label: "Murid yang belajar tanpa ada yang membimbing" },
       ],
