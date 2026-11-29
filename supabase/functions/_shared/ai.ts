@@ -6,6 +6,7 @@
 import { buatFetchAI, konfigDariEnv, type KonfigAI } from "./penyedia.ts";
 import { cariPribadi, Samaran, type JenisPribadi } from "./samaran.ts";
 import { identitasPermintaan, modeCHidup, type StatusUsia } from "./usia.ts";
+import { buatPencatatPakai, namaFungsiDari } from "./pakai.ts";
 
 export type PersiapanAI = {
   ai: KonfigAI;
@@ -36,6 +37,8 @@ export async function siapkanAI(
   pribadi: Array<[JenisPribadi, unknown]> = [],
 ): Promise<PersiapanAI> {
   const ai = konfigDariEnv(env);
+  // Hemat AI (29 Nov 2026): meter token per fungsi per hari, tanpa identitas.
+  ai.catatPakai = buatPencatatPakai(namaFungsiDari(req.url), ai.model);
   const { usia, userId, peran } = await identitasPermintaan(req, { supabaseUrl: env("SUPABASE_URL"), anonKey: env("SUPABASE_ANON_KEY") });
   const bawah18 = usia === "bawah18" && modeCHidup(env);
   // Pengaman celah pengakuan jalur mahasiswa (PUTUSAN ATAS DELEGASI 11 Nov 2026, berlaku sampai verifikasi

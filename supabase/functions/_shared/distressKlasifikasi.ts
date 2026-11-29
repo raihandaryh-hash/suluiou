@@ -72,7 +72,9 @@ export async function klasifikasiRisiko(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), cfg.timeoutMs ?? 3000);
   try {
-    const data = await panggilAI(cfg.ai, {
+    // Hemat AI: token pengklasifikasi dicatat terpisah sebagai <fn>:klasifikasi.
+    const aiK: KonfigAI = cfg.ai.catatPakai ? { ...cfg.ai, catatPakai: (p) => cfg.ai.catatPakai!({ ...p, bagian: "klasifikasi" }) } : cfg.ai;
+    const data = await panggilAI(aiK, {
       system: PROMPT_KLASIFIKASI,
       pesan: [{ role: "user", content: `<teks>\n${bersihkanPembatas(teks)}\n</teks>` }],
       maxTokens: 32,
