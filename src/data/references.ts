@@ -2,6 +2,8 @@ export type Reference = {
   id: string;
   label: string;
   category: string;
+  /** Tautan ke sumber asli bila ada (niat: tiap angka di layar ber-URL). */
+  url?: string;
 };
 
 // Master citation registry. Order = citation number (index + 1).
@@ -81,5 +83,9 @@ export const references: Reference[] = [
   { id: 'vocational-fit-research', label: 'Teori person-environment fit dalam psikologi vokasional (Holland, RIASEC; lihat Nauta, 2010; Nye dkk., 2012). Meta-analisis menunjukkan kecocokan antara minat, kemampuan, dan nilai seseorang dengan tuntutan lingkungan kerja berkaitan dengan kepuasan, kinerja, dan kebertahanan karier. Efeknya konsisten meski para peneliti mencatat besarnya moderat, bukan penentu tunggal.', category: 'Karier & Pengembangan Diri' },
   // Skill map K1 (PUTUSAN ATAS DELEGASI 29 Nov 2026): tiga kompetensi transformatif, dikutip dan diparafrasekan
   // (© OECD 2019, bukan CC BY; tidak diadaptasi). Dicek 29 Nov 2026 di halaman OECD Future of Education and Skills 2030.
+  // Jalan Bakti (29 Nov 2026): sumber yang selama ini hanya di komentar jalanBaktiContent.ts kini tampil di layar.
+  { id: 'iiq-buta-aksara-2022', label: 'Institut Ilmu Al-Qur\'an (IIQ) Jakarta, riset terhadap 3.111 subjek di 25 provinsi: 72,25% berada di level cukup dan kurang pada indeks kemampuan membaca Al-Qur\'an. Diberitakan NU Online, 15 September 2022.', category: 'Pendidikan', url: 'https://nu.or.id/nasional/rektor-iiq-jakarta-buta-aksara-al-qur-an-di-indonesia-masih-tinggi-vn5aa' },
+  { id: 'goto-mitra-2024', label: 'Pernyataan GoTo (14 Juni 2025) yang diberitakan CNN Indonesia: lebih dari 3 juta mitra pengemudi pada 2024.', category: 'Ekonomi', url: 'https://www.cnnindonesia.com/ekonomi/20250615013926-92-1239851/beri-pelayanan-terbaik-goto-beri-penghargaan-ke-40-ribu-lebih-mitra' },
+  { id: 'celio-service-learning-2011', label: 'Celio, Durlak & Dymnicki (2011), A Meta-Analysis of the Impact of Service-Learning on Students, Journal of Experiential Education: meta-analisis 62 studi dengan 11.837 pelajar (sebagian besar mahasiswa) yang terlibat service-learning.', category: 'Pendidikan', url: 'https://www.tamiu.edu/profcenter/documents/Meta-AnalysisoftheImpactofSLonStudentts_2011.pdf' },
   { id: 'oecd-learning-compass-2030', label: 'OECD (2019), OECD Learning Compass 2030: A Series of Concept Notes, catatan konsep "Transformative Competencies for 2030".', category: 'Pendidikan' },
 ];

@@ -134,7 +134,15 @@ function DataTab({ query, setQuery }: { query: string; setQuery: (v: string) => 
                   className="flex gap-3 rounded-xl border border-border bg-card px-4 py-3 scroll-mt-24"
                 >
                   <span className="font-heading text-sm font-semibold text-accent tabular-nums shrink-0">[{n}]</span>
-                  <span className="text-sm text-foreground/85 leading-relaxed">{ref.label}</span>
+                  <span className="text-sm text-foreground/85 leading-relaxed">
+                    {ref.label}
+                    {ref.url && (
+                      <>
+                        {" "}
+                        <a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">Buka sumber ↗</a>
+                      </>
+                    )}
+                  </span>
                 </li>
               ))}
             </ol>

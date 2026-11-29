@@ -40,6 +40,11 @@ export default function Cite({ id }: { id: string }) {
       </PopoverTrigger>
       <PopoverContent align="start" className="w-72 text-sm p-3 space-y-2">
         <p className="text-foreground/85 leading-relaxed">{ref.label}</p>
+        {ref.url && (
+          <a href={ref.url} target="_blank" rel="noopener noreferrer" className="block text-xs text-primary underline underline-offset-4 hover:opacity-80">
+            Buka sumber asli ↗
+          </a>
+        )}
         <Link
           to={`/glossary?tab=data#ref-${ref.id}`}
           onClick={() => setOpen(false)}
