@@ -1,0 +1,84 @@
+// Proposal Diri · artefak terminal Sulu untuk orang tua (Tonggak 2, R1).
+// Dasar niat (Buku Pengetahuan Sulu v1.4): artefak terminal = Proposal Diri yang dibawa siswa ke orang tua
+// (istilah tim psikologi 7 Jul; KEPUTUSAN Raihan 21 Jul «mungkin Proposal Diri ya yg disampaikan Bu Evi»);
+// alasan Raihan 27 Jul: orang tua mendapat bukti, bukan sekadar ucapan anak («itulah fungsinya proposal diri»).
+// Arah berjamak, bukan vonis (register 10 keputusan sesi; anti-foreclosure 3 Jul). Kalimat identitas sementara
+// tulisan siswa (X7, register K049: «Orang-orang yang punya identitas diri adalah yang mengeksplor, dan lalu komit.»).
+// Halaman mengajak berdialog, bukan memberi stempel (Buku 11.3 butir 3). Urutan: Tonggak 2 sesudah Tonggak 1
+// (Buku 11.7, PUTUSAN ATAS DELEGASI). Dibangun 29 Nov 2026 atas KEPUTUSAN Raihan 29 Nov 11.12 («yang penting itu
+// kan fiturnya»). Versi ini tanpa server baru: dibaca dari isian yang sudah ada, dibagikan oleh siswa sendiri.
+// Tanggapan tertulis orang tua di Sulu menyusul bersama rilis fungsi server.
+// Dua varian judul; VARIAN_AKTIF memilih (A atas delegasi; Raihan bisa mengganti ke B).
+
+const JUDUL = {
+  A: "Proposal untuk Ayah dan Ibu",
+  B: "Rancanganku, untuk kita bicarakan bersama",
+} as const;
+export const VARIAN_AKTIF: keyof typeof JUDUL = "A";
+
+export const proposalDiriContent = {
+  kicker: "Proposal Diri",
+  judul: JUDUL[VARIAN_AKTIF],
+  // Peran selain siswa (INTENT_KANON butir 8): pembaca = siapa pun yang ingin diajak bicara.
+  judulUmum: "Proposal Diri untuk orang yang ingin kuajak bicara",
+  pengantar:
+    "Ini rangkuman perjalananmu di Sulu, disusun supaya orang tuamu bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
+  isian: {
+    identitas: {
+      label: "Kalimat tentang diriku saat ini",
+      prompt: "Saat ini, aku melihat diriku sebagai seseorang yang ...",
+      hint: "Boleh berubah nanti. Ini potret hari ini, belum keputusan akhir.",
+    },
+    tanya: {
+      label: "Yang ingin kubicarakan dengan Ayah dan Ibu",
+      labelUmum: "Yang ingin kubicarakan",
+      prompt: "Apa yang ingin kamu tanyakan, mintai pendapat, atau mintai dukungan dari orang tuamu?",
+      promptUmum: "Apa yang ingin kamu tanyakan, mintai pendapat, atau mintai dukungan dari orang yang akan membaca ini?",
+      hint: "Satu atau dua hal saja sudah cukup untuk membuka obrolan.",
+    },
+  },
+  bagian: {
+    diri: "Tentang diriku",
+    bekal: "Bekal yang sedang kubangun",
+    arah: "Arah yang ingin kujelajahi",
+    arahCatatan: "Ini beberapa arah yang ingin kujelajahi, belum pilihan akhir.",
+    langkah: "Langkah pertamaku",
+    bicara: "Yang ingin kubicarakan",
+    belajar: "Yang kupelajari tentang dunia kerja",
+  },
+  untukOrangTua: {
+    judul: "Untuk Ayah dan Ibu",
+    isi: "Proposal ini bukan keputusan final, juga bukan permintaan tanda tangan. Ini ajakan untuk ngobrol. Beberapa pertanyaan yang bisa membuka percakapan:",
+    pertanyaan: [
+      "Bagian mana yang paling membuat Ayah atau Ibu bangga, atau penasaran?",
+      "Kekuatan apa yang Ayah atau Ibu lihat dari anak ini, yang mungkin belum ia tulis?",
+      "Kalau ia mencoba langkah pertamanya, bantuan apa yang bisa Ayah atau Ibu berikan?",
+    ],
+  },
+  untukPembaca: {
+    judul: "Untuk yang membaca",
+    isi: "Proposal ini bukan keputusan final. Ini ajakan untuk ngobrol. Beberapa pertanyaan yang bisa membuka percakapan:",
+    pertanyaan: [
+      "Bagian mana yang paling menarik atau membuat penasaran?",
+      "Kekuatan apa yang kamu lihat dari penulisnya, yang mungkin belum ia tulis?",
+      "Kalau ia mencoba langkah pertamanya, bantuan apa yang bisa kamu berikan?",
+    ],
+  },
+  kosong: "Belum ada isian dari perjalananmu. Mulai dari Kenali Dirimu, lalu kembali ke sini.",
+  kosongTombol: "Mulai dari Kenali Dirimu",
+  tombol: {
+    simpan: "Simpan",
+    wa: "Kirim lewat WhatsApp",
+    salin: "Salin teks",
+    cetak: "Cetak / Simpan PDF",
+  },
+  toast: { tersimpan: "Tersimpan.", gagal: "Belum tersimpan. Coba lagi.", tersalin: "Teks proposal tersalin." },
+  pembukaWa: "Ayah, Ibu, ini Proposal Diri yang kususun di Sulu. Aku ingin kita bicarakan bersama, kapan ada waktu?",
+  pembukaWaUmum: "Ini Proposal Diri yang kususun di Sulu. Aku ingin minta pendapatmu, kapan ada waktu?",
+  dari: "Dari",
+  ctaRingkasan: {
+    judul: "Susun Proposal Diri untuk orang tuamu",
+    isi: "Rangkum perjalananmu menjadi satu lembar yang bisa kamu kirim atau cetak untuk Ayah dan Ibu.",
+    tombol: "Buka Proposal Diri",
+  },
+};
