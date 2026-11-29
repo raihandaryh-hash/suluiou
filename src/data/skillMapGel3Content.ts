@@ -103,3 +103,31 @@ export const hadisHilm = {
   pengantar: "Nabi ﷺ memuji Asyajj ʿAbd al-Qais karena dua sifat itu.",
   penutup: "Ada orang yang dianugerahi sifat seperti ini sejak awal. Sebagian ulama membaca hadis ini juga sebagai dorongan bagi siapa pun untuk berupaya memilikinya, sedikit demi sedikit.",
 };
+
+// ── Mesin AI: Peta Bekal Rancanganku ──
+// Raihan 29 Nov 12.56: «selain dari skill map yang sudah ada juga ada pasti ada skill-skill lain yang dibutuhkan …
+// yang itu nggak ada di skill map, dan itu mungkin bisa dibantu lewat AI». Contoh Raihan: membangun LLM khusus pesantren.
+export const rancangBekalContent = {
+  judul: "Peta bekal untuk yang ingin kamu bangun",
+  pengantar: "Peta Bekal memuat bekal umum. Rancanganmu mungkin butuh skill yang lebih khusus. Tulis apa yang ingin kamu bangun, lalu Sulu menyusun bekalnya, termasuk skill yang tidak ada di peta.",
+  labelBangun: "Yang ingin kubangun",
+  phBangun: "Misalnya: AI yang membantu santri belajar kitab",
+  labelUntuk: "Untuk siapa, atau masalah apa",
+  phUntuk: "Misalnya: pesantren di daerahku yang kekurangan pengajar",
+  tombol: "Susun peta bekalku",
+  memuat: "Sulu sedang menyusun peta bekalmu...",
+  masuk: "Fitur ini memakai AI, jadi perlu masuk dulu.",
+  masukTombol: "Masuk",
+  galat: "Peta bekal belum bisa disusun. Coba lagi sebentar lagi.",
+  judulDariPeta: "Dari Peta Bekal",
+  judulLuar: "Bekal khusus untuk rancanganmu",
+  caraMulai: "Coba minggu ini",
+  judulUrutan: "Urutan memulai",
+  judulTanya: "Siapa yang bisa kamu tanya",
+  judulCari: "Cari tahu lebih jauh",
+  judulRealita: "Cek keadaan terbaru",
+  realitaHint: "Dunia berubah cepat. Jalankan pertanyaan ini di mesin pencari atau AI untuk melihat data dan berita terbaru.",
+  sorot: "Sorot di peta",
+  catatan: "Disusun AI sebagai ruang jelajah, bisa keliru. Cek ke orang yang menjalaninya. Tersimpan di perangkat ini saja.",
+  ulang: "Susun ulang",
+};
