@@ -37,6 +37,8 @@ const ScrollToTop = () => {
         window.scrollTo({ top: saved, left: 0 });
       });
     } else {
+      // Alamat yang menunjuk bagian halaman (#anchor, ?sorot= di Peta Bekal) mengatur guliran sendiri.
+      if (window.location.hash || /[?&]sorot=/.test(search)) return;
       window.scrollTo({ top: 0, left: 0 });
     }
   }, [key, navigationType]);

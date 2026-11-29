@@ -47,13 +47,13 @@ export default function KompasOecd() {
       <div className="grid gap-4 md:grid-cols-[minmax(0,320px)_1fr] items-start">
         <svg viewBox="0 0 360 360" className="w-full max-w-[320px] mx-auto" role="img" aria-label="Gambar kompas pelajar: fondasi inti di tengah, lalu pengetahuan, keterampilan, sikap dan nilai, tiga kompetensi transformatif, siklus antisipasi aksi refleksi, dan jarum menuju kesejahteraan bersama 2030">
           {/* siklus antisipasi, aksi, refleksi (cincin terluar) */}
-          <path d={cincin(140, 158, 0.5, 359.5)} fill={WARNA.siklus} stroke={garis("siklus")} strokeWidth={tebal("siklus")} onClick={() => setPilih("siklus")} className="cursor-pointer" />
+          <path d={cincin(136, 152, 0.5, 359.5)} fill={WARNA.siklus} stroke={garis("siklus")} strokeWidth={tebal("siklus")} onClick={() => setPilih("siklus")} className="cursor-pointer" />
           {/* tiga kompetensi transformatif */}
-          <path d={cincin(108, 138, 0.5, 359.5)} fill={WARNA.transformatif} stroke={garis("transformatif")} strokeWidth={tebal("transformatif")} onClick={() => setPilih("transformatif")} className="cursor-pointer" />
+          <path d={cincin(106, 134, 0.5, 359.5)} fill={WARNA.transformatif} stroke={garis("transformatif")} strokeWidth={tebal("transformatif")} onClick={() => setPilih("transformatif")} className="cursor-pointer" />
           {/* pengetahuan, keterampilan, sikap dan nilai */}
-          <path d={cincin(50, 106, 0, 120)} fill={WARNA.pengetahuan} stroke={garis("pengetahuan")} strokeWidth={tebal("pengetahuan")} onClick={() => setPilih("pengetahuan")} className="cursor-pointer" />
-          <path d={cincin(50, 106, 120, 240)} fill={WARNA.keterampilan} stroke={garis("keterampilan")} strokeWidth={tebal("keterampilan")} onClick={() => setPilih("keterampilan")} className="cursor-pointer" />
-          <path d={cincin(50, 106, 240, 360)} fill={WARNA.sikap} stroke={garis("sikap")} strokeWidth={tebal("sikap")} onClick={() => setPilih("sikap")} className="cursor-pointer" />
+          <path d={cincin(50, 104, 0, 120)} fill={WARNA.pengetahuan} stroke={garis("pengetahuan")} strokeWidth={tebal("pengetahuan")} onClick={() => setPilih("pengetahuan")} className="cursor-pointer" />
+          <path d={cincin(50, 104, 120, 240)} fill={WARNA.keterampilan} stroke={garis("keterampilan")} strokeWidth={tebal("keterampilan")} onClick={() => setPilih("keterampilan")} className="cursor-pointer" />
+          <path d={cincin(50, 104, 240, 360)} fill={WARNA.sikap} stroke={garis("sikap")} strokeWidth={tebal("sikap")} onClick={() => setPilih("sikap")} className="cursor-pointer" />
           {/* fondasi inti */}
           <circle cx={C} cy={C} r={48} fill={WARNA.fondasi} stroke={garis("fondasi")} strokeWidth={tebal("fondasi")} onClick={() => setPilih("fondasi")} className="cursor-pointer" />
           {/* jarum ke arah kesejahteraan */}
@@ -63,16 +63,22 @@ export default function KompasOecd() {
           </g>
           {/* agensi: sosok kecil di bawah */}
           <g onClick={() => setPilih("agensi")} className="cursor-pointer">
-            <rect x={C - 54} y={330} width={108} height={24} rx={12} fill={WARNA.agensi} stroke={garis("agensi")} strokeWidth={tebal("agensi")} />
-            <text x={C} y={346} textAnchor="middle" fontSize={11} fill="#0F172A">agensi + ko-agensi</text>
+            <rect x={C - 54} y={336} width={108} height={22} rx={11} fill={WARNA.agensi} stroke={garis("agensi")} strokeWidth={tebal("agensi")} />
+            <text x={C} y={351} textAnchor="middle" fontSize={11} fill="#0F172A">agensi + ko-agensi</text>
           </g>
           {/* label */}
           <text x={C} y={C + 4} textAnchor="middle" fontSize={11} fill="#0F172A" pointerEvents="none">Fondasi inti</text>
           <text x={titik(78, 60)[0]} y={titik(78, 60)[1] + 4} textAnchor="middle" fontSize={11} fill="#1E3A8A" pointerEvents="none">Pengetahuan</text>
           <text x={titik(78, 180)[0]} y={titik(78, 180)[1] + 4} textAnchor="middle" fontSize={11} fill="#166534" pointerEvents="none">Keterampilan</text>
           <text x={titik(78, 300)[0]} y={titik(78, 300)[1] + 4} textAnchor="middle" fontSize={11} fill="#92400E" pointerEvents="none">Sikap, nilai</text>
-          <text x={titik(123, 135)[0]} y={titik(123, 135)[1] + 4} textAnchor="middle" fontSize={10} fill="#5B21B6" pointerEvents="none">transformatif</text>
-          <text x={titik(149, 225)[0]} y={titik(149, 225)[1] + 3} textAnchor="middle" fontSize={9} fill="#9D174D" pointerEvents="none">antisipasi · aksi · refleksi</text>
+          <text x={titik(120, 135)[0]} y={titik(120, 135)[1] + 4} textAnchor="middle" fontSize={10} fill="#5B21B6" pointerEvents="none">transformatif</text>
+          {/* label siklus mengikuti lengkung bawah cincin terluar */}
+          <defs>
+            <path id="lengkung-siklus" d={`M ${titik(144, 240)[0]} ${titik(144, 240)[1]} A 144 144 0 0 0 ${titik(144, 120)[0]} ${titik(144, 120)[1]}`} />
+          </defs>
+          <text fontSize={10} fill="#9D174D" pointerEvents="none">
+            <textPath href="#lengkung-siklus" startOffset="50%" textAnchor="middle" dominantBaseline="middle">antisipasi · aksi · refleksi</textPath>
+          </text>
         </svg>
 
         <div>

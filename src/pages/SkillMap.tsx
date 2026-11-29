@@ -530,8 +530,8 @@ export function SkillMapView({ embedded = false, sorotLuar }: { embedded?: boole
       if (!sorot.length) setSheetOpen(true);
     }
     if (tuju) {
-      // ScrollToTop global menggulir ke atas sesudah halaman dimuat; tunggu sejenak supaya guliran ini yang terakhir.
-      const t = window.setTimeout(() => document.getElementById(`node-${tuju}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }), 450);
+      // ScrollToTop melewati alamat bertanda ?sorot atau #; jeda kecil menunggu isi peta tergambar.
+      const t = window.setTimeout(() => document.getElementById(`node-${tuju}`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }), 150);
       return () => window.clearTimeout(t);
     }
   }, [embedded]);
@@ -856,15 +856,18 @@ function HadisHilm() {
 function PetakuPanel({ onSorot }: { onSorot: (s: { ids: string[]; n: number } | undefined) => void }) {
   const { user, loading } = useAuth();
   const [p, setP] = useState<Petaku | null>(null);
-  const [menyala, setMenyala] = useState(false);
+  const [gagal, setGagal] = useState(false);
   useEffect(() => {
     if (loading) return;
     let batal = false;
     muatPerjalanan(user?.id ?? null)
       .then((m) => { if (!batal) setP(susunPetaku(m.b, m.j)); })
-      .catch(() => { if (!batal) setP(susunPetaku({}, {})); });
+      .catch(() => { if (!batal) setGagal(true); });
     return () => { batal = true; };
   }, [user, loading]);
+  if (gagal) {
+    return <p className="mt-4 text-sm text-muted-foreground">{petakuContent.gagal}</p>;
+  }
   if (!p) return null;
   const nama = (id: string) => NODES.find((n) => n.id === id)?.name ?? id;
   const T = petakuContent;
@@ -904,7 +907,7 @@ function PetakuPanel({ onSorot }: { onSorot: (s: { ids: string[]; n: number } | 
                   const n = NODES.find((x) => x.id === id);
                   return (
                     <li key={id} className="text-sm text-foreground/80">
-                      <a href={`#node-${id}`} onClick={(e) => { e.preventDefault(); setMenyala(true); onSorot({ ids: [id], n: Date.now() }); }} className="font-medium text-primary underline underline-offset-2">{n?.name}</a>
+                      <a href={`#node-${id}`} onClick={(e) => { e.preventDefault(); onSorot({ ids: [id], n: Date.now() }); }} className="font-medium text-primary underline underline-offset-2">{n?.name}</a>
                       {n?.cobaMingguIni ? <span className="block text-xs text-muted-foreground mt-0.5">{n.cobaMingguIni}</span> : null}
                     </li>
                   );
@@ -914,14 +917,10 @@ function PetakuPanel({ onSorot }: { onSorot: (s: { ids: string[]; n: number } | 
           )}
           <button
             type="button"
-            onClick={() => {
-              const nyala = !menyala;
-              setMenyala(nyala);
-              onSorot({ ids: nyala ? semua : [], n: Date.now() });
-            }}
+            onClick={() => onSorot({ ids: semua, n: Date.now() })}
             className="mt-3 text-sm font-semibold rounded-full px-4 py-1.5 bg-primary text-primary-foreground"
           >
-            {menyala ? T.lepas : T.sorot}
+            {T.sorot}
           </button>
           <p className="text-xs text-muted-foreground mt-2">{T.catatan}</p>
         </>

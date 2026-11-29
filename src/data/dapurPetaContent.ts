@@ -158,7 +158,8 @@ export const dapurPetaAtribusiOecd = {
 //   - WEF GST: NODES[].techName (kode live) — RT-10/RT-11 mengonfirmasi
 //     techName di-map langsung dari GST/Future of Jobs Report untuk mayoritas
 //     Layer 0-2. Dipakai verbatim sebagai padanan GST.
-//   - Education 4.0: TIDAK ADA sumber tertelusur per-node di kode maupun
+//   - Education 4.0 dan O*NET: diisi 29 Nov 2026, lihat EDU40_MAP dan ONET_MAP di bawah (catatan lama dipertahankan sebagai riwayat).
+//   - (riwayat) Education 4.0: TIDAK ADA sumber tertelusur per-node di kode maupun
 //     Research Substrate 2 (RT-10/RT-8/RT-13 tidak pernah memetakan node
 //     individual ke Education 4.0 Taxonomy — hanya disebut sebagai "lensa
 //     pelajar" di level konsep). STRIP (—) untuk semua 25 baris. Dicatat di
@@ -236,12 +237,52 @@ const NACE_MAP: Record<string, string> = {
   "kesadaran-diri": "Pengembangan Diri & Karier",
 };
 
+// Education 4.0 (WEF, Defining Education 4.0, 2023; https://www3.weforum.org/docs/WEF_Defining_Education_4.0_2023.pdf).
+// Diisi 29 Nov 2026 (skill map #72, #80) dari lima padanan yang tercatat di berkas fitur skill map §6 #2 (sumber
+// DIPULIHKAN 25 Nov); metakognisi tercatat "TIDAK ADA PADANAN LANGSUNG". Simpul lain tetap strip sampai dicek ke laporan.
+const EDU40_MAP: Record<string, string> = {
+  "rasa-ingin-tahu": "Curiosity",
+  "berpikir-kreatif": "Creativity",
+  "berpikir-sistemik": "Systems analysis",
+  empati: "Empathy",
+  "kepedulian-lingkungan": "Environmental stewardship",
+};
+
+// O*NET (Content Model: Skills, Work Styles, Abilities, Knowledge; onetonline.org). Diisi 29 Nov 2026 (#80) sebagai
+// padanan terdekat per simpul, judgment Sulu seperti kolom NACE, memakai nama deskriptor O*NET. Simpul tanpa
+// deskriptor yang dekat (mis. literasi AI) tetap strip.
+const ONET_MAP: Record<string, string> = {
+  "rasa-ingin-tahu": "Active Learning",
+  resiliensi: "Stress Tolerance; Adaptability/Flexibility (Work Styles)",
+  "kesadaran-diri": "Monitoring",
+  etika: "Integrity (Work Styles)",
+  metakognisi: "Learning Strategies",
+  "berpikir-analitis": "Critical Thinking; Complex Problem Solving",
+  "berpikir-kreatif": "Originality (Abilities)",
+  "berpikir-sistemik": "Systems Analysis; Systems Evaluation",
+  empati: "Social Perceptiveness; Active Listening",
+  kepemimpinan: "Coordination; Persuasion; Management of Personnel Resources",
+  "keamanan-digital": "Computers and Electronics (Knowledge)",
+  "literasi-teknologi": "Computers and Electronics (Knowledge)",
+  "manajemen-proyek": "Time Management; Management of Material Resources",
+  "komunikasi-kompleks": "Speaking; Writing",
+  mengajar: "Instructing; Learning Strategies",
+  "teknologi-digital": "Computers and Electronics; Programming",
+  pendidikan: "Education and Training (Knowledge)",
+  kesehatan: "Medicine and Dentistry; Therapy and Counseling (Knowledge)",
+  "keuangan-syariah": "Economics and Accounting (Knowledge)",
+  "pertanian-modern": "Food Production (Knowledge)",
+  "energi-terbarukan": "Engineering and Technology (Knowledge)",
+  klerikal: "Clerical (Knowledge)",
+  "ritel-manual": "Sales and Marketing; Customer and Personal Service (Knowledge)",
+};
+
 export const crosswalkTable: CrosswalkRow[] = NODES.map((n) => ({
   nodeId: n.id,
   kotakSulu: n.name,
   wefGst: n.techName,
-  education40: "—",
-  onet: "—",
+  education40: EDU40_MAP[n.id] ?? "—",
+  onet: ONET_MAP[n.id] ?? "—",
   esco: ESCO_MAP[n.id] ?? "—",
   nace: NACE_MAP[n.id] ?? "—",
 }));
