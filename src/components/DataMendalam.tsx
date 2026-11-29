@@ -30,7 +30,7 @@ import {
  * neet, realita, dunia, jabar) + expert quotes. Moved here per Raihan's
  * direction: doom-prone narrative/data belongs in its own space for
  * critical readers (LMI-style), while /insight keeps only its 2-3 anchor
- * numbers inline (201 juta, NEET 1/5, Kartu Penampar — those never lived in
+ * numbers inline (203 juta, NEET 1/5, Kartu Penampar — those never lived in
  * this toggle to begin with).
  *
  * JSX below is copied AS-IS from Insight.tsx's former dataOpen block — no

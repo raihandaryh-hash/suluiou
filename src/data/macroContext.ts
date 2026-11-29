@@ -1,7 +1,7 @@
-// G2-26 (23 Nov 2026): satu angka bonus demografi 2030 di seluruh Sulu. Sumber: BPS, Proyeksi Penduduk Indonesia
-// 2020-2050 Hasil SP2020 (2023, ISBN 978-602-438-521-7, https://sensus.bps.go.id/publikasi/detail/29739):
-// penduduk 2030 sekitar 294,1 juta, usia 15-64 tahun 68,28 persen -> sekitar 201 juta (200,8).
-// [BELUM DIVERIFIKASI ke tabel primer BPS: 294,1 dan 68,28 dibaca dari kutipan sekunder yang mengutip BPS.]
+// G2-26, dikoreksi 29 Nov 2026 (berkas insight §bonus demografi): sumber primer BPS (2023), Proyeksi Penduduk Indonesia
+// 2020-2050 Hasil SP2020, Tabel 1.2 hlm. 61 (dibaca 29 Nov 2026 dari salinan UNFPA). Rasio ketergantungan terendah 2020 (44,33),
+// 2030 = 46,46, pertama di atas 50 pada 2041 (50,30). Penduduk 2030 = 297,43 juta, usia 15-64 = 68,28 persen -> sekitar 203 juta.
+// Angka lama "puncak 2030" berasal dari proyeksi SP2010 (terendah 2028-2031) dan "294 juta" dari kutipan sekunder; keduanya diganti.
 // Konteks makro Indonesia 2025–2030 untuk grounding narasi Layer 3 (proyeksi).
 // Update terakhir: April 2026. Update per kuartal atau saat ada data
 // BPS/BAPPENAS baru yang signifikan.
@@ -14,7 +14,7 @@ export const INDONESIA_MACRO_CONTEXT = `
 === KONTEKS INDONESIA 2025–2030 ===
 
 MOMENTUM SEJARAH (anchor narasi ke sini):
-- Puncak bonus demografi: 2025–2035. Sekitar 201 juta penduduk usia 15–64 tahun pada 2030 (BPS, Proyeksi Penduduk 2020–2050). Setelah 2035, rasio ketergantungan naik lagi. Jendela ini tidak berulang.
+- Jendela bonus demografi masih terbuka sampai sekitar 2041 (rasio ketergantungan di bawah 50). Titik terendahnya sudah lewat pada 2020 (44,33) dan rasionya naik pelan: 46,46 pada 2030. Jumlah penduduk usia 15–64 tahun masih bertambah, sekitar 203 juta pada 2030 (BPS, Proyeksi Penduduk 2020–2050 Hasil SP2020). Jendela ini tidak berulang. Jangan menyebut 2030 sebagai puncak.
 - Indonesia Emas 2045: target top-5 ekonomi dunia. BAPPENAS: kunci adalah Total Factor Productivity via inovasi + pendidikan, bukan hanya kapital.
 - K-shaped recovery: pemuda dengan keterampilan tinggi naik cepat, sisanya tertinggal. Gap ini melebar setiap tahun.
 

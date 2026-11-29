@@ -1,7 +1,7 @@
-// G2-26 (23 Nov 2026): satu angka bonus demografi 2030 di seluruh Sulu. Sumber: BPS, Proyeksi Penduduk Indonesia
-// 2020-2050 Hasil SP2020 (2023, ISBN 978-602-438-521-7, https://sensus.bps.go.id/publikasi/detail/29739):
-// penduduk 2030 sekitar 294,1 juta, usia 15-64 tahun 68,28 persen -> sekitar 201 juta (200,8).
-// [BELUM DIVERIFIKASI ke tabel primer BPS: 294,1 dan 68,28 dibaca dari kutipan sekunder yang mengutip BPS.]
+// G2-26, dikoreksi 29 Nov 2026 (berkas insight §bonus demografi): sumber primer BPS (2023), Proyeksi Penduduk Indonesia
+// 2020-2050 Hasil SP2020, Tabel 1.2 hlm. 61 (dibaca 29 Nov 2026 dari salinan UNFPA). Rasio ketergantungan terendah 2020 (44,33),
+// 2030 = 46,46, pertama di atas 50 pada 2041 (50,30). Penduduk 2030 = 297,43 juta, usia 15-64 = 68,28 persen -> sekitar 203 juta.
+// Angka lama "puncak 2030" berasal dari proyeksi SP2010 (terendah 2028-2031) dan "294 juta" dari kutipan sekunder; keduanya diganti.
 // All textual content for the /insight page. No strings hardcoded in JSX.
 // Persona-aware: 'siswa' | 'orangtua' | 'gurubk' | 'mahasiswa'.
 
@@ -64,10 +64,10 @@ export const hero = {
     gurubk: 'Data yang selama ini sulit kamu temukan dalam satu tempat, dikurasi untuk keperluan konseling.',
   } as Record<ContentPersona, string>,
   countdown: {
-    targetIso: '2030-01-01',
-    years: { suffix: 'tahun tersisa menuju 2030' },
+    targetIso: '2041-01-01',
+    years: { suffix: 'tahun sebelum jendela bonus demografi diperkirakan menutup' },
     months: { suffix: 'bulan untuk bergerak' },
-    fixed: { value: '201 juta', suffix: 'penduduk usia produktif (15–64 tahun) pada 2030' },
+    fixed: { value: '203 juta', suffix: 'penduduk usia produktif (15–64 tahun) pada 2030' },
   },
 };
 
@@ -337,11 +337,11 @@ export const worldSection = {
       } as Record<ContentPersona, string>,
     },
     {
-      value: '2030–2035', label: 'puncak bonus demografi Indonesia',
-      detail: 'Proporsi penduduk usia produktif mencapai 68–70% dari total populasi. BPS memproyeksikan penduduk usia produktif (15–64 tahun) sekitar 201 juta jiwa pada 2030. Setelah 2035, rasio ketergantungan mulai naik. Jendela ini tidak berulang.',
-      source: 'Proyeksi Penduduk Indonesia 2020–2050, Bappenas/BPS; RPJPN 2025–2045', tone: 'neutral' as Tone,
+      value: 'sampai ±2041', label: 'jendela bonus demografi Indonesia masih terbuka',
+      detail: 'Rasio ketergantungan terendah sudah terjadi pada 2020 (44,33), lalu naik pelan: 46,46 pada 2030, dan melewati 50 pada 2041. Saat itulah jendela bonus demografi menutup. Jumlah penduduk usia produktif (15–64 tahun) masih bertambah, sekitar 203 juta jiwa pada 2030. Jadi yang menentukan bukan tahun puncaknya, tapi apa yang dikerjakan selama jendela masih terbuka.',
+      source: 'BPS (2023), Proyeksi Penduduk Indonesia 2020–2050 Hasil SP2020, Tabel 1.2', tone: 'neutral' as Tone,
       artinya: {
-        siswa: 'Kamu masuk pasar kerja tepat di puncak bonus demografi. Ini bisa jadi keuntungan atau tekanan, tergantung persiapanmu.',
+        siswa: 'Kamu masuk pasar kerja saat jendela ini masih terbuka. Ini bisa jadi keuntungan atau tekanan, tergantung persiapanmu.',
         orangtua: 'Keputusan yang dibuat hari ini untuk anak Anda adalah bagian dari keputusan nasional yang lebih besar.',
         gurubk: 'Framing ini berguna untuk menjelaskan urgency kepada siswa tanpa terasa menakut-nakuti.',
       } as Record<ContentPersona, string>,

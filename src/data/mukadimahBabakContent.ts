@@ -1,7 +1,7 @@
-// G2-26 (23 Nov 2026): satu angka bonus demografi 2030 di seluruh Sulu. Sumber: BPS, Proyeksi Penduduk Indonesia
-// 2020-2050 Hasil SP2020 (2023, ISBN 978-602-438-521-7, https://sensus.bps.go.id/publikasi/detail/29739):
-// penduduk 2030 sekitar 294,1 juta, usia 15-64 tahun 68,28 persen -> sekitar 201 juta (200,8).
-// [BELUM DIVERIFIKASI ke tabel primer BPS: 294,1 dan 68,28 dibaca dari kutipan sekunder yang mengutip BPS.]
+// G2-26, dikoreksi 29 Nov 2026 (berkas insight §bonus demografi): sumber primer BPS (2023), Proyeksi Penduduk Indonesia
+// 2020-2050 Hasil SP2020, Tabel 1.2 hlm. 61 (dibaca 29 Nov 2026 dari salinan UNFPA). Rasio ketergantungan terendah 2020 (44,33),
+// 2030 = 46,46, pertama di atas 50 pada 2041 (50,30). Penduduk 2030 = 297,43 juta, usia 15-64 = 68,28 persen -> sekitar 203 juta.
+// Angka lama "puncak 2030" berasal dari proyeksi SP2010 (terendah 2028-2031) dan "294 juta" dari kutipan sekunder; keduanya diganti.
 export type Block =
   | { t: 'p'; x: string }
   | { t: 'ayat'; ar: string; tr: string; ref: string };
@@ -10,8 +10,8 @@ export const mukadimahBabak = {
   salam: { italic: "Assalāmu'alaikum", rest: ", Pemuda-pemudi bangsa!" },
 
   intro: [
-    "Tahukah kamu, bahwa Indonesia sedang menghadapi momen krusial? Pada tahun 2030, kita akan mengalami **puncak bonus demografi yang takkan terulang sepanjang masa.**",
-    "Tahun 2030, sekitar 201 juta dari 294 juta penduduk kita berada di usia produktif (68 persen). Kita negara dengan penduduk terbanyak di ASEAN dan ke-4 di dunia!",
+    "Tahukah kamu, bahwa Indonesia sedang menghadapi momen krusial? Kita sedang berada di masa **bonus demografi yang takkan terulang sepanjang masa**, dan jendelanya diperkirakan menutup sekitar tahun 2041.",
+    "Tahun 2030, sekitar 203 juta dari 297 juta penduduk kita berada di usia produktif (68 persen). Kita negara dengan penduduk terbanyak di ASEAN dan ke-4 di dunia!",
     "Jika Soekarno berkata, dengan 10 pemuda ia akan mengguncang dunia, bagaimana menurutmu jika ratusan juta pemuda Indonesia menjadi versi terbaik dirinya di momen tersebut? Yang beriman lagi berakhlak mulia, beridentitas kuat lagi berpikiran terbuka dan maju, bergotong royong dan peduli sekitar, mandiri lagi tangguh, bernalar kritis, serta kreatif dalam membuat inovasi-inovasi yang berdampak?",
   ],
 
