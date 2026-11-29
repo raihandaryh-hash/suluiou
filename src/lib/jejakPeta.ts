@@ -13,7 +13,12 @@ export type StatusJejak = "mencoba" | "sudah";
  * diri, lalu rencana "kalau … maka aku …". Dasar: Gollwitzer & Sheeran (2006), 94 uji, d = 0,65; Duckworth dkk. (2011),
  * remaja SMA: latihan soal 60% lebih banyak. Semua isian opsional; hanya di perangkat, tidak dikirim ke server mana pun.
  */
-export interface RencanaPercobaan { hasil?: string; hambatan?: string; kalau?: string }
+export interface RencanaPercobaan { hasil?: string; hambatan?: string; kalau?: string; dibuat?: number }
+/** Teks rencana (bisa memuat hambatan pribadi) dibuang 30 hari sesudah dibuat, tanpa diperpanjang saat halaman dibuka. */
+export const UMUR_RENCANA_HARI = 30;
+export function rencanaBerisi(r?: RencanaPercobaan): boolean {
+  return !!r && [r.hasil, r.hambatan, r.kalau].some((t) => (t ?? "").trim().length > 0);
+}
 export interface JejakSimpul { status: StatusJejak; sejak: number; selesai?: number; rencana?: RencanaPercobaan }
 export type Jejak = Record<string, JejakSimpul>;
 
@@ -24,15 +29,32 @@ export function pemilikJejak(uid: string | null | undefined): string {
   return uid || "tamu";
 }
 
-export function bacaJejak(uid: string | null | undefined): Jejak {
+function buangRencanaLama(j: Jejak, kini: number): { j: Jejak; berubah: boolean } {
+  const batas = kini - UMUR_RENCANA_HARI * 86_400_000;
+  let berubah = false;
+  const hasil: Jejak = {};
+  for (const [k, v] of Object.entries(j)) {
+    if (v?.rencana && (!rencanaBerisi(v.rencana) || (v.rencana.dibuat ?? 0) < batas)) {
+      const { rencana: _r, ...sisa } = v;
+      hasil[k] = sisa;
+      berubah = true;
+    } else hasil[k] = v;
+  }
+  return { j: hasil, berubah };
+}
+
+export function bacaJejak(uid: string | null | undefined, kini = Date.now()): Jejak {
   const j = bacaPerangkat<Jejak>(NAMA, pemilikJejak(uid));
-  return j && typeof j === "object" ? j : {};
+  if (!j || typeof j !== "object") return {};
+  const b = buangRencanaLama(j, kini);
+  if (b.berubah) tulisPerangkat(NAMA, pemilikJejak(uid), b.j);
+  return b.j;
 }
 
 /** Baca tanpa menyentuh masa simpan, untuk pendengar antar-tab. */
 export function intipJejak(uid: string | null | undefined): Jejak {
   const j = intipPerangkat<Jejak>(NAMA, pemilikJejak(uid));
-  return j && typeof j === "object" ? j : {};
+  return j && typeof j === "object" ? buangRencanaLama(j, Date.now()).j : {};
 }
 
 /** Apakah peristiwa storage menyangkut jejak pemilik ini (null = storage dibersihkan seluruhnya). */
@@ -43,12 +65,24 @@ export function kunciJejakCocok(kunci: string | null, uid: string | null | undef
 /** Simpan rencana percobaan untuk satu simpul (memulai "mencoba" bila belum). Teks dipangkas 280 huruf per isian. */
 export function simpanRencana(uid: string | null | undefined, simpul: string, r: RencanaPercobaan, kini = Date.now()): Jejak {
   const pangkas = (t?: string) => (t ?? "").trim().slice(0, 280) || undefined;
-  const rencana: RencanaPercobaan = { hasil: pangkas(r.hasil), hambatan: pangkas(r.hambatan), kalau: pangkas(r.kalau) };
+  const rencana: RencanaPercobaan = { hasil: pangkas(r.hasil), hambatan: pangkas(r.hambatan), kalau: pangkas(r.kalau), dibuat: kini };
   const j = { ...bacaJejak(uid) };
   const lama = j[simpul];
-  j[simpul] = { status: lama?.status ?? "mencoba", sejak: lama?.sejak ?? kini, ...(lama?.selesai ? { selesai: lama.selesai } : {}), rencana };
+  j[simpul] = { status: lama?.status ?? "mencoba", sejak: lama?.sejak ?? kini, ...(lama?.selesai ? { selesai: lama.selesai } : {}), ...(rencanaBerisi(rencana) ? { rencana } : {}) };
   tulisPerangkat(NAMA, pemilikJejak(uid), j);
   try { window.dispatchEvent(new CustomEvent(PERISTIWA_JEJAK)); } catch { /* lingkungan tanpa window */ }
+  return j;
+}
+
+/** Hapus teks rencana satu simpul; status percobaan tetap. */
+export function hapusRencana(uid: string | null | undefined, simpul: string): Jejak {
+  const j = { ...bacaJejak(uid) };
+  if (j[simpul]?.rencana) {
+    const { rencana: _r, ...sisa } = j[simpul];
+    j[simpul] = sisa;
+    tulisPerangkat(NAMA, pemilikJejak(uid), j);
+    try { window.dispatchEvent(new CustomEvent(PERISTIWA_JEJAK)); } catch { /* lingkungan tanpa window */ }
+  }
   return j;
 }
 
