@@ -1,7 +1,7 @@
-// G2-26 (23 Nov 2026): satu angka bonus demografi 2030 di seluruh Sulu. Sumber: BPS, Proyeksi Penduduk Indonesia
-// 2020-2050 Hasil SP2020 (2023, ISBN 978-602-438-521-7, https://sensus.bps.go.id/publikasi/detail/29739):
-// penduduk 2030 sekitar 294,1 juta, usia 15-64 tahun 68,28 persen -> sekitar 201 juta (200,8).
-// [BELUM DIVERIFIKASI ke tabel primer BPS: 294,1 dan 68,28 dibaca dari kutipan sekunder yang mengutip BPS.]
+// G2-26, dikoreksi 29 Nov 2026 (berkas insight §bonus demografi): sumber primer BPS (2023), Proyeksi Penduduk Indonesia
+// 2020-2050 Hasil SP2020, Tabel 1.2 hlm. 61 (dibaca 29 Nov 2026 dari salinan UNFPA). Rasio ketergantungan terendah 2020 (44,33),
+// 2030 = 46,46, pertama di atas 50 pada 2041 (50,30). Penduduk 2030 = 297,43 juta, usia 15-64 = 68,28 persen -> sekitar 203 juta.
+// Angka lama "puncak 2030" berasal dari proyeksi SP2010 (terendah 2028-2031) dan "294 juta" dari kutipan sekunder; keduanya diganti.
 // src/data/glossaryContent.ts
 // Kamus istilah ekonomi & ketenagakerjaan Sulu.
 // Sumber VERBATIM: Notion "Inventori Istilah Ekonomi & Ketenagakerjaan" (370a045d995781e8bc21c22d7372ebcd).
@@ -188,8 +188,8 @@ export const glossaryCategories: GlossaryCategory[] = [
     entries: [
       {
         id: "bonus-demografi",
-        term: "Bonus Demografi 2030-2035",
-        data: "Sekitar 201 juta penduduk usia produktif (15–64 tahun) pada 2030. Jendela ini tidak berulang.",
+        term: "Bonus Demografi (jendela sampai sekitar 2041)",
+        data: "Masa ketika rasio ketergantungan di bawah 50: penduduk usia produktif jauh lebih banyak daripada yang ditanggung. Menurut proyeksi BPS hasil SP2020, titik terendahnya 2020 dan jendelanya menutup sekitar 2041. Sekitar 203 juta penduduk usia 15–64 tahun pada 2030. Jendela ini tidak berulang.",
       },
       {
         id: "green-economy",

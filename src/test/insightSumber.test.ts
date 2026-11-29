@@ -23,3 +23,22 @@ describe("insightContent dan tautanSumber", () => {
     }
   });
 });
+
+// Koreksi 29 Nov 2026: tabel primer BPS (Proyeksi 2020-2050 Hasil SP2020, Tabel 1.2) menempatkan rasio ketergantungan
+// terendah pada 2020 dan menutup jendela (di atas 50) pada 2041. Angka "puncak 2030" dan "201 juta / 294 juta" tidak boleh kembali.
+describe("bonus demografi satu versi di seluruh Sulu", () => {
+  const berkas = [
+    "src/data/insightContent.ts",
+    "src/data/mukadimahBabakContent.ts",
+    "src/data/glossaryContent.ts",
+    "src/data/macroContext.ts",
+    "supabase/functions/generate-projection/index.ts",
+  ];
+  for (const f of berkas) {
+    it(`${f} tidak menyebut 2030 sebagai puncak, dan tidak memakai 201 atau 294 juta`, () => {
+      const teks = readFileSync(f, "utf8").split("\n").filter((b) => !b.trim().startsWith("//")).join("\n");
+      expect(teks).not.toMatch(/puncak bonus demografi[^.\n]{0,40}2030|2030[^.\n]{0,60}puncak bonus demografi|Puncak bonus demografi: 20/i);
+      expect(teks).not.toMatch(/\b201 juta\b|\b294 juta\b/);
+    });
+  }
+});

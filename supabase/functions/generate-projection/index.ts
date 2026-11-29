@@ -13,7 +13,7 @@ const INDONESIA_MACRO_CONTEXT = `
 === KONTEKS INDONESIA 2025–2030 ===
 
 MOMENTUM SEJARAH (anchor narasi ke sini):
-- Puncak bonus demografi: 2025–2035. Sekitar 201 juta penduduk usia 15–64 tahun pada 2030 (BPS, Proyeksi Penduduk 2020–2050). Setelah 2035, rasio ketergantungan naik lagi. Jendela ini tidak berulang.
+- Jendela bonus demografi masih terbuka sampai sekitar 2041 (rasio ketergantungan di bawah 50). Titik terendahnya sudah lewat pada 2020 (44,33) dan rasionya naik pelan: 46,46 pada 2030. Jumlah penduduk usia 15–64 tahun masih bertambah, sekitar 203 juta pada 2030 (BPS, Proyeksi Penduduk 2020–2050 Hasil SP2020). Jendela ini tidak berulang. Jangan menyebut 2030 sebagai puncak.
 - Indonesia Emas 2045: target top-5 ekonomi dunia. BAPPENAS: kunci adalah Total Factor Productivity via inovasi + pendidikan, bukan hanya kapital.
 - K-shaped recovery: pemuda dengan keterampilan tinggi naik cepat, sisanya tertinggal. Gap ini melebar setiap tahun.
 

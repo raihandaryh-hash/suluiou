@@ -26,9 +26,10 @@ export const references: Reference[] = [
   }, // src/data/mukadimahBabakContent.ts → scarring (riset 20 Jun, sitasi re-verified 6 Jul)
   {
     id: 'bappenas-bonus-demografi',
-    label: 'Proyeksi Penduduk Indonesia 2020–2050, Bappenas/BPS; RPJPN 2025–2045',
+    label: 'BPS (2023), Proyeksi Penduduk Indonesia 2020–2050 Hasil Sensus Penduduk 2020, Tabel 1.2 "Parameter Hasil Proyeksi Penduduk 2020–2050" hlm. 61: rasio ketergantungan 44,33 (2020), 46,46 (2030), 50,30 (2041); penduduk 2030 sebanyak 297,43 juta dengan 68,28% berusia 15–64 tahun.',
     category: 'Demografi & Kependudukan',
-  }, // src/data/insightContent.ts → skillSection card "2030–2035 puncak bonus demografi"
+    url: 'https://indonesia.unfpa.org/sites/default/files/pub-pdf/2025-02/Proyeksi%20Penduduk%20Indonesia%202020-2050%20Hasil%20Sensus%20Penduduk%202020.pdf',
+  }, // insightContent.ts (hero countdown, kartu jendela bonus demografi); dikoreksi 29 Nov 2026 ke tabel primer
   {
     id: 'wef-mckinsey-skill-landscape',
     label: 'WEF Future of Jobs Report 2025; McKinsey Global Institute',

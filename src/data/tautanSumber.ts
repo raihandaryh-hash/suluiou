@@ -86,7 +86,7 @@ export const tautanPerSumber: Record<string, string[]> = {
     "https://www.antaranews.com/berita/3813627/di-dpr-pb-abkin-paparkan-ri-kekurangan-242-ribu-guru-bk",
     "https://www.tempo.co/politik/indonesia-kekurangan-242-ribu-guru-bk-rasio-saat-ini-1-570-123096"
   ],
-  "Proyeksi Penduduk Indonesia 2020–2050, Bappenas/BPS; RPJPN 2025–2045": [
+  "BPS (2023), Proyeksi Penduduk Indonesia 2020–2050 Hasil SP2020, Tabel 1.2": [
     "https://indonesia.unfpa.org/sites/default/files/pub-pdf/2025-02/Proyeksi%20Penduduk%20Indonesia%202020-2050%20Hasil%20Sensus%20Penduduk%202020.pdf"
   ],
   "OJK Des 2024; KNEKS 2024": [
