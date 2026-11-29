@@ -98,8 +98,9 @@ export const indonesiaSection = {
       ],
     },
     {
-      value: '17,54%', label: 'tingkat pengangguran pemuda usia 15–24 tahun',
-      detail: 'Tiga kali lipat rata-rata nasional (4,91%). Lulusan SMK yang dirancang siap kerja justru punya angka tertinggi antar jenjang: 8,63%. Hanya 35% bekerja sesuai keahliannya.',
+      // Dibetulkan 29 Nov 2026 (riset URL Insight): TPT pemuda 17,54% → 17,32%; SMK 8,63% → 9,01%, https://www.bps.go.id/id/pressrelease/2024/11/05/2373/
+      value: '17,32%', label: 'tingkat pengangguran pemuda usia 15–24 tahun',
+      detail: 'Tiga kali lipat rata-rata nasional (4,91%). Lulusan SMK yang dirancang siap kerja justru punya angka tertinggi antar jenjang: 9,01%. Hanya 35% bekerja sesuai keahliannya.',
       source: 'BPS Sakernas Agustus 2024', tone: 'negative' as Tone,
       artinya: {
         siswa: 'Ijazah tanpa kecocokan arah tidak melindungi dari pengangguran.',
@@ -144,7 +145,8 @@ export const indonesiaSection = {
 export const linkMatchSection = {
   tag: 'JEMBATAN YANG BELUM NYAMBUNG',
   headline: 'Pendidikan dan dunia kerja masih sering tidak nyambung.',
-  body: 'Pemerintah Indonesia melalui program Link and Match 8+i mendorong kerjasama SMK dengan industri. Namun realisasinya menghadapi tantangan nyata: tingkat pengangguran lulusan SMK masih 8,63%, banyak kerjasama bersifat formalitas, dan kurikulum sulit mengikuti perubahan teknologi. Yang paling sering terabaikan: pemahaman diri siswa terhadap kekuatan dan minat mereka sendiri.',
+  // Dibetulkan 29 Nov 2026 (riset URL Insight): SMK 8,63% → 9,01%, https://www.bps.go.id/id/pressrelease/2024/11/05/2373/
+  body: 'Pemerintah Indonesia melalui program Link and Match 8+i mendorong kerjasama SMK dengan industri. Namun realisasinya menghadapi tantangan nyata: tingkat pengangguran lulusan SMK masih 9,01%, banyak kerjasama bersifat formalitas, dan kurikulum sulit mengikuti perubahan teknologi. Yang paling sering terabaikan: pemahaman diri siswa terhadap kekuatan dan minat mereka sendiri.',
   source: 'BPS Sakernas 2024; Kemendikbudristek Evaluasi Program Link and Match 2023',
   artinya: {
     siswa: 'Link and Match akan lebih berhasil jika kamu memilih bidang yang sesuai dengan kekuatanmu, bukan hanya yang "sedang dibutuhkan industri" secara umum.',
@@ -209,9 +211,11 @@ export const neetSection = {
   intro: 'Bukan untuk berkecil hati. Justru di sinilah ruang paling lebar yang menunggu kamu isi.',
   maxPercent: 25,
   data: [
-    { country: 'Indonesia', value: 21.36, year: '2023', colorClass: 'bg-destructive' },
+    // Dibetulkan 29 Nov 2026 (riset URL Insight): Indonesia 21,36 → 21,57 (2023), https://data.worldbank.org/indicator/SL.UEM.NEET.ZS
+    { country: 'Indonesia', value: 21.57, year: '2023', colorClass: 'bg-destructive' },
     { country: 'Thailand', value: 12.82, year: '2024', colorClass: 'bg-amber-500' },
-    { country: 'Filipina', value: 12.36, year: '2023', colorClass: 'bg-amber-500' },
+    // Dibetulkan 29 Nov 2026 (riset URL Insight): Filipina 12,36 (2023) → 16,46 (2024), https://data.worldbank.org/indicator/SL.UEM.NEET.ZS
+    { country: 'Filipina', value: 16.46, year: '2024', colorClass: 'bg-amber-500' },
     { country: 'Vietnam', value: 10.25, year: '2024', colorClass: 'bg-amber-500' },
     { country: 'Malaysia', value: 10.22, year: '2022', colorClass: 'bg-amber-500' },
     { country: 'Singapura', value: 6.45, year: '2024', colorClass: 'bg-primary' },
@@ -637,7 +641,8 @@ export const evanInsights = {
       { edu: 'Sarjana S1',  tpt: 5.4, highlight: false },
     ],
     eduChartTitle: 'Tingkat Pengangguran menurut Pendidikan (%)',
-    eduChartNote: 'Data Jawa Barat, pola BPS Sakernas Agustus 2024 · Justru lulusan SMK & SMA yang paling sulit terserap (angka nasional: SMK 8,63%).',
+    // Dibetulkan 29 Nov 2026 (riset URL Insight): SMK 8,63% → 9,01%, https://www.bps.go.id/id/pressrelease/2024/11/05/2373/
+    eduChartNote: 'Data Jawa Barat, pola BPS Sakernas Agustus 2024 · Justru lulusan SMK & SMA yang paling sulit terserap (angka nasional: SMK 9,01%).',
     apindoInsight: 'Mayoritas penganggur muda punya keterampilan umum, sementara industri membutuhkan keahlian teknis & vokasional yang spesifik.',
     supply: [
       'Lulusan banyak & terus bertambah',
