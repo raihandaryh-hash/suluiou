@@ -142,10 +142,19 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
   return { identitas, tanya, diri, bekal, arah, langkah, adaIsi };
 }
 
-/** Versi pendek untuk tautan WhatsApp: tiap isian dipotong, total dibatasi. Salin dan cetak tetap utuh. */
+/**
+ * Versi pendek untuk tautan WhatsApp: tiap isian dipotong, lalu butir isi dibuang dari yang paling akhir sampai muat.
+ * Pembuka, "yang ingin kubicarakan", catatan arah, dan blok untuk pembaca selalu utuh (inti ajakan berdialog).
+ * Salin dan cetak tetap utuh.
+ */
 export const BATAS_ISIAN_WA = 200;
 export const BATAS_TOTAL_WA = 1800;
-const potong = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const MAKS_DAFTAR_WA = 8;
+// Potong per karakter utuh (code point), supaya emoji tidak terbelah dan encodeURIComponent tidak gagal.
+const potong = (s: string, n: number) => {
+  const k = Array.from(s);
+  return k.length > n ? `${k.slice(0, n - 1).join("").trimEnd()}…` : s;
+};
 export function teksProposalWa(p: ProposalDiri, namaDepan = "", untukOrangTua = true): string {
   const pendek = (b: Butir) => ({ ...b, isi: potong(b.isi, BATAS_ISIAN_WA) });
   const q: ProposalDiri = {
@@ -153,14 +162,29 @@ export function teksProposalWa(p: ProposalDiri, namaDepan = "", untukOrangTua = 
     identitas: potong(p.identitas, BATAS_ISIAN_WA),
     tanya: potong(p.tanya, BATAS_ISIAN_WA),
     diri: p.diri.map(pendek),
-    bekal: { ...p.bekal, alasan: potong(p.bekal.alasan, BATAS_ISIAN_WA) },
-    arah: { ...p.arah, rumusan: p.arah.rumusan.map(pendek) },
+    bekal: { ...p.bekal, alasan: potong(p.bekal.alasan, BATAS_ISIAN_WA), kompetensi: p.bekal.kompetensi.slice(0, MAKS_DAFTAR_WA), sering: p.bekal.sering.slice(0, MAKS_DAFTAR_WA) },
+    arah: { ...p.arah, medan: p.arah.medan.slice(0, MAKS_DAFTAR_WA), peran: p.arah.peran.slice(0, MAKS_DAFTAR_WA), rumusan: p.arah.rumusan.map(pendek) },
     langkah: p.langkah.map(pendek),
   };
-  const utuh = teksProposal(q, namaDepan, untukOrangTua);
-  const dipotong = utuh.length > BATAS_TOTAL_WA || JSON.stringify(q) !== JSON.stringify(p);
-  if (utuh.length <= BATAS_TOTAL_WA) return dipotong ? `${utuh}\n\n${T.waSelengkapnya}` : utuh;
-  return `${utuh.slice(0, BATAS_TOTAL_WA).trimEnd()}…\n\n${T.waSelengkapnya}`;
+  let dipotong = JSON.stringify(q) !== JSON.stringify(p);
+  // Urutan buang: langkah, rumusan, diri (dari belakang), lalu alasan dan daftar praktik.
+  const buang: Array<() => boolean> = [
+    () => (q.langkah.length > 1 ? (q.langkah = q.langkah.slice(0, -1), true) : false),
+    () => (q.arah.rumusan.length ? (q.arah = { ...q.arah, rumusan: q.arah.rumusan.slice(0, -1) }, true) : false),
+    () => (q.diri.length > 1 ? (q.diri = q.diri.slice(0, -1), true) : false),
+    () => (q.bekal.sering.length ? (q.bekal = { ...q.bekal, sering: [] }, true) : false),
+    () => (q.bekal.alasan ? (q.bekal = { ...q.bekal, alasan: "" }, true) : false),
+    () => (q.langkah.length ? (q.langkah = [], true) : false),
+    () => (q.diri.length ? (q.diri = [], true) : false),
+  ];
+  let t = teksProposal(q, namaDepan, untukOrangTua);
+  for (const f of buang) {
+    while (t.length > BATAS_TOTAL_WA && f()) {
+      dipotong = true;
+      t = teksProposal(q, namaDepan, untukOrangTua);
+    }
+  }
+  return dipotong ? `${t}\n\n${T.waSelengkapnya}` : t;
 }
 
 /** Teks polos untuk WhatsApp dan salin. Hanya berisi isian siswa sendiri. */

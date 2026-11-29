@@ -55,7 +55,7 @@ export const proposalDiriContent = {
     peran: "Peran yang kutelusuri",
   },
   memuat: "Menyusun proposalmu...",
-  waSelengkapnya: "(Selengkapnya ada di lembar cetak yang akan kutunjukkan.)",
+  waSelengkapnya: "(Sebagian kupersingkat supaya muat di sini. Versi lengkapnya bisa kutunjukkan.)",
   untukOrangTua: {
     judul: "Untuk Ayah dan Ibu",
     isi: "Proposal ini bukan keputusan final, juga bukan permintaan tanda tangan. Ini ajakan untuk ngobrol. Beberapa pertanyaan yang bisa membuka percakapan:",

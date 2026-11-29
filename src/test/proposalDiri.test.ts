@@ -83,11 +83,31 @@ describe("teksProposalWa", () => {
     const p = susunProposal({ ...mentah, r: { ...mentah.r, [KUNCI_IDENTITAS]: panjang } });
     const wa = teksProposalWa(p, "Ani");
     expect(wa.length).toBeLessThanOrEqual(BATAS_TOTAL_WA + 120);
-    expect(wa).toContain("Selengkapnya");
+    expect(wa).toContain("Versi lengkapnya");
     expect(teksProposal(p, "Ani")).toContain(panjang);
   });
   it("tidak menambah penanda bila tidak ada yang dipotong", () => {
-    expect(teksProposalWa(susunProposal(mentah), "Ani")).not.toContain("Selengkapnya");
+    expect(teksProposalWa(susunProposal(mentah), "Ani")).not.toContain("Versi lengkapnya");
+  });
+  it("emoji di titik potong tidak terbelah (tautan WA tetap bisa dibuat)", () => {
+    const p = susunProposal({ ...mentah, r: { ...mentah.r, [KUNCI_IDENTITAS]: "x".repeat(198) + "😊😊😊" } });
+    expect(() => encodeURIComponent(teksProposalWa(p, "Ani"))).not.toThrow();
+  });
+  it("isian panjang: ajakan bicara dan blok untuk orang tua selalu utuh", () => {
+    const isi = (n: number) => `${"Aku ingin bercerita panjang tentang hal ini. ".repeat(6)}${n}`;
+    const p = susunProposal({
+      a: { d1_q2: isi(1), d2_q1: isi(2), d3_q3: isi(3), d4_q1: isi(4) },
+      b: { selected: ["komunikasi"], why: isi(5) },
+      j: { medan: "k1", rumusanByMedan: { k1: { siapa: isi(6), masalah: isi(7) } } },
+      r: { tujuan1_2: isi(8), tujuan3_5: isi(9), aksi30: isi(10), pendamping: isi(11), niat: isi(12), [KUNCI_IDENTITAS]: isi(13), proposal_tanya: "Boleh aku ikut kemah sains?" },
+    });
+    const wa = teksProposalWa(p, "Ani");
+    expect(wa.length).toBeLessThanOrEqual(BATAS_TOTAL_WA + 120);
+    expect(wa).toContain("Boleh aku ikut kemah sains?");
+    expect(wa).toContain("Untuk Ayah dan Ibu");
+    expect(wa).toContain("bukan keputusan final");
+    expect(wa).toContain("bantuan apa yang bisa");
+    expect(wa).toContain("belum pilihan akhir");
   });
 });
 
