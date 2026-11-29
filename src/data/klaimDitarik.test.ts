@@ -22,3 +22,37 @@ describe("tautan sumber", () => {
     expect(basi).toEqual([]);
   });
 });
+
+describe("lapis rujukan hidup", () => {
+  it("tiap sumber bertanggal cek punya tautan", async () => {
+    const { dicekPerSumber, dicekUntuk } = await import("./tautanSumber");
+    const tanpaTautan = Object.keys(dicekPerSumber).filter((k) => !tautanPerSumber[k]);
+    expect(tanpaTautan).toEqual([]);
+    expect(dicekUntuk("BPS Sakernas Agustus 2024")).toBe("Nov 2026");
+    expect(dicekUntuk("Executive Workshop SEVIMA, Jakarta, 12 Februari 2026")).toBe("");
+  });
+});
+
+// Insight 29 Nov 2026 (riset sumber gelombang 2): klaim yang tidak ditemukan sumbernya atau sudah usang tidak boleh kembali.
+describe("klaim Insight yang ditarik atau dibetulkan", () => {
+  const teks = ["insightContent.ts", "glossaryContent.ts", "references.ts", "macroContext.ts"]
+    .map((f) => readFileSync(`src/data/${f}`, "utf8"))
+    .join("\n")
+    .split("\n")
+    .filter((b) => !b.trim().startsWith("//"))
+    .join("\n");
+  const ditarik: Array<[RegExp, string]> = [
+    [/35,77/, "rincian gender NEET tidak ditemukan di sumber"],
+    [/7,2 juta pekerja lepas/, "7,2 juta adalah jumlah penganggur, bukan pekerja lepas"],
+    [/1:30\.000\+/, "acuan WHO untuk psikiater, bukan rasio psikolog"],
+    [/Tanjung Uncang|299 penolakan|Fardi/, "kisah tanpa sumber yang bisa dilacak, atau bukan kisah Indonesia"],
+    [/nol panggilan/, "Putri sempat dipanggil wawancara dan psikotes"],
+    [/484\.737|60,8%/, "angka guru madrasah 2024 sudah usang"],
+    [/Kurang dari 20% lulusan ekonomi syariah/, "tidak ditemukan di KNEKS"],
+    [/16,89%/, "tidak ditemukan"],
+    [/Rp ?2-2,5 juta|Rp2 sampai 2,5 juta/, "tidak bersumber; diganti upah BPS usia 20-24"],
+    [/1,7 juta posisi admin di Indonesia/, "angka ILO itu untuk Filipina"],
+    [/±72\.000/, "tidak terkonfirmasi"],
+  ];
+  for (const [pola, alasan] of ditarik) it(`${pola} tidak kembali (${alasan})`, () => expect(teks).not.toMatch(pola));
+});
