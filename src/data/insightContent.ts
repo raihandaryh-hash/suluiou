@@ -169,7 +169,7 @@ export const laborRealitySection = {
   cards: [
     {
       value: '57,95%', label: 'tenaga kerja Indonesia bekerja di sektor informal',
-      detail: 'Tidak punya kontrak formal, tidak dapat BPJS dari majikan, tidak ada kepastian bulan depan masih ada pekerjaan. Ini bukan kelompok pinggiran, ini mayoritas. Dalam tiga tahun terakhir angkanya naik-turun di sekitar 58 sampai 59 persen dan belum menyusut.',
+      detail: 'Tidak punya kontrak formal, tidak dapat BPJS dari majikan, tidak ada kepastian bulan depan masih ada pekerjaan. Ini bukan kelompok pinggiran, ini mayoritas. Dalam tiga tahun terakhir angkanya naik-turun di sekitar 58 sampai 59 persen dan belum turun berarti.',
       source: 'BPS Sakernas 2024-2025',
       glossaryTerm: 'Gig-Proletariat: kondisi di mana semakin banyak pekerja, termasuk yang berpendidikan, bekerja tanpa ikatan formal dengan satu pemberi kerja. Bukan hanya ojek online, tapi juga desainer, konsultan, dan pendidik.',
       tone: 'negative' as Tone,
