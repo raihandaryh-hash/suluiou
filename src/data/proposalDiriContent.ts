@@ -23,6 +23,8 @@ export const proposalDiriContent = {
   judulUmum: "Proposal Diri untuk orang yang ingin kuajak bicara",
   pengantar:
     "Ini rangkuman perjalananmu di Sulu, disusun supaya orang tuamu bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
+  pengantarUmum:
+    "Ini rangkuman perjalananmu di Sulu, disusun supaya orang yang ingin kamu ajak bicara bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
   isian: {
     identitas: {
       label: "Kalimat tentang diriku saat ini",
@@ -44,8 +46,16 @@ export const proposalDiriContent = {
     arahCatatan: "Ini beberapa arah yang ingin kujelajahi, belum pilihan akhir.",
     langkah: "Langkah pertamaku",
     bicara: "Yang ingin kubicarakan",
-    belajar: "Yang kupelajari tentang dunia kerja",
   },
+  label: {
+    kompetensi: "Kompetensi yang ingin kulatih",
+    alasan: "Alasanku",
+    sering: "Yang sudah sering kupraktikkan",
+    medan: "Medan",
+    peran: "Peran yang kutelusuri",
+  },
+  memuat: "Menyusun proposalmu...",
+  waSelengkapnya: "(Selengkapnya ada di lembar cetak yang akan kutunjukkan.)",
   untukOrangTua: {
     judul: "Untuk Ayah dan Ibu",
     isi: "Proposal ini bukan keputusan final, juga bukan permintaan tanda tangan. Ini ajakan untuk ngobrol. Beberapa pertanyaan yang bisa membuka percakapan:",
@@ -77,8 +87,8 @@ export const proposalDiriContent = {
   pembukaWaUmum: "Ini Proposal Diri yang kususun di Sulu. Aku ingin minta pendapatmu, kapan ada waktu?",
   dari: "Dari",
   ctaRingkasan: {
-    judul: "Susun Proposal Diri untuk orang tuamu",
-    isi: "Rangkum perjalananmu menjadi satu lembar yang bisa kamu kirim atau cetak untuk Ayah dan Ibu.",
+    judul: "Susun Proposal Diri",
+    isi: "Rangkum perjalananmu menjadi satu lembar untuk orang tua atau orang yang ingin kamu ajak bicara, lalu kirim atau cetak.",
     tombol: "Buka Proposal Diri",
   },
 };

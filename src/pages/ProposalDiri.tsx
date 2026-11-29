@@ -9,7 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { track } from "@/lib/track";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
-import { muatPerjalanan, simpanIsianProposal, susunProposal, teksProposal, type MentahPerjalanan } from "@/lib/proposalDiri";
+import { muatPerjalanan, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
 
 function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
   return (
@@ -37,7 +37,9 @@ export default function ProposalDiri() {
   const [menyimpan, setMenyimpan] = useState(false);
 
   const meta = (user?.app_metadata ?? {}) as Record<string, unknown>;
-  const untukOrangTua = meta.peran === "siswa" || meta.umur_terkunci === true || !meta.peran;
+  // Varian orang tua untuk siswa; peran lain memakai varian umum. Belum memilih peran: ikut tanda dewasa
+  // (umur_terkunci menyala untuk semua peran yang sudah diset, jadi bukan tanda di bawah 18).
+  const untukOrangTua = typeof meta.peran === "string" && meta.peran ? meta.peran === "siswa" : meta.dewasa !== true;
   const namaDepan = String((user?.user_metadata as Record<string, unknown> | undefined)?.full_name ?? "").split(/\s+/)[0] ?? "";
 
   useEffect(() => {
@@ -61,7 +63,8 @@ export default function ProposalDiri() {
   }, [mentah, identitas, tanya]);
 
   const teks = useMemo(() => (proposal ? teksProposal(proposal, namaDepan, untukOrangTua) : ""), [proposal, namaDepan, untukOrangTua]);
-  const waUrl = `https://wa.me/?text=${encodeURIComponent(teks)}`;
+  const teksWa = useMemo(() => (proposal ? teksProposalWa(proposal, namaDepan, untukOrangTua) : ""), [proposal, namaDepan, untukOrangTua]);
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(teksWa)}`;
 
   const simpan = async () => {
     setMenyimpan(true);
@@ -81,9 +84,17 @@ export default function ProposalDiri() {
     }
   };
 
-  if (!proposal) return null;
-
   const I = T.isian;
+  const L = T.label;
+
+  if (!proposal) {
+    return (
+      <div className="bg-[hsl(var(--bg-scholarly))] py-8 md:py-14">
+        <p role="status" className="mx-auto max-w-[760px] px-4 text-[15px] text-[hsl(var(--ink-deep))]/70">{T.memuat}</p>
+      </div>
+    );
+  }
+
   const U = untukOrangTua ? T.untukOrangTua : T.untukPembaca;
 
   return (
@@ -91,7 +102,7 @@ export default function ProposalDiri() {
       <main className="mx-auto max-w-[760px] px-4 print:max-w-none print:px-0">
         <div className="mb-8 print:hidden">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[hsl(var(--torch-gold))]">{T.kicker}</p>
-          <p className="mt-3 text-[15px] leading-relaxed text-[hsl(var(--ink-deep))]/80">{T.pengantar}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-[hsl(var(--ink-deep))]/80">{untukOrangTua ? T.pengantar : T.pengantarUmum}</p>
         </div>
 
         {!proposal.adaIsi ? (
@@ -106,13 +117,13 @@ export default function ProposalDiri() {
             <section className="mb-8 space-y-6 rounded-md border border-border/60 bg-white px-6 py-6 print:hidden">
               <div>
                 <label htmlFor="pd-identitas" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{I.identitas.label}</label>
-                <p className="mt-1 text-sm text-muted-foreground">{I.identitas.hint}</p>
-                <Textarea id="pd-identitas" className="mt-2" rows={3} placeholder={I.identitas.prompt} value={identitas} onChange={(e) => setIdentitas(e.target.value)} />
+                <p id="pd-identitas-hint" className="mt-1 text-sm text-muted-foreground">{I.identitas.hint}</p>
+                <Textarea id="pd-identitas" aria-describedby="pd-identitas-hint" className="mt-2" rows={3} placeholder={I.identitas.prompt} value={identitas} onChange={(e) => setIdentitas(e.target.value)} />
               </div>
               <div>
                 <label htmlFor="pd-tanya" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{untukOrangTua ? I.tanya.label : I.tanya.labelUmum}</label>
-                <p className="mt-1 text-sm text-muted-foreground">{I.tanya.hint}</p>
-                <Textarea id="pd-tanya" className="mt-2" rows={3} placeholder={untukOrangTua ? I.tanya.prompt : I.tanya.promptUmum} value={tanya} onChange={(e) => setTanya(e.target.value)} />
+                <p id="pd-tanya-hint" className="mt-1 text-sm text-muted-foreground">{I.tanya.hint}</p>
+                <Textarea id="pd-tanya" aria-describedby="pd-tanya-hint" className="mt-2" rows={3} placeholder={untukOrangTua ? I.tanya.prompt : I.tanya.promptUmum} value={tanya} onChange={(e) => setTanya(e.target.value)} />
               </div>
               <Button onClick={simpan} disabled={menyimpan} variant="outline">
                 <Save className="mr-2 h-4 w-4" /> {T.tombol.simpan}
@@ -134,16 +145,16 @@ export default function ProposalDiri() {
 
               {(proposal.bekal.kompetensi.length > 0 || proposal.bekal.alasan || proposal.bekal.sering.length > 0) && (
                 <Bagian judul={T.bagian.bekal}>
-                  {proposal.bekal.kompetensi.length > 0 && <Baris label="Kompetensi yang ingin kuasah" isi={proposal.bekal.kompetensi.join(", ")} />}
-                  {proposal.bekal.alasan && <Baris label="Alasanku" isi={proposal.bekal.alasan} />}
-                  {proposal.bekal.sering.length > 0 && <Baris label="Yang sudah sering kupraktikkan" isi={proposal.bekal.sering.join(", ")} />}
+                  {proposal.bekal.kompetensi.length > 0 && <Baris label={L.kompetensi} isi={proposal.bekal.kompetensi.join(", ")} />}
+                  {proposal.bekal.alasan && <Baris label={L.alasan} isi={proposal.bekal.alasan} />}
+                  {proposal.bekal.sering.length > 0 && <Baris label={L.sering} isi={proposal.bekal.sering.join(", ")} />}
                 </Bagian>
               )}
 
-              {(proposal.arah.medan.length > 0 || proposal.arah.peran.length > 0) && (
+              {(proposal.arah.medan.length > 0 || proposal.arah.peran.length > 0 || proposal.arah.rumusan.length > 0) && (
                 <Bagian judul={T.bagian.arah}>
-                  {proposal.arah.medan.length > 0 && <Baris label="Medan" isi={proposal.arah.medan.join(", ")} />}
-                  {proposal.arah.peran.length > 0 && <Baris label="Peran yang kutelusuri" isi={proposal.arah.peran.join(", ")} />}
+                  {proposal.arah.medan.length > 0 && <Baris label={L.medan} isi={proposal.arah.medan.join(", ")} />}
+                  {proposal.arah.peran.length > 0 && <Baris label={L.peran} isi={proposal.arah.peran.join(", ")} />}
                   {proposal.arah.rumusan.map((r) => <Baris key={r.label} label={r.label} isi={r.isi} />)}
                   <p className="text-sm text-muted-foreground">{T.bagian.arahCatatan}</p>
                 </Bagian>
@@ -152,12 +163,6 @@ export default function ProposalDiri() {
               {proposal.langkah.length > 0 && (
                 <Bagian judul={T.bagian.langkah}>
                   {proposal.langkah.map((l) => <Baris key={l.label} label={l.label} isi={l.isi} />)}
-                </Bagian>
-              )}
-
-              {proposal.belajar.length > 0 && (
-                <Bagian judul={T.bagian.belajar}>
-                  {proposal.belajar.map((b) => <p key={b}>{b}</p>)}
                 </Bagian>
               )}
 

@@ -1,9 +1,10 @@
 // Proposal Diri · menyusun isi dari isian fase yang sudah ada (tanpa server baru).
 // Pengguna masuk: bacaFase (server bila berizin, perangkat bila tidak). Tamu: kunci localStorage tiap halaman.
-import { bacaFase, simpanFase } from "@/lib/perangkat";
+import { bacaFase, bacaPerangkat, bolehSimpan, simpanFase } from "@/lib/perangkat";
+import { supabase } from "@/integrations/supabase/client";
 import { LABELS_2A, LABELS_2B, RA_LABELS, labelJB } from "@/lib/suratPerjalanan";
-import { getNotesBySource } from "@/lib/notes";
 import { PILIHAN_PENGALAMAN } from "@/data/kenaliSkillContent";
+import { jalanBaktiContent } from "@/data/jalanBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
 
 type Rekam = Record<string, unknown>;
@@ -60,8 +61,21 @@ export async function simpanIsianProposal(userId: string | null, identitas: stri
       return false;
     }
   }
-  const kini = await bacaFase("phase_5_action_plan", userId);
-  const gabung = { ...((kini.data?.data ?? {}) as Rekam), ...tambahan };
+  // Baca langsung dengan cek galat: bila baca gagal, jangan tulis, supaya Rencana Aksi tidak tertimpa objek kosong.
+  let kini: Rekam = {};
+  if (await bolehSimpan()) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data, error } = await (supabase as any)
+      .from("phase_5_action_plan")
+      .select("data")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (error) return false;
+    kini = ((data?.data ?? {}) as Rekam) || {};
+  } else {
+    kini = bacaPerangkat<Rekam>("phase_5_action_plan", userId) ?? {};
+  }
+  const gabung = { ...kini, ...tambahan };
   const { error } = await simpanFase("phase_5_action_plan", userId, gabung);
   return !error;
 }
@@ -77,7 +91,6 @@ export interface ProposalDiri {
   bekal: { kompetensi: string[]; alasan: string; sering: string[] };
   arah: { medan: string[]; peran: string[]; rumusan: Butir[] };
   langkah: Butir[];
-  belajar: string[];
   adaIsi: boolean;
 }
 
@@ -85,6 +98,12 @@ export interface ProposalDiri {
 const DIRI_TERPILIH = ["d1_q2", "d2_q1", "d3_q3", "d4_q1"];
 // Isian Rencana Aksi yang menjawab "apa langkahmu" bagi orang tua.
 const LANGKAH_TERPILIH = ["tujuan1_2", "tujuan3_5", "aksi30", "pendamping", "niat"];
+
+// Medan Jalan Bakti disimpan sebagai id klaster ("k1"); namanya di field `nama`, bukan `label`.
+const NAMA_KLASTER: Record<string, string> = Object.fromEntries(
+  (jalanBaktiContent.klaster ?? []).map((k) => [k.id, k.nama]),
+);
+const namaMedan = (id: string) => NAMA_KLASTER[id] ?? labelJB([id])[0] ?? id;
 
 export function susunProposal(m: MentahPerjalanan): ProposalDiri {
   const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: teks(m.a[k]) })).filter((x) => x.isi);
@@ -97,14 +116,14 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
   const bekal = { kompetensi, alasan: teks(m.b.why), sering };
 
   const medanId = [teks(m.j.medan), ...daftar(m.j.medanLain)].filter(Boolean);
-  const medan = [...new Set(labelJB(medanId))];
+  const medan = [...new Set(medanId.map(namaMedan))];
   const perByMedan = (m.j.rolesByMedan ?? {}) as Record<string, unknown>;
   const peran = [...new Set([...daftar(m.j.roles), ...Object.values(perByMedan).flatMap(daftar)])];
   const rumusanByMedan = (m.j.rumusanByMedan ?? {}) as Record<string, { siapa?: string; masalah?: string; bangun?: string }>;
   const rumusan = Object.entries(rumusanByMedan)
     .map(([id, r]) => {
       const bagian = [teks(r?.siapa), teks(r?.masalah), teks(r?.bangun)].filter(Boolean);
-      return { label: labelJB([id])[0] ?? id, isi: bagian.join(" · ") };
+      return { label: namaMedan(id), isi: bagian.join(" · ") };
     })
     .filter((x) => x.isi);
   const arah = { medan, peran, rumusan };
@@ -115,27 +134,39 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
     langkah.unshift({ label: RA_LABELS.aksi30 ?? "Rencana Aksi 30 Hari", isi: langkahJB });
   }
 
-  let belajar: string[] = [];
-  try {
-    belajar = [...getNotesBySource("insight"), ...getNotesBySource("skillmap")]
-      .sort((x, y) => y.ts - x.ts)
-      .slice(0, 3)
-      .map((n) => (n.label ? `${n.label}: ${teks(n.text)}` : teks(n.text)))
-      .filter(Boolean);
-  } catch {
-    belajar = [];
-  }
-
   const identitas = teks(m.r[KUNCI_IDENTITAS]);
   const tanya = teks(m.r[KUNCI_TANYA]);
   const adaIsi =
-    diri.length + kompetensi.length + medan.length + peran.length + langkah.length > 0 || Boolean(identitas || tanya);
-  return { identitas, tanya, diri, bekal, arah, langkah, belajar, adaIsi };
+    diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length > 0 ||
+    Boolean(identitas || tanya || bekal.alasan);
+  return { identitas, tanya, diri, bekal, arah, langkah, adaIsi };
+}
+
+/** Versi pendek untuk tautan WhatsApp: tiap isian dipotong, total dibatasi. Salin dan cetak tetap utuh. */
+export const BATAS_ISIAN_WA = 200;
+export const BATAS_TOTAL_WA = 1800;
+const potong = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+export function teksProposalWa(p: ProposalDiri, namaDepan = "", untukOrangTua = true): string {
+  const pendek = (b: Butir) => ({ ...b, isi: potong(b.isi, BATAS_ISIAN_WA) });
+  const q: ProposalDiri = {
+    ...p,
+    identitas: potong(p.identitas, BATAS_ISIAN_WA),
+    tanya: potong(p.tanya, BATAS_ISIAN_WA),
+    diri: p.diri.map(pendek),
+    bekal: { ...p.bekal, alasan: potong(p.bekal.alasan, BATAS_ISIAN_WA) },
+    arah: { ...p.arah, rumusan: p.arah.rumusan.map(pendek) },
+    langkah: p.langkah.map(pendek),
+  };
+  const utuh = teksProposal(q, namaDepan, untukOrangTua);
+  const dipotong = utuh.length > BATAS_TOTAL_WA || JSON.stringify(q) !== JSON.stringify(p);
+  if (utuh.length <= BATAS_TOTAL_WA) return dipotong ? `${utuh}\n\n${T.waSelengkapnya}` : utuh;
+  return `${utuh.slice(0, BATAS_TOTAL_WA).trimEnd()}…\n\n${T.waSelengkapnya}`;
 }
 
 /** Teks polos untuk WhatsApp dan salin. Hanya berisi isian siswa sendiri. */
 export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = true): string {
   const B = T.bagian;
+  const L = T.label;
   const judul = untukOrangTua ? T.judul : T.judulUmum;
   const baris: string[] = [untukOrangTua ? T.pembukaWa : T.pembukaWaUmum, "", `*${judul}*${namaDepan ? ` · ${T.dari} ${namaDepan}` : ""}`];
   const tambah = (judul: string, isi: string[]) => {
@@ -144,13 +175,13 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
   };
   tambah(B.diri, [p.identitas, ...p.diri.map((d) => `${d.label}: ${d.isi}`)]);
   tambah(B.bekal, [
-    p.bekal.kompetensi.length ? `Kompetensi yang ingin kuasah: ${p.bekal.kompetensi.join(", ")}` : "",
-    p.bekal.alasan ? `Alasanku: ${p.bekal.alasan}` : "",
-    p.bekal.sering.length ? `Yang sudah sering kupraktikkan: ${p.bekal.sering.join(", ")}` : "",
+    p.bekal.kompetensi.length ? `${L.kompetensi}: ${p.bekal.kompetensi.join(", ")}` : "",
+    p.bekal.alasan ? `${L.alasan}: ${p.bekal.alasan}` : "",
+    p.bekal.sering.length ? `${L.sering}: ${p.bekal.sering.join(", ")}` : "",
   ]);
   tambah(B.arah, [
-    p.arah.medan.length ? `Medan: ${p.arah.medan.join(", ")}` : "",
-    p.arah.peran.length ? `Peran yang kutelusuri: ${p.arah.peran.join(", ")}` : "",
+    p.arah.medan.length ? `${L.medan}: ${p.arah.medan.join(", ")}` : "",
+    p.arah.peran.length ? `${L.peran}: ${p.arah.peran.join(", ")}` : "",
     ...p.arah.rumusan.map((r) => `${r.label}: ${r.isi}`),
     p.arah.medan.length || p.arah.peran.length ? B.arahCatatan : "",
   ]);

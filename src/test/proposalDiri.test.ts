@@ -1,14 +1,45 @@
 // Uji Proposal Diri: susunan dari isian fase, teks bagikan, dan simpan tanpa menimpa Rencana Aksi.
 import { describe, it, expect, beforeEach, vi } from "vitest";
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }) }, rpc: async () => ({ data: false }) } }));
-import { susunProposal, teksProposal, simpanIsianProposal, muatPerjalanan, KUNCI_IDENTITAS } from "@/lib/proposalDiri";
+// Mock yang bisa diatur: tamu (default) atau pengguna berizin dengan baca server yang gagal.
+const atur = vi.hoisted(() => ({ masuk: false, galatBaca: false, upsert: 0 }));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    auth: { getSession: async () => ({ data: { session: atur.masuk ? { user: { id: "u1" } } : null } }) },
+    rpc: async () => ({ data: atur.masuk, error: null }),
+    from: () => {
+      const q = {
+        select: () => q,
+        eq: () => q,
+        maybeSingle: async () => (atur.galatBaca ? { data: null, error: { message: "jaringan" } } : { data: { data: { aksi30: "lama" } }, error: null }),
+        upsert: async () => { atur.upsert += 1; return { error: null }; },
+      };
+      return q;
+    },
+  },
+}));
+import { susunProposal, teksProposal, teksProposalWa, simpanIsianProposal, muatPerjalanan, KUNCI_IDENTITAS, BATAS_TOTAL_WA } from "@/lib/proposalDiri";
+import { lupakanCacheIzin } from "@/lib/perangkat";
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  atur.masuk = false;
+  atur.galatBaca = false;
+  atur.upsert = 0;
+  lupakanCacheIzin();
+});
 
 const mentah = {
   a: { d1_q2: "Jujur dan amanah", d4_q1: "Mengajar di desa", d2_q3: "tidak dipakai" },
   b: { selected: ["komunikasi", "kerja_sama"], why: "Aku suka bekerja dengan orang", pengalaman: { komunikasi: "sering", kerja_sama: "sesekali" } },
-  j: { medan: "kesehatan", medanLain: ["pendidikan"], roles: ["Perawat"], rolesByMedan: { pendidikan: ["Guru"] }, langkah: "Ikut relawan posyandu" },
+  // id medan asli dari jalanBaktiContent.klaster (k1 = Kesehatan, k2 = Pendidikan)
+  j: {
+    medan: "k1",
+    medanLain: ["k2"],
+    roles: ["Perawat"],
+    rolesByMedan: { k2: ["Guru"] },
+    rumusanByMedan: { k1: { siapa: "Ibu hamil di desa", masalah: "jauh dari puskesmas" } },
+    langkah: "Ikut relawan posyandu",
+  },
   r: { tujuan1_2: "Masuk kuliah keperawatan", [KUNCI_IDENTITAS]: "seseorang yang suka menolong" },
 };
 
@@ -21,7 +52,9 @@ describe("susunProposal", () => {
     expect(p.bekal.kompetensi).toEqual(["Komunikasi", "Kerja Sama Tim"]);
     expect(p.bekal.sering).toEqual(["Komunikasi"]);
     expect(p.arah.peran).toEqual(["Perawat", "Guru"]);
-    expect(p.arah.medan.length).toBe(2);
+    expect(p.arah.medan).toEqual(["Kesehatan & Kesejahteraan", "Pendidikan & Ilmu"]);
+    expect(p.arah.rumusan).toEqual([{ label: "Kesehatan & Kesejahteraan", isi: "Ibu hamil di desa · jauh dari puskesmas" }]);
+    expect(JSON.stringify(p)).not.toMatch(/"k[0-9]"/);
     // langkah Jalan Bakti dipakai bila Rencana Aksi 30 hari kosong
     expect(p.langkah.some((l) => l.isi === "Ikut relawan posyandu")).toBe(true);
   });
@@ -41,6 +74,34 @@ describe("teksProposal", () => {
   it("untuk peran lain tidak menyebut Ayah dan Ibu", () => {
     const t = teksProposal(susunProposal(mentah), "", false);
     expect(t).not.toContain("Ayah");
+  });
+});
+
+describe("teksProposalWa", () => {
+  it("memotong isian panjang dan memberi penanda, salin tetap utuh", () => {
+    const panjang = "a".repeat(5000);
+    const p = susunProposal({ ...mentah, r: { ...mentah.r, [KUNCI_IDENTITAS]: panjang } });
+    const wa = teksProposalWa(p, "Ani");
+    expect(wa.length).toBeLessThanOrEqual(BATAS_TOTAL_WA + 120);
+    expect(wa).toContain("Selengkapnya");
+    expect(teksProposal(p, "Ani")).toContain(panjang);
+  });
+  it("tidak menambah penanda bila tidak ada yang dipotong", () => {
+    expect(teksProposalWa(susunProposal(mentah), "Ani")).not.toContain("Selengkapnya");
+  });
+});
+
+describe("simpanIsianProposal (masuk, berizin)", () => {
+  it("baca server gagal: tidak menulis, supaya Rencana Aksi tidak tertimpa", async () => {
+    atur.masuk = true;
+    atur.galatBaca = true;
+    expect(await simpanIsianProposal("u1", "aku", "tanya")).toBe(false);
+    expect(atur.upsert).toBe(0);
+  });
+  it("baca server berhasil: menulis gabungan", async () => {
+    atur.masuk = true;
+    expect(await simpanIsianProposal("u1", "aku", "tanya")).toBe(true);
+    expect(atur.upsert).toBe(1);
   });
 });
 
