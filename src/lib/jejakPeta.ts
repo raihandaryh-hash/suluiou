@@ -3,8 +3,9 @@
 // lelah sekali … lalu mereka klik-klik» dan «jangan sampai ini jadi asesmen»; 8 Jul 2026, Peta Hidup + coba minggu ini
 // («cukup resonate … Bisa eksplor dan perdalam lagi?»); EVAL 29 Nov 2026 §2 butir 4 (pertumbuhan dari waktu ke waktu).
 // Bentuknya jejak, bukan skor: tidak ada angka, lencana, atau peringkat. Disimpan di perangkat saja (pola perangkat.ts,
-// kedaluwarsa 30 hari sejak terakhir dibuka, ikut terhapus oleh "hapus dari perangkat"); tidak dikirim ke server.
-import { bacaPerangkat, tulisPerangkat } from "@/lib/perangkat";
+// kedaluwarsa 30 hari sejak terakhir dibuka, ikut terhapus oleh "hapus dari perangkat"). Isi jejak tidak dikirim ke server;
+// yang terkirim hanya peristiwa analitik {jenis aksi, id skill} dengan pengenal sesi harian acak (track.ts), tanpa id akun.
+import { bacaPerangkat, intipPerangkat, kunciPerangkat, tulisPerangkat } from "@/lib/perangkat";
 
 export type StatusJejak = "mencoba" | "sudah";
 export interface JejakSimpul { status: StatusJejak; sejak: number; selesai?: number }
@@ -20,6 +21,34 @@ export function pemilikJejak(uid: string | null | undefined): string {
 export function bacaJejak(uid: string | null | undefined): Jejak {
   const j = bacaPerangkat<Jejak>(NAMA, pemilikJejak(uid));
   return j && typeof j === "object" ? j : {};
+}
+
+/** Baca tanpa menyentuh masa simpan, untuk pendengar antar-tab. */
+export function intipJejak(uid: string | null | undefined): Jejak {
+  const j = intipPerangkat<Jejak>(NAMA, pemilikJejak(uid));
+  return j && typeof j === "object" ? j : {};
+}
+
+/** Apakah peristiwa storage menyangkut jejak pemilik ini (null = storage dibersihkan seluruhnya). */
+export function kunciJejakCocok(kunci: string | null, uid: string | null | undefined): boolean {
+  return kunci === null || kunci === kunciPerangkat(NAMA, pemilikJejak(uid));
+}
+
+/** Mulai ulang "mencoba" dari hari ini (tombol "Coba lagi"). */
+export function ulangJejak(uid: string | null | undefined, simpul: string, kini = Date.now()): Jejak {
+  const j = { ...bacaJejak(uid) };
+  j[simpul] = { status: "mencoba", sejak: kini };
+  tulisPerangkat(NAMA, pemilikJejak(uid), j);
+  try { window.dispatchEvent(new CustomEvent(PERISTIWA_JEJAK)); } catch { /* lingkungan tanpa window */ }
+  return j;
+}
+
+/** Simpul yang sedang dicoba sejak minimal `hari` hari lalu, terlama dulu (untuk sapaan kembali). */
+export function mencobaLama(j: Jejak, hari = 7, kini = Date.now()): string[] {
+  return Object.entries(j)
+    .filter(([, v]) => v.status === "mencoba" && kini - v.sejak >= hari * 86400000)
+    .sort((a, b) => a[1].sejak - b[1].sejak)
+    .map(([k]) => k);
 }
 
 /** Ubah status satu simpul. status null = hapus jejak simpul itu. Mengembalikan jejak baru. */

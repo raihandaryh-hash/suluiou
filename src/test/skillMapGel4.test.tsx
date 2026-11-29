@@ -4,7 +4,7 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: async () => ({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }) }, rpc: async () => ({ data: false }) } }));
 import { NODES } from "@/data/skillMapContent";
-import { aturJejak, bacaJejak, ringkasJejak } from "@/lib/jejakPeta";
+import { aturJejak, bacaJejak, ringkasJejak, intipJejak, kunciJejakCocok, mencobaLama, ulangJejak } from "@/lib/jejakPeta";
 import { jejakContent } from "@/data/skillMapGel4Content";
 import { SkillMapView } from "@/pages/SkillMap";
 
@@ -37,6 +37,33 @@ describe("jejak peta", () => {
     aturJejak("u1", "empati", "mencoba", 1);
     aturJejak("u1", "etika", "sudah", 2);
     expect(ringkasJejak(bacaJejak("u1"))).toEqual({ mencoba: ["empati"], sudah: ["etika"] });
+  });
+});
+
+describe("jejak: antar-tab dan sapaan kembali", () => {
+  beforeEach(() => localStorage.clear());
+  it("pendengar storage hanya bereaksi pada kunci jejak akun ini", () => {
+    expect(kunciJejakCocok("sulu.perangkat.v1.peta_jejak.u1", "u1")).toBe(true);
+    expect(kunciJejakCocok("sulu.perangkat.v1.peta_jejak.u2", "u1")).toBe(false);
+    expect(kunciJejakCocok("sulu_notes_v1", "u1")).toBe(false);
+    expect(kunciJejakCocok(null, "u1")).toBe(true);
+  });
+  it("intip tidak menulis ulang penyimpanan (tidak memantul antar-tab)", () => {
+    aturJejak("u1", "empati", "mencoba", 1);
+    const sebelum = localStorage.getItem("sulu.perangkat.v1.peta_jejak.u1");
+    const setItem = vi.spyOn(Storage.prototype, "setItem");
+    expect(intipJejak("u1").empati.status).toBe("mencoba");
+    expect(setItem).not.toHaveBeenCalled();
+    setItem.mockRestore();
+    expect(localStorage.getItem("sulu.perangkat.v1.peta_jejak.u1")).toBe(sebelum);
+  });
+  it("sapaan muncul untuk yang dicoba 7 hari lalu atau lebih; coba lagi memulai dari hari ini", () => {
+    const kini = 100 * 86400000;
+    aturJejak("u1", "empati", "mencoba", kini - 8 * 86400000);
+    aturJejak("u1", "etika", "mencoba", kini - 2 * 86400000);
+    expect(mencobaLama(bacaJejak("u1"), 7, kini)).toEqual(["empati"]);
+    ulangJejak("u1", "empati", kini);
+    expect(mencobaLama(bacaJejak("u1"), 7, kini)).toEqual([]);
   });
 });
 

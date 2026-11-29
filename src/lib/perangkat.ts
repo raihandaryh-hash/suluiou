@@ -68,6 +68,19 @@ export function bacaPerangkat<T>(nama: string, pemilik: string): T | null {
   } catch { return null; }
 }
 
+/** Baca tanpa memperpanjang masa simpan (untuk pendengar peristiwa storage; menulis di sana memantul antar-tab). */
+export function intipPerangkat<T>(nama: string, pemilik: string): T | null {
+  try {
+    const mentah = localStorage.getItem(kunci(nama, pemilik));
+    if (!mentah) return null;
+    const s = JSON.parse(mentah) as Simpanan<T>;
+    return Date.now() - s.disentuh > KEDALUWARSA_MS ? null : s.data;
+  } catch { return null; }
+}
+
+/** Kunci penuh untuk mencocokkan peristiwa storage. */
+export function kunciPerangkat(nama: string, pemilik: string) { return kunci(nama, pemilik); }
+
 export function tulisPerangkat<T>(nama: string, pemilik: string, data: T) {
   try { localStorage.setItem(kunci(nama, pemilik), JSON.stringify({ data, disentuh: Date.now() } satisfies Simpanan<T>)); } catch { /* penuh */ }
 }

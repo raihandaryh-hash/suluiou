@@ -20,6 +20,14 @@ export const jejakContent = {
   sudahDicoba: "Sudah kamu coba",
   kosong: "Belum ada yang kamu coba. Buka satu skill di peta, lalu ketuk “Aku coba minggu ini”.",
   catatan: "Jejak ini hanya tersimpan di perangkatmu. Tidak ada skor dan tidak ada peringkat.",
+  // Sapaan saat kembali (≥7 hari sejak mulai mencoba)
+  sapa: (nama: string) => `Minggu lalu kamu mencoba ${nama}. Bagaimana hasilnya?`,
+  srStatusMencoba: "Tersimpan: sedang kamu coba.",
+  srStatusSudah: "Tersimpan: sudah kamu coba. Kotak catatan terbuka.",
+  srStatusBatal: "Jejak dihapus.",
+  menunggu: "Menyiapkan…",
+  // Bar mengambang
+  adaLangkah: "ada langkah untuk minggu ini",
 };
 
 export const lompatKePeta = "Langsung ke peta";

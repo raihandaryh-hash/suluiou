@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef, createContext, useContext, type ReactNode } from "react";
 import SumberTeks from "@/components/SumberTeks";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowLeftRight, X, ChevronDown, ArrowLeft, Search, Network, List, Maximize2 } from "lucide-react";
@@ -14,7 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import RancangBekal from "@/components/RancangBekal";
 import { PETA_BEKAL_AI_TERBUKA } from "@/data/flags";
 import { getNote, upsertNote } from "@/lib/notes";
-import { aturJejak, bacaJejak, ringkasJejak, PERISTIWA_JEJAK, type Jejak, type StatusJejak } from "@/lib/jejakPeta";
+import { aturJejak, bacaJejak, intipJejak, kunciJejakCocok, mencobaLama, ringkasJejak, ulangJejak, PERISTIWA_JEJAK, type Jejak, type StatusJejak } from "@/lib/jejakPeta";
 import { jejakContent, lompatKePeta, tanggalPendek } from "@/data/skillMapGel4Content";
 import { track } from "@/lib/track";
 
@@ -40,57 +40,89 @@ function useIsXl() {
 // useJejak — jejak "coba minggu ini" per akun (atau tamu) di perangkat. Semua komponen di halaman ikut segar
 // lewat peristiwa PERISTIWA_JEJAK, termasuk saat akun berganti.
 // ─────────────────────────────────────────────────────────────
-function useJejak(): [Jejak, (simpul: string, status: StatusJejak | null) => void] {
+type JejakApi = { jejak: Jejak; siap: boolean; atur: (simpul: string, status: StatusJejak | null) => void; ulang: (simpul: string) => void };
+const JejakKonteks = createContext<JejakApi | null>(null);
+
+// Satu sumber jejak per halaman (pemeriksa gel. 4): useAuth dipanggil sekali, jadi lembar bawah yang baru terbuka
+// tidak sempat menulis ke "tamu" sebelum akun terbaca. Pendengar antar-tab hanya bereaksi pada kunci jejak milik
+// akun ini dan membaca tanpa menyentuh masa simpan, supaya dua tab tidak saling menulis tanpa henti.
+function JejakProvider({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const uid = user?.id ?? null;
   const [jejak, setJejak] = useState<Jejak>({});
   useEffect(() => {
     if (loading) return;
-    const segar = () => setJejak(bacaJejak(uid));
-    segar();
+    setJejak(bacaJejak(uid));
+    const segar = () => {
+      const b = intipJejak(uid);
+      setJejak((p) => (JSON.stringify(p) === JSON.stringify(b) ? p : b));
+    };
+    const onStorage = (e: StorageEvent) => { if (kunciJejakCocok(e.key, uid)) segar(); };
     window.addEventListener(PERISTIWA_JEJAK, segar);
-    window.addEventListener("storage", segar);
-    return () => { window.removeEventListener(PERISTIWA_JEJAK, segar); window.removeEventListener("storage", segar); };
+    window.addEventListener("storage", onStorage);
+    return () => { window.removeEventListener(PERISTIWA_JEJAK, segar); window.removeEventListener("storage", onStorage); };
   }, [uid, loading]);
-  const atur = (simpul: string, status: StatusJejak | null) => {
-    setJejak(aturJejak(uid, simpul, status));
-    track("peta_jejak", { method: status ?? "batal", value: simpul });
+  const api: JejakApi = {
+    jejak,
+    siap: !loading,
+    atur: (simpul, status) => {
+      if (loading) return;
+      setJejak(aturJejak(uid, simpul, status));
+      track("peta_jejak", { method: status ?? "batal", value: simpul });
+    },
+    ulang: (simpul) => {
+      if (loading) return;
+      setJejak(ulangJejak(uid, simpul));
+      track("peta_jejak", { method: "ulang", value: simpul });
+    },
   };
-  return [jejak, atur];
+  return <JejakKonteks.Provider value={api}>{children}</JejakKonteks.Provider>;
+}
+
+const JEJAK_KOSONG: JejakApi = { jejak: {}, siap: false, atur: () => {}, ulang: () => {} };
+function useJejak(): JejakApi {
+  return useContext(JejakKonteks) ?? JEJAK_KOSONG;
 }
 
 // ─────────────────────────────────────────────────────────────
 // CobaMingguIni — satu langkah nyata per skill, lalu jejaknya: mencoba → sudah. Tanpa skor.
 // ─────────────────────────────────────────────────────────────
 function CobaMingguIni({ node, onSudah }: { node: NodeType; onSudah: () => void }) {
-  const [jejak, atur] = useJejak();
+  const { jejak, atur, ulang, siap } = useJejak();
   const j = jejak[node.id];
   const T = jejakContent;
-  const tombol = "text-xs font-semibold rounded-full px-3 py-1.5 transition-colors";
+  const [kabar, setKabar] = useState("");
+  const disentuh = useRef(false);
+  const utama = useRef<HTMLButtonElement>(null);
+  // Tombol yang baru diketuk hilang; fokus dipindah ke tombol utama keadaan berikutnya (pemeriksa gel. 4).
+  useEffect(() => { if (disentuh.current) utama.current?.focus(); }, [j?.status]);
+  const tombol = "min-h-11 text-sm font-semibold rounded-full px-4 py-2 transition-colors disabled:opacity-50";
+  const klik = (f: () => void, k: string) => () => { disentuh.current = true; f(); setKabar(k); };
   return (
     <DataBox colorKey="teal" label="Coba minggu ini">
       <span className="block">{node.cobaMingguIni}</span>
-      <span className="mt-3 flex flex-wrap items-center gap-2" aria-live="polite">
+      <span className="sr-only" role="status">{kabar}</span>
+      <span className="mt-3 flex flex-wrap items-center gap-2">
         {!j && (
-          <button type="button" className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={() => atur(node.id, "mencoba")}>
-            {T.tombolMulai}
+          <button ref={utama} type="button" disabled={!siap} className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={klik(() => atur(node.id, "mencoba"), T.srStatusMencoba)}>
+            {siap ? T.tombolMulai : T.menunggu}
           </button>
         )}
         {j?.status === "mencoba" && (
           <>
             <span className="text-xs font-medium w-full">{T.mencobaSejak(tanggalPendek(j.sejak))}</span>
-            <button type="button" className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={() => { atur(node.id, "sudah"); onSudah(); }}>
+            <button ref={utama} type="button" className={cn(tombol, "bg-teal-700 text-white hover:bg-teal-800")} onClick={klik(() => { atur(node.id, "sudah"); onSudah(); }, T.srStatusSudah)}>
               {T.tombolSudah}
             </button>
-            <button type="button" className={cn(tombol, "border border-teal-700/40 hover:bg-teal-700/10")} onClick={() => atur(node.id, null)}>
+            <button type="button" className={cn(tombol, "border border-teal-700/40 hover:bg-teal-700/10")} onClick={klik(() => atur(node.id, null), T.srStatusBatal)}>
               {T.tombolBatal}
             </button>
           </>
         )}
         {j?.status === "sudah" && (
           <>
-            <span className="text-xs font-medium w-full">✓ {T.sudah} {T.ajakCatat}</span>
-            <button type="button" className={cn(tombol, "border border-teal-700/40 hover:bg-teal-700/10")} onClick={() => atur(node.id, "mencoba")}>
+            <span className="text-xs font-medium w-full"><span aria-hidden>✓ </span>{T.sudah} {T.ajakCatat}</span>
+            <button ref={utama} type="button" className={cn(tombol, "border border-teal-700/40 hover:bg-teal-700/10")} onClick={klik(() => ulang(node.id), T.srStatusMencoba)}>
               {T.tombolUlang}
             </button>
           </>
@@ -107,6 +139,8 @@ function Catatanku({ anchor, label, buka = 0 }: { anchor: string; label: string;
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [saved, setSaved] = useState(false);
+  const kotak = useRef<HTMLDivElement>(null);
+  const isian = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const n = getNote("skillmap", anchor);
@@ -114,6 +148,13 @@ function Catatanku({ anchor, label, buka = 0 }: { anchor: string; label: string;
     setOpen(!!n?.text);
   }, [anchor]);
   useEffect(() => { if (buka > 0) setOpen(true); }, [buka]);
+  // Dibuka dari "Sudah kucoba": gulir ke kotak catatan dan fokus ke isian, supaya terlihat di HP.
+  useEffect(() => {
+    if (buka > 0 && open) {
+      kotak.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      isian.current?.focus({ preventScroll: true });
+    }
+  }, [buka, open]);
 
   function save() {
     upsertNote("skillmap", anchor, label, text);
@@ -133,12 +174,13 @@ function Catatanku({ anchor, label, buka = 0 }: { anchor: string; label: string;
   }
 
   return (
-    <div className="rounded-xl border border-border bg-muted/40 p-3">
+    <div ref={kotak} className="rounded-xl border border-border bg-muted/40 p-3">
       <p className="text-xs font-bold tracking-widest uppercase mb-2 text-muted-foreground">Catatanku</p>
       <textarea
+        ref={isian}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Apa yang menarik buatmu di sini? Tulis sebelum lupa — ini akan terkumpul di Surat Perjalananmu nanti."
+        placeholder="Apa yang menarik buatmu di sini? Tulis sebelum lupa. Catatan ini nanti terkumpul di Surat Perjalananmu."
         className="w-full min-h-[72px] rounded-lg border border-border bg-background p-2 text-sm leading-relaxed outline-none focus:border-primary/60"
       />
       <div className="flex items-center gap-3 mt-2">
@@ -185,8 +227,8 @@ function NodePill({ node, isActive, isConnected, isJembatanHighlighted, dimmed, 
 function TandaJejak({ status }: { status?: StatusJejak }) {
   if (!status) return null;
   return status === "sudah"
-    ? <span className="ml-0.5 text-[11px] font-bold text-teal-700" title={jejakContent.srSudah}>✓<span className="sr-only"> {jejakContent.srSudah}</span></span>
-    : <span className="ml-0.5 inline-block w-2 h-2 rounded-full border-2 border-teal-600" title={jejakContent.srMencoba}><span className="sr-only">{jejakContent.srMencoba}</span></span>;
+    ? <span className="ml-0.5 text-[11px] font-bold text-teal-700" title={jejakContent.srSudah}><span aria-hidden>✓</span><span className="sr-only"> {jejakContent.srSudah}</span></span>
+    : <span className="ml-0.5 inline-flex items-center" title={jejakContent.srMencoba}><span aria-hidden className="inline-block w-2 h-2 rounded-full border-2 border-teal-600" /><span className="sr-only"> {jejakContent.srMencoba}</span></span>;
 }
 
 function DataBox({ colorKey, label, children }: { colorKey: string; label: string; children: React.ReactNode }) {
@@ -436,6 +478,7 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect, sorotIds, jeja
               id={`node-${node.id}`}
               onClick={() => onSelect(node)}
               title={node.name}
+              aria-pressed={isActive}
               className="absolute -translate-x-1/2 -translate-y-1/2 flex items-start gap-1 rounded-xl border transition-all text-left scroll-mt-24"
               style={{
                 left: p.x, top: p.y, width: CARD_W, minHeight: 44,
@@ -539,7 +582,12 @@ const FILTERS: { id: "all" | "growing" | "safe" | "layer0"; label: string }[] = 
 // ─────────────────────────────────────────────────────────────
 // SkillMapView — inti yang bisa dipakai standalone (/skill-map) & embed (Insight Babak 3)
 // ─────────────────────────────────────────────────────────────
-export function SkillMapView({ embedded = false, sorotLuar }: { embedded?: boolean; sorotLuar?: { ids: string[]; n: number } }) {
+export function SkillMapView(props: { embedded?: boolean; sorotLuar?: { ids: string[]; n: number } }) {
+  const ada = useContext(JejakKonteks);
+  return ada ? <SkillMapViewIsi {...props} /> : <JejakProvider><SkillMapViewIsi {...props} /></JejakProvider>;
+}
+
+function SkillMapViewIsi({ embedded = false, sorotLuar }: { embedded?: boolean; sorotLuar?: { ids: string[]; n: number } }) {
   const [view, setView] = useState<"peta" | "daftar">(() =>
     typeof window !== "undefined" && window.innerWidth < 768 ? "daftar" : "peta"
   );
@@ -555,7 +603,7 @@ export function SkillMapView({ embedded = false, sorotLuar }: { embedded?: boole
   const [activeFilter, setActiveFilter] = useState<"all" | "growing" | "safe" | "layer0">("all");
   const [expandedLayers, setExpandedLayers] = useState<Set<number>>(new Set([0, 1, 2, 3]));
   const [jembatanHighlightIds, setJembatanHighlightIds] = useState<Set<string>>(new Set());
-  const [jejak] = useJejak();
+  const { jejak } = useJejak();
 
   const activeNode = useMemo(() => NODES.find(n => n.id === activeId) || null, [activeId]);
   const connectedIds = useMemo(() => (activeId ? (CONNECTION_MAP[activeId] || new Set<string>()) : new Set<string>()), [activeId]);
@@ -853,6 +901,8 @@ export function SkillMapView({ embedded = false, sorotLuar }: { embedded?: boole
                 <span className="h-1 w-10 rounded-full bg-foreground/20" />
               </div>
               <NodeDetail node={activeNode} onClose={() => setSheetOpen(false)} onNavigate={handleNavigate} chrome={false} />
+              {/* Ruang di bawah supaya isi terakhir tidak tertutup lencana hosting di pojok kanan bawah. */}
+              <div className="h-12" aria-hidden />
             </div>
           </div>
         </div>
@@ -875,6 +925,7 @@ export function SkillMapView({ embedded = false, sorotLuar }: { embedded?: boole
                 <span className="font-medium text-sm text-foreground/90 truncate">{activeNode.name}</span>
                 <span className="text-[11px] text-muted-foreground">
                   {connectedIds.size > 0 ? `${connectedIds.size} keterkaitan di peta` : "Tidak ada keterkaitan tercatat"}
+                  {activeNode.cobaMingguIni ? ` · ${jejakContent.adaLangkah}` : ""}
                 </span>
               </span>
             </span>
@@ -936,8 +987,9 @@ function HadisHilm() {
 
 // Petaku (#77, #107, #36): peta yang menyala dari isian Kenali Kompetensimu dan Jalan Bakti.
 function JejakmuBlok({ onSorot }: { onSorot: (s: { ids: string[]; n: number } | undefined) => void }) {
-  const [jejak] = useJejak();
+  const { jejak, atur, ulang } = useJejak();
   const r = ringkasJejak(jejak);
+  const lama = mencobaLama(jejak)[0];
   const T = jejakContent;
   const nama = (id: string) => NODES.find((n) => n.id === id)?.name ?? id;
   const Daftar = ({ label, ids }: { label: string; ids: string[] }) =>
@@ -955,6 +1007,15 @@ function JejakmuBlok({ onSorot }: { onSorot: (s: { ids: string[]; n: number } | 
   return (
     <div className="mt-4 border-t border-border pt-3">
       <p className="text-sm font-semibold text-foreground/85">{T.judul}</p>
+      {lama && (
+        <div className="mt-2 rounded-xl bg-teal-50 border border-teal-200 px-3 py-2">
+          <p className="text-sm text-teal-900">{T.sapa(nama(lama))}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" onClick={() => atur(lama, "sudah")} className="min-h-11 text-sm font-semibold rounded-full px-4 py-2 bg-teal-700 text-white">{T.tombolSudah}</button>
+            <button type="button" onClick={() => ulang(lama)} className="min-h-11 text-sm font-semibold rounded-full px-4 py-2 border border-teal-700/40">{T.tombolUlang}</button>
+          </div>
+        </div>
+      )}
       {r.mencoba.length + r.sudah.length === 0 ? (
         <p className="text-xs text-muted-foreground mt-1">{T.kosong}</p>
       ) : (
@@ -1076,6 +1137,7 @@ function FaqSkillMap() {
 export default function SkillMap() {
   const [sorot, setSorot] = useState<{ ids: string[]; n: number } | undefined>(undefined);
   return (
+    <JejakProvider>
     <div className="min-h-screen bg-background pb-16">
       <header className="border-b border-border">
         <div className="max-w-4xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
@@ -1093,7 +1155,7 @@ export default function SkillMap() {
         </p>
         <a
           href="#peta"
-          onClick={(e) => { e.preventDefault(); document.getElementById("peta")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+          onClick={(e) => { e.preventDefault(); const p = document.getElementById("peta"); p?.scrollIntoView({ behavior: "smooth", block: "start" }); p?.focus({ preventScroll: true }); }}
           className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-2"
         >
           {lompatKePeta} <ArrowRight className="w-4 h-4 rotate-90" aria-hidden />
@@ -1103,7 +1165,7 @@ export default function SkillMap() {
         {PETA_BEKAL_AI_TERBUKA && <RancangBekal onSorot={setSorot} />}
       </div>
 
-      <div id="peta" className="scroll-mt-4">
+      <div id="peta" tabIndex={-1} className="scroll-mt-4 outline-none">
         <SkillMapView sorotLuar={sorot} />
       </div>
 
@@ -1118,5 +1180,6 @@ export default function SkillMap() {
         </Link>
       </div>
     </div>
+    </JejakProvider>
   );
 }
