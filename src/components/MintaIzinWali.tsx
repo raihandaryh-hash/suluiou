@@ -37,7 +37,9 @@ export default function MintaIzinWali({ ringkas = false }: { ringkas?: boolean }
         // izin belum ada atau sudah ditarik: isian yang masih di server dikembalikan ke perangkat, lalu dihapus
         // dari server. Bila ada yang baru dikembalikan, halaman dimuat ulang supaya isian tampil dari perangkat.
         if (await pindahkanDataServerKePerangkat(data.user.id)) { window.location.reload(); return; }
-        if (!batal) setTampil('minta');
+        // fungsi server belum terpasang atau gagal menjawab: kartu disembunyikan, supaya siswa tidak menekan
+        // tombol yang pasti gagal (rilis frontend bisa lebih dulu dari deploy fungsi izin-wali)
+        if (!batal && !s.galat) setTampil('minta');
       }
     })();
     return () => { batal = true; };

@@ -17,7 +17,7 @@ function readJSON<T = unknown>(key: string): T | null {
 }
 
 // ── 2A: id → pertanyaan (verbatim dari 16 <JournalingPrompt> di KenaliDirimu.tsx) ──
-const LABELS_2A: Record<string, string> = {
+export const LABELS_2A: Record<string, string> = {
   d1_q1: "Yang menenangkan saat berat",
   d1_q2: "Nilai yang membimbing",
   d1_q3: "Rutinitas yang menguatkan",
@@ -41,7 +41,7 @@ const LABELS_2A: Record<string, string> = {
 };
 
 // ── 2B: id → label (verbatim COMPETENCY_LABELS, Sintesis.tsx) ──
-const LABELS_2B: Record<string, string> = {
+export const LABELS_2B: Record<string, string> = {
   berpikir_kritis: "Berpikir Kritis",
   komunikasi: "Komunikasi",
   kerja_sama: "Kerja Sama Tim",
@@ -66,13 +66,13 @@ const JB_LABELS: Record<string, string> = (() => {
   return acc;
 })();
 
-const labelJB = (ids: unknown): string[] =>
+export const labelJB = (ids: unknown): string[] =>
   Array.isArray(ids)
     ? ids.filter((x): x is string => typeof x === "string").map((id) => JB_LABELS[id] ?? id)
     : [];
 
 // ── Phase 5: key → label dibangun dari rencanaAksiContent.form.gerak[].fields[] ──
-const RA_LABELS: Record<string, string> = (() => {
+export const RA_LABELS: Record<string, string> = (() => {
   const acc: Record<string, string> = {};
   try {
     const gerak = (rencanaAksiContent as { form?: { gerak?: Array<{ fields?: Array<{ key?: string; label?: string }> }> } }).form?.gerak;

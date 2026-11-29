@@ -64,6 +64,7 @@ const JalanBakti = lazyAman(() => import("./pages/JalanBakti"));
 const Sintesis = lazyAman(() => import("./pages/Sintesis"));
 const RencanaAksi = lazyAman(() => import("./pages/RencanaAksi"));
 const Ringkasan = lazyAman(() => import("./pages/Ringkasan"));
+const ProposalDiri = lazyAman(() => import("./pages/ProposalDiri"));
 const AdminLogin = lazyAman(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazyAman(() => import("./pages/AdminDashboard"));
 const AdminResultView = lazyAman(() => import("./pages/AdminResultView"));
@@ -172,6 +173,7 @@ const App = () => {
               <Route path="/sintesis" element={<Sintesis />} />
               <Route path="/rencana-aksi" element={<RencanaAksi />} />
               <Route path="/ringkasan" element={<Ringkasan />} />
+              <Route path="/proposal-diri" element={<ProposalDiri />} />
             </Route>
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route

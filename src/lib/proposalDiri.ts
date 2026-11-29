@@ -1,0 +1,217 @@
+// Proposal Diri · menyusun isi dari isian fase yang sudah ada (tanpa server baru).
+// Pengguna masuk: bacaFase (server bila berizin, perangkat bila tidak). Tamu: kunci localStorage tiap halaman.
+import { bacaFase, bacaPerangkat, bolehSimpan, simpanFase } from "@/lib/perangkat";
+import { supabase } from "@/integrations/supabase/client";
+import { LABELS_2A, LABELS_2B, RA_LABELS, labelJB } from "@/lib/suratPerjalanan";
+import { PILIHAN_PENGALAMAN } from "@/data/kenaliSkillContent";
+import { jalanBaktiContent } from "@/data/jalanBaktiContent";
+import { proposalDiriContent as T } from "@/data/proposalDiriContent";
+
+type Rekam = Record<string, unknown>;
+
+export interface MentahPerjalanan {
+  a: Rekam; // phase_2a_inventory
+  b: Rekam; // phase_2b_skills
+  j: Rekam; // phase_3_jalan_bakti
+  r: Rekam; // phase_5_action_plan (juga rumah isian Proposal Diri)
+}
+
+const LS = {
+  a: "sulu_phase2a",
+  b: "sulu_phase2b",
+  j: "jalan_bakti_v1",
+  r: "sulu_phase5_action_plan",
+} as const;
+
+// Isian khas Proposal Diri disimpan di data fase 5 (Rencana Aksi), karena berupa catatan datar
+// dan RencanaAksi memuat ulang seluruh objek ({ ...kosong, ...tersimpan }), sehingga kunci ini tidak hilang.
+export const KUNCI_IDENTITAS = "proposal_identitas";
+export const KUNCI_TANYA = "proposal_tanya";
+
+function bacaLokal(k: string): Rekam {
+  try {
+    const raw = localStorage.getItem(k);
+    const v = raw ? JSON.parse(raw) : null;
+    return v && typeof v === "object" ? (v as Rekam) : {};
+  } catch {
+    return {};
+  }
+}
+
+export async function muatPerjalanan(userId: string | null): Promise<MentahPerjalanan> {
+  if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: bacaLokal(LS.r) };
+  const [a, b, j, r] = await Promise.all([
+    bacaFase("phase_2a_inventory", userId),
+    bacaFase("phase_2b_skills", userId),
+    bacaFase("phase_3_jalan_bakti", userId),
+    bacaFase("phase_5_action_plan", userId),
+  ]);
+  const isi = (x: { data: { data: unknown } | null }) => ((x.data?.data ?? {}) as Rekam);
+  return { a: isi(a), b: isi(b), j: isi(j), r: isi(r) };
+}
+
+/** Simpan dua isian Proposal Diri dengan baca-gabung-tulis, supaya isian Rencana Aksi tidak tertimpa. */
+export async function simpanIsianProposal(userId: string | null, identitas: string, tanya: string): Promise<boolean> {
+  const tambahan = { [KUNCI_IDENTITAS]: identitas, [KUNCI_TANYA]: tanya };
+  if (!userId) {
+    try {
+      localStorage.setItem(LS.r, JSON.stringify({ ...bacaLokal(LS.r), ...tambahan }));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  // Baca langsung dengan cek galat: bila baca gagal, jangan tulis, supaya Rencana Aksi tidak tertimpa objek kosong.
+  let kini: Rekam = {};
+  if (await bolehSimpan()) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data, error } = await (supabase as any)
+      .from("phase_5_action_plan")
+      .select("data")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (error) return false;
+    kini = ((data?.data ?? {}) as Rekam) || {};
+  } else {
+    kini = bacaPerangkat<Rekam>("phase_5_action_plan", userId) ?? {};
+  }
+  const gabung = { ...kini, ...tambahan };
+  const { error } = await simpanFase("phase_5_action_plan", userId, gabung);
+  return !error;
+}
+
+const teks = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const daftar = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+
+export interface Butir { label: string; isi: string }
+export interface ProposalDiri {
+  identitas: string;
+  tanya: string;
+  diri: Butir[];
+  bekal: { kompetensi: string[]; alasan: string; sering: string[] };
+  arah: { medan: string[]; peran: string[]; rumusan: Butir[] };
+  langkah: Butir[];
+  adaIsi: boolean;
+}
+
+// Tiga pertanyaan Kenali Dirimu yang paling menjawab "siapa aku" untuk orang tua (nilai, yang mengalir, arah).
+const DIRI_TERPILIH = ["d1_q2", "d2_q1", "d3_q3", "d4_q1"];
+// Isian Rencana Aksi yang menjawab "apa langkahmu" bagi orang tua.
+const LANGKAH_TERPILIH = ["tujuan1_2", "tujuan3_5", "aksi30", "pendamping", "niat"];
+
+// Medan Jalan Bakti disimpan sebagai id klaster ("k1"); namanya di field `nama`, bukan `label`.
+const NAMA_KLASTER: Record<string, string> = Object.fromEntries(
+  (jalanBaktiContent.klaster ?? []).map((k) => [k.id, k.nama]),
+);
+const namaMedan = (id: string) => NAMA_KLASTER[id] ?? labelJB([id])[0] ?? id;
+
+export function susunProposal(m: MentahPerjalanan): ProposalDiri {
+  const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: teks(m.a[k]) })).filter((x) => x.isi);
+
+  const kompetensi = daftar(m.b.selected).map((id) => LABELS_2B[id] ?? id);
+  const pengalaman = (m.b.pengalaman ?? {}) as Record<string, string>;
+  const sering = Object.entries(pengalaman)
+    .filter(([, v]) => v === PILIHAN_PENGALAMAN[2].value)
+    .map(([id]) => LABELS_2B[id] ?? id);
+  const bekal = { kompetensi, alasan: teks(m.b.why), sering };
+
+  const medanId = [teks(m.j.medan), ...daftar(m.j.medanLain)].filter(Boolean);
+  const medan = [...new Set(medanId.map(namaMedan))];
+  const perByMedan = (m.j.rolesByMedan ?? {}) as Record<string, unknown>;
+  const peran = [...new Set([...daftar(m.j.roles), ...Object.values(perByMedan).flatMap(daftar)])];
+  const rumusanByMedan = (m.j.rumusanByMedan ?? {}) as Record<string, { siapa?: string; masalah?: string; bangun?: string }>;
+  const rumusan = Object.entries(rumusanByMedan)
+    .map(([id, r]) => {
+      const bagian = [teks(r?.siapa), teks(r?.masalah), teks(r?.bangun)].filter(Boolean);
+      return { label: namaMedan(id), isi: bagian.join(" · ") };
+    })
+    .filter((x) => x.isi);
+  const arah = { medan, peran, rumusan };
+
+  const langkahJB = teks(m.j.langkah);
+  const langkah = LANGKAH_TERPILIH.map((k) => ({ label: RA_LABELS[k] ?? k, isi: teks(m.r[k]) })).filter((x) => x.isi);
+  if (!langkah.some((x) => x.label === (RA_LABELS.aksi30 ?? "aksi30")) && langkahJB) {
+    langkah.unshift({ label: RA_LABELS.aksi30 ?? "Rencana Aksi 30 Hari", isi: langkahJB });
+  }
+
+  const identitas = teks(m.r[KUNCI_IDENTITAS]);
+  const tanya = teks(m.r[KUNCI_TANYA]);
+  const adaIsi =
+    diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length > 0 ||
+    Boolean(identitas || tanya || bekal.alasan);
+  return { identitas, tanya, diri, bekal, arah, langkah, adaIsi };
+}
+
+/**
+ * Versi pendek untuk tautan WhatsApp: tiap isian dipotong, lalu butir isi dibuang dari yang paling akhir sampai muat.
+ * Pembuka, "yang ingin kubicarakan", catatan arah, dan blok untuk pembaca selalu utuh (inti ajakan berdialog).
+ * Salin dan cetak tetap utuh.
+ */
+export const BATAS_ISIAN_WA = 200;
+export const BATAS_TOTAL_WA = 1800;
+const MAKS_DAFTAR_WA = 8;
+// Potong per karakter utuh (code point), supaya emoji tidak terbelah dan encodeURIComponent tidak gagal.
+const potong = (s: string, n: number) => {
+  const k = Array.from(s);
+  return k.length > n ? `${k.slice(0, n - 1).join("").trimEnd()}…` : s;
+};
+export function teksProposalWa(p: ProposalDiri, namaDepan = "", untukOrangTua = true): string {
+  const pendek = (b: Butir) => ({ ...b, isi: potong(b.isi, BATAS_ISIAN_WA) });
+  const q: ProposalDiri = {
+    ...p,
+    identitas: potong(p.identitas, BATAS_ISIAN_WA),
+    tanya: potong(p.tanya, BATAS_ISIAN_WA),
+    diri: p.diri.map(pendek),
+    bekal: { ...p.bekal, alasan: potong(p.bekal.alasan, BATAS_ISIAN_WA), kompetensi: p.bekal.kompetensi.slice(0, MAKS_DAFTAR_WA), sering: p.bekal.sering.slice(0, MAKS_DAFTAR_WA) },
+    arah: { ...p.arah, medan: p.arah.medan.slice(0, MAKS_DAFTAR_WA), peran: p.arah.peran.slice(0, MAKS_DAFTAR_WA), rumusan: p.arah.rumusan.map(pendek) },
+    langkah: p.langkah.map(pendek),
+  };
+  let dipotong = JSON.stringify(q) !== JSON.stringify(p);
+  // Urutan buang: langkah, rumusan, diri (dari belakang), lalu alasan dan daftar praktik.
+  const buang: Array<() => boolean> = [
+    () => (q.langkah.length > 1 ? (q.langkah = q.langkah.slice(0, -1), true) : false),
+    () => (q.arah.rumusan.length ? (q.arah = { ...q.arah, rumusan: q.arah.rumusan.slice(0, -1) }, true) : false),
+    () => (q.diri.length > 1 ? (q.diri = q.diri.slice(0, -1), true) : false),
+    () => (q.bekal.sering.length ? (q.bekal = { ...q.bekal, sering: [] }, true) : false),
+    () => (q.bekal.alasan ? (q.bekal = { ...q.bekal, alasan: "" }, true) : false),
+    () => (q.langkah.length ? (q.langkah = [], true) : false),
+    () => (q.diri.length ? (q.diri = [], true) : false),
+  ];
+  let t = teksProposal(q, namaDepan, untukOrangTua);
+  for (const f of buang) {
+    while (t.length > BATAS_TOTAL_WA && f()) {
+      dipotong = true;
+      t = teksProposal(q, namaDepan, untukOrangTua);
+    }
+  }
+  return dipotong ? `${t}\n\n${T.waSelengkapnya}` : t;
+}
+
+/** Teks polos untuk WhatsApp dan salin. Hanya berisi isian siswa sendiri. */
+export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = true): string {
+  const B = T.bagian;
+  const L = T.label;
+  const judul = untukOrangTua ? T.judul : T.judulUmum;
+  const baris: string[] = [untukOrangTua ? T.pembukaWa : T.pembukaWaUmum, "", `*${judul}*${namaDepan ? ` · ${T.dari} ${namaDepan}` : ""}`];
+  const tambah = (judul: string, isi: string[]) => {
+    const x = isi.filter(Boolean);
+    if (x.length) baris.push("", `*${judul}*`, ...x);
+  };
+  tambah(B.diri, [p.identitas, ...p.diri.map((d) => `${d.label}: ${d.isi}`)]);
+  tambah(B.bekal, [
+    p.bekal.kompetensi.length ? `${L.kompetensi}: ${p.bekal.kompetensi.join(", ")}` : "",
+    p.bekal.alasan ? `${L.alasan}: ${p.bekal.alasan}` : "",
+    p.bekal.sering.length ? `${L.sering}: ${p.bekal.sering.join(", ")}` : "",
+  ]);
+  tambah(B.arah, [
+    p.arah.medan.length ? `${L.medan}: ${p.arah.medan.join(", ")}` : "",
+    p.arah.peran.length ? `${L.peran}: ${p.arah.peran.join(", ")}` : "",
+    ...p.arah.rumusan.map((r) => `${r.label}: ${r.isi}`),
+    p.arah.medan.length || p.arah.peran.length ? B.arahCatatan : "",
+  ]);
+  tambah(B.langkah, p.langkah.map((l) => `${l.label}: ${l.isi}`));
+  tambah(B.bicara, [p.tanya]);
+  const U = untukOrangTua ? T.untukOrangTua : T.untukPembaca;
+  baris.push("", `*${U.judul}*`, U.isi, ...U.pertanyaan.map((q, i) => `${i + 1}. ${q}`));
+  return baris.join("\n");
+}

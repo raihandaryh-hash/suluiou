@@ -8,6 +8,7 @@ import { compileSurat } from "@/lib/suratPerjalanan";
 import type { SuluNote } from "@/lib/notes";
 import { cn } from "@/lib/utils";
 import { BAGIKAN_ORANG_TUA_TERBUKA } from "@/data/flags";
+import { proposalDiriContent } from "@/data/proposalDiriContent";
 
 function formatTanggal(iso: string): string {
   try {
@@ -505,6 +506,16 @@ export default function Ringkasan() {
 
         {/* CTAs — di luar lembar */}
         <section className="mx-auto mt-8 flex max-w-[72ch] flex-col gap-3 print:hidden">
+          {/* Tonggak 2: Proposal Diri menggantikan tombol bagikan lama (flags.ts E17) */}
+          <div className="rounded-md border border-[hsl(var(--torch-gold))]/40 bg-white px-5 py-5 text-center">
+            <p className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{proposalDiriContent.ctaRingkasan.judul}</p>
+            <p className="mt-1 text-sm text-[hsl(var(--ink-deep))]/75">{proposalDiriContent.ctaRingkasan.isi}</p>
+            <Button asChild size="lg" className="mt-3">
+              <Link to="/proposal-diri" onClick={() => track("proposal_diri_buka", { jalur: "ringkasan" })}>
+                {proposalDiriContent.ctaRingkasan.tombol}
+              </Link>
+            </Button>
+          </div>
           {BAGIKAN_ORANG_TUA_TERBUKA && (
           <Button asChild size="lg" className="w-full sm:w-auto sm:self-center">
             <a
