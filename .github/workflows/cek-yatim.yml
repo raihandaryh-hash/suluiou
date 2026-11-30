@@ -1,0 +1,14 @@
+# cek-yatim (Gelombang 0, KEPUTUSAN Raihan 30 Nov 2026 17.06): komponen atau halaman yang tidak diimpor dari mana pun
+# wajib dipasang, dihapus lewat PR, atau dicatat alasannya di skrip/yatim-dikenal.json. Juga mencetak flag yang masih tertutup.
+name: cek-yatim
+on:
+  pull_request:
+    paths: ["src/**", "skrip/cek-yatim.mjs", "skrip/yatim-dikenal.json", ".github/workflows/cek-yatim.yml"]
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node skrip/cek-yatim.mjs

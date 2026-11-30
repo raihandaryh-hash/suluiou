@@ -44,15 +44,20 @@ Deno.test("nama panggilan: kata pertama, paling panjang 30", () => {
   assertEquals(namaPanggilan({ name: "X".repeat(40) }).length, 30);
 });
 
-// Sidik teks pw-1 dikunci. Bila uji ini gagal, teks persetujuan berubah: naikkan TEKS_VERSI, lalu ganti sidik di sini.
+// Sidik teks pw-2 dikunci. Bila uji ini gagal, teks persetujuan berubah: naikkan TEKS_VERSI, lalu ganti sidik di sini.
 // Bukti persetujuan lama tetap menunjuk teks yang dibaca orang tua saat itu.
-const SIDIK_PW1 = "d25a411b8d0dbe3e34af50ba2999c463cf56b9eddc46c98c357bad36a9514f12";
+// Riwayat: pw-1 d25a411b8d0dbe3e34af50ba2999c463cf56b9eddc46c98c357bad36a9514f12 (tidak pernah tayang).
+const SIDIK_PW2 = "05e3ea9e8606fe9378e3a0ad063f60bafb84faa3ebc78b27ceca144291022954";
 
-Deno.test("sidik teks pw-1 terkunci; teks berubah wajib menaikkan versi", async () => {
-  assertEquals(TEKS_VERSI, "pw-1");
-  assertEquals(await sha256(teksKanonik()), SIDIK_PW1);
+Deno.test("sidik teks pw-2 terkunci; teks berubah wajib menaikkan versi", async () => {
+  assertEquals(TEKS_VERSI, "pw-2");
+  assertEquals(await sha256(teksKanonik()), SIDIK_PW2);
   assert(teksKanonik().startsWith(TEKS_VERSI + "\n"));
   assert(TEKS_IZIN.butir.some((b) => b.includes("tidak dipakai untuk menghubungi")));
+  // K1 syarat 1: persetujuan mencakup pengolahan AI dengan samaran, di butir dan di kotak centang.
+  assert(TEKS_IZIN.butir.some((b) => b.includes("diolah AI") && b.includes("disamarkan")));
+  assert(TEKS_IZIN.centang.includes("diolah AI dengan identitas disamarkan"));
+  assert(!teksKanonik().includes("\u2014"), "tanpa tanda pisah panjang");
 });
 
 Deno.test("panjang nama dihitung per karakter seperti char_length basis data", () => {

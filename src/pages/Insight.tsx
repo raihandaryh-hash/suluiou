@@ -44,7 +44,8 @@ import {
   type PenamparCard,
 } from '@/data/insightContent';
 import { SkillMapView } from '@/pages/SkillMap';
-import { getNote, upsertNote, removeNote } from '@/lib/notes';
+import { getNote, upsertNote, removeNote, pemilikCatatan } from '@/lib/notes';
+import { useAuth } from '@/hooks/useAuth';
 import { useDewasa } from '@/hooks/useDewasa';
 import DaftarTungguTarik from '@/components/DaftarTungguTarik';
 
@@ -851,14 +852,24 @@ function BabakHead({ no, kicker, lead }: { no: string; kicker: string; lead?: st
 
 // ───── Catatanku per-babak (sulu_notes_v1, shared dgn Surat Perjalanan) ─────
 function Catatanku({ anchor, label }: { anchor: string; label: string }) {
-  const existing = getNote('insight', anchor);
+  // Catatan per pemilik (Gelombang 0): baca dan tulis menunggu akun terbaca, supaya tidak jatuh ke pemilik "tamu".
+  const { user, loading } = useAuth();
+  const pemilik = loading ? null : pemilikCatatan(user?.id);
   const [open, setOpen] = useState(false);
-  const [text, setText] = useState(existing?.text ?? '');
-  const [savedTs, setSavedTs] = useState<number | null>(existing?.ts ?? null);
+  const [text, setText] = useState('');
+  const [savedTs, setSavedTs] = useState<number | null>(null);
+  useEffect(() => {
+    if (!pemilik) return;
+    const n = getNote(pemilik, 'insight', anchor);
+    setText(n?.text ?? '');
+    setSavedTs(n?.ts ?? null);
+    setOpen(false);
+  }, [pemilik, anchor]);
   const save = () => {
+    if (!pemilik) return;
     const t = text.trim();
-    if (t) { upsertNote('insight', anchor, label, t); setSavedTs(Date.now()); }
-    else { removeNote('insight', anchor); setSavedTs(null); }
+    if (t) { upsertNote(pemilik, 'insight', anchor, label, t); setSavedTs(Date.now()); }
+    else { removeNote(pemilik, 'insight', anchor); setSavedTs(null); }
     setOpen(false);
   };
   return (
@@ -878,10 +889,11 @@ function Catatanku({ anchor, label }: { anchor: string; label: string }) {
             onChange={(e) => setText(e.target.value)}
             rows={3}
             placeholder={'Catatan pribadimu tentang ' + label + '...'}
+            disabled={!pemilik}
             className="w-full bg-background border border-input rounded-xl p-3 text-sm text-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring"
           />
           <div className="flex gap-2 mt-2">
-            <Button size="sm" onClick={save}>Simpan</Button>
+            <Button size="sm" onClick={save} disabled={!pemilik}>Simpan</Button>
             <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>Batal</Button>
           </div>
         </div>

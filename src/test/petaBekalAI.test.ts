@@ -62,3 +62,19 @@ describe("simpanan per akun", () => {
     expect(bacaSimpanan(null)).toBeNull();
   });
 });
+
+// Gelombang 0 (temuan Neon 3.2) dan KEPUTUSAN 30 Nov butir 2: alasan gagal dibedakan untuk pengguna.
+describe("mintaPetaBekal membedakan kuota, laju, dan kunci izin", () => {
+  it("429 kuota_harian, 429 laju, dan penanda x-sulu-kunci", async () => {
+    const { api } = await import("@/services/api");
+    const { mintaPetaBekal } = await import("@/lib/petaBekalAI");
+    const jawab = (r: Response) => vi.spyOn(api, "careerChat").mockResolvedValueOnce(r);
+    jawab(new Response(JSON.stringify({ kode: "kuota_harian" }), { status: 429, headers: { "Content-Type": "application/json" } }));
+    expect(await mintaPetaBekal("a", "b")).toEqual({ jenis: "galat", pesan: "kuota", status: 429 });
+    jawab(new Response(JSON.stringify({ error: "Terlalu banyak" }), { status: 429, headers: { "Content-Type": "application/json" } }));
+    expect(await mintaPetaBekal("a", "b")).toEqual({ jenis: "galat", pesan: "laju", status: 429 });
+    jawab(new Response("data: {}\n\n", { status: 200, headers: { "Content-Type": "text/event-stream", "x-sulu-kunci": "izin_wali" } }));
+    expect(await mintaPetaBekal("a", "b")).toEqual({ jenis: "galat", pesan: "izin" });
+    vi.restoreAllMocks();
+  });
+});

@@ -1,0 +1,14 @@
+{
+  "_catatan": "Yatim yang sudah diketahui. Isi alasan singkat. Butir PERLU DIPUTUS masuk sapuan Chief Sulu 30 Nov 2026 dan diajukan ke Raihan; jangan dihapus atau dipasang tanpa putusan.",
+  "src/components/NavLink": "bawaan templat Lovable, tidak dipakai",
+  "src/pages/JoinClass": "rute /join lama dialihkan ke /profile (App.tsx)",
+  "src/components/results/ParentConsentSection": "digantikan IzinKuliahSection (manifest Persetujuan dan Jalur Tarik v0.2: anak tidak mengisi nomor orang tua)",
+  "src/components/PetaMedan": "PERLU DIPUTUS: di-ACC Raihan 6 Jul 2026 lalu dicabut hari yang sama tanpa alasan tercatat (register R030); masuk jalur desain",
+  "src/components/CatatankuPanel": "PERLU DIPUTUS: panel catatan per halaman (20 Jun 2026), tidak terpasang",
+  "src/components/InsightNav": "PERLU DIPUTUS: navigasi Insight (16 Jun 2026), tidak terpasang",
+  "src/components/kenali/ValuesCardSort": "PERLU DIPUTUS: urut kartu nilai (1 Jun 2026), tidak terpasang",
+  "src/components/landing/CTASection": "PERLU DIPUTUS: bagian ajakan halaman depan, tidak terpasang",
+  "src/components/landing/DataInsights": "PERLU DIPUTUS: bagian data halaman depan (24 Apr 2026), tidak terpasang",
+  "src/components/landing/ModuleShowcase": "PERLU DIPUTUS: etalase modul halaman depan (1 Jun 2026), tidak terpasang",
+  "src/pages/RuangData": "PERLU DIPUTUS: halaman Ruang Data (22 Jun 2026), tanpa rute"
+}

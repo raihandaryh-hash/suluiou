@@ -1,7 +1,8 @@
 // src/components/CatatankuPanel.tsx
 // Panel READ-ONLY "Catatanku" — dipakai SpineBLayout (kolom kanan desktop & FAB mobile).
 import { useEffect, useMemo, useState } from "react";
-import { getAllNotes, type SuluNote, type NoteSource } from "@/lib/notes";
+import { getAllNotes, intipNotes, kunciCatatan, pemilikCatatan, type SuluNote, type NoteSource } from "@/lib/notes";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { ChevronDown, NotebookPen } from "lucide-react";
 
@@ -11,11 +12,16 @@ const SOURCE_LABEL: Record<NoteSource, string> = {
 };
 
 function useLiveNotes() {
-  const [notes, setNotes] = useState<SuluNote[]>(() => getAllNotes());
+  // Catatan per pemilik (Gelombang 0). Pendengar antar-tab membaca tanpa memperpanjang masa simpan.
+  const { user, loading } = useAuth();
+  const pemilik = loading ? null : pemilikCatatan(user?.id);
+  const [notes, setNotes] = useState<SuluNote[]>([]);
   useEffect(() => {
-    const refresh = () => setNotes(getAllNotes());
+    if (!pemilik) return;
+    setNotes(getAllNotes(pemilik));
+    const refresh = () => setNotes(intipNotes(pemilik));
     const onStorage = (e: StorageEvent) => {
-      if (!e.key || e.key === "sulu_notes_v1") refresh();
+      if (!e.key || e.key === kunciCatatan(pemilik)) refresh();
     };
     const onVisibility = () => {
       if (document.visibilityState === "visible") refresh();
@@ -28,7 +34,7 @@ function useLiveNotes() {
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [pemilik]);
   return notes;
 }
 

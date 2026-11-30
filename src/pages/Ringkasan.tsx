@@ -5,7 +5,8 @@ import { Printer, MessageCircle, ArrowLeft, Filter } from "lucide-react";
 import { track } from "@/lib/track";
 import { ringkasanContent } from "@/data/ringkasanContent";
 import { compileSurat } from "@/lib/suratPerjalanan";
-import type { SuluNote } from "@/lib/notes";
+import { pemilikCatatan, type SuluNote } from "@/lib/notes";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { BAGIKAN_ORANG_TUA_TERBUKA } from "@/data/flags";
 import { proposalDiriContent } from "@/data/proposalDiriContent";
@@ -117,7 +118,10 @@ function NotesGroup({ notes }: { notes: SuluNote[] }) {
 }
 
 export default function Ringkasan() {
-  const surat = useMemo(() => compileSurat(), []);
+  // Catatan-baca per pemilik (Gelombang 0): dihimpun sesudah akun terbaca.
+  const { user, loading } = useAuth();
+  const pemilik = loading ? null : pemilikCatatan(user?.id);
+  const surat = useMemo(() => compileSurat(pemilik), [pemilik]);
   const [filter, setFilter] = useState<CatFilter>("all");
 
   const allNotes = useMemo(

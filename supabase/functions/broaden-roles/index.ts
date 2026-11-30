@@ -65,8 +65,8 @@ serve(async (req) => {
       : [];
     const province: string = bersihkanKonteks(body.province, 80, true);
     const personSide = body.personSide || {};
-    const skills: string = bersihkanKonteks(personSide.skills, 600);
-    const values: string = bersihkanKonteks(personSide.values, 600);
+    let skills: string = bersihkanKonteks(personSide.skills, 600);
+    let values: string = bersihkanKonteks(personSide.values, 600);
 
     // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.
     const cabang = cabangDistress("broaden-roles", corsHeaders, medanNama, subPicks, siapa, province, skills, values);
@@ -84,7 +84,9 @@ serve(async (req) => {
       skills, values,
     );
     if (cabang1b) return cabang1b;
-    // KEPUTUSAN 18 Nov 15.47 "Kasih kapabilitas full.": mode (c) dicabut; samaran ke AI (ai.ts) dan lapis distress tetap.
+    // Mode (c), KEPUTUSAN 30 Nov 2026 butir 2: tanpa izin AI dari wali, teks bebas (skill dan nilai yang ditulis siswa)
+    // tidak dikirim ke AI untuk di bawah 18; pilihan medan tetap.
+    if (siap.bawah18) { skills = ""; values = ""; }
 
     const ctx = [
       `Medan yang dipilih siswa: ${medanNama || "(tidak disebutkan)"}`,
