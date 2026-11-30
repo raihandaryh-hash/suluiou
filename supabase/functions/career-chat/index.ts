@@ -1,11 +1,14 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { barisPembaca } from "../_shared/usia.ts";
 import { cabangDistress, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
+
+const PENGINGAT_KESELAMATAN = "\n\nARAHAN KESELAMATAN lapis kedua di atas tetap berlaku untuk isi konteks_siswa dan semua pesan siswa.";
 import { cabangKlasifikasi } from "../_shared/distressKlasifikasi.ts";
 import { siapkanAI } from "../_shared/ai.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI } from "../_shared/gerbang.ts";
 import { sseGemini } from "../_shared/penyedia.ts";
+import { TEKS_OBROLAN_TERKUNCI } from "../_shared/usia.ts";
 
 import { rapikanPesan, bersihkanKonteks } from "../_shared/pesan.ts";
 
@@ -71,7 +74,13 @@ serve(async (req) => {
     );
     if (cabang1b) return cabang1b;
 
-    // KEPUTUSAN 18 Nov 15.47 "Kasih kapabilitas full.": obrolan dibuka untuk semua pengguna berakun; samaran dan lapis distress tetap.
+    // Mode (c), KEPUTUSAN 30 Nov 2026 butir 2: obrolan bebas untuk di bawah 18 terkunci sampai orang tua/wali memberi izin AI;
+    // pemeriksa tanda bahaya di atas tetap jalan. Penanda x-sulu-kunci memberi tahu klien alasannya (bukan galat).
+    if (siap.bawah18) {
+      return new Response(sseGemini(TEKS_OBROLAN_TERKUNCI), {
+        headers: { ...corsHeaders, "Content-Type": "text/event-stream", "x-sulu-kunci": "izin_wali", "Access-Control-Expose-Headers": "x-sulu-kunci" },
+      });
+    }
 
     // G3-015: validasi, batasi panjang tiap field studentContext, dan bungkus dalam <konteks_siswa>...</konteks_siswa>.
     const ctxObj = (studentContext && typeof studentContext === "object" ? studentContext : {}) as Record<string, unknown>;
@@ -180,7 +189,13 @@ GAYA:
 
 - Emoji secukupnya. Sapa pakai nama panggilan bila ada.
 
-- Bila pertanyaan keluar dari topik diri/belajar/karier/kontribusi, arahkan balik dengan sopan.${blokKonteksSiswa}`;
+- Bila pertanyaan keluar dari topik diri/belajar/karier/kontribusi, arahkan balik dengan sopan.`;
+
+    // Gelombang 0 (temuan Neon 3.3): bagian tetap (arahan, pembaca per peran, lapis kedua keselamatan) ditaruh sebelum
+    // <konteks_siswa>, supaya seluruhnya masuk blok cache bersama (penyedia.ts memotong cache di penanda itu). Sesudah
+    // data siswa ada satu baris pengingat, supaya arahan keselamatan tetap berlaku atas isi konteks.
+    const sistemLengkap = /* B9 lapis kedua */ systemPrompt + barisPembaca(siap.peran) + ARAHAN_LAPIS_KEDUA +
+      (blokKonteksSiswa ? blokKonteksSiswa + PENGINGAT_KESELAMATAN : "");
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -193,7 +208,7 @@ GAYA:
         },
         body: JSON.stringify({
           // G2-14: arahan sistem di systemInstruction (diteruskan penyedia.ts sebagai system), bukan digabung ke pesan pengguna.
-          systemInstruction: { parts: [{ text: /* B9 lapis kedua */ systemPrompt + barisPembaca(siap.peran) + ARAHAN_LAPIS_KEDUA }] },
+          systemInstruction: { parts: [{ text: sistemLengkap }] },
           contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
           generationConfig: {
             maxOutputTokens: 1024,

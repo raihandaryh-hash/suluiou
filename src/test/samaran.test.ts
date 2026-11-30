@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { Samaran, cariNamaLain } from "../../supabase/functions/_shared/samaran";
 import { konfigDariEnv, aliranAI, panggilAI, bacaPeristiwaAnthropic, GalatKonfigAI } from "../../supabase/functions/_shared/penyedia";
-import { putuskanUsia, statusUsiaPermintaan, modeCHidup } from "../../supabase/functions/_shared/usia";
+import { putuskanUsia, statusUsiaPermintaan, aiAnakPenuhDarurat, izinAIAnakAktif } from "../../supabase/functions/_shared/usia";
 
 describe("Samaran", () => {
   it("mengganti nama, sekolah, HP, surel lalu membukanya kembali", () => {
@@ -151,9 +151,20 @@ describe("usia", () => {
     const ok = (async () => new Response(JSON.stringify({ app_metadata: { dewasa: true } }))) as unknown as typeof fetch;
     expect(await statusUsiaPermintaan(req, { supabaseUrl: "https://s", anonKey: "a" }, ok)).toBe("dewasa");
   });
-  it("mode (c) mati kecuali dinyalakan (KEPUTUSAN 25 Nov 04.32)", () => {
-    expect(modeCHidup(() => undefined)).toBe(false);
-    expect(modeCHidup(() => "ya")).toBe(true);
+  it("jalan balik darurat kemampuan penuh anak mati kecuali dinyalakan (KEPUTUSAN 30 Nov 2026)", () => {
+    expect(aiAnakPenuhDarurat(() => undefined)).toBe(false);
+    expect(aiAnakPenuhDarurat(() => "ya")).toBe(true);
+  });
+  it("izin AI anak gagal tertutup dan hanya true bila server menjawab true", async () => {
+    const env = { supabaseUrl: "https://s", serviceKey: "k" };
+    const jawab = (isi: unknown, status = 200) => (async () => new Response(JSON.stringify(isi), { status })) as unknown as typeof fetch;
+    expect(await izinAIAnakAktif("u1", env, jawab(true))).toBe(true);
+    expect(await izinAIAnakAktif("u1", env, jawab(false))).toBe(false);
+    expect(await izinAIAnakAktif("u1", env, jawab({ message: "fungsi belum ada" }, 404))).toBe(false);
+    expect(await izinAIAnakAktif(null, env, jawab(true))).toBe(false);
+    expect(await izinAIAnakAktif("u1", { supabaseUrl: "https://s" }, jawab(true))).toBe(false);
+    const putus = (async () => { throw new Error("jaringan"); }) as unknown as typeof fetch;
+    expect(await izinAIAnakAktif("u1", env, putus)).toBe(false);
   });
 });
 

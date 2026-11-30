@@ -1,0 +1,30 @@
+{
+  "situs": "https://suluiou.lovable.app/",
+  "_catatan": "Satu atau beberapa teks layar unik per PR yang sudah digabung. Bila semua ada di bundel situs tayang, PR dianggap tayang.",
+  "pr": [
+    {
+      "pr": 61,
+      "teks": [
+        "Rata-rata upah nasional November 2025"
+      ]
+    },
+    {
+      "pr": 62,
+      "teks": [
+        "Sudah kucoba"
+      ]
+    },
+    {
+      "pr": 63,
+      "teks": [
+        "Rancang percobaanmu"
+      ]
+    },
+    {
+      "pr": 64,
+      "teks": [
+        "Jatah AI-mu untuk hari ini sudah habis"
+      ]
+    }
+  ]
+}

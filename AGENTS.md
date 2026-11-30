@@ -13,6 +13,7 @@ Pemilik: Chief Sulu (penulis tunggal manifest Sulu). Gerbang akhir: Raihan.
 - `rujukan-niat`: PR yang menyentuh `src/` atau `supabase/functions/` wajib bagian `## Rujukan niat` berisi kutipan atau rujukan Buku bertanggal, dan baris `Peran terdampak:`.
 - Uji deno `pembaca_semua_fungsi_test.ts`: tiap fungsi AI menyuntik baris PEMBACA peka peran.
 - `cek-copy-sulu`, `periksa-anon`, `uji-gerbang-ai`: lihat berkasnya di `.github/workflows/`.
+- `cek-yatim`: komponen atau halaman yang tidak diimpor dari mana pun wajib dipasang, dihapus lewat PR, atau dicatat alasannya di `skrip/yatim-dikenal.json`. Lokal: `node skrip/cek-yatim.mjs [--register <REGISTER_Sulu.json>] [--tayang]` mencetak juga flag tertutup, butir register yang belum tayang, dan PR yang belum tayang.
 
 ## Perintah periksa lokal
 ```

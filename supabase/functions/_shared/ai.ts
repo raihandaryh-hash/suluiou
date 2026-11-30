@@ -5,12 +5,12 @@
 // (samaran otomatis hanya untuk model non-Anthropic); bila saklar balik ke Gemini, samaran dipakai semua orang.
 import { buatFetchAI, konfigDariEnv, type KonfigAI } from "./penyedia.ts";
 import { cariPribadi, Samaran, type JenisPribadi } from "./samaran.ts";
-import { identitasPermintaan, modeCHidup, type StatusUsia } from "./usia.ts";
+import { aiAnakPenuhDarurat, identitasPermintaan, izinAIAnakAktif, type StatusUsia } from "./usia.ts";
 import { buatPencatatPakai, namaFungsiDari } from "./pakai.ts";
 
 export type PersiapanAI = {
   ai: KonfigAI;
-  /** true bila pengguna di bawah 18 dan mode (c) hidup: teks bebas tidak dikirim ke AI utama. */
+  /** true bila pengguna di bawah 18 tanpa izin AI dari wali (KEPUTUSAN 30 Nov 2026): teks bebas tidak dikirim ke AI utama. */
   bawah18: boolean;
   /** Status usia mentah: "dewasa", "bawah18", atau "anon" (tanpa akun sah; ditolak gerbangAI). */
   usia: StatusUsia;
@@ -40,7 +40,9 @@ export async function siapkanAI(
   // Hemat AI (29 Nov 2026): meter token per fungsi per hari, tanpa identitas.
   ai.catatPakai = buatPencatatPakai(namaFungsiDari(req.url), ai.model);
   const { usia, userId, peran } = await identitasPermintaan(req, { supabaseUrl: env("SUPABASE_URL"), anonKey: env("SUPABASE_ANON_KEY") });
-  const bawah18 = usia === "bawah18" && modeCHidup(env);
+  // KEPUTUSAN 30 Nov 2026 butir 2: di bawah 18 tanpa izin AI dari wali -> mode (c). Izin dibaca dari server (migrasi 0012).
+  const bawah18 = usia === "bawah18" && !aiAnakPenuhDarurat(env) &&
+    !(await izinAIAnakAktif(userId, { supabaseUrl: env("SUPABASE_URL"), serviceKey: env("SUPABASE_SERVICE_ROLE_KEY") }));
   // Pengaman celah pengakuan jalur mahasiswa (PUTUSAN ATAS DELEGASI 11 Nov 2026, berlaku sampai verifikasi
   // akun mahasiswa IOU di Tonggak 2, paling lambat 16 Jan 2027): hitung pemakaian jalur dewasa tanpa identitas,
   // supaya lonjakan yang tidak cocok dengan jumlah mahasiswa IOU terlihat.

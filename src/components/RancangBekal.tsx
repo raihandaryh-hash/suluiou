@@ -19,7 +19,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
   const [untuk, setUntuk] = useState("");
   const [peta, setPeta] = useState<PetaBekalRancangan | null>(null);
   const [sibuk, setSibuk] = useState(false);
-  const [galat, setGalat] = useState(false);
+  const [galat, setGalat] = useState<string | null>(null);
   const [distress, setDistress] = useState<TingkatDistress | null>(null);
 
   // Muat simpanan milik akun ini; bila belum ada, isi awal dari rumusan Jalan Bakti.
@@ -59,7 +59,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
       return;
     }
     setDistress(null);
-    setGalat(false);
+    setGalat(null);
     setSibuk(true);
     const h = await mintaPetaBekal(bangun, untuk);
     setSibuk(false);
@@ -70,7 +70,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
     } else if (h.jenis === "distress") {
       setDistress(h.tingkat);
     } else {
-      setGalat(true);
+      setGalat(h.pesan === "kuota" ? T.galatKuota : h.pesan === "laju" ? T.galatLaju : h.pesan === "izin" ? T.galatIzin : T.galat);
       track("peta_bekal_ai", { method: h.pesan });
     }
   };
@@ -100,7 +100,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
           <Button onClick={susun} disabled={sibuk || !bangun.trim()}>
             {sibuk ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden /> {T.memuat}</> : peta ? T.ulang : T.tombol}
           </Button>
-          {galat && <p role="alert" className="text-sm text-destructive">{T.galat}</p>}
+          {galat && <p role="alert" className="text-sm text-destructive">{galat}</p>}
           {distress && <RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />}
         </div>
       )}

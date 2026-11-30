@@ -102,7 +102,8 @@ export interface SuratData {
   hasAny: boolean;
 }
 
-export function compileSurat(): SuratData {
+/** `pemilikCatatan`: pemilik catatan-baca (lihat notes.ts); kosong berarti catatan tidak dihimpun (akun belum terbaca). */
+export function compileSurat(pemilikCatatan: string | null): SuratData {
   const p2a = readJSON<Record<string, unknown>>("sulu_phase2a") || {};
   const refleksiDiri: SuratQA[] = Object.keys(LABELS_2A)
     .map((k) => ({ question: LABELS_2A[k], answer: typeof p2a[k] === "string" ? (p2a[k] as string).trim() : "" }))
@@ -134,7 +135,9 @@ export function compileSurat(): SuratData {
     .map((k) => ({ question: RA_LABELS[k], answer: typeof p5[k] === "string" ? (p5[k] as string).trim() : "" }))
     .filter((qa) => qa.answer.length > 0);
 
-  const catatan = [...getNotesBySource("insight"), ...getNotesBySource("skillmap")];
+  const catatan = pemilikCatatan
+    ? [...getNotesBySource(pemilikCatatan, "insight"), ...getNotesBySource(pemilikCatatan, "skillmap")]
+    : [];
 
   const hasAny =
     refleksiDiri.length > 0 ||

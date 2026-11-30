@@ -13,7 +13,7 @@ import { muatPerjalanan } from "@/lib/proposalDiri";
 import { useAuth } from "@/hooks/useAuth";
 import RancangBekal from "@/components/RancangBekal";
 import { PETA_BEKAL_AI_TERBUKA } from "@/data/flags";
-import { getNote, upsertNote } from "@/lib/notes";
+import { getNote, upsertNote, pemilikCatatan } from "@/lib/notes";
 import { aturJejak, bacaJejak, hapusRencana, intipJejak, kunciJejakCocok, mencobaLama, rencanaBerisi, ringkasJejak, simpanRencana, ulangJejak, PERISTIWA_JEJAK, type Jejak, type RencanaPercobaan, type StatusJejak } from "@/lib/jejakPeta";
 import { jejakContent, lompatKePeta, tanggalPendek } from "@/data/skillMapGel4Content";
 import { track } from "@/lib/track";
@@ -211,12 +211,16 @@ function Catatanku({ anchor, label, buka = 0 }: { anchor: string; label: string;
   const [saved, setSaved] = useState(false);
   const kotak = useRef<HTMLDivElement>(null);
   const isian = useRef<HTMLTextAreaElement>(null);
+  // Catatan per pemilik (Gelombang 0): akun dibaca sekali di JejakProvider; sebelum siap, tidak ada baca-tulis.
+  const { siap, pemilik: uid } = useJejak();
+  const pemilik = siap ? pemilikCatatan(uid) : null;
 
   useEffect(() => {
-    const n = getNote("skillmap", anchor);
+    if (!pemilik) return;
+    const n = getNote(pemilik, "skillmap", anchor);
     setText(n?.text ?? "");
     setOpen(!!n?.text);
-  }, [anchor]);
+  }, [anchor, pemilik]);
   useEffect(() => { if (buka > 0) setOpen(true); }, [buka]);
   // Dibuka dari "Sudah kucoba": gulir ke kotak catatan dan fokus ke isian, supaya terlihat di HP.
   useEffect(() => {
@@ -227,7 +231,8 @@ function Catatanku({ anchor, label, buka = 0 }: { anchor: string; label: string;
   }, [buka, open]);
 
   function save() {
-    upsertNote("skillmap", anchor, label, text);
+    if (!pemilik) return;
+    upsertNote(pemilik, "skillmap", anchor, label, text);
     setSaved(true);
     window.setTimeout(() => setSaved(false), 1500);
   }
@@ -256,7 +261,8 @@ function Catatanku({ anchor, label, buka = 0 }: { anchor: string; label: string;
       <div className="flex items-center gap-3 mt-2">
         <button
           onClick={save}
-          className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+          disabled={!pemilik}
+          className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           Simpan
         </button>
