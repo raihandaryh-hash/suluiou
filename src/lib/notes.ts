@@ -6,8 +6,10 @@
 // perangkat (src/lib/perangkat.ts): kunci `sulu.perangkat.v1.catatan.<pemilik>`, kedaluwarsa 30 hari sejak terakhir
 // dibuka, ikut terhapus oleh "Hapus dari perangkat ini". Sebelumnya satu kunci global `sulu_notes_v1` tanpa pemilik
 // dan tanpa kedaluwarsa, sehingga catatan satu akun terbaca akun lain di perangkat yang sama.
-// Catatan lama di kunci global dipindah sekali ke pemilik pertama yang membukanya, lalu kunci lama dihapus.
-// Siswa memakai HP sendiri (Raihan 28 Nov 2026), jadi pemilik pertama hampir selalu pemilik catatan itu.
+// Catatan lama di kunci global dipindah sekali ke AKUN pertama yang membukanya (bukan ke "tamu"), lalu kunci lama dihapus.
+// Catatan yang ditulis sebagai tamu ikut digabung ke akun saat akun pertama kali membuka catatan, seperti perilaku lama
+// (catatan sebelum masuk tetap terlihat sesudah masuk). Siswa memakai HP sendiri (Raihan 28 Nov 2026), jadi akun pertama
+// hampir selalu pemilik catatan itu (pemeriksa Gelombang 0, temuan 3).
 import { bacaPerangkat, intipPerangkat, kunciPerangkat, tulisPerangkat } from "@/lib/perangkat";
 
 const NAMA = "catatan";
@@ -41,25 +43,44 @@ function sahCatatan(n: unknown): n is SuluNote {
     typeof c.anchor === "string" && typeof c.label === "string" && typeof c.text === "string" && typeof c.ts === "number";
 }
 
-/** Pindahkan catatan dari kunci global lama ke pemilik ini (sekali). Bila id sama, yang lebih baru menang. */
-export function pindahkanCatatanLama(pemilik: string): void {
-  let mentah: string | null = null;
-  try { mentah = localStorage.getItem(KUNCI_CATATAN_LAMA); } catch { return; }
-  if (!mentah) return;
-  let lama: SuluNote[] = [];
+const TAMU = "tamu";
+
+function bacaDaftar(mentah: string | null): SuluNote[] {
+  if (!mentah) return [];
   try {
     const p = JSON.parse(mentah);
-    lama = Array.isArray(p) ? p.filter(sahCatatan) : [];
-  } catch { lama = []; }
+    return Array.isArray(p) ? p.filter(sahCatatan) : [];
+  } catch { return []; }
+}
+
+/**
+ * Untuk akun sungguhan (bukan "tamu"): gabungkan sekali catatan dari kunci global lama dan dari pemilik "tamu" ke akun ini,
+ * lalu hapus keduanya. Bila id sama, yang lebih baru menang. Untuk "tamu" tidak ada pindahan: kunci lama menunggu akun.
+ */
+export function pindahkanCatatanLama(pemilik: string): void {
+  if (pemilik === TAMU) return;
+  let lama: SuluNote[] = [];
+  let adaLama = false;
+  try {
+    const m = localStorage.getItem(KUNCI_CATATAN_LAMA);
+    adaLama = m !== null;
+    lama = bacaDaftar(m);
+  } catch { return; }
+  const tamu = intipPerangkat<unknown>(NAMA, TAMU);
+  const dariTamu: SuluNote[] = Array.isArray(tamu) ? tamu.filter(sahCatatan) : [];
+  if (!adaLama && dariTamu.length === 0) return;
   const kini = bacaPerangkat<unknown>(NAMA, pemilik);
   const ada: SuluNote[] = Array.isArray(kini) ? kini.filter(sahCatatan) : [];
   const gabung = new Map<string, SuluNote>();
-  for (const n of [...lama, ...ada]) {
+  for (const n of [...lama, ...dariTamu, ...ada]) {
     const sebelum = gabung.get(n.id);
     if (!sebelum || n.ts >= sebelum.ts) gabung.set(n.id, n);
   }
   if (gabung.size > 0) tulisPerangkat(NAMA, pemilik, [...gabung.values()]);
-  try { localStorage.removeItem(KUNCI_CATATAN_LAMA); } catch { /* abaikan */ }
+  try {
+    localStorage.removeItem(KUNCI_CATATAN_LAMA);
+    localStorage.removeItem(kunciPerangkat(NAMA, TAMU));
+  } catch { /* abaikan */ }
 }
 
 function safeRead(pemilik: string): SuluNote[] {

@@ -207,8 +207,10 @@ Deno.test("KEPUTUSAN 30 Nov butir 2: di bawah 18 tanpa izin AI -> obrolan terkun
   const t = await r.text();
   assertEquals(r.status, 200);
   assertEquals(r.headers.get("x-sulu-kunci"), "izin_wali");
+  assert((r.headers.get("Access-Control-Expose-Headers") || "").includes("x-sulu-kunci"), "penanda terbaca peramban");
   assert(t.includes("orang tua atau wali"), "teks obrolan terkunci");
-  assert(panggilAnthropic().every((c) => JSON.parse(c.body!).max_tokens === 32), "hanya pengklasifikasi keselamatan, tanpa model utama");
+  const panggil = panggilAnthropic().map((c) => JSON.parse(c.body!).max_tokens);
+  assertEquals(panggil, [32], "pengklasifikasi keselamatan berjalan sekali, model utama tidak dipanggil");
 });
 
 Deno.test("KEPUTUSAN 30 Nov butir 2: di bawah 18 dengan izin AI wali -> model utama dipanggil", async () => {

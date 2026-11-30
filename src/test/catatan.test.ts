@@ -46,6 +46,18 @@ describe("catatan per pemilik", () => {
     expect(getAllNotes("u2")).toEqual([]);
   });
 
+  it("tamu tidak mengambil catatan lama; catatan lama dan catatan tamu digabung ke akun pertama (pemeriksa, temuan 3)", () => {
+    localStorage.setItem(KUNCI_CATATAN_LAMA, JSON.stringify([
+      { id: "insight:babak-1", source: "insight", anchor: "babak-1", label: "T", text: "lama", ts: 1 },
+    ]));
+    expect(getAllNotes("tamu")).toEqual([]);
+    expect(localStorage.getItem(KUNCI_CATATAN_LAMA)).not.toBeNull();
+    upsertNote("tamu", "skillmap", "n1", "S", "ditulis sebelum masuk");
+    expect(getAllNotes("u1").map((n) => n.text).sort()).toEqual(["ditulis sebelum masuk", "lama"]);
+    expect(localStorage.getItem(KUNCI_CATATAN_LAMA)).toBeNull();
+    expect(localStorage.getItem(kunciCatatan("tamu"))).toBeNull();
+  });
+
   it("saat pindah, catatan yang lebih baru menang untuk id yang sama", () => {
     upsertNote("u1", "insight", "babak-1", "T", "baru");
     localStorage.setItem(KUNCI_CATATAN_LAMA, JSON.stringify([

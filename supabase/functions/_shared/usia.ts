@@ -121,7 +121,7 @@ export async function izinAIAnakAktif(
 
 /** Teks statis obrolan terkunci untuk di bawah 18 tanpa izin AI dari wali (dipakai lagi sejak KEPUTUSAN 30 Nov 2026). */
 export const TEKS_OBROLAN_TERKUNCI =
-  "Obrolan bebas dengan Sulu akan terbuka setelah orang tua atau wali kamu memberi izin. Sementara itu, semua tahap perjalananmu di Sulu tetap bisa kamu jalani. Kalau ada yang sedang berat dan ingin kamu ceritakan, bicarakan dengan guru BK atau orang dewasa yang kamu percaya.";
+  "Obrolan bebas dengan Sulu akan terbuka setelah orang tua atau wali kamu memberi izin. Sementara itu, semua tahap perjalananmu di Sulu tetap bisa kamu jalani. Kalau kamu sudah berusia 18 tahun, pastikan pilihan umurmu sudah terisi saat masuk. Kalau ada yang sedang berat dan ingin kamu ceritakan, bicarakan dengan guru BK atau orang dewasa yang kamu percaya.";
 
 /** Baris konteks pembaca untuk systemInstruction semua fungsi AI. Sulu untuk beragam pengguna (KEPUTUSAN 8 Nov 21.45);
  *  dijaga uji _uji/pembaca_semua_fungsi_test.ts agar fungsi AI baru tidak lupa. */

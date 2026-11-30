@@ -166,7 +166,7 @@ END $$;
 REVOKE ALL ON FUNCTION public.sulu_hapus_sisa_izin_ditarik() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.sulu_hapus_sisa_izin_ditarik() TO authenticated;
 
--- Jadwal harian penghapus sisa (janji 60 hari di teks izin, sejak pw-1). Hanya dipasang bila ekstensi pg_cron aktif.
+-- Jadwal harian penghapus sisa (janji 60 hari di teks izin pw-1). Hanya dipasang bila ekstensi pg_cron aktif.
 -- Bila tidak aktif, migrasi tetap jalan; aktifkan pg_cron lalu jalankan ulang blok ini, atau jalankan
 -- `select public.sulu_hapus_sisa_izin_ditarik();` tiap minggu (lihat langkah rilis di manifest Tonggak PW v0.3).
 DO $$

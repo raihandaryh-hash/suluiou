@@ -256,6 +256,7 @@ function Catatanku({ anchor, label, buka = 0 }: { anchor: string; label: string;
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Apa yang menarik buatmu di sini? Tulis sebelum lupa. Catatan ini nanti terkumpul di Surat Perjalananmu."
+        disabled={!pemilik}
         className="w-full min-h-[72px] rounded-lg border border-border bg-background p-2 text-sm leading-relaxed outline-none focus:border-primary/60"
       />
       <div className="flex items-center gap-3 mt-2">

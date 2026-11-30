@@ -889,6 +889,7 @@ function Catatanku({ anchor, label }: { anchor: string; label: string }) {
             onChange={(e) => setText(e.target.value)}
             rows={3}
             placeholder={'Catatan pribadimu tentang ' + label + '...'}
+            disabled={!pemilik}
             className="w-full bg-background border border-input rounded-xl p-3 text-sm text-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring"
           />
           <div className="flex gap-2 mt-2">

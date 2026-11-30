@@ -120,7 +120,7 @@ export const rancangBekalContent = {
   masukTombol: "Masuk",
   galat: "Peta bekal belum bisa disusun. Coba lagi sebentar lagi.",
   galatKuota: "Jatah AI-mu untuk hari ini sudah habis. Peta bekal bisa kamu susun lagi besok.",
-  galatLaju: "Sulu sedang menerima banyak permintaan. Tunggu satu menit, lalu coba lagi.",
+  galatLaju: "Sulu sedang menerima banyak permintaan. Coba lagi beberapa menit lagi.",
   galatIzin: "Rancangan bebas ke AI terbuka sesudah orang tua atau walimu memberi izin. Peta Bekal di atas tetap bisa kamu jelajahi.",
   judulDariPeta: "Dari Peta Bekal",
   judulLuar: "Bekal khusus untuk rancanganmu",
