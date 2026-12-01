@@ -2,7 +2,7 @@
 // Teks persetujuan tinggal di server: yang tampil di laman wali sama persis dengan yang sidiknya tercatat
 // sebagai bukti (PP 33/2026 Pasal 33, 36). Ubah teks = naikkan TEKS_VERSI.
 
-// pw-2 (Gelombang 0, KEPUTUSAN Raihan 30 Nov 2026 16.15, K1 syarat 1): satu persetujuan wali kini mencakup penyimpanan
+// pw-2 (Gelombang 0, KEPUTUSAN Raihan 30 Nov 2026 16.15, K1 syarat 1; klausa AI = varian B, KEPUTUSAN 1 Des 2026 18.38): satu persetujuan wali kini mencakup penyimpanan
 // dan pengolahan isian oleh AI dengan identitas disamarkan (UU 27/2022 Pasal 25 ayat 2: persetujuan wali untuk pemrosesan).
 // pw-1 tidak pernah dipakai di produksi (migrasi 0010 belum dijalankan per 30 Nov). Varian kalimat B ada di badan PR.
 export const TEKS_VERSI = "pw-2";
@@ -18,7 +18,7 @@ export const TEKS_IZIN: { judul: string; butir: string[]; centang: string } = {
     "Tanpa izin ini, isian anak Anda hanya tersimpan di HP atau laptopnya, dan hilang bila perangkat berganti.",
     "Dengan izin ini, isian anak Anda di Sulu (jawaban, catatan, dan rencananya) disimpan di server IOU dan bisa dibuka dari perangkat lain.",
     "Tim IOU membaca data ini untuk memperbaiki layanan Sulu bagi anak Anda dan siswa lain. Data ini tidak dipakai untuk menghubungi Anda atau anak Anda, dan tidak dipakai untuk menawarkan program.",
-    "Dengan izin ini, tulisan anak Anda di Sulu juga boleh diolah AI (kecerdasan buatan) untuk memberi umpan balik dan saran yang sesuai dengan dirinya. Sebelum dikirim ke AI, nama, sekolah, dan kontaknya disamarkan.",
+    "Dengan izin ini, tulisan anak Anda juga dikirim ke layanan AI (kecerdasan buatan) milik perusahaan teknologi di luar negeri untuk memberi saran yang sesuai dengan dirinya. Sebelum dikirim, nama, sekolah, dan kontaknya disamarkan. Tanpa izin ini, saran AI hanya memakai pilihan yang anak Anda klik, dan tulisannya hanya diperiksa singkat untuk tanda bahaya.",
     "Asesmen untuk siswa SMA tetap tidak dibuka.",
     "Anda bisa menarik izin kapan saja lewat tautan kelola yang muncul sesudah Anda menyetujui. Sesudah izin ditarik, isian tidak lagi disimpan di server; salinannya dikembalikan ke perangkat anak Anda saat ia membuka Sulu, lalu dihapus dari server. Bila anak Anda tidak membuka Sulu, tim IOU menghapusnya dari server sesudah 60 hari.",
   ],
