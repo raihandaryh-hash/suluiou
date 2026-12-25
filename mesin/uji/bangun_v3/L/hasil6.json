@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Psikolog sekolah",
+      "whatTheyDo": "Mendampingi kesehatan mental murid lewat asesmen dan konsultasi rutin, termasuk bagi murid yang diam. Ia bekerja di sekolah, yayasan, atau praktik mandiri.",
+      "demandsMost": "Kepekaan membaca tanda yang tidak diucapkan dan menjaga kerahasiaan. Amanah yang kamu sebut menjadi fondasi utamanya.",
+      "whyUnexpected": "Banyak yang mengira psikolog hanya bekerja di klinik, padahal sekolah juga membutuhkannya. Sudut ini mungkin belum kamu bayangkan dari ruang BK.",
+      "pathwayHint": "S1 psikologi, lalu pendidikan profesi psikolog dan sertifikasi. Ini salah satu jalur yang bisa dibuka dari pengalamanmu sebagai guru BK.",
+      "unexpected": false
+    },
+    {
+      "title": "Psikiater anak dan remaja",
+      "whatTheyDo": "Menangani gangguan emosi dan perilaku pada anak serta remaja, termasuk pemberian obat bila diperlukan. Ia bekerja di rumah sakit atau praktik.",
+      "demandsMost": "Ketelitian dalam diagnosis dan kesabaran membangun kepercayaan pasien muda. Kemampuan mendengarkan yang kamu miliki menjadi modal awal.",
+      "whyUnexpected": "Bidang ini sering tak terlihat karena pasiennya jarang datang sendiri ke sekolah. Sudut ini mungkin belum pernah kamu lihat.",
+      "pathwayHint": "Pendidikan kedokteran, lalu spesialisasi psikiatri anak dan remaja. Ini arah yang panjang tetapi jelas.",
+      "unexpected": true
+    },
+    {
+      "title": "Pekerja sosial anak",
+      "whatTheyDo": "Menangani kasus anak yang berisiko, seperti kekerasan atau keterlantaran, bersama keluarga dan lembaga terkait. Ia menyusun rencana pemulihan bagi anak.",
+      "demandsMost": "Amanah dalam menjaga rahasia dan kemampuan bekerja lintas lembaga. Keberanian mendampingi anak yang diam menjadi kekuatan yang nyata.",
+      "whyUnexpected": "Peran ini jarang terlihat di sekolah, padahal sering menjadi jembatan saat anak butuh bantuan. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "S1 kesejahteraan sosial atau pekerjaan sosial, lalu pelatihan perlindungan anak. Ini salah satu jalur yang bisa dijajaki dari pengalaman mendengarkan murid.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti kesehatan mental remaja",
+      "whatTheyDo": "Meneliti pola stres, depresi, dan perilaku berisiko pada remaja untuk menemukan cara bantu yang tepat. Hasilnya dipakai sekolah dan layanan kesehatan.",
+      "demandsMost": "Ketelitian mengolah data dan kesabaran menyusun pertanyaan penelitian. Kepekaan terhadap murid yang diam menjadi sudut pandang yang berharga.",
+      "whyUnexpected": "Penelitian ini jarang dilihat sebagai jalan karier, padahal banyak pertanyaannya lahir dari ruang BK. Sudut ini mungkin belum kamu pikirkan.",
+      "pathwayHint": "S2 psikologi atau kesehatan masyarakat, lalu beasiswa dan publikasi. Ini arah yang tumbuh seiring kebutuhan bukti yang kuat.",
+      "unexpected": true
+    },
+    {
+      "title": "Konselor adiksi dan rehabilitasi",
+      "whatTheyDo": "Mendampingi remaja dan keluarga yang bergulat dengan ketergantungan zat atau perilaku. Ia bekerja di lembaga rehabilitasi atau praktik.",
+      "demandsMost": "Kesabaran yang panjang dan kemampuan menjaga kerahasiaan. Kemampuan mendengarkan yang sudah kamu asah menjadi dasar kerjanya.",
+      "whyUnexpected": "Peran ini sering luput karena dianggap urusan lembaga khusus. Sudut ini mungkin belum kamu bayangkan.",
+      "pathwayHint": "Pendidikan psikologi atau konseling, lalu pelatihan dan sertifikasi adiksi. Ini salah satu jalur yang bisa dimulai dari kebiasaan mendengarkanmu.",
+      "unexpected": true
+    },
+    {
+      "title": "Psikolog klinis praktik mandiri",
+      "whatTheyDo": "Membuka praktik sendiri untuk konsultasi dan terapi bagi remaja dan dewasa. Ia menerima rujukan dari sekolah, keluarga, atau dokter.",
+      "demandsMost": "Kesabaran mendengarkan dan konsistensi menjaga kerahasiaan. Amanah yang kamu miliki sangat sejalan dengan kerja ini.",
+      "whyUnexpected": "Banyak yang mengira psikolog hanya bekerja di perusahaan, padahal praktik mandiri juga terbuka. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "S1 psikologi, profesi psikolog klinis, lalu izin praktik sesuai aturan. Ini salah satu jalur yang bisa dibangun bertahap.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu ambil."
+}

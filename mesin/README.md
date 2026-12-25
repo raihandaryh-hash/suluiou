@@ -42,3 +42,6 @@ Tidak ada bagian folder ini yang menyentuh produksi, database, atau data penggun
 
 ## Keadaan terakhir (25 Des 2026)
 Chat mesin ditutup; penerusnya Project Sulu. Serahan terakhir: bank "mau bangun apa" v2, `sambung/keluaran/bank_bangun_v2.json`, menggantikan `bank_peran_medan.json`. Hasil dan batas uji: `uji/bank_bangun_v2/LAPORAN.md`.
+
+## Uji 25 Des 2026: "mau bangun apa"
+Hasil dan saran sambungan: `mesin/uji/bangun_v3/LAPORAN.md`. Tambahan arahan: `mesin/sambung/tambahan_prompt_bangun_v3.md`. Bank v2 terbukti memperbaiki langkah pertama purwarupa pada uji buta (9 dari 12 pada dua juri); belum diuji lewat aplikasi atau oleh manusia.

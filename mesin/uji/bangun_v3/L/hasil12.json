@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Ahli gizi",
+      "whatTheyDo": "Menilai status gizi anak dan menyusun pola makan dari bahan yang ada di sekitar. Ia bisa bekerja di puskesmas, klinik, atau praktik sendiri.",
+      "demandsMost": "Kepekaan mengamati anak dan kesabaran menjelaskan pola makan kepada keluarga. Sifat telaten dan peduli yang kamu miliki sangat dekat dengan kerja ini.",
+      "whyUnexpected": "Banyak yang mengira ahli gizi hanya bekerja di rumah sakit, padahal kebutuhan gizi anak paling terasa di desa. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "D3 atau S1 gizi, lalu sertifikasi ahli gizi sesuai aturan. Ini salah satu jalur yang bisa dijajaki sambil tetap dekat keluarga.",
+      "unexpected": false
+    },
+    {
+      "title": "Pengolah pangan lokal bergizi",
+      "whatTheyDo": "Mengolah bahan pangan dari kebun sekitar menjadi makanan pendamping yang kaya gizi untuk anak. Usahanya bisa dijual ke warga.",
+      "demandsMost": "Ketekunan menguji resep dan kesabaran mengikuti selera anak. Kebiasaan menjaga adik-adik di rumah sudah menjadi latihan yang nyata.",
+      "whyUnexpected": "Pangan lokal sering dianggap makanan biasa, padahal bisa dikemas sebagai solusi gizi. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "Pelatihan teknologi pangan rumah tangga dan uji mutu sederhana. Ini salah satu jalur yang bisa dimulai dari dapur sendiri.",
+      "unexpected": true
+    },
+    {
+      "title": "Teknolog pangan",
+      "whatTheyDo": "Merancang cara mengolah pangan agar tetap aman, bergizi, dan tahan lama. Ia menguji mutu produk di laboratorium.",
+      "demandsMost": "Ketelitian mengukur dan kesabaran mengulang uji coba. Rasa ingin tahu tentang bahan makanan menjadi kekuatan awal.",
+      "whyUnexpected": "Teknolog pangan jarang terlihat, padahal ia menjaga makanan tetap layak dari dapur sampai ke meja. Sudut ini mungkin belum pernah kamu lihat.",
+      "pathwayHint": "S1 teknologi pangan atau teknologi hasil pertanian, lalu pelatihan uji mutu. Ini arah yang sedang tumbuh.",
+      "unexpected": true
+    },
+    {
+      "title": "Bidan",
+      "whatTheyDo": "Mendampingi ibu hamil, persalinan, dan perawatan bayi serta balita. Ia juga memberi edukasi gizi dan imunisasi.",
+      "demandsMost": "Kesabaran dan kepekaan membaca kondisi ibu serta bayi. Sifat peduli pada keluarga sekitar menjadi modal utamanya.",
+      "whyUnexpected": "Bidan sudah cukup dikenal, tetapi perannya dalam mencegah gizi kurang sering luput. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "D3 atau D4 kebidanan, lalu registrasi sesuai aturan. Ini salah satu jalur yang bisa dimulai dari kepedulian pada keluarga di sekitar.",
+      "unexpected": false
+    },
+    {
+      "title": "Pemilik usaha katering sehat",
+      "whatTheyDo": "Menyediakan makanan bergizi untuk keluarga, acara, atau lembaga di sekitar rumah. Usahanya bisa dimulai kecil dari dapur sendiri.",
+      "demandsMost": "Tanggung jawab menjaga mutu dan kebersihan pangan. Ketelitian dalam mengatur porsi juga sangat dibutuhkan.",
+      "whyUnexpected": "Katering sehat tampak biasa, tetapi ia bisa mengisi kebutuhan gizi keluarga di lingkungan sekitar. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "Pelatihan higiene pangan dan pengelolaan usaha kecil. Ini salah satu jalur yang bisa dijajaki bertahap.",
+      "unexpected": false
+    },
+    {
+      "title": "Peneliti gizi anak",
+      "whatTheyDo": "Meneliti penyebab gizi kurang pada balita dan cara pencegahannya di tingkat masyarakat. Temuannya membantu merancang pola makan yang tepat.",
+      "demandsMost": "Ketelitian mengumpulkan data dan kesabaran dalam riset jangka panjang. Kepedulian terhadap adik-adik di kampung menjadi sumber motivasi yang kuat.",
+      "whyUnexpected": "Peran peneliti gizi jarang terpikir dari desa, padahal pertanyaannya lahir dari lapangan. Sudut ini mungkin belum pernah kamu bayangkan.",
+      "pathwayHint": "S2 gizi atau kesehatan masyarakat, lalu riset di bidang gizi anak. Ini arah yang bisa dibangun dari pengalaman yang sudah kamu miliki.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu kunci."
+}

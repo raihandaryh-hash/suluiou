@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Operator alat pengeruk sungai",
+      "whatTheyDo": "Mengoperasikan alat berat di atas air untuk mengangkat eceng gondok dan endapan dari sungai. Pekerjaannya membuka kembali jalur kapal.",
+      "demandsMost": "Ketelitian mengendalikan alat dan kesabaran saat arus berubah. Pengalaman membaca sungai dari atas kapal langsung terpakai di sini.",
+      "whyUnexpected": "Operator pengeruk jarang dilihat orang muda, padahal sungai bergantung pada pekerjaan ini. Sudut ini mungkin belum pernah kamu bayangkan.",
+      "pathwayHint": "Sertifikat operator alat berat dan pelatihan keselamatan di perairan. Ini salah satu jalur yang bisa dimulai dari pengalaman di atas kapal.",
+      "unexpected": true
+    },
+    {
+      "title": "Surveyor hidrografi sungai",
+      "whatTheyDo": "Mengukur kedalaman dan arah arus sungai untuk membuat peta jalur yang aman. Data ini dipakai untuk merencanakan pengerukan dan lalu lintas kapal.",
+      "demandsMost": "Ketelitian mencatat data dan kemampuan membaca peta. Pengetahuan lapangan yang sudah kamu kumpulkan sangat membantu.",
+      "whyUnexpected": "Bidang survei sungai jarang dikenal, padahal pengalaman di sungai sangat relevan. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "Pelatihan survei hidrografi dan penggunaan alat ukur, bisa ditempuh dari pengalaman lapangan. Ini arah yang sedang tumbuh.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli hidrologi",
+      "whatTheyDo": "Mempelajari pola debit air, curah hujan, dan endapan untuk memperkirakan banjir serta pendangkalan. Ia memberi masukan untuk pengelolaan sungai.",
+      "demandsMost": "Kesabaran membaca data jangka panjang dan ketelitian dalam pengukuran. Ketekunan dalam mengamati perubahan sungai menjadi kekuatan yang nyata.",
+      "whyUnexpected": "Peran ini jarang terlihat dari kampung, padahal ia menjelaskan mengapa sungai bisa tertutup. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "S1 teknik sipil atau geografi, lalu pendalaman hidrologi. Ini salah satu jalur yang terbuka lewat kuliah atau kursus lanjutan.",
+      "unexpected": true
+    },
+    {
+      "title": "Nakhoda kapal sungai",
+      "whatTheyDo": "Memimpin pelayaran kapal barang atau penumpang di sungai dan muara. Ia memastikan keselamatan awak dan muatan.",
+      "demandsMost": "Tidak mudah menyerah saat cuaca dan arus sulit. Ketangguhan itu menjadi inti pekerjaan ini.",
+      "whyUnexpected": "Peran nakhoda sering dikira hanya untuk laut, padahal sungai juga membutuhkan keahlian khusus. Sudut ini mungkin belum kamu pikirkan.",
+      "pathwayHint": "Sertifikat kepelautan sesuai ketentuan dan pengalaman berlayar secara bertahap. Ini salah satu jalur yang sudah dekat dengan dunia kapal yang kamu kenal.",
+      "unexpected": false
+    },
+    {
+      "title": "Teknisi instalasi pengolahan limbah cair",
+      "whatTheyDo": "Mengoperasikan instalasi pengolahan air limbah agar buangan rumah dan usaha tidak mencemari sungai. Ia juga memeriksa mutu air hasil olahan.",
+      "demandsMost": "Ketekunan memantau alat setiap hari. Tanggung jawab menjaga air sungai tetap layak juga sangat penting.",
+      "whyUnexpected": "Pengolahan limbah sering dianggap urusan pabrik, padahal permukiman tepi sungai juga membutuhkannya. Sudut ini mungkin belum terlihat olehmu.",
+      "pathwayHint": "SMK kimia atau lingkungan, lalu pelatihan operasi instalasi pengolahan limbah. Ini arah yang bisa ditempuh bertahap.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengolah eceng gondok menjadi kerajinan dan pupuk",
+      "whatTheyDo": "Mengolah eceng gondok yang diangkat dari sungai menjadi kerajinan atau pupuk organik. Usaha ini mengubah masalah sungai menjadi bahan yang bernilai.",
+      "demandsMost": "Kreativitas mencoba bahan dan ketekunan menjaga pasokan. Kesabaran dalam proses pengeringan dan pengolahan juga dibutuhkan.",
+      "whyUnexpected": "Banyak orang hanya melihat eceng gondok sebagai gangguan, padahal ia bisa diolah. Sudut ini belum banyak dipikirkan.",
+      "pathwayHint": "Pelatihan pengolahan kerajinan atau pupuk organik, lalu pemasaran usaha kecil. Ini jalur yang bisa dimulai dari pekerjaan di sungai.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu tetapkan."
+}

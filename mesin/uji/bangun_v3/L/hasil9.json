@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Agronomis perkebunan kopi",
+      "whatTheyDo": "Mengatur kebun kopi mulai dari bibit, pemupukan, hingga pengendalian hama. Ia memberi saran agar hasil panen lebih baik.",
+      "demandsMost": "Ketelitian mencatat kondisi kebun dan kesabaran menunggu hasil. Sifat teliti mencatat yang kamu miliki sangat dibutuhkan di sini.",
+      "whyUnexpected": "Peran ini sering dikira hanya urusan petani, padahal ilmunya cukup khusus. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "S1 agroteknologi atau pertanian, lalu pelatihan budidaya kopi. Ini salah satu jalur yang bisa dimulai dari kebun keluarga.",
+      "unexpected": false
+    },
+    {
+      "title": "Penilai cita rasa kopi (Q-grader)",
+      "whatTheyDo": "Menilai mutu kopi lewat uji cita rasa yang terstandar. Hasil penilaiannya membantu harga jual yang lebih adil bagi petani.",
+      "demandsMost": "Ketelitian mencatat dan kemampuan membedakan rasa. Kejujuran dalam memberi nilai menjadi dasar kepercayaan pasar.",
+      "whyUnexpected": "Peran penilai kopi jarang terlihat di desa, padahal ia menentukan nilai jual hasil panen. Sudut ini mungkin belum pernah kamu lihat.",
+      "pathwayHint": "Pelatihan dan sertifikasi penilai kopi yang diakui pasar. Ini salah satu jalur yang tumbuh seiring minat pada kopi spesialti.",
+      "unexpected": true
+    },
+    {
+      "title": "Penyangrai kopi spesialti",
+      "whatTheyDo": "Menyangrai biji kopi dengan profil rasa tertentu untuk dijual langsung ke konsumen atau kafe. Usaha ini bisa dikelola sendiri.",
+      "demandsMost": "Ketelitian mengatur suhu dan waktu sangrai. Ketekunan mencoba berulang kali sampai rasanya pas juga dibutuhkan.",
+      "whyUnexpected": "Penyangraian sering dianggap urusan kafe, padahal nilai tambah kopi justru ada di tahap ini. Sudut ini belum banyak terlihat dari kebun.",
+      "pathwayHint": "Pelatihan penyangraian dan uji rasa, lalu usaha kecil dari hasil kebun sendiri. Ini arah yang sedang tumbuh.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli keuangan syariah",
+      "whatTheyDo": "Menyusun pengelolaan dan pelaporan keuangan lembaga berbasis syariah, termasuk dana sosial. Ia memastikan dana dipakai sesuai tujuannya.",
+      "demandsMost": "Amanah dan ketelitian dalam mencatat aliran dana. Nilai amanah yang kamu sebut menjadi inti kerja ini.",
+      "whyUnexpected": "Peran ini jarang dikenal di sekolah, padahal dana wakaf dan zakat butuh tata kelola yang rapi. Sudut ini mungkin belum kamu bayangkan.",
+      "pathwayHint": "S1 ekonomi syariah atau akuntansi syariah, lalu sertifikasi keuangan syariah. Ini salah satu jalur yang sejalan dengan nilai yang kamu pegang.",
+      "unexpected": true
+    },
+    {
+      "title": "Konsultan wakaf produktif",
+      "whatTheyDo": "Membantu pengelola tanah wakaf merancang usaha yang menghasilkan dana, misalnya kebun. Ia menyusun rencana usaha beserta pelaporannya.",
+      "demandsMost": "Amanah menjaga tujuan wakaf dan kemampuan menyusun rencana usaha yang realistis. Ketelitian dalam perhitungan juga penting.",
+      "whyUnexpected": "Wakaf produktif masih jarang dibahas, padahal tanah yang kosong bisa menjadi sumber manfaat. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "S1 ekonomi syariah atau manajemen, lalu pelatihan wakaf dan pengelolaan usaha. Ini arah yang sedang tumbuh.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengusaha ekspor kopi",
+      "whatTheyDo": "Mengatur pembelian kopi dari petani, penyortiran, dan pengiriman ke pembeli luar negeri. Ia menjaga mutu serta dokumen perdagangan.",
+      "demandsMost": "Tanggung jawab kepada petani dan ketelitian dalam dokumen. Kemampuan memegang kepercayaan banyak pihak menjadi kunci.",
+      "whyUnexpected": "Hasil bumi yang dijual mentah sering kehilangan nilai, dan peran ini mengisi celah itu. Sudut ini mungkin belum pernah kamu pikirkan.",
+      "pathwayHint": "Pelatihan perdagangan ekspor dan mutu komoditas, lalu kemitraan dengan kelompok tani. Ini salah satu jalur yang bisa dibangun bertahap.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu kunci."
+}

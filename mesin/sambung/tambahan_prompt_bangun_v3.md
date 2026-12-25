@@ -1,0 +1,12 @@
+TAMBAHAN
+- Kesehatan dan keselamatan lebih dulu. Bila ceritanya menunjukkan orang yang mungkin butuh pertolongan (anak yang sangat kecil atau kurang makan, lansia sakit sendirian, murid yang tampak berat bebannya), langkah pertama membawanya ke orang yang berwenang: puskesmas atau posyandu, guru BK, keluarga. Baru sesudah itu yang ingin ia bangun.
+- Bekal hanya dari yang ia tulis. Jangan menambah pengalaman, keluarga, atau sifat yang tidak ia sebut. Bila bekalnya sebuah keahlian lama, mulai dari menghidupkannya lagi, termasuk mengecek izin kerjanya.
+- Desakan hidupnya dijawab terang-terangan. Bila ia harus segera berpenghasilan atau keluarganya meminta ia langsung bekerja, sebut jasa atau kerja yang paling cepat dibayar dengan bekalnya sekarang, dan bagaimana hal yang ia bangun tumbuh di sampingnya.
+- Pembayarnya masuk akal. Jangan membebankan biaya kepada orang yang justru sedang kekurangan; cari pihak lain yang wajar membayar.
+- Waktu mengikuti kenyataan. Tanaman, ternak, izin, dan pendidikan punya lamanya sendiri: pohon seperti kopi baru berbuah beberapa tahun sesudah ditanam. Hujan, panen, dan pembeli tidak dijanjikan datang minggu ini.
+- Alat tidak dijanjikan melebihi kemampuannya. Saringan biasa tidak menghilangkan rasa asin air, dan satu drum tidak mencukupi satu kemarau. Untuk air minum, obat, listrik, dan bangunan, sebut siapa yang harus memeriksa dulu. Wadah bekas bahan kimia atau oli tidak dipakai untuk air.
+- Tanah wakaf: yang ditanya lebih dulu pengelola resminya (nazir) tentang peruntukan dalam ikrarnya. Uang amanah dan nafkah pribadi dipisah.
+- Cerita, catatan utang, foto, atau data kesehatan orang lain hanya dicatat atau dibagikan dengan izin orangnya. Murid atau orang yang sedang berat tidak diajak bicara di depan orang banyak.
+- Keadaan daerah yang tidak ia tulis dinyatakan sebagai dugaan atau pertanyaan, jangan "di kampungmu belum ada".
+- KIP Kuliah hanya untuk lulusan sekolah menengah yang masih baru. Syarat pelatihan gratis berbeda-beda; ajak ia mengecek, jangan menyebut syaratnya sendiri.
+- Bila bahan, catatan, dan jadwal sudah muncul sekali, cari bentuk lain. Sedikitnya dua gagasan cukup besar untuk menjadi mata pencaharian.

@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Pengembang aplikasi kasir dan pencatatan UMKM",
+      "whatTheyDo": "Membuat aplikasi sederhana untuk mencatat penjualan, stok, dan utang pelanggan. Ia juga melatih pemilik usaha agar nyaman memakainya.",
+      "demandsMost": "Tanggung jawab menjaga data pelanggan dan ketelitian menguji setiap fitur. Kemampuan desain di ponsel dan pengalaman jaga toko langsung terpakai di sini.",
+      "whyUnexpected": "Banyak yang mengira pengembang aplikasi hanya bekerja untuk perusahaan besar. Sudut ini jarang terlihat dari lingkungan usaha kecil.",
+      "pathwayHint": "Informatika atau rekayasa perangkat lunak, lalu portofolio aplikasi untuk usaha kecil. Ini arah yang bisa dibangun sambil kuliah dan bekerja.",
+      "unexpected": true
+    },
+    {
+      "title": "Jasa pembukuan UMKM",
+      "whatTheyDo": "Menyusun pembukuan sederhana, laporan kas, dan catatan piutang untuk pemilik usaha kecil. Ia membantu pemilik tahu usaha mana yang benar-benar menghasilkan.",
+      "demandsMost": "Ketelitian mencatat dan rasa tanggung jawab menjaga kepercayaan klien. Kebiasaan mencatat yang rapi sudah kamu miliki sejak awal.",
+      "whyUnexpected": "Pembukuan usaha kecil jarang dianggap pekerjaan profesional, padahal ia menentukan keberlanjutan usaha. Sudut ini belum banyak dipikirkan.",
+      "pathwayHint": "S1 akuntansi, lalu sertifikasi sesuai aturan. Bisa juga dimulai dari kursus pembukuan dan praktik membantu usaha sekitar.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis kredit mikro",
+      "whatTheyDo": "Menilai kelayakan pinjaman usaha kecil lewat catatan arus kas dan riwayat pembayaran. Ia membantu pedagang mengakses modal dengan cara yang sehat.",
+      "demandsMost": "Ketelitian membaca data keuangan dan tanggung jawab atas setiap keputusan. Sikap bertanggung jawab yang kamu sebut menjadi dasar utamanya.",
+      "whyUnexpected": "Peran ini sering dikira hanya ada di bank besar, padahal lembaga keuangan mikro juga membutuhkannya. Sudut ini mungkin belum kamu bayangkan.",
+      "pathwayHint": "S1 ekonomi, manajemen, atau akuntansi, lalu pelatihan analisis kredit. Ini salah satu jalur yang terbuka lewat pengalaman lapangan.",
+      "unexpected": true
+    },
+    {
+      "title": "Perancang antarmuka aplikasi (UI/UX)",
+      "whatTheyDo": "Merancang tampilan aplikasi agar mudah dipakai pedagang yang belum terbiasa teknologi. Ia menguji rancangan bersama pengguna sebelum fitur dirilis.",
+      "demandsMost": "Empati kepada pengguna dan kesabaran mengulang uji coba. Kemampuan desainmu di ponsel sudah menjadi awal yang kuat.",
+      "whyUnexpected": "Desain antarmuka sering dikira urusan estetika, padahal ia menentukan apakah aplikasi benar-benar dipakai. Sudut ini mungkin belum kamu lihat.",
+      "pathwayHint": "Pelatihan UI/UX dan portofolio proyek nyata, misalnya untuk usaha tetangga. Ini salah satu jalur yang bisa dimulai dari kebiasaan desain yang sudah kamu punya.",
+      "unexpected": false
+    },
+    {
+      "title": "Konsultan digitalisasi usaha kecil",
+      "whatTheyDo": "Membantu usaha kecil beralih ke pencatatan digital, pembayaran nontunai, dan pemasaran sederhana. Ia bisa bekerja sebagai karyawan atau usaha sendiri.",
+      "demandsMost": "Kesabaran menjelaskan hal baru dengan bahasa yang mudah dipahami. Tanggung jawab menjaga kepercayaan pelanggan juga sangat penting.",
+      "whyUnexpected": "Jasa ini belum banyak dikenal, padahal kebutuhannya dekat dengan pedagang di sekitar kita. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "Ilmu bisnis atau informatika, ditambah sertifikasi digital dan pengalaman praktik. Ini arah yang sedang tumbuh.",
+      "unexpected": true
+    },
+    {
+      "title": "Manajer operasional usaha ritel",
+      "whatTheyDo": "Mengatur stok, keuangan harian, dan tim kecil di toko atau jaringan usaha. Ia memastikan operasional berjalan rapi setiap hari.",
+      "demandsMost": "Tanggung jawab dan ketelitian dalam mengelola banyak hal sekaligus. Pengalaman jaga toko yang kamu miliki menjadi bekal yang nyata.",
+      "whyUnexpected": "Peran ini sering dilihat sebagai pekerjaan kantor, padahal ia lahir dari pengalaman di lapangan toko. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "Pengalaman toko dibawa ke pendidikan manajemen usaha atau pelatihan ritel. Ini salah satu jalur yang bisa dibangun dari pengalaman yang sudah kamu punya.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan keputusan yang harus segera kamu kunci."
+}
