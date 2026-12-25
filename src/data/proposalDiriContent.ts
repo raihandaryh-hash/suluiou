@@ -74,8 +74,9 @@ export const proposalDiriContent = {
       "Kalau ia mencoba langkah pertamanya, bantuan apa yang bisa kamu berikan?",
     ],
   },
-  kosong: "Belum ada isian dari perjalananmu. Mulai dari Kenali Dirimu, lalu kembali ke sini.",
-  kosongTombol: "Mulai dari Kenali Dirimu",
+  kosong: "Belum ada isian dari perjalananmu. Mulai dari Jalan Bakti, lalu kembali ke sini.",
+  kosongTombol: "Mulai dari Jalan Bakti",
+  ubahLembar: "Ubah isi lembar di Jalan Bakti",
   tombol: {
     simpan: "Simpan",
     wa: "Kirim lewat WhatsApp",

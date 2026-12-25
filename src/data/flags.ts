@@ -20,8 +20,11 @@ export const ASESMEN_DEWASA_TERBUKA = false;
 /** Halaman hasil publik /hasil/:resultId. Mati = pemberitahuan saja. */
 export const HASIL_PUBLIK_TERBUKA = false;
 
-/** Awal Spine B: tujuan pengalihan saat asesmen tertutup. */
-export const SPINE_B_AWAL = '/kenali-dirimu';
+/**
+ * Awal Spine B: tujuan sesudah masuk selama asesmen tertutup. Sejak satu alur utuh (KEPUTUSAN Raihan 25 Des 2026 18.14)
+ * orang mulai dari masalah di sekitarnya dan bekalnya; Kenali Dirimu dibuka dari bagian bekal dan peta perjalanan.
+ */
+export const SPINE_B_AWAL = '/jalan-bakti';
 
 /** E15: aside dalil Al-Anfal 60 di /rencana-aksi. Tersembunyi sampai Raihan menyetujui terjemahnya. */
 export const DALIL_ANFAL_60_TERBUKA = false;

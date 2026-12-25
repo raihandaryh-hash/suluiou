@@ -8,8 +8,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { track } from "@/lib/track";
+import { alurBakti } from "@/data/alurBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
-import { muatPerjalanan, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
+import { muatPerjalanan, pembacaOrangTua, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
 
 function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
   return (
@@ -36,17 +37,16 @@ export default function ProposalDiri() {
   const [tanya, setTanya] = useState("");
   const [menyimpan, setMenyimpan] = useState(false);
 
+  const uid = user?.id ?? null;
   const meta = (user?.app_metadata ?? {}) as Record<string, unknown>;
-  // Varian orang tua untuk siswa; peran lain memakai varian umum. Belum memilih peran: ikut tanda dewasa
-  // (umur_terkunci menyala untuk semua peran yang sudah diset, jadi bukan tanda di bawah 18).
-  const untukOrangTua = typeof meta.peran === "string" && meta.peran ? meta.peran === "siswa" : meta.dewasa !== true;
+  const untukOrangTua = pembacaOrangTua(meta);
   const namaDepan = String((user?.user_metadata as Record<string, unknown> | undefined)?.full_name ?? "").split(/\s+/)[0] ?? "";
 
   useEffect(() => {
     if (loading) return;
     let batal = false;
     (async () => {
-      const m = await muatPerjalanan(user?.id ?? null);
+      const m = await muatPerjalanan(uid);
       if (batal) return;
       setMentah(m);
       const p = susunProposal(m);
@@ -54,7 +54,8 @@ export default function ProposalDiri() {
       setTanya(p.tanya);
     })();
     return () => { batal = true; };
-  }, [user, loading]);
+  // Per akun, bukan per objek user, supaya isian yang sedang diketik tidak tertimpa saat token disegarkan.
+  }, [uid, loading]);
 
   const proposal = useMemo(() => {
     if (!mentah) return null;
@@ -109,11 +110,12 @@ export default function ProposalDiri() {
           <div className="rounded-md border border-border/60 bg-white px-6 py-10 text-center">
             <p className="text-[15px] text-[hsl(var(--ink-deep))]/80">{T.kosong}</p>
             <Button asChild className="mt-4">
-              <Link to="/kenali-dirimu">{T.kosongTombol}</Link>
+              <Link to="/jalan-bakti">{T.kosongTombol}</Link>
             </Button>
           </div>
         ) : (
           <>
+            {proposal.lembar && <Link to="/jalan-bakti" className="mb-6 inline-block text-sm text-primary underline underline-offset-4 print:hidden">{T.ubahLembar}</Link>}
             <section className="mb-8 space-y-6 rounded-md border border-border/60 bg-white px-6 py-6 print:hidden">
               <div>
                 <label htmlFor="pd-identitas" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{I.identitas.label}</label>
@@ -135,6 +137,10 @@ export default function ProposalDiri() {
                 {untukOrangTua ? T.judul : T.judulUmum}
               </h1>
               {namaDepan && <p className="mt-2 text-sm text-muted-foreground">{T.dari} {namaDepan}</p>}
+
+              {proposal.lembar && alurBakti.lembar.bagian.map(([k, judul]) => proposal.lembar?.[k]?.trim() && (
+                <Bagian key={k} judul={judul}><p>{proposal.lembar[k]}</p></Bagian>
+              ))}
 
               {(proposal.identitas || proposal.diri.length > 0) && (
                 <Bagian judul={T.bagian.diri}>

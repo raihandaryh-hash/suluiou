@@ -4,8 +4,11 @@ import { bacaFase, bacaPerangkat, bolehSimpan, simpanFase } from "@/lib/perangka
 import { supabase } from "@/integrations/supabase/client";
 import { LABELS_2A, LABELS_2B, RA_LABELS, labelJB } from "@/lib/suratPerjalanan";
 import { PILIHAN_PENGALAMAN } from "@/data/kenaliSkillContent";
+import { kenaliDirimuContent } from "@/data/kenaliDirimuContent";
 import { jalanBaktiContent } from "@/data/jalanBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
+import { alurBakti } from "@/data/alurBaktiContent";
+import { lembarBerisi, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
 
@@ -80,6 +83,25 @@ export async function simpanIsianProposal(userId: string | null, identitas: stri
   return !error;
 }
 
+/**
+ * Lembar untuk orang tua (siswa) atau orang terdekat (peran lain). Belum memilih peran: ikut tanda dewasa
+ * (umur_terkunci menyala untuk semua peran yang sudah diset, jadi bukan tanda di bawah 18).
+ */
+export function pembacaOrangTua(meta: Record<string, unknown> | undefined): boolean {
+  return typeof meta?.peran === "string" && meta.peran ? meta.peran === "siswa" : meta?.dewasa !== true;
+}
+
+/** Bekal yang sudah ditulis di Kenali Dirimu, dalam kalimat pengguna sendiri, untuk dipakai lagi di Jalan Bakti. */
+export function bekalKenali(m: MentahPerjalanan): string[] {
+  const awalan = Object.fromEntries(kenaliDirimuContent.domains.flatMap((x) => x.prompts).map((x) => [x.id, x.starter]));
+  const cerita = ["ach_q1", "d2_q1", "d2_q2"].map((k) => {
+    const v = teks(m.a[k]);
+    const isi = awalan[k] && v.startsWith(awalan[k]) ? v.slice(awalan[k].length).trim() : v;
+    return isi.length >= 4 ? potong(isi, 140) : "";
+  });
+  return [...new Set([...cerita, ...daftar(m.b.selected).map((id) => LABELS_2B[id] ?? id)])].filter(Boolean).slice(0, 8);
+}
+
 const teks = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const daftar = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
 
@@ -91,6 +113,8 @@ export interface ProposalDiri {
   bekal: { kompetensi: string[]; alasan: string; sering: string[] };
   arah: { medan: string[]; peran: string[]; rumusan: Butir[] };
   langkah: Butir[];
+  /** Lembar dari alur Jalan Bakti; tampil paling atas dan menjadi isi pesan WhatsApp. */
+  lembar: Lembar | null;
   adaIsi: boolean;
 }
 
@@ -103,7 +127,7 @@ const LANGKAH_TERPILIH = ["tujuan1_2", "tujuan3_5", "aksi30", "pendamping", "nia
 const NAMA_KLASTER: Record<string, string> = Object.fromEntries(
   (jalanBaktiContent.klaster ?? []).map((k) => [k.id, k.nama]),
 );
-const namaMedan = (id: string) => NAMA_KLASTER[id] ?? labelJB([id])[0] ?? id;
+const namaMedan = (id: string) => (id === "umum" ? alurBakti.gagasan.peranUmum : undefined) ?? NAMA_KLASTER[id] ?? labelJB([id])[0] ?? id;
 
 export function susunProposal(m: MentahPerjalanan): ProposalDiri {
   const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: teks(m.a[k]) })).filter((x) => x.isi);
@@ -136,10 +160,13 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
 
   const identitas = teks(m.r[KUNCI_IDENTITAS]);
   const tanya = teks(m.r[KUNCI_TANYA]);
+  const lembarMentah = (m.j.alur as Rekam | undefined)?.lembar;
+  const lembar = lembarBerisi(lembarMentah) ? lembarMentah : null;
   const adaIsi =
+    Boolean(lembar) ||
     diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length > 0 ||
     Boolean(identitas || tanya || bekal.alasan);
-  return { identitas, tanya, diri, bekal, arah, langkah, adaIsi };
+  return { identitas, tanya, diri, bekal, arah, langkah, lembar, adaIsi };
 }
 
 /**
@@ -156,6 +183,14 @@ const potong = (s: string, n: number) => {
   return k.length > n ? `${k.slice(0, n - 1).join("").trimEnd()}…` : s;
 };
 export function teksProposalWa(p: ProposalDiri, namaDepan = "", untukOrangTua = true): string {
+  if (p.lembar) {
+    // Lembar alur: ketujuh bagiannya tetap ada, yang dipendekkan hanya kalimatnya.
+    for (const n of [700, 320, 240, 180, 130, 90]) {
+      const lembar = Object.fromEntries(Object.entries(p.lembar).map(([k, v]) => [k, potong(v, n)])) as Lembar;
+      const t = teksProposal({ ...p, lembar, identitas: potong(p.identitas, n), tanya: potong(p.tanya, n) }, namaDepan, untukOrangTua);
+      if (t.length <= BATAS_TOTAL_WA || n === 90) return n < 700 ? `${t}\n\n${T.waSelengkapnya}` : t;
+    }
+  }
   const pendek = (b: Butir) => ({ ...b, isi: potong(b.isi, BATAS_ISIAN_WA) });
   const q: ProposalDiri = {
     ...p,
@@ -197,6 +232,16 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
     const x = isi.filter(Boolean);
     if (x.length) baris.push("", `*${judul}*`, ...x);
   };
+  const U = untukOrangTua ? T.untukOrangTua : T.untukPembaca;
+  const penutup = ["", `*${U.judul}*`, U.isi, ...U.pertanyaan.map((q, i) => `${i + 1}. ${q}`)];
+  if (p.lembar) {
+    // Lembar sudah merangkum bekal, arah, dan langkah; rincian lamanya tetap ada di halaman dan versi cetak.
+    const l = p.lembar;
+    if (p.identitas) baris.push("", p.identitas);
+    alurBakti.lembar.bagian.forEach(([k, judul]) => tambah(judul, [(l[k] ?? "").trim()]));
+    tambah(B.bicara, [p.tanya]);
+    return [...baris, ...penutup].join("\n");
+  }
   tambah(B.diri, [p.identitas, ...p.diri.map((d) => `${d.label}: ${d.isi}`)]);
   tambah(B.bekal, [
     p.bekal.kompetensi.length ? `${L.kompetensi}: ${p.bekal.kompetensi.join(", ")}` : "",
@@ -211,7 +256,5 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
   ]);
   tambah(B.langkah, p.langkah.map((l) => `${l.label}: ${l.isi}`));
   tambah(B.bicara, [p.tanya]);
-  const U = untukOrangTua ? T.untukOrangTua : T.untukPembaca;
-  baris.push("", `*${U.judul}*`, U.isi, ...U.pertanyaan.map((q, i) => `${i + 1}. ${q}`));
-  return baris.join("\n");
+  return [...baris, ...penutup].join("\n");
 }

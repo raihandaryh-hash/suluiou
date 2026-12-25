@@ -185,6 +185,8 @@ export default function DesainLangkah({
     bolehPenuh().then((b) => { if (aktif) setDewasa(b); }).catch(() => {});
     return () => { aktif = false; };
   }, []);
+  // Langkah yang sama bisa diubah dari kolom di atas halaman; ikuti nilai terbaru.
+  useEffect(() => { setLangkah(initialLangkah || ""); }, [initialLangkah]);
   const boxRef = useRef<HTMLTextAreaElement>(null);
   const MAX_STEPS = 2;
 

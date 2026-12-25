@@ -143,11 +143,12 @@ export type TabelFase = 'phase_2a_inventory' | 'phase_2b_skills' | 'phase_3_jala
 export const TABEL_FASE: TabelFase[] = ['phase_2a_inventory', 'phase_2b_skills', 'phase_3_jalan_bakti', 'phase_4_sintesis', 'phase_5_action_plan'];
 
 /** Baca data fase: server bila berizin, perangkat bila tidak. Bentuk keluaran sama dengan `.select('data').maybeSingle()`. */
-export async function bacaFase(tabel: TabelFase, userId: string): Promise<{ data: { data: unknown } | null }> {
+export async function bacaFase(tabel: TabelFase, userId: string): Promise<{ data: { data: unknown } | null; error?: { message: string } | null }> {
   if (await bolehSimpan()) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data } = await (supabase as any).from(tabel).select('data').eq('user_id', userId).maybeSingle();
-    return { data: data ?? null };
+    const { data, error } = await (supabase as any).from(tabel).select('data').eq('user_id', userId).maybeSingle();
+    // Galat diteruskan: halaman yang menyimpan sendiri tidak boleh menganggap "gagal dibaca" sebagai "belum ada isian".
+    return { data: data ?? null, error: error ?? null };
   }
   const d = bacaPerangkat<unknown>(tabel, userId);
   return { data: d === null ? null : { data: d } };

@@ -61,7 +61,7 @@ serve(async (req) => {
     const bakti: string[] = Array.isArray(body.bakti) ? body.bakti.map((s: unknown) => clip(s, 120)) : [];
     const siapa: string[] = Array.isArray(body.siapa) ? body.siapa.map((s: unknown) => clip(s, 80)) : [];
     // Peran bisa sampai dua per medan; dibatasi delapan supaya prompt tetap fokus.
-    const roles: string[] = Array.isArray(body.roles) ? [...new Set<string>(body.roles.map((s: unknown) => clip(s, 80)))].slice(0, 8) : [];
+    const roles: string[] = Array.isArray(body.roles) ? [...new Set<string>(body.roles.map((s: unknown) => clip(s, 240)))].slice(0, 8) : [];
     const langkah = clip(body.langkah);
 
     // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.

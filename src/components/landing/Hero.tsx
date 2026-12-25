@@ -30,7 +30,7 @@ const Hero = () => {
             </Button>
             {/* Temuan 24 Nov: pintu masuk tidak terlihat di beranda ("Saya juga gak tahu login itu di page mana"). */}
             <Button asChild variant="outline" size="sm">
-              {user ? <Link to="/kenali-dirimu">Lanjutkan perjalananku</Link> : <Link to="/login">Masuk</Link>}
+              {user ? <Link to="/jalan-bakti">Lanjutkan perjalananku</Link> : <Link to="/login">Masuk</Link>}
             </Button>
           </div>
         </div>

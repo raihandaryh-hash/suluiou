@@ -13,6 +13,7 @@ import { jalanBaktiContent as JB } from "@/data/jalanBaktiContent";
 import { kenaliDirimuContent } from "@/data/kenaliDirimuContent";
 import { SuluCompanion } from "@/components/sulu/SuluCompanion";
 import TenunSintesis from "@/components/TenunSintesis";
+import { denganRumusan } from "@/lib/alurBakti";
 import { bacaFase, simpanFase } from "@/lib/perangkat";
 
 const LS_KEY = "sulu_phase4_sintesis";
@@ -159,6 +160,7 @@ export default function Sintesis() {
             peduliPicks?: string[];
             roles?: string[];
             langkah?: string;
+            alur?: { rumusan?: string };
           };
           const f = (p4.data?.data ?? {}) as SintesisData;
           setFondasi(a);
@@ -166,7 +168,7 @@ export default function Sintesis() {
           setSdgTags(j.sdgTags ?? []);
           setSubPicks(j.subPicks ?? []);
           setPeduliPicks(j.peduliPicks ?? []);
-          setRoles(j.roles ?? []);
+          setRoles(denganRumusan(j.roles, j.alur?.rumusan));
           setLangkah(j.langkah ?? "");
           setD({ ...EMPTY, ...f });
           // Mirror Supabase → localStorage so compileSurat() (Surat Perjalanan) works for logged-in users.
@@ -184,7 +186,7 @@ export default function Sintesis() {
             setSdgTags(j.sdgTags ?? []);
             setSubPicks(j.subPicks ?? []);
             setPeduliPicks(j.peduliPicks ?? []);
-            setRoles(j.roles ?? []);
+            setRoles(denganRumusan(j.roles, j.alur?.rumusan));
             setLangkah(j.langkah ?? "");
           }
           const phase2bRaw = localStorage.getItem("sulu_phase2b");
