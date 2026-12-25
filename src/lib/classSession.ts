@@ -28,6 +28,8 @@ export type StudentSession =
       displayName: string | null;
       classId: string | null;
       className: string | null;
+      /** Akun dibuka dengan kode pribadi dari tim, bukan Google. Jenisnya tetap 'google' karena semua haknya sama. */
+      lewatKode?: boolean;
     }
   | {
       kind: 'guest';

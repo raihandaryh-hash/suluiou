@@ -65,13 +65,13 @@ serve(async (req) => {
       : [];
     const province: string = bersihkanKonteks(body.province, 80, true);
     const personSide = body.personSide || {};
-    let skills: string = bersihkanKonteks(personSide.skills, 600);
-    let values: string = bersihkanKonteks(personSide.values, 600);
+    const skills: string = bersihkanKonteks(personSide.skills, 600);
+    const values: string = bersihkanKonteks(personSide.values, 600);
 
     // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.
     const cabang = cabangDistress("broaden-roles", corsHeaders, medanNama, subPicks, siapa, province, skills, values);
     if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
     const siap = await siapkanAI(req, body);
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "broaden-roles", corsHeaders, siap);
@@ -84,10 +84,6 @@ serve(async (req) => {
       skills, values,
     );
     if (cabang1b) return cabang1b;
-    // Mode (c), KEPUTUSAN 30 Nov 2026 butir 2: tanpa izin AI dari wali, teks bebas (skill dan nilai yang ditulis siswa)
-    // tidak dikirim ke AI untuk di bawah 18; pilihan medan tetap.
-    if (siap.bawah18) { skills = ""; values = ""; }
-
     const ctx = [
       `Medan yang dipilih siswa: ${medanNama || "(tidak disebutkan)"}`,
       subPicks.length ? `Sub-tantangan yang ia soroti: ${subPicks.join(", ")}` : "",

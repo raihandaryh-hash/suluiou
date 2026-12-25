@@ -75,7 +75,7 @@ serve(async (req) => {
       profile?.familyBackground,
     );
     if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     const siap = await siapkanAI(req, badan);
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "generate-layer1", corsHeaders, siap);
@@ -94,10 +94,7 @@ serve(async (req) => {
     );
     if (cabang1b) return cabang1b;
 
-    // Mode (c): teks bebas profil (latar keluarga, tujuan kontribusi, aspirasi) tidak dikirim ke AI untuk di bawah 18.
-    const safeProfile = siap.bawah18
-      ? { ...(profile || {}), familyBackground: undefined, contributionGoal: undefined, aspiration: undefined }
-      : (profile || {});
+    const safeProfile = profile || {};
     const interp = hexacoInterpretations || {};
     const tension = tensionPair || { label: '(belum terdeteksi)', detail: '' };
 

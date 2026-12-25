@@ -8,7 +8,6 @@ import { siapkanAI } from "../_shared/ai.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI } from "../_shared/gerbang.ts";
 import { sseGemini } from "../_shared/penyedia.ts";
-import { TEKS_OBROLAN_TERKUNCI } from "../_shared/usia.ts";
 
 import { rapikanPesan, bersihkanKonteks } from "../_shared/pesan.ts";
 
@@ -55,7 +54,7 @@ serve(async (req) => {
     ];
     const cabang = cabangDistress("career-chat", corsHeaders, teksUser, teksKonteks);
     if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     const siap = await siapkanAI(req, { messages, studentContext }, [["nama", studentContext?.studentProfile?.name]]);
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "career-chat", corsHeaders, siap);
@@ -73,14 +72,6 @@ serve(async (req) => {
       teksUser, teksKonteks,
     );
     if (cabang1b) return cabang1b;
-
-    // Mode (c), KEPUTUSAN 30 Nov 2026 butir 2: obrolan bebas untuk di bawah 18 terkunci sampai orang tua/wali memberi izin AI;
-    // pemeriksa tanda bahaya di atas tetap jalan. Penanda x-sulu-kunci memberi tahu klien alasannya (bukan galat).
-    if (siap.bawah18) {
-      return new Response(sseGemini(TEKS_OBROLAN_TERKUNCI), {
-        headers: { ...corsHeaders, "Content-Type": "text/event-stream", "x-sulu-kunci": "izin_wali", "Access-Control-Expose-Headers": "x-sulu-kunci" },
-      });
-    }
 
     // G3-015: validasi, batasi panjang tiap field studentContext, dan bungkus dalam <konteks_siswa>...</konteks_siswa>.
     const ctxObj = (studentContext && typeof studentContext === "object" ? studentContext : {}) as Record<string, unknown>;

@@ -116,7 +116,7 @@ serve(async (req) => {
       studentProfile?.familyBackground,
     );
     if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     const siap = await siapkanAI(req, badan);
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "generate-projection", corsHeaders, siap);
@@ -138,10 +138,7 @@ serve(async (req) => {
     const topTwo: Array<{ dim: string; interpretation: string }> = Array.isArray(topTwoHEXACO) ? topTwoHEXACO : [];
     const tension = tensionPair && typeof tensionPair === 'object' ? tensionPair : null;
 
-    // Mode (c): teks bebas profil (latar keluarga, tujuan kontribusi, aspirasi) tidak dikirim ke AI untuk di bawah 18.
-    const sp = siap.bawah18
-      ? { ...(studentProfile || {}), familyBackground: undefined, contributionGoal: undefined, aspiration: undefined }
-      : (studentProfile || {});
+    const sp = studentProfile || {};
 
     const userPrompt = `Tulis proyeksi 2030 untuk siswa ini, mengikuti aturan editorial di system prompt.
 

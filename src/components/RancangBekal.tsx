@@ -70,7 +70,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
     } else if (h.jenis === "distress") {
       setDistress(h.tingkat);
     } else {
-      setGalat(h.pesan === "kuota" ? T.galatKuota : h.pesan === "laju" ? T.galatLaju : h.pesan === "izin" ? T.galatIzin : T.galat);
+      setGalat(h.pesan === "kuota" ? T.galatKuota : h.pesan === "laju" ? T.galatLaju : T.galat);
       track("peta_bekal_ai", { method: h.pesan });
     }
   };

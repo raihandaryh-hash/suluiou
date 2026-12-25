@@ -8,18 +8,15 @@ Deno.env.set("SUPABASE_URL", "https://uji.supabase.co");
 Deno.env.set("SUPABASE_ANON_KEY", "kunci-anon-uji");
 Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "layanan-uji");
 Deno.env.set("ANTHROPIC_API_KEY", "palsu");
-// Mode (c) sejak KEPUTUSAN 30 Nov 2026: berlaku untuk di bawah 18 tanpa izin AI dari wali (izinAI di bawah).
 
 type Catat = { url: string; body?: string };
 let catatan: Catat[] = [];
 let pengguna: unknown = null; // jawaban /auth/v1/user; null -> 401
 let anthropicGagal = false;
-let izinAI = false; // jawaban rpc sulu_izin_ai_aktif
 const fetchAsli = globalThis.fetch;
 globalThis.fetch = (async (u: RequestInfo | URL, init?: RequestInit) => {
   const url = String(u instanceof Request ? u.url : u);
   catatan.push({ url, body: init?.body ? String(init.body) : undefined });
-  if (url.endsWith("/rest/v1/rpc/sulu_izin_ai_aktif")) return new Response(JSON.stringify(izinAI), { status: 200 });
   if (url.endsWith("/auth/v1/user")) {
     return pengguna ? new Response(JSON.stringify(pengguna), { status: 200 }) : new Response("{}", { status: 401 });
   }
@@ -201,26 +198,13 @@ Deno.test("G3-020: CORS menyertakan Access-Control-Allow-Methods POST, OPTIONS",
   assertEquals(r.headers.get("access-control-allow-methods"), "POST, OPTIONS");
 });
 
-Deno.test("KEPUTUSAN 30 Nov butir 2: di bawah 18 tanpa izin AI -> obrolan terkunci, model utama tidak dipanggil", async () => {
-  catatan = []; pengguna = { id: "u3", app_metadata: {} }; izinAI = false;
-  const r = await h(new Request("https://x/career-chat", { method: "POST", body: badan, headers: { authorization: "Bearer token-anak" } }));
-  const t = await r.text();
-  assertEquals(r.status, 200);
-  assertEquals(r.headers.get("x-sulu-kunci"), "izin_wali");
-  assert((r.headers.get("Access-Control-Expose-Headers") || "").includes("x-sulu-kunci"), "penanda terbaca peramban");
-  assert(t.includes("orang tua atau wali"), "teks obrolan terkunci");
-  const panggil = panggilAnthropic().map((c) => JSON.parse(c.body!).max_tokens);
-  assertEquals(panggil, [32], "pengklasifikasi keselamatan berjalan sekali, model utama tidak dipanggil");
-});
-
-Deno.test("KEPUTUSAN 30 Nov butir 2: di bawah 18 dengan izin AI wali -> model utama dipanggil", async () => {
-  catatan = []; pengguna = { id: "u4", app_metadata: {} }; izinAI = true;
+Deno.test("KEPUTUSAN 25 Des 17.27: di bawah 18 tanpa izin wali -> AI tetap membaca dan menjawab, sesudah pemeriksa keselamatan", async () => {
+  catatan = []; pengguna = { id: "u3", app_metadata: {} };
   const r = await h(new Request("https://x/career-chat", { method: "POST", body: badan, headers: { authorization: "Bearer token-anak" } }));
   await r.text();
-  izinAI = false;
   assertEquals(r.status, 200);
   assertEquals(r.headers.get("x-sulu-kunci"), null);
-  assert(panggilAnthropic().some((c) => JSON.parse(c.body!).max_tokens !== 32), "model utama dipanggil");
-  const rpc = catatan.find((c) => c.url.endsWith("/rest/v1/rpc/sulu_izin_ai_aktif"));
-  assert(rpc && JSON.parse(rpc.body!).p_uid === "u4", "izin dibaca untuk akun pemanggil");
+  const panggil = panggilAnthropic().map((c) => JSON.parse(c.body!).max_tokens);
+  assertEquals(panggil[0], 32, "pengklasifikasi keselamatan lebih dulu");
+  assertEquals(panggil.length, 2, "lalu model utama");
 });

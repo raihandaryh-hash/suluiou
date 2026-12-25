@@ -32,8 +32,6 @@ JANGAN menyebut IOU, nama kampus, atau program studi apapun
 Nama siswa sudah diganti menjadi "kamu" sebelum sampai ke sini — pertahankan "kamu" saja`;
 
 const FALLBACK = "Refleksimu sudah tersimpan. Untuk melihat ringkasan, coba muat ulang halaman ini.";
-// Mode (c): seluruh masukan fungsi ini teks bebas, jadi untuk di bawah 18 AI tidak dipanggil. DRAF rumusan.
-const TERKUNCI_BAWAH18 = "Refleksimu sudah tersimpan. Ringkasan dari Sulu akan terbuka setelah orang tua atau wali kamu memberi izin.";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -52,7 +50,7 @@ serve(async (req) => {
     // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.
     const cabang = cabangDistress("generate-reflection", corsHeaders, possible_selves, odyssey_plans);
     if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     // Kunci AI hilang: jalur tanpa AI lama tetap jalan (narasi cadangan + tandai selesai).
     const siap = await siapkanAI(req, { values_top3, possible_selves, odyssey_plans }).catch((e) => { if (e instanceof GalatKonfigAI) return null; throw e; });
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
@@ -96,10 +94,10 @@ Rangkai jawaban-jawaban ini menjadi narasi refleksi diri yang koheren. Panjang: 
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, serviceKey);
 
-    let narrative = siap?.bawah18 ? TERKUNCI_BAWAH18 : FALLBACK;
+    let narrative = FALLBACK;
     let keluaranDistress: Response | null = null;
 
-    if (siap && !siap.bawah18) {
+    if (siap) {
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 25000);

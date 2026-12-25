@@ -23,7 +23,7 @@ npx --yes esbuild@0.21.5 supabase/functions/<fungsi>/index.ts --format=esm
 ```
 
 ## Pagar
-- Pengguna di bawah 18 (INTENT_KANON butir 5): data disimpan dan diakses internal hanya sesudah alur persetujuan orang tua/wali tayang; sebelum itu perilaku lama (tidak disimpan) tetap. Penegak lama tidak dilepas sebelum alur persetujuan ada. Asesmen terkunci untuk siswa SMA (butir 4).
+- Satu pintu (INTENT_KANON butir 5): satu fakta menentukan izin menyimpan dan jatah AI, yaitu siapa yang dimasukkan tim. Kode pribadi dari tim = akun siswa, tanpa Google. AI membaca semua yang masuk, untuk semua umur; jangan memasang kunci umur atau izin baru di fungsi AI. Samaran nama dan kontak serta lapis distress tetap. Yang datang sendiri lewat Google dan berumur di bawah 18 menyimpan di perangkat sampai walinya mengizinkan. Asesmen terkunci untuk siswa SMA (butir 4).
 - Flag yang membuka asesmen, hasil publik, atau fitur AI baru hanya dinyalakan Raihan.
 - Merge ke `main` hanya atas kata Raihan; merge bukan rilis (Publish dan deploy fungsi oleh Raihan lewat Lovable).
 - Uji tidak memakai database produksi tanpa izin eksplisit Raihan.

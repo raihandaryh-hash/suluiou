@@ -1,0 +1,27 @@
+// Satu pintu · teks layar masuk (KEPUTUSAN Raihan 25 Des 2026 18.14). Ganti teks di sini, bukan di JSX.
+export const SATU_PINTU = {
+  judul: 'Masuk ke Sulu',
+  pengantar: 'Semua yang kamu tulis tersimpan, jadi kamu bisa berhenti kapan saja lalu lanjut lagi.',
+  labelKode: 'Punya kode dari guru atau tim Sulu?',
+  petunjukKode: 'Ketik kodenya di sini. Kamu tidak perlu akun Google.',
+  contohKode: 'ABCD 2345',
+  tombolKode: 'Masuk dengan kode',
+  labelNama: 'Nama panggilanmu',
+  contohNama: 'Misal: Andi',
+  kodeKelas: 'Ini kode kelas. Isianmu tersimpan di perangkat ini saja, dan saran AI belum terbuka. Kalau kamu punya kode pribadi (8 huruf dan angka), pakai yang itu.',
+  datangSendiri: 'Datang sendiri, tanpa kode?',
+  tombolGoogle: 'Masuk dengan Google',
+  tanpaAkun: 'Lihat-lihat dulu tanpa akun',
+  antre: 'Banyak yang masuk bersamaan. Tunggu sebentar, ya.',
+  akunKode: 'Masuk dengan kode',
+  akunGoogle: 'Akun Google',
+  akunTamu: 'Tanpa akun, hanya di perangkat ini',
+  galat: {
+    kode_tidak_sah: 'Kode pribadi terdiri dari 8 huruf dan angka. Coba periksa lagi.',
+    kode_tidak_dikenal: 'Kode ini tidak dikenal atau sudah diganti. Tanyakan ke guru atau tim yang memberimu.',
+    kode_di_akun_google: 'Kode ini sudah tersambung ke akun Google. Masuk lewat tombol Google di bawah.',
+    kode_sudah_dipakai: 'Kode ini sudah tersambung ke akun lain. Minta guru atau tim membantumu.',
+    terlalu_sering: 'Terlalu banyak percobaan. Tunggu 10 menit, ya.',
+    lainnya: 'Belum berhasil masuk. Periksa sinyalmu, lalu coba lagi.',
+  } as Record<string, string>,
+};

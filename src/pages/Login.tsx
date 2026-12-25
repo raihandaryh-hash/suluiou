@@ -17,12 +17,12 @@ import {
   getStudentSession,
   type StudentSession,
 } from '@/lib/classSession';
-import { getPendingClassCode } from '@/lib/pendingClassCode';
+import { ambilKodePribadi, getPendingClassCode } from '@/lib/pendingClassCode';
+import { jenisKode, masukDenganKode, rapikanKode, sesiDariAkun } from '@/lib/masukKode';
+import { SATU_PINTU } from '@/data/satuPintuContent';
 import { clearPendingClaim, getPendingClaim, tandaiAdopsiJalanBakti } from '@/lib/claimGuestResult';
 import { sudahPilihPeran } from '@/lib/peran';
-import { pindahPemilikPerangkat } from '@/lib/perangkat';
-import { TEKS_PINTU } from '@/data/pintuMasukContent';
-import { VARIAN_AKTIF } from '@/data/izinKuliahContent';
+import { pindahPemilikPerangkat, unggahPerangkatKeAkun } from '@/lib/perangkat';
 import { routeAfterAuth } from '@/lib/authRouter';
 import { useToast } from '@/hooks/use-toast';
 import AdminQuickAccess from '@/components/AdminQuickAccess';
@@ -38,7 +38,6 @@ function peekReturnTo(): string | null {
   }
 }
 
-const SPINE_B_PREFIXES = ['/kenali-dirimu', '/jalan-bakti', '/sintesis', '/rencana-aksi', '/ringkasan'];
 const ASSESSMENT_PREFIXES = ['/assessment', '/profile', '/consent', '/results'];
 
 function isAssessmentFunnel(returnTo: string | null): boolean {
@@ -46,17 +45,8 @@ function isAssessmentFunnel(returnTo: string | null): boolean {
   return ASSESSMENT_PREFIXES.some((p) => returnTo.startsWith(p));
 }
 
-function isSpineB(returnTo: string | null): boolean {
-  if (!returnTo) return false;
-  return SPINE_B_PREFIXES.some((p) => returnTo.startsWith(p));
-}
-
-function showGuestOption(): boolean {
-  const rt = peekReturnTo();
-  if (getPendingClassCode()) return true;
-  if (rt && isAssessmentFunnel(rt)) return true;
-  return false;
-}
+// Pilihan tanpa akun dan tanpa kode hanya untuk yang datang dari jalur asesmen.
+const bolehTanpaAkun = (): boolean => isAssessmentFunnel(peekReturnTo());
 
 async function nextAfter(session: StudentSession): Promise<string> {
   const rt = consumeReturnTo();
@@ -101,18 +91,28 @@ const guestSchema = z.object({
     .or(z.literal('')),
 });
 
+const LogoGoogle = () => (
+  <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden>
+    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
+    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+  </svg>
+);
+
 const Login = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [tab, setTab] = useState<'google' | 'guest'>('google');
   const [error, setError] = useState('');
   const [googleLoading, setGoogleLoading] = useState(false);
-  const [guestLoading, setGuestLoading] = useState(false);
+  const [kodeLoading, setKodeLoading] = useState(false);
+  const [antre, setAntre] = useState(false);
+  const [tanpaAkun, setTanpaAkun] = useState(false);
   const [continueLoading, setContinueLoading] = useState(false);
 
   const [name, setName] = useState('');
-  const [joinCode, setJoinCode] = useState(() => getPendingClassCode() ?? '');
+  const [kode, setKode] = useState(() => ambilKodePribadi() ?? getPendingClassCode() ?? '');
 
   const [existing, setExisting] = useState<StudentSession | null>(null);
   const [checking, setChecking] = useState(true);
@@ -146,17 +146,7 @@ const Login = () => {
             clearStudentSession();
           }
 
-          const session: StudentSession = {
-            kind: 'google',
-            userId: u.id,
-            email: u.email ?? '',
-            displayName:
-              (u.user_metadata?.full_name as string | undefined) ??
-              (u.user_metadata?.name as string | undefined) ??
-              null,
-            classId: claim.classId,
-            className: claim.className,
-          };
+          const session = sesiDariAkun(u, claim);
           setStudentSession(session);
           if (!active) return;
           if (!hasProvince(u.user_metadata as Record<string, unknown> | undefined)) {
@@ -181,17 +171,7 @@ const Login = () => {
         // 3) Plain Google login (no claim, no guest) — set session, route normally.
         if (!active) return;
         if (u) {
-          const session: StudentSession = {
-            kind: 'google',
-            userId: u.id,
-            email: u.email ?? '',
-            displayName:
-              (u.user_metadata?.full_name as string | undefined) ??
-              (u.user_metadata?.name as string | undefined) ??
-              null,
-            classId: null,
-            className: null,
-          };
+          const session = sesiDariAkun(u);
           setStudentSession(session);
           if (!hasProvince(u.user_metadata as Record<string, unknown> | undefined)) {
             setPendingProvince({ session, forcedNext: null });
@@ -274,6 +254,44 @@ const Login = () => {
     setExisting(null);
   };
 
+  // Satu pintu: kode pribadi langsung membuka akun siswa. Peran dan umur sudah ditetapkan server, jadi yang masih
+  // ditanya hanya provinsi, sekali, supaya masalah dan data yang muncul memang dari daerahnya.
+  const handleKodePribadi = async () => {
+    setKodeLoading(true);
+    const { user, galat } = await masukDenganKode(kode, () => setAntre(true));
+    setAntre(false);
+    if (!user) {
+      setKodeLoading(false);
+      setError(SATU_PINTU.galat[galat ?? 'lainnya'] ?? SATU_PINTU.galat.lainnya);
+      return;
+    }
+    // Isian tamu di perangkat ini ikut pindah hanya bila ia sendiri yang meminta menyimpannya.
+    const claim = getPendingClaim();
+    if (claim) {
+      pindahPemilikPerangkat(claim.guestIdentifier, user.id);
+      if (claim.asal === 'jalan-bakti') tandaiAdopsiJalanBakti(user.id);
+      clearPendingClaim();
+      await unggahPerangkatKeAkun(user.id);
+    }
+    clearStudentSession();
+    const session = sesiDariAkun(user);
+    setStudentSession(session);
+    if (!hasProvince(user.user_metadata as Record<string, unknown> | undefined)) {
+      setKodeLoading(false);
+      setPendingProvince({ session, forcedNext: null });
+      return;
+    }
+    navigate(await nextAfter(session), { replace: true });
+  };
+
+  const kirimKode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (jenisKode(kode) === 'pribadi') return handleKodePribadi();
+    if (jenisKode(kode) === 'kelas') return handleGuest(kode);
+    setError(SATU_PINTU.galat.kode_tidak_sah);
+  };
+
   const handleGoogle = async () => {
     setError('');
     setGoogleLoading(true);
@@ -293,8 +311,7 @@ const Login = () => {
   // sendiri hanya aktif untuk konteks kelas SMA/masyarakat umum tanpa kode
   // kelas. Jika asumsi ini salah di lapangan (ada mahasiswa masuk lewat
   // guest), gate peran perlu ditambahkan ke jalur ini juga.
-  const handleGuest = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleGuest = async (joinCode: string) => {
     setError('');
 
     const parsed = guestSchema.safeParse({ name, joinCode });
@@ -303,7 +320,7 @@ const Login = () => {
       return;
     }
 
-    setGuestLoading(true);
+    setKodeLoading(true);
 
     const code = (parsed.data.joinCode || '').toUpperCase();
     let classId: string | null = null;
@@ -316,12 +333,12 @@ const Login = () => {
 
       if (clsErr || !cls) {
         setError('Kode tidak valid. Tanyakan ke gurumu.');
-        setGuestLoading(false);
+        setKodeLoading(false);
         return;
       }
       if (cls.session_closed) {
         setError('Sesi kelas ini sudah ditutup.');
-        setGuestLoading(false);
+        setKodeLoading(false);
         return;
       }
       classId = cls.id;
@@ -359,6 +376,13 @@ const Login = () => {
       ? existing.name
       : '';
 
+  const kolomNama = (
+    <div className="space-y-2">
+      <Label htmlFor="g-name">{SATU_PINTU.labelNama}</Label>
+      <Input id="g-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={SATU_PINTU.contohNama} maxLength={80} required />
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <motion.div
@@ -379,10 +403,10 @@ const Login = () => {
           ) : (
             <>
               <h1 className="text-xl font-heading font-bold text-center text-foreground mb-1">
-                Masuk untuk memulai perjalananmu
+                {SATU_PINTU.judul}
               </h1>
               <p className="text-sm text-center text-muted-foreground mb-6">
-                Pilih cara masuk yang paling mudah untukmu.
+                {SATU_PINTU.pengantar}
               </p>
 
               {checking ? (
@@ -398,7 +422,7 @@ const Login = () => {
                 </p>
                 <p className="text-sm font-medium text-foreground break-all">{displayLabel}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {existing.kind === 'google' ? 'Akun Google' : 'Tamu (tanpa Google)'}
+                  {existing.kind === 'guest' ? SATU_PINTU.akunTamu : existing.lewatKode ? SATU_PINTU.akunKode : SATU_PINTU.akunGoogle}
                 </p>
               </div>
               <Button
@@ -435,130 +459,47 @@ const Login = () => {
                 </div>
               )}
 
-              {showGuestOption() ? (
-                <>
-                  <div className="grid grid-cols-2 gap-2 mb-6 p-1 bg-muted rounded-lg">
-                    <button
-                      type="button"
-                      onClick={() => setTab('google')}
-                      className={`text-sm font-medium py-2 rounded-md transition ${
-                        tab === 'google'
-                          ? 'bg-card text-foreground shadow-sm'
-                          : 'text-muted-foreground'
-                      }`}
-                    >
-                      Akun Google
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTab('guest')}
-                      className={`text-sm font-medium py-2 rounded-md transition ${
-                        tab === 'guest'
-                          ? 'bg-card text-foreground shadow-sm'
-                          : 'text-muted-foreground'
-                      }`}
-                    >
-                      Tanpa Google
-                    </button>
-                  </div>
+              <form onSubmit={kirimKode} className="space-y-3">
+                <Label htmlFor="kode-masuk" className="text-base font-semibold">{SATU_PINTU.labelKode}</Label>
+                <Input
+                  id="kode-masuk"
+                  value={kode}
+                  onChange={(e) => { setKode(rapikanKode(e.target.value)); setError(''); }}
+                  placeholder={SATU_PINTU.contohKode}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  aria-describedby="kode-petunjuk"
+                  className="h-14 text-center font-mono text-xl uppercase tracking-[0.2em]"
+                />
+                <p id="kode-petunjuk" className="text-sm text-muted-foreground">
+                  {jenisKode(kode) === 'kelas' ? SATU_PINTU.kodeKelas : SATU_PINTU.petunjukKode}
+                </p>
+                {jenisKode(kode) === 'kelas' && kolomNama}
+                <Button type="submit" size="lg" disabled={kodeLoading || !kode}
+                  className="w-full gap-2 bg-accent text-accent-foreground hover:bg-accent/90">
+                  {kodeLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+                  {SATU_PINTU.tombolKode}
+                </Button>
+                {antre && <p role="status" className="text-sm text-muted-foreground">{SATU_PINTU.antre}</p>}
+              </form>
 
-                  {tab === 'google' ? (
-                    <div className="space-y-4">
-                      <Button
-                        type="button"
-                        className="w-full gap-2 bg-accent text-accent-foreground hover:bg-accent/90"
-                        disabled={googleLoading}
-                        onClick={handleGoogle}
-                      >
-                        {googleLoading ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                          <svg className="w-4 h-4" viewBox="0 0 24 24">
-                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
-                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                          </svg>
-                        )}
-                        Masuk dengan Google
-                      </Button>
-                      <p className="text-xs text-center text-muted-foreground">
-                        Hasilmu tersimpan di akun Google jadi bisa dilihat lagi nanti.
-                      </p>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleGuest} className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="g-name">Nama panggilan</Label>
-                        <Input
-                          id="g-name"
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Misal: Andi"
-                          maxLength={80}
-                          required
-                        />
-                      </div>
-                      <p className="text-xs text-muted-foreground">{TEKS_PINTU[VARIAN_AKTIF].tamuPengantar} {TEKS_PINTU[VARIAN_AKTIF].modePerangkat}</p>
-                      <div className="space-y-2">
-                        <Label htmlFor="g-code">
-                          Kode Kelas{' '}
-                          <span className="text-muted-foreground font-normal">(opsional)</span>
-                        </Label>
-                        <Input
-                          id="g-code"
-                          value={joinCode}
-                          onChange={(e) =>
-                            setJoinCode(e.target.value.toUpperCase().slice(0, 6))
-                          }
-                          placeholder="ABCD"
-                          maxLength={6}
-                          className="uppercase tracking-widest font-mono text-center text-lg"
-                        />
-                        <p className="text-xs text-muted-foreground">
-                          Isi kalau dapat kode dari gurumu. Kosongkan kalau ikut sendiri.
-                        </p>
-                      </div>
-                      <Button
-                        type="submit"
-                        className="w-full gap-2 bg-accent text-accent-foreground hover:bg-accent/90"
-                        disabled={guestLoading}
-                      >
-                        {guestLoading ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                          <ArrowRight className="w-4 h-4" />
-                        )}
-                        Lanjut
-                      </Button>
-                    </form>
-                  )}
-                </>
-              ) : (
-                <div className="space-y-4">
-                  <Button
-                    type="button"
-                    className="w-full gap-2 bg-accent text-accent-foreground hover:bg-accent/90"
-                    disabled={googleLoading}
-                    onClick={handleGoogle}
-                  >
-                    {googleLoading ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <svg className="w-4 h-4" viewBox="0 0 24 24">
-                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
-                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                      </svg>
-                    )}
-                    Masuk dengan Google
-                  </Button>
-                  <p className="text-xs text-center text-muted-foreground">
-                    Hasilmu tersimpan di akun Google jadi bisa dilihat lagi nanti.
-                  </p>
-                </div>
-              )}
+              <div className="mt-6 space-y-3 border-t border-border pt-5">
+                <p className="text-sm text-center text-muted-foreground">{SATU_PINTU.datangSendiri}</p>
+                <Button type="button" size="lg" variant="outline" className="w-full gap-2" disabled={googleLoading} onClick={handleGoogle}>
+                  {googleLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogoGoogle />}
+                  {SATU_PINTU.tombolGoogle}
+                </Button>
+                {bolehTanpaAkun() && !tanpaAkun && (
+                  <Button type="button" variant="ghost" className="w-full" onClick={() => setTanpaAkun(true)}>{SATU_PINTU.tanpaAkun}</Button>
+                )}
+                {tanpaAkun && jenisKode(kode) !== 'kelas' && (
+                  <form onSubmit={(e) => { e.preventDefault(); void handleGuest(''); }} className="space-y-3">
+                    {kolomNama}
+                    <Button type="submit" variant="outline" className="w-full" disabled={kodeLoading}>{SATU_PINTU.tanpaAkun}</Button>
+                  </form>
+                )}
+              </div>
             </>
           )}
             </>

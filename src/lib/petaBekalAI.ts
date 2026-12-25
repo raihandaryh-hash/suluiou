@@ -20,7 +20,7 @@ export interface PetaBekalRancangan {
 export type HasilAI =
   | { jenis: "ok"; peta: PetaBekalRancangan }
   | { jenis: "distress"; tingkat: "bahaya_langsung" | "tanda_berat" }
-  | { jenis: "galat"; pesan: "jaringan" | "status" | "format" | "kuota" | "laju" | "izin"; status?: number };
+  | { jenis: "galat"; pesan: "jaringan" | "status" | "format" | "kuota" | "laju"; status?: number };
 
 const SIMPUL_UMUM = NODES.filter((n) => n.layer <= 2);
 // Sinonim yang lazim keluar dari model.
@@ -126,8 +126,6 @@ async function mintaSekali(bangun: string, untuk: string): Promise<HasilAI> {
     return { jenis: "galat", pesan: j?.kode === "kuota_harian" ? "kuota" : "laju", status: 429 };
   }
   if (!resp.ok) return { jenis: "galat", pesan: "status", status: resp.status };
-  // KEPUTUSAN 30 Nov 2026 butir 2: di bawah 18 tanpa izin AI dari wali, server mengunci teks bebas (penanda x-sulu-kunci).
-  if (resp.headers.get("x-sulu-kunci") === "izin_wali") return { jenis: "galat", pesan: "izin" };
   if (resp.headers.get("content-type")?.includes("application/json")) {
     const j = await resp.json().catch(() => null);
     if (j?.distress) return { jenis: "distress", tingkat: j.tingkat === "bahaya_langsung" ? "bahaya_langsung" : "tanda_berat" };
