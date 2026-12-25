@@ -14,7 +14,7 @@ import { buatPencatatPakai } from "../_shared/pakai.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI } from "../_shared/gerbang.ts";
 import {
-  bacaMasukan, barisJSON, gabungBaris, kurangIsi, LANGKAH, modelBerhenti, rapikanJawaban, susunPesan, tanpaAngkaKarangan,
+  ARAHAN_TETAP, bacaMasukan, barisJSON, gabungBaris, kurangIsi, LANGKAH, modelBerhenti, rapikanJawaban, susunPesan, tanpaAngkaKarangan,
   tulisanPengguna, yangKurang, type Langkah, type PesanGemini,
 } from "../_shared/susunJalan.ts";
 
@@ -38,6 +38,7 @@ serve(async (req) => {
     if (kurangIsi(langkah, masukan)) return json({ error: "kurang_isi" }, 400);
 
     const siap = await siapkanAI(req, body);
+    siap.samaran?.biarkan(...ARAHAN_TETAP);
     const gerbang = await gerbangAI(req, FN, corsHeaders, siap);
     if (gerbang) return gerbang;
     const cabang1b = await cabangKlasifikasi(FN, corsHeaders, { ai: siap.ai, samaran: siap.samaran }, ...tulisan);

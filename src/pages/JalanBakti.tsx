@@ -3,7 +3,7 @@
 // yang membutuhkannya (src/components/alur/BahanJalanBakti.tsx). Pola: langkah berlabel, bisa kembali ke langkah yang sudah
 // dibuka, simpan otomatis, dan jalan manual bila AI gagal (GOV.UK Design System, NN/g Wizards, Google PAIR).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import BroadenRoles from "@/components/BroadenRoles";
@@ -18,7 +18,6 @@ import {
 } from "@/components/alur/LangkahAlur";
 import { alurBakti as T } from "@/data/alurBaktiContent";
 import { jalanBaktiContent as C } from "@/data/jalanBaktiContent";
-import { keselamatanContent } from "@/data/keselamatanContent";
 import { useAuth } from "@/hooks/useAuth";
 import { useProvince } from "@/hooks/useProvince";
 import {
@@ -27,14 +26,15 @@ import {
 } from "@/lib/alurBakti";
 import { ambilAdopsiJalanBakti } from "@/lib/claimGuestResult";
 import type { TingkatDistress } from "@/lib/distress";
-import { bacaFase, bolehSimpan, simpanFase } from "@/lib/perangkat";
+import { JEDA_SIMPAN_MS, type StatusSimpan } from "@/hooks/useSimpanOtomatis";
+import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
+import { bacaDraf, bacaFase, bolehSimpan, simpanFase, tulisDraf } from "@/lib/perangkat";
 import { bekalKenali, muatPerjalanan, pembacaOrangTua } from "@/lib/proposalDiri";
 import { cn } from "@/lib/utils";
 
 const LS_KEY = "jalan_bakti_v1";
 /** Peran yang dilihat tanpa menandai medan apa pun disimpan di kunci ini. */
 const MEDAN_UMUM = "umum";
-const JEDA_SIMPAN_MS = 1200;
 const JEDA_TANYA_MS = 20 * 60 * 60 * 1000;
 
 type JBData = {
@@ -124,7 +124,6 @@ function migrasiData(mentah: Partial<JBData>): JBData {
 const SEMUA_TANTANGAN = C.klaster.flatMap((k) => k.subTantangan.map((x) => ({ id: x.id as string, label: x.label as string, medan: k.id as string })));
 const LANGKAH: LangkahAlur[] = [1, 2, 3, 4, 5];
 const SIAP: Permintaan = { sibuk: false, galat: "" };
-type Simpanan = "" | "sedang" | "sudah" | "perangkat" | "gagal";
 
 function Penunjuk({ kini, terjauh, onPilih }: { kini: LangkahAlur; terjauh: LangkahAlur; onPilih: (s: LangkahAlur) => void }) {
   return (
@@ -169,7 +168,7 @@ export default function JalanBakti() {
   const [d, setD] = useState<JBData>(EMPTY);
   const [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang");
   const [ulangMuat, setUlangMuat] = useState(0);
-  const [simpanan, setSimpanan] = useState<Simpanan>("");
+  const [simpanan, setSimpanan] = useState<StatusSimpan>("");
   const [kenali, setKenali] = useState<string[]>([]);
   const [distress, setDistress] = useState<TingkatDistress | null>(null);
   const [tanyaKembali, setTanyaKembali] = useState(false);
@@ -222,6 +221,7 @@ export default function JalanBakti() {
             if (error) throw error;
             if (baris?.data) {
               data = migrasiData(baris.data as Partial<JBData>);
+              berubah.current = bacaDraf("phase_3_jalan_bakti", uid) !== null; // belum sempat terkirim: kirim sekarang
               localStorage.setItem(LS_KEY, JSON.stringify(data)); // dibaca Surat Perjalanan dan Rencana Aksi
             }
           }
@@ -272,9 +272,12 @@ export default function JalanBakti() {
 
   useEffect(() => {
     if (muat !== "siap" || !berubah.current) return;
+    // Langsung ditulis di perangkat, supaya detik terakhir sebelum halaman tertutup tidak hilang.
+    if (uid) tulisDraf("phase_3_jalan_bakti", uid, d);
+    else { try { localStorage.setItem(LS_KEY, JSON.stringify(d)); } catch { /* penuh */ } }
     const t = window.setTimeout(simpan, JEDA_SIMPAN_MS);
     return () => window.clearTimeout(t);
-  }, [d, muat, simpan]);
+  }, [d, muat, simpan, uid]);
 
   // Pindah halaman, pindah aplikasi, atau menutup tab sebelum jeda habis: simpan sekarang juga.
   useEffect(() => {
@@ -403,20 +406,7 @@ export default function JalanBakti() {
     if (s === 4 && !a.lembar) void jalankanLembar();
   }
 
-  if (muat !== "siap") {
-    return (
-      <main className="container mx-auto flex min-h-[60vh] max-w-2xl items-center justify-center px-6">
-        {muat === "sedang" ? (
-          <div role="status" className="flex flex-col items-center gap-3 text-sm text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-hidden />{keselamatanContent.memuatHalaman}</div>
-        ) : (
-          <div role="alert" className="space-y-4 text-center">
-            <p className="text-base text-foreground/90">{T.gagalMuat}</p>
-            <Button onClick={() => setUlangMuat((n) => n + 1)}>{T.cobaLagi}</Button>
-          </div>
-        )}
-      </main>
-    );
-  }
+  if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlangMuat((n) => n + 1)} />;
 
   const s = a.langkah;
   const judul = s === 5 && !untukOrangTua ? T.langkah[5].judulUmum : T.langkah[s].judul;
@@ -520,6 +510,7 @@ export default function JalanBakti() {
                 content={C.gerakan3}
                 medanNama={C.klaster.find((k) => k.id === medanPemilik(d, peranAktif(d)))?.nama || a.jalan?.inti.judul || ""}
                 role={peranAktif(d) || null}
+                siswa={untukOrangTua}
                 initialLangkah={d.langkah}
                 onLangkahChange={ubahLangkah}
                 userId={uid}
@@ -535,6 +526,7 @@ export default function JalanBakti() {
           a={a}
           ubah={ubah}
           untukOrangTua={untukOrangTua}
+          berubah={a.lembarDari !== sidikLembar(a, d.langkah)}
           saran={
             <MintaSaran
               p={minta.lembar}
@@ -583,10 +575,7 @@ export default function JalanBakti() {
             <Button variant="outline" onClick={() => navigate("/sintesis")}>{T.lembar.satukan}<ChevronRight className="ml-1 h-4 w-4" /></Button>
           )}
         </div>
-        <p role="status" className="min-h-5 text-center text-sm text-muted-foreground">
-          {simpanan && T.simpan[simpanan]}
-          {simpanan === "gagal" && <button type="button" className="ml-2 text-primary underline underline-offset-4" onClick={() => void simpan()}>{T.simpan.ulangi}</button>}
-        </p>
+        <TandaSimpan status={simpanan} onUlangi={() => void simpan()} />
       </div>
 
       <SuluCompanion />

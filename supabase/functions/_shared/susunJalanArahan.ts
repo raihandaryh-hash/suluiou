@@ -110,6 +110,11 @@ CONTOH untuk orang lain (gudang bawang di Brebes). Tiru cara bicaranya, jangan t
 {"t":"lembar","kulihat":"Waktu panen kemarin, harga bawang jatuh dan banyak bawang tetangga kita yang busuk.","kupunya":"Aku biasa masak di rumah dan telaten. Bawang di dapur juga aku yang simpan.","kubangun":"Aku mau bikin gudang kecil supaya petani di sini bisa menyimpan bawang dulu dan tidak buru-buru menjual.","menghidupi":"Nanti petani memberi sedikit upah dari bawang yang sudah laku. Sebelum itu jalan, aku tetap sekolah dan terima pesanan masakan dari tetangga.","mingguini":"Aku mau main ke rumah satu petani dan belajar cara ia menyimpan bawang.","khawatir":"Ibu dan Bapak mungkin takut sekolahku terganggu. Aku mengerjakannya hari Minggu saja, dan kalau nilaiku turun, aku berhenti dulu.","minta":"Menurut Bapak, siapa petani yang paling enak aku tanyai dulu?"}`,
 };
 
+/** Ditambahkan ke tugas "jalan" bila ia kembali dan bercerita tentang langkah yang sudah dicoba. */
+export const SESUDAH_MENCOBA = `
+IA SUDAH MENCOBA LANGKAH SEBELUMNYA. Ceritanya ada di DATA, di baris "Yang terjadi waktu ia mencoba". Sebelum tujuh baris tadi, tulis satu baris tanggapan: satu sampai tiga kalimat. Sebut apa yang ia lakukan dan apa yang jadi ketahuan dari situ. Kalau tidak berhasil, katakan dengan jujur bahwa itu wajar dan apa yang bisa dipelajari, tanpa menyalahkan dan tanpa memuji berlebihan. Langkah yang baru harus melanjutkan ceritanya dan tidak boleh sama dengan langkah lama.
+{"t":"tanggapan","teks":"Kamu sudah datang ke rumah petaninya, dan ternyata ia sedang tidak mau ditanya. Itu biasa terjadi waktu orang lagi capek panen. Sekarang kamu tahu, lebih enak mengajaknya ngobrol di luar musim panen."}`;
+
 /** Pembaca lembar untuk peran selain siswa: pasangan, keluarga, atau orang yang ingin ia ajak bicara. */
 export const PEMBACA_LAIN = `
 PEMBACA LEMBAR KALI INI: orang terdekat yang ingin ia ajak bicara (pasangan, keluarga, atau sahabat), tidak harus orang tuanya. Sesuaikan "khawatir" dan "minta" untuk orang itu, dan jangan memanggil "Ayah" atau "Ibu".`;

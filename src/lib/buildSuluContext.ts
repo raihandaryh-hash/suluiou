@@ -50,6 +50,8 @@ export function buildSuluContext(province: string | null): SuluContext {
     sdgTags?: unknown;
     subPicks?: unknown;
     peduliPicks?: unknown;
+    langkah?: unknown;
+    alur?: { lihat?: unknown; rumusan?: unknown; dicoba?: unknown };
   }>("jalan_bakti_v1");
 
   const reflection: SuluReflection = {};
@@ -62,6 +64,15 @@ export function buildSuluContext(province: string | null): SuluContext {
 
   if (p3) {
     const parts: string[] = [];
+    // Isi alur Jalan Bakti: obrolan tahu masalah yang ia lihat, yang mau ia bangun, langkahnya, dan yang sudah dicoba.
+    const alur = p3.alur ?? {};
+    const isi = (label: string, v: unknown, n: number) => {
+      if (typeof v === "string" && v.trim()) parts.push(`${label}: ${v.trim().slice(0, n)}`);
+    };
+    isi("yang mau ia bangun", alur.rumusan, 200);
+    isi("masalah yang ia lihat", alur.lihat, 220);
+    isi("langkahnya minggu ini", p3.langkah, 160);
+    isi("yang terjadi waktu ia mencoba", alur.dicoba, 200);
     const sdg = summarizeStrings(p3.sdgTags);
     if (sdg) parts.push(`isu: ${sdg}`);
     const sub = summarizeStrings(p3.subPicks);

@@ -291,15 +291,18 @@ export function LangkahMinggu({ a, ubah, langkah, onLangkah, caraLain, saran }: 
   const memakaiRingan = Boolean(l?.ringan) && langkah.trim() === l?.ringan;
   return (
     <div className="space-y-8">
+      {a.jalan?.tanggapan && a.dicoba && (
+        <p className="border-l-4 border-[hsl(var(--torch-gold))] pl-4 text-base leading-relaxed text-foreground" data-uji="tanggapan">{a.jalan.tanggapan}</p>
+      )}
       <p className={isi}>{W.pengantar}</p>
       <Kolom id="alur-langkah" judul={W.langkahLabel}>
         <Textarea id="alur-langkah" rows={3} maxLength={800} placeholder={W.langkahContoh} value={langkah} onChange={(e) => onLangkah(e.target.value)} />
       </Kolom>
       {l && (
         <section className={cn(kartu, "space-y-4")} data-uji="langkah-minggu">
-          {l.dengan && <Baris nama={W.dengan}>{l.dengan}</Baris>}
-          {l.di && <Baris nama={W.di}>{l.di}</Baris>}
-          {l.bilang && (
+          {!memakaiRingan && l.dengan && <Baris nama={W.dengan}>{l.dengan}</Baris>}
+          {!memakaiRingan && l.di && <Baris nama={W.di}>{l.di}</Baris>}
+          {!memakaiRingan && l.bilang && (
             <div className="space-y-2">
               <p className={kecil}>{W.bilang}:</p>
               <blockquote className="border-l-4 border-[hsl(var(--torch-gold))] pl-3 text-[15px] leading-relaxed text-foreground">{l.bilang}</blockquote>
@@ -309,9 +312,9 @@ export function LangkahMinggu({ a, ubah, langkah, onLangkah, caraLain, saran }: 
             </div>
           )}
           {l.ringan && (
-            <div className="space-y-2 border-t border-border pt-4">
-              <p className={kecil}>{W.ringanLabel}</p>
-              <p className={isi}>{l.ringan}</p>
+            <div className={cn("space-y-2", !memakaiRingan && "border-t border-border pt-4")}>
+              <p className={kecil}>{memakaiRingan ? W.ringanTerpakai : W.ringanLabel}</p>
+              <p className={isi}>{memakaiRingan ? l.lakukan : l.ringan}</p>
               <Button type="button" size="sm" variant="outline" onClick={() => onLangkah(memakaiRingan ? l.lakukan : l.ringan)}>
                 {memakaiRingan ? W.asalPakai : W.ringanPakai}
               </Button>
@@ -328,7 +331,7 @@ export function LangkahMinggu({ a, ubah, langkah, onLangkah, caraLain, saran }: 
   );
 }
 
-export function LangkahLembar({ a, ubah, untukOrangTua, saran, ringkasan }: { a: Alur; ubah: Ubah; untukOrangTua: boolean; saran: ReactNode; ringkasan: ReactNode }) {
+export function LangkahLembar({ a, ubah, untukOrangTua, berubah, saran, ringkasan }: { a: Alur; ubah: Ubah; untukOrangTua: boolean; berubah: boolean; saran: ReactNode; ringkasan: ReactNode }) {
   const L = T.lembar;
   const l: Lembar = a.lembar ?? LEMBAR_KOSONG;
   const setKolom = (k: KunciLembar, v: string) => ubah({ lembar: { ...l, [k]: v } });
@@ -345,8 +348,9 @@ export function LangkahLembar({ a, ubah, untukOrangTua, saran, ringkasan }: { a:
               </Kolom>
             ))}
           </section>
+          {berubah && saran}
           <Button asChild size="lg" className="w-full"><Link to="/proposal-diri">{L.buka}</Link></Button>
-          {saran}
+          {!berubah && saran}
         </>
       )}
       <Lipat judul={L.lipatRingkas} nama="ringkasan">{ringkasan}</Lipat>

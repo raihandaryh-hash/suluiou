@@ -111,11 +111,11 @@ ${barisSkor.join("\n")}`
     const reflRaw = (ctxObj.reflection && typeof ctxObj.reflection === "object" ? ctxObj.reflection : null) as Record<string, unknown> | null;
     const p2a = bersihkanKonteks(reflRaw?.phase2a, 600);
     const p2b = bersihkanKonteks(reflRaw?.phase2b, 600);
-    const p3 = bersihkanKonteks(reflRaw?.phase3, 600);
+    const p3 = bersihkanKonteks(reflRaw?.phase3, 1100);
     const barisRefleksi = [
       p2a ? `- Kenali Diri (nilai/minat): ${p2a}` : "",
       p2b ? `- Peta Skill: ${p2b}` : "",
-      p3 ? `- Klaster Jalan Bakti yang menarik: ${p3}` : "",
+      p3 ? `- Jalan Bakti: ${p3}` : "",
     ].filter(Boolean);
     const reflectionBlock = barisRefleksi.length
       ? `Ringkasan refleksi siswa sejauh ini:

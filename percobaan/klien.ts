@@ -45,7 +45,9 @@ export const supabase = {
   },
   from: (tabel: string) => {
     const k = db.dari(tabel);
-    queueMicrotask(() => setTimeout(simpanDb, 0));
+    // Disimpan sebelum pemanggil diberi tahu "berhasil", seperti server sungguhan: muat ulang sesudah itu tidak menghilangkannya.
+    const jawab = k.then.bind(k);
+    k.then = ((ya, tidak) => jawab((r) => { simpanDb(); return r; }).then(ya, tidak)) as typeof k.then;
     return k;
   },
   rpc: async (nama: string) => ({ data: nama.startsWith("boleh_simpan") ? boleh() : null, error: null }),

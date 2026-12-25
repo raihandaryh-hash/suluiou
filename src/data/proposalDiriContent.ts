@@ -26,7 +26,7 @@ export const proposalDiriContent = {
   pengantarUmum:
     "Ini rangkuman perjalananmu di Sulu, disusun supaya orang yang ingin kamu ajak bicara bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
   pengantarLembar:
-    "Begini lembarmu akan terlihat. Baca sekali lagi, lalu kirim atau cetak. Di bawahnya ada dua hal lain yang boleh kamu tambahkan.",
+    "Begini isi lembarmu. Baca sekali lagi, lalu kirim atau cetak. Di bawahnya ada dua hal lain yang boleh kamu tambahkan. Pesan WhatsApp memuat lembar ini dan dua hal itu; sisanya ada di versi cetak.",
   isian: {
     identitas: {
       label: "Kalimat tentang diriku saat ini",

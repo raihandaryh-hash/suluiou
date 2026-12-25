@@ -1,6 +1,6 @@
 // Proposal Diri (Tonggak 2, R1): satu lembar dari isian perjalanan siswa, untuk dibaca dan dibicarakan bersama
 // orang tua. Isi dan rujukan niat: src/data/proposalDiriContent.ts. Tanpa server baru; dibagikan oleh siswa sendiri.
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, Printer, Copy, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { track } from "@/lib/track";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
+import { JEDA_SIMPAN_MS } from "@/hooks/useSimpanOtomatis";
 import { muatPerjalanan, pembacaOrangTua, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
 
 function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
@@ -74,6 +75,30 @@ export default function ProposalDiri() {
     toast({ title: ok ? T.toast.tersimpan : T.toast.gagal, variant: ok ? "default" : "destructive" });
     if (ok) track("proposal_diri_simpan", {});
   };
+
+  // Tersimpan sendiri seperti halaman lain: sesudah jeda mengetik, saat pindah aplikasi, dan saat meninggalkan halaman.
+  const kini = useRef({ uid, identitas, tanya, siap: false });
+  kini.current = { uid, identitas: identitas.trim(), tanya: tanya.trim(), siap: Boolean(mentah) };
+  const tersimpan = useRef("");
+  const simpanDiam = useCallback(async () => {
+    const k = kini.current, isi = JSON.stringify([k.identitas, k.tanya]);
+    if (!k.siap || isi === tersimpan.current) return;
+    if (await simpanIsianProposal(k.uid, k.identitas, k.tanya)) tersimpan.current = isi;
+  }, []);
+  useEffect(() => {
+    if (!mentah) return;
+    const p = susunProposal(mentah);
+    tersimpan.current = JSON.stringify([p.identitas.trim(), p.tanya.trim()]);
+  }, [mentah]);
+  useEffect(() => {
+    const t = window.setTimeout(() => void simpanDiam(), JEDA_SIMPAN_MS);
+    return () => window.clearTimeout(t);
+  }, [identitas, tanya, simpanDiam]);
+  useEffect(() => {
+    const sembunyi = () => { if (document.visibilityState === "hidden") void simpanDiam(); };
+    document.addEventListener("visibilitychange", sembunyi);
+    return () => { document.removeEventListener("visibilitychange", sembunyi); void simpanDiam(); };
+  }, [simpanDiam]);
 
   const salin = async () => {
     try {

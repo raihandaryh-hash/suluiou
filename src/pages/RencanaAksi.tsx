@@ -1,4 +1,3 @@
-import { keselamatanContent } from "@/data/keselamatanContent";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
@@ -11,7 +10,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUserTrack } from "@/hooks/useUserTrack";
 import { rencanaAksiContent as R } from "@/data/rencanaAksiContent";
 import { DALIL_ANFAL_60_TERBUKA } from "@/data/flags";
-import { bacaFase, simpanFase } from "@/lib/perangkat";
+import { bacaFase } from "@/lib/perangkat";
+import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
+import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 
 const LS_KEY = "sulu_phase5_action_plan";
 
@@ -63,8 +64,10 @@ export default function RencanaAksi() {
   const { user, loading: authLoading } = useAuth();
   const track = useUserTrack();
   const [form, setForm] = useState<FormState>(buildEmptyForm);
-  const [hydrated, setHydrated] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const uid = user?.id ?? null;
+  const [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang");
+  const [ulang, setUlang] = useState(0);
+  const { status, simpan } = useSimpanOtomatis({ tabel: "phase_5_action_plan", kunciLokal: LS_KEY, uid, data: form, siap: muat === "siap" });
 
   // Echo flags (do not prefill)
   const [hasInventory, setHasInventory] = useState(false);
@@ -72,14 +75,16 @@ export default function RencanaAksi() {
 
   useEffect(() => {
     if (authLoading) return;
+    setMuat("sedang");
     (async () => {
       try {
-        if (user) {
+        if (uid) {
           const [p2a, p2b, p5] = await Promise.all([
-            bacaFase("phase_2a_inventory", user.id),
-            bacaFase("phase_2b_skills", user.id),
-            bacaFase("phase_5_action_plan", user.id),
+            bacaFase("phase_2a_inventory", uid),
+            bacaFase("phase_2b_skills", uid),
+            bacaFase("phase_5_action_plan", uid),
           ]);
+          if (p5.error) throw p5.error;
           const a = (p2a.data?.data ?? {}) as Record<string, string>;
           const b = (p2b.data?.data ?? {}) as { selected?: string[] };
           setHasInventory(Object.values(a).some((v) => (v ?? "").trim().length > 0));
@@ -104,13 +109,13 @@ export default function RencanaAksi() {
         } catch {
           /* abaikan */
         }
+        setMuat("siap");
       } catch (e) {
         console.error(e);
-      } finally {
-        setHydrated(true);
+        setMuat("gagal");
       }
     })();
-  }, [user, authLoading]);
+  }, [uid, authLoading, ulang]);
 
   const aksi30Required = useMemo(
     () =>
@@ -129,29 +134,11 @@ export default function RencanaAksi() {
       toast.error("Lengkapi dulu Rencana Aksi 30 Harimu");
       return;
     }
-    setSaving(true);
-    try {
-      localStorage.setItem(LS_KEY, JSON.stringify(form));
-      if (user) {
-        const { error } = await simpanFase("phase_5_action_plan", user.id, form);
-        if (error) throw error;
-      }
-      toast.success(R.ui.savedToast);
-    } catch (e) {
-      console.error(e);
-      toast.error(R.ui.errorToast);
-    } finally {
-      setSaving(false);
-    }
+    if (await simpan()) toast.success(R.ui.savedToast);
+    else toast.error(R.ui.errorToast);
   }
 
-  if (!hydrated) {
-    return (
-      <main className="container mx-auto flex min-h-[60vh] max-w-2xl items-center justify-center px-6">
-        <div role="status" className="flex flex-col items-center gap-3 text-sm text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-hidden />{keselamatanContent.memuatHalaman}</div>
-      </main>
-    );
-  }
+  if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
 
   const H = R.rumus.hilman;
 
@@ -318,10 +305,11 @@ export default function RencanaAksi() {
 
       {/* ── SAVE ── */}
       <div className="flex flex-col items-center gap-3 pt-8 pb-4">
-        <Button onClick={handleSave} disabled={saving} size="lg">
-          {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+        <Button onClick={handleSave} disabled={status === "sedang"} size="lg">
+          {status === "sedang" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           {R.ui.saveLabel}
         </Button>
+        <TandaSimpan status={status} onUlangi={() => void simpan()} />
       </div>
 
       {/* ── CTA MAJU → Ringkasan Perjalanan ── */}

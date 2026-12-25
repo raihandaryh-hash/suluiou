@@ -142,8 +142,22 @@ export function bersihkanHpLama() {
 export type TabelFase = 'phase_2a_inventory' | 'phase_2b_skills' | 'phase_3_jalan_bakti' | 'phase_4_sintesis' | 'phase_5_action_plan';
 export const TABEL_FASE: TabelFase[] = ['phase_2a_inventory', 'phase_2b_skills', 'phase_3_jalan_bakti', 'phase_4_sintesis', 'phase_5_action_plan'];
 
+// Draf: tulisan yang belum sampai ke tempat simpannya (jeda simpan, sinyal putus, halaman tertutup). Selama ada, semua
+// halaman membaca draf, dan draf dibuang begitu simpanan yang lebih baru berhasil.
+export function tulisDraf(tabel: TabelFase, userId: string, data: unknown) { tulisPerangkat(`draf_${tabel}`, userId, data); }
+export function bacaDraf(tabel: TabelFase, userId: string): unknown | null { return intipPerangkat<unknown>(`draf_${tabel}`, userId); }
+function buangDraf(tabel: TabelFase, userId: string, sampai: number) {
+  const k = kunci(`draf_${tabel}`, userId);
+  try {
+    const s = JSON.parse(localStorage.getItem(k) ?? 'null') as Simpanan<unknown> | null;
+    if (s && s.disentuh <= sampai) localStorage.removeItem(k);
+  } catch { /* abaikan */ }
+}
+
 /** Baca data fase: server bila berizin, perangkat bila tidak. Bentuk keluaran sama dengan `.select('data').maybeSingle()`. */
 export async function bacaFase(tabel: TabelFase, userId: string): Promise<{ data: { data: unknown } | null; error?: { message: string } | null }> {
+  const draf = bacaDraf(tabel, userId);
+  if (draf !== null) return { data: { data: draf }, error: null };
   if (await bolehSimpan()) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data, error } = await (supabase as any).from(tabel).select('data').eq('user_id', userId).maybeSingle();
@@ -155,12 +169,15 @@ export async function bacaFase(tabel: TabelFase, userId: string): Promise<{ data
 }
 
 export async function simpanFase(tabel: TabelFase, userId: string, data: unknown): Promise<{ error: { message: string } | null }> {
+  const mulai = Date.now();
   if (await bolehSimpan()) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any).from(tabel).upsert({ user_id: userId, data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
-    return { error: error ?? null };
+    if (error) return { error };
+  } else {
+    tulisPerangkat(tabel, userId, data);
   }
-  tulisPerangkat(tabel, userId, data);
+  buangDraf(tabel, userId, mulai);
   return { error: null };
 }
 

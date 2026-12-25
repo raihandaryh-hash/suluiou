@@ -321,6 +321,47 @@ export const jalanBaktiContent = {
       "sehari-hari kerja {peran}",
       "{peran} belajar apa dulu",
     ],
+    // Kalimat pengganti bila belum ada peran yang dipilih; {medan} diisi nama hal yang mau ia bangun.
+    tanpaPeran: {
+      "Cari satu orang yang benar-benar menjalani peran ini, lewat gurumu, alumni, atau media sosial. Kalau umurmu di bawah 18, ajak orang tua atau gurumu saat menghubunginya, bertemu hanya di tempat umum bersama mereka, dan jangan memberi nomor, alamat, atau data pribadimu.":
+        "Cari satu orang yang sudah mengerjakan hal seperti ini, lewat gurumu, tetangga, kenalan, atau media sosial. Kalau umurmu di bawah 18, ajak orang tua atau gurumu saat menghubunginya, bertemu hanya di tempat umum bersama mereka, dan jangan memberi nomor, alamat, atau data pribadimu.",
+      "Menghubungi atau mencari kisah satu orang yang bekerja sebagai {peran}. Kapan: [isi hari & jamnya]. Lewat: [guru, alumni, atau media sosial].":
+        "Menghubungi atau mencari kisah satu orang yang sudah mengerjakan hal seperti {medan}. Kapan: [isi hari & jamnya]. Lewat: [guru, tetangga, atau media sosial].",
+      "Habiskan tiga puluh menit menyelami peran ini sampai kamu paham sehari-harinya.":
+        "Habiskan tiga puluh menit mencari tahu bagaimana orang lain mengerjakan hal seperti ini.",
+      "Menyelami peran {peran} selama tiga puluh menit lewat bacaan, video, atau AI. Kapan: [isi hari & jamnya].":
+        "Mencari tahu tentang {medan} selama tiga puluh menit lewat bacaan, video, atau AI. Kapan: [isi hari & jamnya].",
+      "Peran ini menuntut kekuatan tertentu yang tadi kamu lihat di kartunya. Mulai bangun dari sekarang.":
+        "Tiap hal yang mau dibangun butuh satu kebisaan dulu. Pilih yang paling kamu perlukan dan mulai latih dari sekarang.",
+      "Mencari satu ekskul, komunitas, atau kursus untuk bekal peran {peran}. Kapan: [isi hari & jamnya]. Di mana: [isi tempat/platform].":
+        "Mencari satu komunitas atau kursus untuk belajar tentang {medan}. Kapan: [isi hari & jamnya]. Di mana: [isi tempat/platform].",
+      "Mengikuti satu kegiatan nyata di medan {medan}, walau sebentar. Kapan: [isi hari]. Di mana: [isi tempatnya].":
+        "Mengikuti satu kegiatan nyata yang dekat dengan {medan}, walau sebentar. Kapan: [isi hari]. Di mana: [isi tempatnya].",
+      "Assalamualaikum, saya [nama kamu], seorang siswa yang sedang menjajaki bidang {medan}. Saya melihat Kakak menjalani peran sebagai {peran}. Bolehkah saya bertanya sedikit tentang bagaimana Kakak memulainya? Terima kasih banyak.":
+        "Assalamualaikum, saya [nama kamu], seorang siswa yang sedang belajar tentang {medan}. Saya dengar Kakak sudah pernah mengerjakan hal seperti ini. Bolehkah saya bertanya sedikit tentang bagaimana Kakak memulainya? Terima kasih banyak.",
+      "cara menjadi {peran} di Indonesia":
+        "cara memulai {medan}",
+      "sehari-hari kerja {peran}":
+        "contoh {medan} di desa",
+      "{peran} belajar apa dulu":
+        "belajar {medan} dari nol",
+      "Ceritakan peran {peran}: apa yang dikerjakan sehari-hari, kekuatan yang dibutuhkan, dan satu langkah pertama yang bisa kumulai.":
+        "Aku mau membangun ini: {medan}. Apa yang perlu kupelajari dulu, dan apa langkah pertama yang bisa kumulai?",
+      "Jelaskan peran {peran} untuk siswa SMA: apa yang dikerjakan sehari-hari, kekuatan yang dibutuhkan, dan langkah pertama untuk mulai mendekatinya.":
+        "Saya siswa SMA dan mau membangun ini: {medan}. Apa yang perlu saya pelajari dulu, dan apa langkah pertama yang bisa saya mulai tanpa uang?",
+      "Tanya Sulu soal peran ini":
+        "Tanya Sulu soal ini",
+    } as Record<string, string>,
+    // Pembaca bukan siswa: sebutan siswa di pesan contoh diganti.
+    bukanSiswa: [
+      ["seorang siswa yang sedang", "sedang"],
+      ["Saya siswa SMA dan mau", "Saya mau"],
+      ["untuk siswa SMA:", "untuk orang yang baru mau mulai:"],
+      ["lewat gurumu, ", "lewat "],
+      ["Lewat: [guru, ", "Lewat: ["],
+      ["Ikut ekskul atau komunitas", "Ikut komunitas"],
+      ["satu ekskul, komunitas,", "satu komunitas"],
+    ] as Array<[string, string]>,
     // L16 (PUTUSAN ATAS DELEGASI 24 Nov 22.29): siswa memakai Tanya Sulu yang berlapis keselamatan; salin-prompt ke AI luar hanya untuk pengguna dewasa.
     tanyaSuluTombol: "Tanya Sulu soal peran ini",
     tanyaSuluPertanyaan: "Ceritakan peran {peran}: apa yang dikerjakan sehari-hari, kekuatan yang dibutuhkan, dan satu langkah pertama yang bisa kumulai.",

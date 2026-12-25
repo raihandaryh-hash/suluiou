@@ -4,7 +4,7 @@ export const alurBakti = {
   langkah: {
     1: { pendek: "Masalah & bekal", judul: "Apa yang kamu lihat di sekitarmu?" },
     2: { pendek: "Gagasan", judul: "Apa yang bisa kamu bangun?" },
-    3: { pendek: "Cara menghidupi", judul: "Bagaimana ini bisa menghidupi?" },
+    3: { pendek: "Cara menghidupi", judul: "Dari mana uangnya nanti?" },
     4: { pendek: "Minggu ini", judul: "Satu langkah untuk minggu ini" },
     5: { pendek: "Lembar", judul: "Lembar untuk orang tuamu", judulUmum: "Lembar untuk orang terdekatmu" },
   },
@@ -130,6 +130,7 @@ export const alurBakti = {
     di: "Di mana",
     bilang: "Kamu bisa bilang",
     ringanLabel: "Lagi capek atau malu? Coba yang lebih ringan:",
+    ringanTerpakai: "Kamu memakai langkah yang lebih ringan. Langkah semulanya:",
     ringanPakai: "Pakai yang ini",
     asalPakai: "Kembali ke langkah semula",
     salin: "Salin",
@@ -167,14 +168,14 @@ export const alurBakti = {
   },
 
   galat: {
-    masuk: "Untuk mendapat saran, masuk dulu dengan kode atau akunmu. Kamu tetap bisa menulis sendiri di bawah.",
+    masuk: "Untuk mendapat saran, masuk dulu dengan kode atau akunmu. Kamu tetap bisa menulis sendiri.",
     masukTombol: "Masuk",
-    kuota: "Jatah saranmu hari ini sudah habis. Besok terbuka lagi. Sementara itu kamu tetap bisa menulis sendiri di bawah.",
+    kuota: "Jatah saranmu hari ini sudah habis. Besok terbuka lagi. Sementara itu kamu tetap bisa menulis sendiri.",
     ramai: "Sedang banyak yang memakai Sulu. Tunggu sebentar, lalu coba lagi.",
     jaringan: "Sambungannya terputus. Periksa sinyalmu, lalu coba lagi.",
     kurang: "Ceritanya masih kurang. Tambahkan sedikit di langkah pertama, ya.",
-    mati: "Saran Sulu sedang dimatikan sementara. Kamu tetap bisa menulis sendiri di bawah.",
-    gagal: "Belum berhasil. Coba sekali lagi, atau tulis sendiri di bawah.",
+    mati: "Saran Sulu sedang dimatikan sementara. Kamu tetap bisa menulis sendiri.",
+    gagal: "Belum berhasil. Coba sekali lagi, atau tulis sendiri.",
   } as Record<string, string>,
 };
 

@@ -1,6 +1,6 @@
 // Proposal Diri · menyusun isi dari isian fase yang sudah ada (tanpa server baru).
 // Pengguna masuk: bacaFase (server bila berizin, perangkat bila tidak). Tamu: kunci localStorage tiap halaman.
-import { bacaFase, bacaPerangkat, bolehSimpan, simpanFase } from "@/lib/perangkat";
+import { bacaDraf, bacaFase, bacaPerangkat, bolehSimpan, simpanFase } from "@/lib/perangkat";
 import { supabase } from "@/integrations/supabase/client";
 import { LABELS_2A, LABELS_2B, RA_LABELS, labelJB } from "@/lib/suratPerjalanan";
 import { PILIHAN_PENGALAMAN } from "@/data/kenaliSkillContent";
@@ -8,6 +8,7 @@ import { kenaliDirimuContent } from "@/data/kenaliDirimuContent";
 import { jalanBaktiContent } from "@/data/jalanBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
 import { alurBakti } from "@/data/alurBaktiContent";
+import { tanpaMerendah } from "@/lib/tanpaMerendah";
 import { lembarBerisi, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
@@ -66,7 +67,10 @@ export async function simpanIsianProposal(userId: string | null, identitas: stri
   }
   // Baca langsung dengan cek galat: bila baca gagal, jangan tulis, supaya Rencana Aksi tidak tertimpa objek kosong.
   let kini: Rekam = {};
-  if (await bolehSimpan()) {
+  const draf = bacaDraf("phase_5_action_plan", userId);
+  if (draf) {
+    kini = draf as Rekam;
+  } else if (await bolehSimpan()) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data, error } = await (supabase as any)
       .from("phase_5_action_plan")
@@ -91,15 +95,22 @@ export function pembacaOrangTua(meta: Record<string, unknown> | undefined): bool
   return typeof meta?.peran === "string" && meta.peran ? meta.peran === "siswa" : meta?.dewasa !== true;
 }
 
+/** Kompetensi yang sudah sering dipraktikkan. Yang dipilih "ingin dikembangkan" belum dihitung sebagai bekal. */
+const seringDipraktikkan = (m: MentahPerjalanan): string[] =>
+  Object.entries((m.b.pengalaman ?? {}) as Record<string, string>)
+    .filter(([, v]) => v === PILIHAN_PENGALAMAN[2].value)
+    .map(([id]) => LABELS_2B[id] ?? id);
+
 /** Bekal yang sudah ditulis di Kenali Dirimu, dalam kalimat pengguna sendiri, untuk dipakai lagi di Jalan Bakti. */
 export function bekalKenali(m: MentahPerjalanan): string[] {
   const awalan = Object.fromEntries(kenaliDirimuContent.domains.flatMap((x) => x.prompts).map((x) => [x.id, x.starter]));
   const cerita = ["ach_q1", "d2_q1", "d2_q2"].map((k) => {
     const v = teks(m.a[k]);
     const isi = awalan[k] && v.startsWith(awalan[k]) ? v.slice(awalan[k].length).trim() : v;
-    return isi.length >= 4 ? potong(isi, 140) : "";
+    const bekal = tanpaMerendah(isi);
+    return bekal.length >= 4 ? potong(bekal, 140) : "";
   });
-  return [...new Set([...cerita, ...daftar(m.b.selected).map((id) => LABELS_2B[id] ?? id)])].filter(Boolean).slice(0, 8);
+  return [...new Set([...cerita, ...seringDipraktikkan(m)])].filter(Boolean).slice(0, 8);
 }
 
 const teks = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -130,13 +141,10 @@ const NAMA_KLASTER: Record<string, string> = Object.fromEntries(
 const namaMedan = (id: string) => (id === "umum" ? alurBakti.gagasan.peranUmum : undefined) ?? NAMA_KLASTER[id] ?? labelJB([id])[0] ?? id;
 
 export function susunProposal(m: MentahPerjalanan): ProposalDiri {
-  const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: teks(m.a[k]) })).filter((x) => x.isi);
+  const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: tanpaMerendah(teks(m.a[k])) })).filter((x) => x.isi);
 
   const kompetensi = daftar(m.b.selected).map((id) => LABELS_2B[id] ?? id);
-  const pengalaman = (m.b.pengalaman ?? {}) as Record<string, string>;
-  const sering = Object.entries(pengalaman)
-    .filter(([, v]) => v === PILIHAN_PENGALAMAN[2].value)
-    .map(([id]) => LABELS_2B[id] ?? id);
+  const sering = seringDipraktikkan(m);
   const bekal = { kompetensi, alasan: teks(m.b.why), sering };
 
   const medanId = [teks(m.j.medan), ...daftar(m.j.medanLain)].filter(Boolean);

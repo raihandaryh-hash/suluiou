@@ -49,8 +49,12 @@ tidur bangun duduk main makan minum urus asuh rawat jaga antar jemput tunggu tan
 empat lima para sana sini situ dekat jauh rumah kampung desa pasar sawah kebun hamil lahiran janda duda yatim lansia nya pada karena sebab supaya agar tapi
 tetapi lalu terus kemudian saat ketika waktu pagi siang sore malam tiap setiap semakin makin lebih paling sangat banget selama sejak sampai hingga oleh
 berapa mana kenapa mengapa seperti adalah ialah biasa dulu nanti besok kandung tiri angkat kos warung tangga ngomong ngobrol nangis ngerti paham percaya izin restu
-uang modal utang hutang gaji motor hp air makanan obat anak cucu suami istri tetangga teman keluarga orang warga lain lainnya dirumah disini disana doang kok sih`.split(/\s+/));
+uang kelas sma smk smp sd mts ma tk paud semester sy gw gw gue gua lo lu mungkin kayak kayaknya kyknya emang memang jg yg dgn utk krn klo kalo tp bs bgt gmn knp
+bru udh sdh blm tdk gk ngga cari nyari jaman zaman umur usia kecil besar dulunya awal akhir mulai sampe ampe situlah pengalaman hasil sini nenek kakek
+modal utang hutang gaji motor hp air makanan obat anak cucu suami istri tetangga teman keluarga orang warga lain lainnya dirumah disini disana doang kok sih`.split(/\s+/));
 const KATA_BERIMBUHAN = /^(?:meng|meny|memb|memp|mend|menj|menc|men(?=[aiueo])|ber|ter|di(?!an|mas|nd))\p{Ll}{4,}$|^\p{Ll}{3,}kan$/u;
+/** "dr kelas 2", "dr rumah": singkatan "dari", bukan dokter. "dr. Rina", "dr Rina", dan "Dr rina" tetap dibaca sebagai sapaan. */
+const DARI = /^dr[ \t]+\p{Ll}/u;
 const kataCerita = (w: string) => /^\p{Ll}/u.test(w) && (KATA_CERITA.has(w) || KATA_BERIMBUHAN.test(w));
 const KATA = String.raw`\p{L}[\p{L}'’]*(?:-\p{L}[\p{L}'’]*)*`; // tanda hubung ikut: "Ani-Wati" satu nama
 // Tanpa flag i: dengan i, \p{Lu} ikut cocok dengan huruf kecil. Sapaan dibuat tiga varian huruf secara manual.
@@ -104,6 +108,7 @@ export function cariNamaLain(teks: string): string[] {
   const keluar: string[] = [];
   for (const [re, wajib] of [[POLA_SAPAAN, false], [POLA_KONTEKS, true]] as const) {
     for (const m of teks.matchAll(re)) {
+      if (DARI.test(m[0])) continue;
       const n = namaDariCocok(m[2] + m[3], wajib || !!m[1]);
       if (!n) continue;
       keluar.push(n);
@@ -169,8 +174,20 @@ export class Samaran {
     return tiruan;
   }
 
-  /** Ganti semua nilai pribadi terdaftar, lalu pola HP dan surel yang tersisa, di sebuah teks. */
+  private arahan: string[] = [];
+  /** Teks arahan yang tetap (contoh dan perintah untuk model): tidak berisi data siapa pun, jadi tidak ikut disamarkan. */
+  biarkan(...arahan: string[]) { this.arahan.push(...arahan.filter(Boolean)); }
+
   samarkan(teks: string): string {
+    for (const a of this.arahan) {
+      const i = teks ? teks.indexOf(a) : -1;
+      if (i >= 0) return this.samarkan(teks.slice(0, i)) + a + this.samarkan(teks.slice(i + a.length));
+    }
+    return this.samarkanData(teks);
+  }
+
+  /** Ganti semua nilai pribadi terdaftar, lalu pola HP dan surel yang tersisa, di sebuah teks. */
+  private samarkanData(teks: string): string {
     if (!teks) return teks;
     // Surel dan HP lebih dulu, supaya nama di dalam alamat surel tidak terganti setengah.
     let hasil = teks.replace(POLA_SUREL, (m) => this.keAsli.has(m) ? m : this.daftar("surel", m)!);
@@ -179,6 +196,7 @@ export class Samaran {
     // nama huruf kecil atau KAPITAL semua hanya diganti di posisi sesudah sapaan, supaya kata biasa di tempat lain tidak tersentuh.
     for (const [re, wajib] of [[POLA_SAPAAN, false], [POLA_KONTEKS, true]] as const) {
       hasil = hasil.replace(re, (m, tumpuk: string, kata1: string, lanjut: string) => {
+        if (DARI.test(m)) return m;
         // Kata lanjutan hanya diintip (lookahead, temuan pemeriksa kedua): "Pak Budi dan bu Rina" tetap memindai "bu Rina".
         const kataStr = kata1 + lanjut;
         // Sesudah sapaan bertumpuk ("pak ustadz mengisi"), nama wajib berhuruf kapital.

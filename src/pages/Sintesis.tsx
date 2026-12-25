@@ -1,4 +1,3 @@
-import { keselamatanContent } from "@/data/keselamatanContent";
 import { useEffect, useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,10 @@ import { kenaliDirimuContent } from "@/data/kenaliDirimuContent";
 import { SuluCompanion } from "@/components/sulu/SuluCompanion";
 import TenunSintesis from "@/components/TenunSintesis";
 import { denganRumusan } from "@/lib/alurBakti";
-import { bacaFase, simpanFase } from "@/lib/perangkat";
+import { bacaFase } from "@/lib/perangkat";
+import { tanpaMerendah } from "@/lib/tanpaMerendah";
+import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
+import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 
 const LS_KEY = "sulu_phase4_sintesis";
 
@@ -129,8 +131,10 @@ function DimensionCard({
 export default function Sintesis() {
   const { user, loading: authLoading } = useAuth();
   const [d, setD] = useState<SintesisData>(EMPTY);
-  const [hydrated, setHydrated] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const uid = user?.id ?? null;
+  const [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang");
+  const [ulang, setUlang] = useState(0);
+  const { status, simpan } = useSimpanOtomatis({ tabel: "phase_4_sintesis", kunciLokal: LS_KEY, uid, data: d, siap: muat === "siap" });
 
   // Prior data
   const [sdgTags, setSdgTags] = useState<string[]>([]);
@@ -143,15 +147,17 @@ export default function Sintesis() {
 
   useEffect(() => {
     if (authLoading) return;
+    setMuat("sedang");
     (async () => {
       try {
-        if (user) {
+        if (uid) {
           const [p2a, p2b, p3, p4] = await Promise.all([
-            bacaFase("phase_2a_inventory", user.id),
-            bacaFase("phase_2b_skills", user.id),
-            bacaFase("phase_3_jalan_bakti", user.id),
-            bacaFase("phase_4_sintesis", user.id),
+            bacaFase("phase_2a_inventory", uid),
+            bacaFase("phase_2b_skills", uid),
+            bacaFase("phase_3_jalan_bakti", uid),
+            bacaFase("phase_4_sintesis", uid),
           ]);
+          if (p4.error) throw p4.error;
           const a = (p2a.data?.data ?? {}) as Record<string, string>;
           const b = (p2b.data?.data ?? {}) as { selected?: string[] };
           const j = (p3.data?.data ?? {}) as {
@@ -194,20 +200,20 @@ export default function Sintesis() {
           const phase2aRaw = localStorage.getItem("sulu_phase2a");
           if (phase2aRaw) setFondasi(JSON.parse(phase2aRaw));
         }
+        setMuat("siap");
       } catch (e) {
         console.error(e);
-      } finally {
-        setHydrated(true);
+        setMuat("gagal");
       }
     })();
-  }, [user, authLoading]);
+  }, [uid, authLoading, ulang]);
 
   // Minat (sisi-diri) tidak diambil dari sdgTags (itu sisi-lingkungan). L19 (audit niat 24 Nov):
   // sampai modul minat tersedia, pakai jawaban "ini saya banget" (d2_q1) dari Kenali Dirimu sebagai jejak minat.
   const minatBlocks = useMemo<{ q: string; a: string }[]>(() => {
     const prompt = kenaliDirimuContent.domains.flatMap((dm) => dm.prompts).find((x) => x.id === "d2_q1");
     const mentah = (fondasi["d2_q1"] ?? "").trim();
-    const a = (prompt && mentah.startsWith(prompt.starter) ? mentah.slice(prompt.starter.length) : mentah).trim();
+    const a = tanpaMerendah(prompt && mentah.startsWith(prompt.starter) ? mentah.slice(prompt.starter.length) : mentah);
     return a.length >= 3 ? [{ q: S.triangle.dimensi.minat.jejakLabel, a }] : [];
   }, [fondasi]);
   const kemampuanItems = useMemo(
@@ -229,29 +235,11 @@ export default function Sintesis() {
   }, [fondasi]);
 
   async function handleSave() {
-    setSaving(true);
-    try {
-      localStorage.setItem(LS_KEY, JSON.stringify(d));
-      if (user) {
-        const { error } = await simpanFase("phase_4_sintesis", user.id, d);
-        if (error) throw error;
-      }
-      toast.success(S.ui.savedToast);
-    } catch (e) {
-      console.error(e);
-      toast.error(S.ui.errorToast);
-    } finally {
-      setSaving(false);
-    }
+    if (await simpan()) toast.success(S.ui.savedToast);
+    else toast.error(S.ui.errorToast);
   }
 
-  if (!hydrated) {
-    return (
-      <main className="container mx-auto flex min-h-[60vh] max-w-2xl items-center justify-center px-6">
-        <div role="status" className="flex flex-col items-center gap-3 text-sm text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-hidden />{keselamatanContent.memuatHalaman}</div>
-      </main>
-    );
-  }
+  if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
 
   const T = S.triangle;
 
@@ -395,10 +383,11 @@ export default function Sintesis() {
 
       {/* ── SAVE ── */}
       <div className="flex flex-col items-center gap-3 pt-8 pb-4">
-        <Button onClick={handleSave} disabled={saving} size="lg">
-          {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+        <Button onClick={handleSave} disabled={status === "sedang"} size="lg">
+          {status === "sedang" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           {S.ui.saveLabel}
         </Button>
+        <TandaSimpan status={status} onUlangi={() => void simpan()} />
       </div>
 
       <div className="flex flex-col items-center gap-2 pb-12">

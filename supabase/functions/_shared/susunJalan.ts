@@ -1,9 +1,12 @@
 // Alur utuh · bentuk data empat langkah AI (gagasan, jalan, hidup, lembar): membersihkan masukan, menyusun pesan, membaca
 // jawaban baris-JSON. Murni (tanpa Deno dan jaringan) supaya bisa diuji. Teks arahan: susunJalanArahan.ts.
-import { INTI, PEMBACA_LAIN, PENGANTAR_BAHAN, TUGAS } from "./susunJalanArahan.ts";
+import { INTI, PEMBACA_LAIN, PENGANTAR_BAHAN, SESUDAH_MENCOBA, TUGAS } from "./susunJalanArahan.ts";
 import { BANK_BANGUN } from "./bankBangun.ts";
 import { PERAN_DITOLAK } from "./penolakPeran.ts";
 import { bersihkanKonteks } from "./pesan.ts";
+
+/** Teks tetap yang dikirim ke model; dikecualikan dari samaran supaya contohnya tidak berubah. */
+export const ARAHAN_TETAP = [INTI, ...Object.values(TUGAS), SESUDAH_MENCOBA, PEMBACA_LAIN, PENGANTAR_BAHAN];
 
 export type Langkah = "gagasan" | "jalan" | "hidup" | "lembar";
 export const LANGKAH: Langkah[] = ["gagasan", "jalan", "hidup", "lembar"];
@@ -19,6 +22,8 @@ export type Masukan = {
   tantangan: string[];
   punya: string;
   keadaan: string;
+  /** Langkah terakhir yang sudah dijalani dan apa yang terjadi. */
+  dicoba: string;
   angka: string[];
   subPicks: string[];
   rumusan: string;
@@ -37,6 +42,7 @@ export function bacaMasukan(body: unknown): Masukan {
     tantangan: daftar(b.tantangan, 6, 160),
     punya: bersihkanKonteks(b.punya, 1200),
     keadaan: bersihkanKonteks(b.keadaan, 600),
+    dicoba: bersihkanKonteks(b.dicoba, 900),
     angka: daftar(b.angka, 5, 260),
     subPicks: larik(b.subPicks).filter((x): x is string => typeof x === "string" && x in BANK_BANGUN).slice(0, 3),
     rumusan: bersihkanKonteks(b.rumusan, 400),
@@ -45,7 +51,7 @@ export function bacaMasukan(body: unknown): Masukan {
 }
 
 /** Yang ditulis pengguna sendiri; inilah yang diperiksa pagar keselamatan. */
-export const tulisanPengguna = (m: Masukan): string[] => [m.lihat, m.bantu, m.punya, m.keadaan, m.rumusan, m.tempat];
+export const tulisanPengguna = (m: Masukan): string[] => [m.lihat, m.bantu, m.punya, m.keadaan, m.dicoba, m.rumusan, m.tempat];
 
 /** Kurang bahan untuk langkah ini → klien diminta melengkapi, model tidak dipanggil. */
 export function kurangIsi(langkah: Langkah, m: Masukan): boolean {
@@ -63,6 +69,7 @@ function blokData(m: Masukan): string {
     `Yang ia lihat di sekitarnya: ${lihat || kosong}${m.bantu ? ` Yang ingin ia bantu: ${m.bantu}.` : ""}`,
     `Yang sudah ada padanya: ${m.punya || kosong}`,
     `Keadaannya sekarang: ${m.keadaan || kosong}`,
+    ...(m.dicoba ? [`Yang terjadi waktu ia mencoba: ${m.dicoba}`] : []),
     m.angka.length
       ? `ANGKA RESMI (BPS, tingkat kabupaten atau kota): ${m.angka.join(" ")} Pakai hanya bila menolong ceritanya.`
       : "ANGKA RESMI: tidak ada. Jangan menyebut angka data apa pun.",
@@ -84,7 +91,8 @@ function blokJalan(jalan: Rekam | null): string {
 export function susunPesan(langkah: Langkah, m: Masukan, untukOrangTua: boolean): { arahan: string; pesan: PesanGemini[] } {
   const bahan = langkah === "gagasan" ? m.subPicks.flatMap((id) => BANK_BANGUN[id] ?? []).slice(0, 8) : [];
   const isi = [
-    TUGAS[langkah] + (langkah === "lembar" && !untukOrangTua ? `\n${PEMBACA_LAIN}` : ""),
+    TUGAS[langkah] + (langkah === "lembar" && !untukOrangTua ? `\n${PEMBACA_LAIN}` : "")
+      + (langkah === "jalan" && m.dicoba ? `\n${SESUDAH_MENCOBA}` : ""),
     bahan.length ? `<BAHAN>\n${PENGANTAR_BAHAN}\n${bahan.map((x) => `- ${x}`).join("\n")}\n</BAHAN>` : "",
     langkah === "gagasan" ? "" : `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`,
     langkah === "hidup" || langkah === "lembar" ? blokJalan(m.jalan) || "JALAN belum disusun; pakai RUMUSAN dan DATA saja." : "",
@@ -193,6 +201,7 @@ export function rapikanJawaban(langkah: Langkah, baris: Rekam[]): Rekam | null {
       .map((x) => ({ waktu: teks(x.waktu, 40), jadi: teks(x.jadi, 160), buat: teks(x.buat), bisa: daftarTeks(x.bisa, 3) }))
       .filter((x) => x.waktu && x.jadi).slice(0, 4);
     const hasil = {
+      tanggapan: teks(satu("tanggapan").teks, 600),
       inti: { judul: teks(inti.judul, 120), untuk: teks(inti.untuk, 240) },
       tahap,
       berat: { tantangan: teks(berat.tantangan), akali: teks(berat.akali) },

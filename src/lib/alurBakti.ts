@@ -8,6 +8,8 @@ export type LangkahAlur = 1 | 2 | 3 | 4 | 5;
 export type Gagasan = { bentuk: string; judul: string; gambaran: string; siapa: string; bekal: string; aku: string; baru: boolean };
 export type HasilGagasan = { baca: string; gagasan: Gagasan[] };
 export type HasilJalan = {
+  /** Tanggapan atas cerita langkah yang sudah dicoba; kosong pada jalan pertama. */
+  tanggapan?: string;
   inti: { judul: string; untuk: string };
   tahap: Array<{ waktu: string; jadi: string; buat: string; bisa: string[] }>;
   berat: { tantangan: string; akali: string };
@@ -78,7 +80,8 @@ export function ceritaUntukAI(a: Alur, s: Sekitar) {
     tantangan: s.tantangan,
     subPicks: s.subPicks,
     punya: gabung(a.punya, s.kenali.filter((k) => !a.kenaliLepas.includes(k)), a.punyaLain),
-    keadaan: gabung(a.keadaan, a.keadaanLain, a.dicoba ? `Sudah mencoba langkah sebelumnya, ceritanya: ${a.dicoba}` : ""),
+    keadaan: gabung(a.keadaan, a.keadaanLain),
+    dicoba: a.dicoba ? [a.dijawab && `Langkahnya: ${a.dijawab}`, `Ceritanya: ${a.dicoba}`].filter(Boolean).join(" ") : "",
     angka: a.angka,
   };
 }
