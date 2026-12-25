@@ -9,7 +9,7 @@ import { jalanBaktiContent } from "@/data/jalanBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { tanpaMerendah } from "@/lib/tanpaMerendah";
-import { lembarBerisi, type Lembar } from "@/lib/alurBakti";
+import { lembarBerisi, lembarUsang, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
 
@@ -126,6 +126,8 @@ export interface ProposalDiri {
   langkah: Butir[];
   /** Lembar dari alur Jalan Bakti; tampil paling atas dan menjadi isi pesan WhatsApp. */
   lembar: Lembar | null;
+  /** Rencana di Jalan Bakti sudah berubah sejak lembar ini ditulis. */
+  usang?: boolean;
   adaIsi: boolean;
 }
 
@@ -175,7 +177,7 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
     Boolean(lembar) ||
     diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length > 0 ||
     Boolean(identitas || tanya || bekal.alasan);
-  return { identitas, tanya, diri, bekal, arah, langkah, lembar, adaIsi };
+  return { identitas, tanya, diri, bekal, arah, langkah, lembar, usang: lembarUsang(m.j.alur, m.j.langkah), adaIsi };
 }
 
 /**
@@ -191,11 +193,23 @@ const potong = (s: string, n: number) => {
   const k = Array.from(s);
   return k.length > n ? `${k.slice(0, n - 1).join("").trimEnd()}…` : s;
 };
+/** Pendekkan di akhir kalimat bila bisa, supaya tidak putus di tengah pikiran. */
+const potongKalimat = (s: string, n: number) => {
+  if (Array.from(s).length <= n) return s;
+  let hasil = "";
+  for (const k of s.split(/(?<=[.!?])\s+/)) {
+    if (Array.from(`${hasil} ${k}`.trim()).length > n) break;
+    hasil = `${hasil} ${k}`.trim();
+  }
+  return hasil || potong(s, n);
+};
 export function teksProposalWa(p: ProposalDiri, namaDepan = "", untukOrangTua = true): string {
   if (p.lembar) {
     // Lembar alur: ketujuh bagiannya tetap ada, yang dipendekkan hanya kalimatnya.
+    // Uang dan kekhawatiran paling ditunggu pembaca, jadi keduanya dipendekkan paling akhir.
     for (const n of [700, 320, 240, 180, 130, 90]) {
-      const lembar = Object.fromEntries(Object.entries(p.lembar).map(([k, v]) => [k, potong(v, n)])) as Lembar;
+      const lembar = Object.fromEntries(Object.entries(p.lembar).map(([k, v]) =>
+        [k, potongKalimat(v, k === "menghidupi" || k === "khawatir" ? Math.min(700, n * 2) : n)])) as Lembar;
       const t = teksProposal({ ...p, lembar, identitas: potong(p.identitas, n), tanya: potong(p.tanya, n) }, namaDepan, untukOrangTua);
       if (t.length <= BATAS_TOTAL_WA || n === 90) return n < 700 ? `${t}\n\n${T.waSelengkapnya}` : t;
     }

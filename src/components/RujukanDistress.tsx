@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Globe } from 'lucide-react';
 import { distressContent as D, type BarisRujukan } from '@/data/distressContent';
@@ -59,8 +60,11 @@ export default function RujukanDistress({
 }) {
   const track = useUserTrack();
   const urut = urutanRujukan(tingkat, track);
+  // Kartu ini harus langsung terbaca dari atas, di halaman maupun di dalam kotak obrolan.
+  const kartu = useRef<HTMLDivElement>(null);
+  useEffect(() => { kartu.current?.scrollIntoView?.({ block: 'start' }); }, []);
   return (
-    <div role="alert" aria-live="assertive" className="rounded-xl border border-border bg-muted/40 p-4 space-y-3 text-left">
+    <div ref={kartu} role="alert" aria-live="assertive" className="scroll-mt-32 rounded-xl border border-border bg-muted/40 p-4 space-y-3 text-left">
       <h3 className="font-semibold">{D.judul[tingkat]}</h3>
       <p className="text-sm">{D.pembuka[tingkat]}</p>
       <DaftarRujukan urut={urut} />

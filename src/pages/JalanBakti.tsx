@@ -355,9 +355,11 @@ export default function JalanBakti() {
   async function saran<H>(jenis: JenisSaran, tanya: (a: Alur, s: Sekitar) => Promise<JawabanAI<H>>, pakai: (h: H, bahan: JBData) => void) {
     if (minta[jenis].sibuk) return;
     const bahan = kini.current;
+    ubah({ menunggu: jenis });
     setMinta((m) => ({ ...m, [jenis]: { sibuk: true, galat: "" } }));
     const j = await tanya(bahan.alur, sekitarDari(bahan));
     if ("hasil" in j) pakai(j.hasil, bahan);
+    ubahData((p) => (p.alur.menunggu === jenis ? { ...p, alur: { ...p.alur, menunggu: "" } } : p));
     if ("distress" in j) setDistress(j.distress);
     setMinta((m) => ({ ...m, [jenis]: { sibuk: false, galat: "galat" in j ? j.galat : "" } }));
   }
@@ -385,6 +387,17 @@ export default function JalanBakti() {
     setYakinTimpa(false);
     return saran("lembar", mintaLembar, (h, b) => ubah({ lembar: h.lembar, lembarDari: sidikLembar(b.alur, b.langkah) }));
   };
+
+  // Halaman ditinggal sebelum jawabannya datang: minta lagi sekali saat dibuka.
+  const lanjutkanSaran = useRef<() => void>(() => {});
+  lanjutkanSaran.current = () => {
+    const m = a.menunggu;
+    if (m === "gagasan") void jalankanGagasan();
+    if (m === "jalan") void jalankanJalan();
+    if (m === "hidup") void jalankanHidup();
+    if (m === "lembar") void jalankanLembar();
+  };
+  useEffect(() => { if (muat === "siap") lanjutkanSaran.current(); }, [muat]);
 
   // ── Pindah langkah ──
   function buka(s: LangkahAlur) {
@@ -422,13 +435,15 @@ export default function JalanBakti() {
       {tanyaKembali && (
         <KembaliLagi
           langkah={d.langkah.trim()}
+          cerita={a.ceritaDraf}
+          onCerita={(x) => ubah({ ceritaDraf: x })}
           onTutup={() => { setTanyaKembali(false); ubah({ dijawab: d.langkah.trim() }); }}
           onBelum={() => { setTanyaKembali(false); buka(4); }}
           onSudah={(cerita) => {
             const langkah = d.langkah.trim();
             setTanyaKembali(false);
             // Tulis dulu ke salinan terbaru, supaya permintaan berikutnya sudah membawa ceritanya.
-            const baru = { ...kini.current, alur: { ...kini.current.alur, dicoba: cerita, dijawab: langkah, langkah: 4 as LangkahAlur, terjauh: Math.max(a.terjauh, 4) as LangkahAlur, riwayat: [...a.riwayat, { langkah, cerita, pada: Date.now() }] } };
+            const baru = { ...kini.current, alur: { ...kini.current.alur, dicoba: cerita, ceritaDraf: "", dijawab: langkah, langkah: 4 as LangkahAlur, terjauh: Math.max(a.terjauh, 4) as LangkahAlur, riwayat: [...a.riwayat, { langkah, cerita, pada: Date.now() }] } };
             kini.current = baru;
             ubahData(() => baru);
             if (baru.alur.rumusan.trim()) void jalankanJalan();

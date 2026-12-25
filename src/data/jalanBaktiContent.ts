@@ -342,7 +342,7 @@ export const jalanBaktiContent = {
       "cara menjadi {peran} di Indonesia":
         "cara memulai {medan}",
       "sehari-hari kerja {peran}":
-        "contoh {medan} di desa",
+        "contoh {medan}",
       "{peran} belajar apa dulu":
         "belajar {medan} dari nol",
       "Ceritakan peran {peran}: apa yang dikerjakan sehari-hari, kekuatan yang dibutuhkan, dan satu langkah pertama yang bisa kumulai.":

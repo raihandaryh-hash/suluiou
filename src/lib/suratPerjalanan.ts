@@ -95,7 +95,7 @@ export interface SuratData {
   refleksiDiri: SuratQA[];                                   // 2A
   kompetensi: string[];                                      // 2B
   refleksiSkill: SuratQA[];                                   // 2B why/step (fix 6 Jul)
-  jalanBakti: { isu: string[]; subBidang: string[]; peduli: string[] };
+  jalanBakti: { lihat: string; bangun: string; isu: string[]; subBidang: string[]; peduli: string[] };
   refleksiSintesis: string;                                  // fase 4
   rencanaAksi: SuratQA[];                                    // fase 5 (rencana-aksi)
   catatan: SuluNote[];                                       // sulu_notes_v1
@@ -120,8 +120,10 @@ export function compileSurat(pemilikCatatan: string | null): SuratData {
     }))
     .filter((qa) => qa.answer.length > 0);
 
-  const p3 = readJSON<{ sdgTags?: unknown; subPicks?: unknown; peduliPicks?: unknown }>("jalan_bakti_v1");
+  const p3 = readJSON<{ sdgTags?: unknown; subPicks?: unknown; peduliPicks?: unknown; alur?: { lihat?: unknown; rumusan?: unknown } }>("jalan_bakti_v1");
   const jalanBakti = {
+    lihat: typeof p3?.alur?.lihat === "string" ? p3.alur.lihat.trim() : "",
+    bangun: typeof p3?.alur?.rumusan === "string" ? p3.alur.rumusan.trim() : "",
     isu: labelJB(p3?.sdgTags),
     subBidang: labelJB(p3?.subPicks),
     peduli: labelJB(p3?.peduliPicks),
@@ -143,6 +145,7 @@ export function compileSurat(pemilikCatatan: string | null): SuratData {
     refleksiDiri.length > 0 ||
     kompetensi.length > 0 ||
     refleksiSkill.length > 0 ||
+    Boolean(jalanBakti.lihat || jalanBakti.bangun) ||
     jalanBakti.isu.length + jalanBakti.subBidang.length + jalanBakti.peduli.length > 0 ||
     refleksiSintesis.length > 0 ||
     rencanaAksi.length > 0 ||

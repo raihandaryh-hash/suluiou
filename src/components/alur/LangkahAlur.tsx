@@ -162,7 +162,10 @@ export function LangkahGagasan({ a, ubah, saran, peran }: { a: Alur; ubah: Ubah;
                 <p className={isi}>{g.gambaran}</p>
                 {g.siapa && <p className="text-sm text-foreground/85"><span className="text-muted-foreground">{G.membantu}: </span>{g.siapa}</p>}
                 {g.bekal && <p className="text-sm text-foreground/85"><span className="text-muted-foreground">{G.bekalmu}: </span>{g.bekal}</p>}
-                <Button type="button" size="sm" aria-pressed={aktif} variant={aktif ? "default" : "outline"} onClick={() => ubah({ pilihan: g.judul, rumusan: g.aku })}>
+                <Button type="button" size="sm" aria-pressed={aktif} variant={aktif ? "default" : "outline"} onClick={() => {
+                  ubah({ pilihan: g.judul, rumusan: g.aku });
+                  document.getElementById("alur-rumusan")?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+                }}>
                   {aktif ? G.terpilih : G.pilih}
                 </Button>
               </li>
@@ -341,6 +344,7 @@ export function LangkahLembar({ a, ubah, untukOrangTua, berubah, saran, ringkasa
       {!a.lembar && saran}
       {a.lembar && (
         <>
+          {berubah && saran}
           <section className={cn(kartu, "space-y-5")} data-uji="lembar">
             {L.bagian.map(([k, judul]) => (
               <Kolom key={k} id={`lembar-${k}`} judul={judul}>
@@ -348,7 +352,6 @@ export function LangkahLembar({ a, ubah, untukOrangTua, berubah, saran, ringkasa
               </Kolom>
             ))}
           </section>
-          {berubah && saran}
           <Button asChild size="lg" className="w-full"><Link to="/proposal-diri">{L.buka}</Link></Button>
           {!berubah && saran}
         </>
@@ -360,10 +363,9 @@ export function LangkahLembar({ a, ubah, untukOrangTua, berubah, saran, ringkasa
 }
 
 /** Kembali beberapa hari kemudian: tanyakan langkah yang dulu ditulis, lalu lanjut dari jawabannya. */
-export function KembaliLagi({ langkah, onSudah, onBelum, onTutup }: { langkah: string; onSudah: (cerita: string) => void; onBelum: () => void; onTutup: () => void }) {
+export function KembaliLagi({ langkah, cerita, onCerita, onSudah, onBelum, onTutup }: { langkah: string; cerita: string; onCerita: (x: string) => void; onSudah: (cerita: string) => void; onBelum: () => void; onTutup: () => void }) {
   const K = T.kembaliLagi;
-  const [jawab, setJawab] = useState<"" | "sudah" | "belum">("");
-  const [cerita, setCerita] = useState("");
+  const [jawab, setJawab] = useState<"" | "sudah" | "belum">(cerita ? "sudah" : "");
   return (
     <section aria-label={K.judul} className="mb-8 space-y-4 rounded-xl border border-[hsl(var(--torch-gold))]/50 bg-[hsl(var(--torch-gold))]/5 p-4 sm:p-5" data-uji="kembali-lagi">
       <h2 className="font-heading text-lg font-semibold text-foreground">{K.judul}</h2>
@@ -380,7 +382,7 @@ export function KembaliLagi({ langkah, onSudah, onBelum, onTutup }: { langkah: s
       )}
       {jawab === "sudah" && (
         <Kolom id="alur-cerita" judul={K.ceritakan}>
-          <Textarea id="alur-cerita" rows={3} maxLength={500} placeholder={K.contoh} value={cerita} onChange={(e) => setCerita(e.target.value)} />
+          <Textarea id="alur-cerita" rows={3} maxLength={500} placeholder={K.contoh} value={cerita} onChange={(e) => onCerita(e.target.value)} />
           <Button type="button" size="sm" disabled={!cerita.trim()} onClick={() => onSudah(cerita.trim())}>{K.langkahBaru}</Button>
         </Kolom>
       )}

@@ -39,7 +39,7 @@ export const distressContent = {
     bk: {
       id: 'bk',
       judul: 'Guru BK atau wali kelas',
-      isi: 'Ceritakan ke Guru BK atau wali kelasmu hari ini. Kamu boleh bilang, "Saya sedang tidak baik-baik saja dan butuh bicara."',
+      isi: 'Ceritakan ke Guru BK atau wali kelasmu hari ini. Kamu boleh bilang, "Saya sedang tidak baik-baik saja dan butuh bicara." Kalau di sekolahmu tidak ada Guru BK, pilih guru yang paling kamu percaya.',
     },
     orangTua: {
       id: 'orangTua',

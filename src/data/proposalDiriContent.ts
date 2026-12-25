@@ -56,6 +56,8 @@ export const proposalDiriContent = {
     medan: "Medan",
     peran: "Peran yang kutelusuri",
   },
+  usang: "Rencanamu sudah berubah sejak lembar ini ditulis, jadi isinya masih yang lama.",
+  usangTombol: "Perbarui dulu di Jalan Bakti",
   memuat: "Menyusun proposalmu...",
   waSelengkapnya: "(Sebagian kupersingkat supaya muat di sini. Versi lengkapnya bisa kutunjukkan.)",
   untukOrangTua: {

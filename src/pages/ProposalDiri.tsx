@@ -121,6 +121,11 @@ export default function ProposalDiri() {
     );
   }
 
+  const usang = proposal.usang && (
+    <p role="alert" className="rounded-md border border-[hsl(var(--torch-gold))]/60 bg-[hsl(var(--torch-gold))]/10 px-4 py-3 text-sm leading-relaxed text-[hsl(var(--ink-deep))] print:hidden">
+      {T.usang} <Link to="/jalan-bakti" className="font-medium underline underline-offset-4">{T.usangTombol}</Link>
+    </p>
+  );
   const U = untukOrangTua ? T.untukOrangTua : T.untukPembaca;
   // Tanpa lembar, dua isian ini bahan utamanya (di atas). Dengan lembar, keduanya tambahan (di bawah).
   const isian = (
@@ -217,6 +222,7 @@ export default function ProposalDiri() {
             </article>
 
             <section className="mx-auto mt-8 flex flex-col gap-3 print:hidden">
+              {usang}
               <Button asChild size="lg" className="w-full sm:w-auto sm:self-center">
                 <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("proposal_diri_bagikan", { method: "wa" })}>
                   <MessageCircle className="mr-2 h-4 w-4" /> {T.tombol.wa}

@@ -50,7 +50,7 @@ export const alurBakti = {
     lipatAngka: "Angka resmi daerahmu dan cara mengeceknya sendiri",
     lipatBacaan: "Bacaan: kenapa mulai dari sekitarmu?",
     dipilih: "Yang kamu tandai:",
-    kurang: "Ceritakan dulu satu masalah yang kamu lihat, atau tandai satu contoh.",
+    kurang: "Ceritakan dulu satu masalah yang kamu lihat. Kalau memakai contoh, tandai satu masalah di dalam bidangnya.",
   },
   bekal: {
     judul: "Apa yang sudah ada padamu?",

@@ -1,7 +1,7 @@
 // Temuan pemeriksa 25 Des 2026: "saya gak bisa apa-apa" tidak boleh kembali sebagai kelebihan, dan cerita tidak boleh rusak oleh samaran.
 import { describe, expect, it } from "vitest";
 import { tanpaMerendah } from "@/lib/tanpaMerendah";
-import { bekalKenali, susunProposal } from "@/lib/proposalDiri";
+import { bekalKenali, susunProposal, teksProposalWa } from "@/lib/proposalDiri";
 import { Samaran } from "../../supabase/functions/_shared/samaran";
 import { ARAHAN_TETAP, bacaMasukan, rapikanJawaban, susunPesan } from "../../supabase/functions/_shared/susunJalan";
 
@@ -23,9 +23,9 @@ describe("bekal dari Kenali Dirimu", () => {
 });
 
 describe("samaran tidak merusak cerita", () => {
-  it.each(["dr kelas 2 smp aku bantu ibu", "kak sy gak pede", "kak kelas berapa boleh ikut", "airnya dr rumah tetangga"])("%s", (t) => expect(new Samaran(t).samarkan(t)).toBe(t));
+  it.each(["dr kelas 2 smp aku bantu ibu", "kak sy gak pede", "kak kelas berapa boleh ikut", "airnya dr rumah tetangga", "ibu-ibu eks penjahit di RW", "ibu-ibu penjahit", "pak kadus bilang jangan", "adik sambil makan"])("%s", (t) => expect(new Samaran(t).samarkan(t)).toBe(t));
   it("nama orang tetap tersamar", () => {
-    for (const t of ["kata dr Rina aku harus istirahat", "kata dr. rina begitu", "kak bima bilang boleh"]) expect(new Samaran(t).samarkan(t)).not.toMatch(/rina|bima/i);
+    for (const t of ["kata dr Rina aku harus istirahat", "kata dr. rina begitu", "kak bima bilang boleh", "bapak-bapak Bima", "pak bima bilang jangan"]) expect(new Samaran(t).samarkan(t)).not.toMatch(/rina|bima/i);
   });
   it("arahan tetap apa adanya, data di sebelahnya tetap tersamar", () => {
     const { arahan, pesan } = susunPesan("lembar", bacaMasukan({ lihat: "Ibu Takut melihat sumur Bapak Mungkin kering, Bu Ratna juga", rumusan: "aku mau bikin sumur" }), true);
@@ -49,5 +49,23 @@ describe("kembali sesudah mencoba", () => {
     const baris = [{ t: "tahap", waktu: "Minggu ini", jadi: "a" }, { t: "tahap", waktu: "Kelak", jadi: "b" }, { t: "langkah", lakukan: "c" }];
     expect(rapikanJawaban("jalan", baris)?.tanggapan).toBe("");
     expect(rapikanJawaban("jalan", [{ t: "tanggapan", teks: "Wajar." }, ...baris])?.tanggapan).toBe("Wajar.");
+  });
+});
+
+describe("lembar mengikuti rencana terbaru", () => {
+  const lembar = { kulihat: "a", kupunya: "b", kubangun: "c", menghidupi: "d", mingguini: "e", khawatir: "f", minta: "g" };
+  const j = { langkah: "langkah lama", alur: { rumusan: "aku mau bikin", nafkahku: "", lembar, lembarDari: "aku mau bikin|langkah lama|" } };
+  it("ditandai usang sesudah langkah diganti", () => {
+    expect(susunProposal({ a: {}, b: {}, r: {}, j }).usang).toBe(false);
+    expect(susunProposal({ a: {}, b: {}, r: {}, j: { ...j, langkah: "langkah baru" } }).usang).toBe(true);
+  });
+  it("pesan WhatsApp panjang tidak memutus kalimat, dan uang serta kekhawatiran dipendekkan terakhir", () => {
+    const k = "Ini kalimat yang cukup panjang supaya pesannya harus dipendekkan. ".repeat(8).trim();
+    const p = susunProposal({ a: {}, b: {}, r: {}, j: { ...j, alur: { ...j.alur, lembar: Object.fromEntries(Object.keys(lembar).map((x) => [x, k])) } } });
+    const t = teksProposalWa(p);
+    expect(t).not.toContain("…");
+    expect(t.length).toBeLessThanOrEqual(1800);
+    const isi = (judul: string) => t.split(`*${judul}*\n`)[1].split("\n")[0].length;
+    expect(isi("Bagaimana ini bisa menghidupi")).toBeGreaterThan(isi("Yang kulihat"));
   });
 });

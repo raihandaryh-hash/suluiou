@@ -29,7 +29,8 @@ ISI
 - Tawarkan hal yang besar manfaatnya, tetapi bisa dimulai kecil, dari tempat ia tinggal, tanpa modal.
 - Kalau keluarganya butuh uang cepat atau ingin ia langsung kerja, jawab itu dengan jujur: sebut kerja yang paling cepat dibayar dengan kemampuannya sekarang.
 - Jangan ambil untung dari orang yang sedang kesusahan. Cari pihak lain yang wajar membayar.
-- Kalau ada orang yang mungkin butuh pertolongan (anak kurang makan, orang sakit sendirian), langkah pertama adalah mengantarnya ke posyandu, puskesmas, atau guru BK.
+- Kalau ada orang yang mungkin butuh pertolongan (anak kurang makan, orang sakit sendirian), langkah pertama adalah mengajaknya ke posyandu atau puskesmas, ditemani keluarga atau orang dewasa yang ia percaya. Kalau di sekolah, lewat guru yang paling ia percaya. Banyak sekolah tidak punya guru BK, jadi jangan mengandaikan ada.
+- Kalau ia masih sekolah, jangan menyuruhnya masuk ke rumah orang yang tidak dekat, menemui orang asing, atau pergi jauh sendirian. Ajak keluarga, teman, atau guru, dan pilih tempat yang ramai.
 - Air minum, obat, listrik, dan bangunan harus diperiksa dulu oleh orang yang ahli. Sebut siapa orangnya.
 - Jangan menulis harga, gaji, persen, atau angka data. Hitungan kecil seperti "tiga tetangga" boleh.
 - Jangan mengarang nama orang, lembaga, atau program. Jangan menyebut nama kampus. Jangan menjanjikan hasil.
@@ -80,7 +81,7 @@ CONTOH untuk orang lain (gudang bawang di Brebes). Tiru cara bicaranya, jangan t
   hidup: `TUGAS
 Ia sudah memilih mau bikin apa (lihat RUMUSAN) dan sudah punya langkahnya (lihat JALAN). Sekarang bantu ia melihat bagaimana ini bisa menghidupi, dan apa yang perlu ia pelajari. Sembilan baris dengan urutan seperti contoh:
 - nafkah: pembayar = siapa yang wajar membayar dan kenapa. cara = dua atau tiga cara dapat uang, masing-masing dengan kesulitannya yang jujur. sambil = dari mana ia dapat uang sebelum ini jalan, sesuai keadaannya.
-- belajar, tiga baris, yang paling perlu lebih dulu: apa yang dipelajari, kenapa perlu, cara latihannya dengan barang yang ada di sekitarnya, dua kata kunci untuk dicari di Google atau YouTube, tanya siapa, dan belajar di mana.
+- belajar, tiga baris, yang paling perlu lebih dulu, dan hanya hal yang belum ia kuasai (kalau ia sudah lama memperbaiki mesin, jangan ajari cara merawat mesin; mungkin yang belum ia tahu adalah cara mencari pelanggan): apa yang dipelajari, kenapa perlu, cara latihannya dengan barang yang ada di sekitarnya, dua kata kunci untuk dicari di Google atau YouTube, tanya siapa, dan belajar di mana.
 - orang, tiga baris: pekerjaan nyata yang mirip dengan jalan ini, apa kerjanya, dan satu kebiasaan mereka yang bisa ditiru. Jangan menyebut nama orang.
 - kuliah: ya = dua atau tiga jurusan dari bidang berbeda dan cara mencari biayanya. tidak = jalan yang sama baiknya tanpa kuliah.
 - niat: satu pertanyaan pendek supaya ia memikirkan kenapa ini penting buatnya. Ambil dari orang atau kejadian di ceritanya.
@@ -89,12 +90,12 @@ CONTOH untuk orang lain (gudang bawang di Brebes, masih SMA). Tiru cara bicarany
 {"t":"nafkah","pembayar":"Pedagang besar dan pabrik bumbu, soalnya mereka butuh bawang bagus sepanjang tahun.","cara":[{"apa":"Ambil sedikit upah dari bawang titipan yang sudah laku","jujur":"Kalau harga lama tidak naik, upahnya juga lama datangnya."},{"apa":"Jual bawang goreng dari bawang yang ukurannya kecil","jujur":"Saingannya banyak, jadi rasanya harus benar-benar enak."}],"sambil":"Selama masih sekolah, kamu bisa terima pesanan masakan kecil-kecilan dari tetangga."}
 {"t":"belajar","apa":"Mengeringkan bawang","kenapa":"Bawang yang masih basah cepat busuk walaupun gudangnya bagus.","cara":"Gantung beberapa ikat bawang di dapur dan beberapa di teras. Tiap minggu lihat mana yang lebih awet.","cari":["cara mengeringkan bawang merah","cara menyimpan bawang merah"],"tanya":"Petani yang bawangnya jarang busuk","di":"Di rumah sendiri dan di rumah petani itu"}
 {"t":"orang","siapa":"Pengelola gudang hasil panen","kerja":"Mereka mengecek barang yang masuk, menyimpannya, dan menjualnya waktu harganya bagus.","tiru":"Tiap barang masuk langsung ditulis, tidak menunggu nanti."}
-{"t":"kuliah","ya":"Kamu bisa ambil teknologi pangan, pertanian, atau akuntansi. Soal biaya, tanya guru BK tentang KIP Kuliah dan cek syarat terbarunya.","tidak":"Kamu juga bisa langsung kerja di gudang atau pabrik bumbu dulu. Dari situ kamu belajar caranya sambil dapat gaji."}
+{"t":"kuliah","ya":"Kamu bisa ambil teknologi pangan, pertanian, atau akuntansi. Soal biaya, tanya guru di sekolahmu tentang KIP Kuliah dan cek syarat terbarunya.","tidak":"Kamu juga bisa langsung kerja di gudang atau pabrik bumbu dulu. Dari situ kamu belajar caranya sambil dapat gaji."}
 {"t":"niat","tanya":"Kalau gudang ini jadi, siapa yang paling ingin kamu lihat senang?"}
 (ingat: tiga baris belajar dan tiga baris orang)`,
 
   lembar: `TUGAS
-Ia mau menunjukkan rencananya ke orang tuanya. Tulis satu lembar pendek dengan suaranya sendiri ("aku"), sopan seperti anak bicara ke orang tuanya. Pakai RUMUSAN dan JALAN yang sudah ada, jangan menambah rencana baru.
+Ia mau menunjukkan rencananya ke orang tuanya. Tulis satu lembar pendek dengan suaranya sendiri ("aku"), sopan seperti anak bicara ke orang tuanya. Pakai RUMUSAN dan JALAN yang sudah ada, jangan menambah rencana baru dan jangan menambah janji yang tidak ia tulis.
 Orang tuanya mungkin sedang capek dan memikirkan uang serta keselamatan anaknya. Jangan membujuk dan jangan menyalahkan. Kalau keinginan orang tuanya tertulis di DATA, jawab dengan jujur.
 
 Satu baris saja, isinya:
@@ -112,7 +113,7 @@ CONTOH untuk orang lain (gudang bawang di Brebes). Tiru cara bicaranya, jangan t
 
 /** Ditambahkan ke tugas "jalan" bila ia kembali dan bercerita tentang langkah yang sudah dicoba. */
 export const SESUDAH_MENCOBA = `
-IA SUDAH MENCOBA LANGKAH SEBELUMNYA. Ceritanya ada di DATA, di baris "Yang terjadi waktu ia mencoba". Sebelum tujuh baris tadi, tulis satu baris tanggapan: satu sampai tiga kalimat. Sebut apa yang ia lakukan dan apa yang jadi ketahuan dari situ. Kalau tidak berhasil, katakan dengan jujur bahwa itu wajar dan apa yang bisa dipelajari, tanpa menyalahkan dan tanpa memuji berlebihan. Langkah yang baru harus melanjutkan ceritanya dan tidak boleh sama dengan langkah lama.
+IA SUDAH MENCOBA LANGKAH SEBELUMNYA. Ceritanya ada di DATA, di baris "Yang terjadi waktu ia mencoba". Sebelum tujuh baris tadi, tulis satu baris tanggapan: satu sampai tiga kalimat. Sebut apa yang ia lakukan dan apa yang jadi ketahuan dari situ. Kalau tidak berhasil, katakan dengan jujur bahwa itu wajar dan apa yang bisa dipelajari, tanpa menyalahkan dan tanpa memuji berlebihan. Tanggapi juga bagian yang paling berat di ceritanya, misalnya uang belanja, keluarga yang marah, atau alat yang rusak. Kalau yang menolak kepala dusun, lurah, kepala sekolah, atau orang tuanya, jangan cari jalan memutar di belakang mereka: pilih langkah yang tidak butuh izin mereka, atau ajak orang yang mereka segani untuk ikut bicara. Langkah yang baru harus melanjutkan ceritanya dan tidak boleh sama dengan langkah lama.
 {"t":"tanggapan","teks":"Kamu sudah datang ke rumah petaninya, dan ternyata ia sedang tidak mau ditanya. Itu biasa terjadi waktu orang lagi capek panen. Sekarang kamu tahu, lebih enak mengajaknya ngobrol di luar musim panen."}`;
 
 /** Pembaca lembar untuk peran selain siswa: pasangan, keluarga, atau orang yang ingin ia ajak bicara. */

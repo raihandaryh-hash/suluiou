@@ -172,6 +172,7 @@ export default function Ringkasan() {
   }
 
   const hasJalanBakti =
+    Boolean(surat.jalanBakti.lihat || surat.jalanBakti.bangun) ||
     surat.jalanBakti.isu.length +
       surat.jalanBakti.subBidang.length +
       surat.jalanBakti.peduli.length >
@@ -287,6 +288,8 @@ export default function Ringkasan() {
               <div className="mt-5 space-y-5">
                 {(
                   [
+                    ["Masalah yang kulihat", surat.jalanBakti.lihat ? [surat.jalanBakti.lihat] : []],
+                    ["Yang mau kubangun", surat.jalanBakti.bangun ? [surat.jalanBakti.bangun] : []],
                     ["Isu yang paling dekat", surat.jalanBakti.isu],
                     ["Sub-bidang yang kamu pilih", surat.jalanBakti.subBidang],
                     ["Yang kamu pedulikan", surat.jalanBakti.peduli],

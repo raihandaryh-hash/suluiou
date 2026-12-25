@@ -15,6 +15,7 @@ import TenunSintesis from "@/components/TenunSintesis";
 import { denganRumusan } from "@/lib/alurBakti";
 import { bacaFase } from "@/lib/perangkat";
 import { tanpaMerendah } from "@/lib/tanpaMerendah";
+import { alurBakti } from "@/data/alurBaktiContent";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 
@@ -141,6 +142,7 @@ export default function Sintesis() {
   const [subPicks, setSubPicks] = useState<string[]>([]);
   const [peduliPicks, setPeduliPicks] = useState<string[]>([]);
   const [roles, setRoles] = useState<string[]>([]);
+  const [alur, setAlur] = useState<{ lihat: string; rumusan: string; punya: string[] }>({ lihat: "", rumusan: "", punya: [] });
   const [langkah, setLangkah] = useState<string>("");
   const [skillSelected, setSkillSelected] = useState<string[]>([]);
   const [fondasi, setFondasi] = useState<Record<string, string>>({});
@@ -166,7 +168,7 @@ export default function Sintesis() {
             peduliPicks?: string[];
             roles?: string[];
             langkah?: string;
-            alur?: { rumusan?: string };
+            alur?: { rumusan?: string; lihat?: string; punya?: string[] };
           };
           const f = (p4.data?.data ?? {}) as SintesisData;
           setFondasi(a);
@@ -174,7 +176,8 @@ export default function Sintesis() {
           setSdgTags(j.sdgTags ?? []);
           setSubPicks(j.subPicks ?? []);
           setPeduliPicks(j.peduliPicks ?? []);
-          setRoles(denganRumusan(j.roles, j.alur?.rumusan));
+          setRoles(j.roles ?? []);
+          setAlur({ lihat: j.alur?.lihat?.trim() ?? "", rumusan: j.alur?.rumusan?.trim() ?? "", punya: j.alur?.punya ?? [] });
           setLangkah(j.langkah ?? "");
           setD({ ...EMPTY, ...f });
           // Mirror Supabase → localStorage so compileSurat() (Surat Perjalanan) works for logged-in users.
@@ -192,7 +195,8 @@ export default function Sintesis() {
             setSdgTags(j.sdgTags ?? []);
             setSubPicks(j.subPicks ?? []);
             setPeduliPicks(j.peduliPicks ?? []);
-            setRoles(denganRumusan(j.roles, j.alur?.rumusan));
+            setRoles(j.roles ?? []);
+            setAlur({ lihat: j.alur?.lihat?.trim() ?? "", rumusan: j.alur?.rumusan?.trim() ?? "", punya: j.alur?.punya ?? [] });
             setLangkah(j.langkah ?? "");
           }
           const phase2bRaw = localStorage.getItem("sulu_phase2b");
@@ -221,8 +225,8 @@ export default function Sintesis() {
     [skillSelected],
   );
   const baktiItems = useMemo(
-    () => [...resolveSubLabels(subPicks), ...resolvePeduliLabels(peduliPicks)],
-    [subPicks, peduliPicks],
+    () => [alur.lihat, ...resolveSubLabels(subPicks), ...resolvePeduliLabels(peduliPicks)].filter(Boolean),
+    [alur.lihat, subPicks, peduliPicks],
   );
   const nilaiBlocks = useMemo(() => {
     const blocks: { q: string; a: string }[] = [];
@@ -302,8 +306,14 @@ export default function Sintesis() {
       <section className="space-y-4">
         <SectionHeader title={S.terbentuk.title} />
         <p className="text-base leading-relaxed text-foreground/90">{S.terbentuk.reflection}</p>
-        {(roles.length > 0 || langkah.trim()) && (
+        {(alur.rumusan || roles.length > 0 || langkah.trim()) && (
           <div className="rounded-xl border border-[hsl(var(--torch-gold))]/40 bg-card p-5 space-y-3">
+            {alur.rumusan && (
+              <p className="text-sm leading-relaxed text-foreground/90">
+                <span className="text-muted-foreground">{alurBakti.gagasan.rumusanLabel}: </span>
+                <span className="font-medium">{alur.rumusan}</span>
+              </p>
+            )}
             {roles.length > 0 && (
               <p className="text-sm leading-relaxed text-foreground/90">
                 <span className="text-muted-foreground">{S.terbentuk.peranLabel}: </span>
@@ -330,15 +340,15 @@ export default function Sintesis() {
         <TenunSintesis
           payload={{
             fondasi: nilaiBlocks,
-            skills: kemampuanItems,
-            bakti: resolveSubLabels(subPicks),
+            skills: [...kemampuanItems, ...alur.punya],
+            bakti: [alur.lihat, ...resolveSubLabels(subPicks)].filter(Boolean),
             siapa: resolvePeduliLabels(peduliPicks),
-            roles,
+            roles: denganRumusan(roles, alur.rumusan),
             langkah,
           }}
           enough={
-            (kemampuanItems.length > 0 || nilaiBlocks.length > 0) &&
-            (subPicks.length > 0 || peduliPicks.length > 0 || roles.length > 0)
+            (kemampuanItems.length > 0 || nilaiBlocks.length > 0 || alur.punya.length > 0) &&
+            (Boolean(alur.rumusan || alur.lihat) || subPicks.length > 0 || peduliPicks.length > 0 || roles.length > 0)
           }
           initialTenun={d.tenun ?? []}
           initialCatatan={d.tenunCatatan ?? ""}

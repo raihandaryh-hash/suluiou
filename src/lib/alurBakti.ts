@@ -52,6 +52,10 @@ export type Alur = {
   langkahPada: number;
   /** Langkah yang terakhir ditanyakan "sudah dicoba?". */
   dijawab: string;
+  /** Cerita hasil mencoba yang sedang ditulis, supaya tidak hilang bila halaman tertutup. */
+  ceritaDraf: string;
+  /** Saran yang sedang diminta; bila halaman ditinggal sebelum jawabannya datang, diminta lagi saat dibuka. */
+  menunggu: "" | JenisSaran;
   dicoba: string;
   /** Langkah yang sudah dijalani beserta ceritanya; bertambah, tidak ditimpa. */
   riwayat: Array<{ langkah: string; cerita: string; pada: number }>;
@@ -62,7 +66,7 @@ export type Alur = {
 export const ALUR_KOSONG: Alur = {
   langkah: 1, terjauh: 1, lihat: "", bantu: "", provinsi: "", kabkota: null, desa: "", angka: [], punya: [], punyaLain: "",
   kenaliLepas: [], keadaan: [], keadaanLain: "", gagasan: null, gagasanDari: "", pilihan: "", rumusan: "", jalan: null, hidup: null, jalanDari: "",
-  nafkahku: "", niat: "", langkahPada: 0, dijawab: "", dicoba: "", riwayat: [], lembar: null, lembarDari: "",
+  nafkahku: "", niat: "", langkahPada: 0, dijawab: "", ceritaDraf: "", menunggu: "", dicoba: "", riwayat: [], lembar: null, lembarDari: "",
 };
 
 export const LEMBAR_KOSONG: Lembar = { kulihat: "", kupunya: "", kubangun: "", menghidupi: "", mingguini: "", khawatir: "", minta: "" };
@@ -131,11 +135,19 @@ export const mintaHidup = (a: Alur, s: Sekitar) =>
 /** Lembar disusun dari jalan yang sedang dipakai: langkah dan catatan nafkah milik pengguna menggantikan saran. */
 export function mintaLembar(a: Alur, s: Sekitar) {
   const j = a.jalan;
+  // Langkah sudah diganti pengguna: gambaran "Minggu ini" yang lama tidak ikut, supaya lembar tidak menyebut langkah lama.
+  const diganti = s.langkah.trim() !== j?.langkah.lakukan;
   const jalan = {
-    inti: j?.inti, tahap: j?.tahap, berat: j?.berat, langkah: { lakukan: s.langkah.trim() },
+    inti: j?.inti, tahap: diganti ? j?.tahap.filter((t) => !/minggu ini/i.test(t.waktu)) : j?.tahap, berat: j?.berat, langkah: { lakukan: s.langkah.trim() },
     nafkah: { ...(a.hidup?.nafkah ?? {}), ...(a.nafkahku.trim() ? { menurut_penulis: a.nafkahku.trim() } : {}) },
   };
   return minta<{ lembar: Lembar }>("lembar", { ...ceritaUntukAI(a, s), rumusan: a.rumusan.trim(), jalan }, [...tulisan(a), s.langkah]);
+}
+
+/** Lembar yang tersimpan sudah tidak sesuai dengan rencana sekarang. */
+export function lembarUsang(alur: unknown, langkah: unknown): boolean {
+  const a = { ...ALUR_KOSONG, ...((alur && typeof alur === "object" ? alur : {}) as Partial<Alur>) };
+  return lembarBerisi(a.lembar) && Boolean(a.lembarDari) && a.lembarDari !== sidikLembar(a, typeof langkah === "string" ? langkah : "");
 }
 
 /** Tanpa AI pun lembar tetap jadi: isian pengguna dipindahkan apa adanya ke kolomnya. */
