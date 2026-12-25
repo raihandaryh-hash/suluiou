@@ -11,7 +11,7 @@ import Cite from "@/components/Cite";
 import DesainLangkah from "@/components/DesainLangkah";
 import RujukanDistress from "@/components/RujukanDistress";
 import { SuluCompanion } from "@/components/sulu/SuluCompanion";
-import { Chip, Lipat } from "@/components/alur/bagian";
+import { Chip } from "@/components/alur/bagian";
 import { BacaanJalanBakti, ContohTantangan, GambaranDaerah, LensaKepedulian } from "@/components/alur/BahanJalanBakti";
 import {
   KembaliLagi, LangkahGagasan, LangkahLembar, LangkahMasalah, LangkahMenghidupi, LangkahMinggu, MintaSaran, type Permintaan,
@@ -22,8 +22,8 @@ import { keselamatanContent } from "@/data/keselamatanContent";
 import { useAuth } from "@/hooks/useAuth";
 import { useProvince } from "@/hooks/useProvince";
 import {
-  ALUR_KOSONG, cukupCerita, lembarBerisi, lembarDariIsian, mintaGagasan, mintaJalan, mintaLembar, sidikCerita, sidikJalan, sidikLembar,
-  type Alur, type JawabanAI, type LangkahAlur, type Sekitar,
+  ALUR_KOSONG, cukupCerita, lembarBerisi, lembarDariIsian, mintaGagasan, mintaHidup, mintaJalan, mintaLembar, sidikCerita, sidikJalan, sidikLembar,
+  type Alur, type JawabanAI, type HasilJalan, type JenisSaran, type LangkahAlur, type Sekitar,
 } from "@/lib/alurBakti";
 import { ambilAdopsiJalanBakti } from "@/lib/claimGuestResult";
 import type { TingkatDistress } from "@/lib/distress";
@@ -173,7 +173,7 @@ export default function JalanBakti() {
   const [kenali, setKenali] = useState<string[]>([]);
   const [distress, setDistress] = useState<TingkatDistress | null>(null);
   const [tanyaKembali, setTanyaKembali] = useState(false);
-  const [minta, setMinta] = useState<Record<"gagasan" | "jalan" | "lembar", Permintaan>>({ gagasan: SIAP, jalan: SIAP, lembar: SIAP });
+  const [minta, setMinta] = useState<Record<JenisSaran, Permintaan>>({ gagasan: SIAP, jalan: SIAP, hidup: SIAP, lembar: SIAP });
   const [yakinTimpa, setYakinTimpa] = useState(false);
   const [kurang, setKurang] = useState("");
 
@@ -349,7 +349,7 @@ export default function JalanBakti() {
   }), [kenali]);
   const sekitar = useMemo(() => sekitarDari(d), [sekitarDari, d]);
 
-  async function saran<H>(jenis: "gagasan" | "jalan" | "lembar", tanya: (a: Alur, s: Sekitar) => Promise<JawabanAI<H>>, pakai: (h: H, bahan: JBData) => void) {
+  async function saran<H>(jenis: JenisSaran, tanya: (a: Alur, s: Sekitar) => Promise<JawabanAI<H>>, pakai: (h: H, bahan: JBData) => void) {
     if (minta[jenis].sibuk) return;
     const bahan = kini.current;
     setMinta((m) => ({ ...m, [jenis]: { sibuk: true, galat: "" } }));
@@ -362,8 +362,11 @@ export default function JalanBakti() {
   const jalankanGagasan = () =>
     saran("gagasan", mintaGagasan, (h, b) => ubah({ gagasan: h, gagasanDari: sidikCerita(b.alur, sekitarDari(b)), pilihan: "" }));
 
+  const jalankanHidup = (jalan?: HasilJalan) =>
+    saran("hidup", (a, s) => mintaHidup(jalan ? { ...a, jalan } : a, s), (h) => ubah({ hidup: h }));
+
   const jalankanJalan = () =>
-    saran("jalan", mintaJalan, (h, b) => ubahData((p) => {
+    saran("jalan", mintaJalan, (h, b) => { ubahData((p) => {
       // Langkah dari saran baru hanya mengganti langkah yang kosong, yang berasal dari saran lama, atau yang sudah dijalani.
       const lama = p.alur.jalan?.langkah;
       const t = p.langkah.trim();
@@ -371,9 +374,9 @@ export default function JalanBakti() {
       return {
         ...p,
         langkah: ganti ? h.langkah.lakukan : p.langkah,
-        alur: { ...p.alur, jalan: h, jalanDari: sidikJalan(b.alur), langkahPada: ganti ? Date.now() : p.alur.langkahPada },
+        alur: { ...p.alur, jalan: h, hidup: null, jalanDari: sidikJalan(b.alur), langkahPada: ganti ? Date.now() : p.alur.langkahPada },
       };
-    }));
+    }); void jalankanHidup(h); });
 
   const jalankanLembar = () => {
     setYakinTimpa(false);
@@ -419,6 +422,9 @@ export default function JalanBakti() {
   const judul = s === 5 && !untukOrangTua ? T.langkah[5].judulUmum : T.langkah[s].judul;
   const jalanBerubah = Boolean(a.jalan) && a.jalanDari !== sidikJalan(a);
   const saranJalan = <MintaSaran p={minta.jalan} ada={Boolean(a.jalan)} berubah={jalanBerubah} onMinta={jalankanJalan} teks={T.hidup} />;
+  const saranHidup = a.jalan && !a.hidup && !minta.jalan.sibuk
+    ? <MintaSaran p={minta.hidup} ada={false} berubah={false} onMinta={() => void jalankanHidup()} teks={{ ...T.hidup, memuat: T.hidup.memuatNafkah, minta: T.hidup.mintaNafkah }} />
+    : null;
 
   return (
     <main className="container mx-auto max-w-2xl px-6 py-8">
@@ -451,7 +457,7 @@ export default function JalanBakti() {
           ditandai={sekitar.tantangan}
           contoh={<ContohTantangan medan={medanTerpilih} subPicks={d.subPicks} onMedan={selectMedan} onSub={toggleSub} />}
           siapa={<LensaKepedulian peduli={d.peduliPicks} onPeduli={togglePeduli} />}
-          daerah={a.provinsi ? <Lipat judul={T.masalah.lipatDaerah} nama="daerah"><GambaranDaerah province={a.provinsi} /></Lipat> : null}
+          daerah={a.provinsi ? <GambaranDaerah province={a.provinsi} judul={T.masalah.lipatDaerah} /> : null}
           bacaan={<BacaanJalanBakti sdgTags={d.sdgTags} onSdg={toggleSdg} />}
         />
       )}
@@ -487,7 +493,7 @@ export default function JalanBakti() {
         />
       )}
 
-      {s === 3 && <LangkahMenghidupi a={a} ubah={ubah} saran={saranJalan} />}
+      {s === 3 && <LangkahMenghidupi a={a} ubah={ubah} saran={minta.hidup.sibuk ? null : saranJalan} saranHidup={saranHidup} />}
 
       {s === 4 && (
         <LangkahMinggu

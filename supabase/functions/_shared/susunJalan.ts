@@ -1,12 +1,12 @@
-// Alur utuh · bentuk data tiga langkah AI (gagasan, jalan, lembar): membersihkan masukan, menyusun pesan, membaca
+// Alur utuh · bentuk data empat langkah AI (gagasan, jalan, hidup, lembar): membersihkan masukan, menyusun pesan, membaca
 // jawaban baris-JSON. Murni (tanpa Deno dan jaringan) supaya bisa diuji. Teks arahan: susunJalanArahan.ts.
-import { ARAHAN, PENGANTAR_BAHAN } from "./susunJalanArahan.ts";
+import { INTI, PEMBACA_LAIN, PENGANTAR_BAHAN, TUGAS } from "./susunJalanArahan.ts";
 import { BANK_BANGUN } from "./bankBangun.ts";
 import { PERAN_DITOLAK } from "./penolakPeran.ts";
 import { bersihkanKonteks } from "./pesan.ts";
 
-export type Langkah = "gagasan" | "jalan" | "lembar";
-export const LANGKAH: Langkah[] = ["gagasan", "jalan", "lembar"];
+export type Langkah = "gagasan" | "jalan" | "hidup" | "lembar";
+export const LANGKAH: Langkah[] = ["gagasan", "jalan", "hidup", "lembar"];
 
 type Rekam = Record<string, unknown>;
 const rekam = (v: unknown): Rekam => (v && typeof v === "object" && !Array.isArray(v) ? (v as Rekam) : {});
@@ -72,26 +72,25 @@ function blokData(m: Masukan): string {
 
 export type PesanGemini = { role: "user" | "model"; parts: Array<{ text: string }> };
 
-/** Arahan sistem + pesan untuk satu langkah. Data pengguna selalu di pesan, tidak pernah di arahan. */
+/** Jalan dari permintaan sebelumnya, ditulis lagi sebagai baris yang sama dengan jawaban model. Tidak memakai riwayat obrolan. */
+function blokJalan(jalan: Rekam | null): string {
+  if (!jalan) return "";
+  const baris = ["inti", "tahap", "berat", "langkah", "nafkah"].flatMap((t) =>
+    (Array.isArray(jalan[t]) ? larik(jalan[t]) : [jalan[t]]).filter((x) => x && typeof x === "object").map((x) => JSON.stringify({ t, ...rekam(x) })));
+  return baris.length ? `<JALAN>\n${baris.join("\n").slice(0, 9000)}\n</JALAN>` : "";
+}
+
+/** Arahan sistem sama untuk semua langkah; pesan berisi tugas langkahnya lalu data. Data pengguna tidak pernah di arahan. */
 export function susunPesan(langkah: Langkah, m: Masukan, untukOrangTua: boolean): { arahan: string; pesan: PesanGemini[] } {
-  const u = (t: string): PesanGemini => ({ role: "user", parts: [{ text: t }] });
-  const rumusan = `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`;
-  if (langkah === "gagasan") {
-    const bahan = m.subPicks.flatMap((id) => BANK_BANGUN[id] ?? []).slice(0, 8);
-    const blok = bahan.length ? `<BAHAN>\n${PENGANTAR_BAHAN}\n${bahan.map((x) => `- ${x}`).join("\n")}\n</BAHAN>\n\n` : "";
-    return { arahan: ARAHAN.gagasan, pesan: [u(blok + blokData(m))] };
-  }
-  if (langkah === "jalan") return { arahan: ARAHAN.jalan, pesan: [u(`${rumusan}\n\n${blokData(m)}`)] };
-  const arahan = untukOrangTua ? ARAHAN.lembar : ARAHAN.lembarUmum;
-  if (!m.jalan) return { arahan, pesan: [u(`${rumusan}\n\n${blokData(m)}\n\nJalannya belum disusun; pakai rumusan dan datanya saja.`)] };
-  return {
-    arahan,
-    pesan: [
-      u(`${rumusan}\n\n${blokData(m)}\n\nSusun jalannya.`),
-      { role: "model", parts: [{ text: JSON.stringify(m.jalan).slice(0, 9000) }] },
-      u("Sekarang tulis lembarnya."),
-    ],
-  };
+  const bahan = langkah === "gagasan" ? m.subPicks.flatMap((id) => BANK_BANGUN[id] ?? []).slice(0, 8) : [];
+  const isi = [
+    TUGAS[langkah] + (langkah === "lembar" && !untukOrangTua ? `\n${PEMBACA_LAIN}` : ""),
+    bahan.length ? `<BAHAN>\n${PENGANTAR_BAHAN}\n${bahan.map((x) => `- ${x}`).join("\n")}\n</BAHAN>` : "",
+    langkah === "gagasan" ? "" : `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`,
+    langkah === "hidup" || langkah === "lembar" ? blokJalan(m.jalan) || "JALAN belum disusun; pakai RUMUSAN dan DATA saja." : "",
+    blokData(m),
+  ];
+  return { arahan: INTI, pesan: [{ role: "user", parts: [{ text: isi.filter(Boolean).join("\n\n") }] }] };
 }
 
 const teks = (v: unknown, n = 500): string =>
@@ -136,7 +135,8 @@ function tutupObjek(s: string, awal: number): number {
 
 const WAJIB: Record<Langkah, Array<[string, number]>> = {
   gagasan: [["baca", 1], ["gagasan", 4]],
-  jalan: [["inti", 1], ["tahap", 4], ["berat", 1], ["langkah", 1], ["nafkah", 1], ["belajar", 2], ["orang", 2], ["kuliah", 1], ["niat", 1]],
+  jalan: [["inti", 1], ["tahap", 4], ["berat", 1], ["langkah", 1]],
+  hidup: [["nafkah", 1], ["belajar", 2], ["orang", 2], ["kuliah", 1], ["niat", 1]],
   lembar: [["lembar", 1]],
 };
 
@@ -188,15 +188,21 @@ export function rapikanJawaban(langkah: Langkah, baris: Rekam[]): Rekam | null {
     return gagasan.length >= 2 ? { baca: teks(satu("baca").teks), gagasan } : null;
   }
   if (langkah === "jalan") {
-    const inti = satu("inti"), berat = satu("berat"), l = satu("langkah"), n = satu("nafkah"), k = satu("kuliah");
+    const inti = satu("inti"), berat = satu("berat"), l = satu("langkah");
     const tahap = semua("tahap")
-      .map((x) => ({ waktu: teks(x.waktu, 40), jadi: teks(x.jadi, 120), buat: teks(x.buat), bisa: daftarTeks(x.bisa, 3) }))
+      .map((x) => ({ waktu: teks(x.waktu, 40), jadi: teks(x.jadi, 160), buat: teks(x.buat), bisa: daftarTeks(x.bisa, 3) }))
       .filter((x) => x.waktu && x.jadi).slice(0, 4);
     const hasil = {
       inti: { judul: teks(inti.judul, 120), untuk: teks(inti.untuk, 240) },
       tahap,
       berat: { tantangan: teks(berat.tantangan), akali: teks(berat.akali) },
       langkah: { lakukan: teks(l.lakukan), dengan: teks(l.dengan, 200), di: teks(l.di, 200), bilang: teks(l.bilang), ringan: teks(l.ringan) },
+    };
+    return hasil.langkah.lakukan && tahap.length >= 2 ? hasil : null;
+  }
+  if (langkah === "hidup") {
+    const n = satu("nafkah"), k = satu("kuliah");
+    const hasil = {
       nafkah: {
         pembayar: teks(n.pembayar),
         cara: larik(n.cara).map((x) => ({ apa: teks(rekam(x).apa, 300), jujur: teks(rekam(x).jujur, 300) })).filter((x) => x.apa).slice(0, 3),
@@ -210,7 +216,7 @@ export function rapikanJawaban(langkah: Langkah, baris: Rekam[]): Rekam | null {
       kuliah: { ya: teks(k.ya, 700), tidak: teks(k.tidak, 700) },
       niat: teks(satu("niat").tanya, 300),
     };
-    return hasil.langkah.lakukan && (hasil.nafkah.pembayar || hasil.nafkah.cara.length) ? hasil : null;
+    return hasil.nafkah.pembayar || hasil.nafkah.cara.length ? hasil : null;
   }
   const x = satu("lembar");
   const lembar = Object.fromEntries(

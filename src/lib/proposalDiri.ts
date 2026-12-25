@@ -154,14 +154,15 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
 
   const langkahJB = teks(m.j.langkah);
   const langkah = LANGKAH_TERPILIH.map((k) => ({ label: RA_LABELS[k] ?? k, isi: teks(m.r[k]) })).filter((x) => x.isi);
-  if (!langkah.some((x) => x.label === (RA_LABELS.aksi30 ?? "aksi30")) && langkahJB) {
+  const lembarMentah = (m.j.alur as Rekam | undefined)?.lembar;
+  const lembar = lembarBerisi(lembarMentah) ? lembarMentah : null;
+  // Lembar sudah memuat langkah minggu ini; jangan diulang di bawahnya.
+  if (!langkah.some((x) => x.label === (RA_LABELS.aksi30 ?? "aksi30")) && langkahJB && !(lembar?.mingguini ?? "").trim()) {
     langkah.unshift({ label: RA_LABELS.aksi30 ?? "Rencana Aksi 30 Hari", isi: langkahJB });
   }
 
   const identitas = teks(m.r[KUNCI_IDENTITAS]);
   const tanya = teks(m.r[KUNCI_TANYA]);
-  const lembarMentah = (m.j.alur as Rekam | undefined)?.lembar;
-  const lembar = lembarBerisi(lembarMentah) ? lembarMentah : null;
   const adaIsi =
     Boolean(lembar) ||
     diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length > 0 ||

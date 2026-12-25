@@ -12,6 +12,9 @@ export type HasilJalan = {
   tahap: Array<{ waktu: string; jadi: string; buat: string; bisa: string[] }>;
   berat: { tantangan: string; akali: string };
   langkah: { lakukan: string; dengan: string; di: string; bilang: string; ringan: string };
+};
+/** Menyusul sesudah jalan, supaya layar tidak lama kosong. */
+export type HasilHidup = {
   nafkah: { pembayar: string; cara: Array<{ apa: string; jujur: string }>; sambil: string };
   belajar: Array<{ apa: string; kenapa: string; cara: string; cari: string[]; tanya: string; di: string }>;
   orang: Array<{ siapa: string; kerja: string; tiru: string }>;
@@ -40,6 +43,7 @@ export type Alur = {
   pilihan: string;
   rumusan: string;
   jalan: HasilJalan | null;
+  hidup: HasilHidup | null;
   jalanDari: string;
   nafkahku: string;
   niat: string;
@@ -55,7 +59,7 @@ export type Alur = {
 
 export const ALUR_KOSONG: Alur = {
   langkah: 1, terjauh: 1, lihat: "", bantu: "", provinsi: "", kabkota: null, desa: "", angka: [], punya: [], punyaLain: "",
-  kenaliLepas: [], keadaan: [], keadaanLain: "", gagasan: null, gagasanDari: "", pilihan: "", rumusan: "", jalan: null, jalanDari: "",
+  kenaliLepas: [], keadaan: [], keadaanLain: "", gagasan: null, gagasanDari: "", pilihan: "", rumusan: "", jalan: null, hidup: null, jalanDari: "",
   nafkahku: "", niat: "", langkahPada: 0, dijawab: "", dicoba: "", riwayat: [], lembar: null, lembarDari: "",
 };
 
@@ -88,7 +92,9 @@ export const sidikLembar = (a: Alur, langkah: string) => [a.rumusan, langkah, a.
 
 export type JawabanAI<H> = { hasil: H } | { distress: TingkatDistress } | { galat: string };
 
-async function minta<H>(langkah: "gagasan" | "jalan" | "lembar", isi: Record<string, unknown>, tulisan: string[]): Promise<JawabanAI<H>> {
+export type JenisSaran = "gagasan" | "jalan" | "hidup" | "lembar";
+
+async function minta<H>(langkah: JenisSaran, isi: Record<string, unknown>, tulisan: string[]): Promise<JawabanAI<H>> {
   const cek = periksaDistressNilai(...tulisan);
   if (cek.cocok && cek.tingkat) return { distress: cek.tingkat };
   try {
@@ -116,12 +122,15 @@ export const mintaGagasan = (a: Alur, s: Sekitar) => minta<HasilGagasan>("gagasa
 export const mintaJalan = (a: Alur, s: Sekitar) =>
   minta<HasilJalan>("jalan", { ...ceritaUntukAI(a, s), rumusan: a.rumusan.trim() }, tulisan(a));
 
+export const mintaHidup = (a: Alur, s: Sekitar) =>
+  minta<HasilHidup>("hidup", { ...ceritaUntukAI(a, s), rumusan: a.rumusan.trim(), jalan: a.jalan }, tulisan(a));
+
 /** Lembar disusun dari jalan yang sedang dipakai: langkah dan catatan nafkah milik pengguna menggantikan saran. */
 export function mintaLembar(a: Alur, s: Sekitar) {
   const j = a.jalan;
   const jalan = {
-    inti: j?.inti, nafkah: { ...(j?.nafkah ?? {}), ...(a.nafkahku.trim() ? { menurut_penulis: a.nafkahku.trim() } : {}) },
-    tahap: j?.tahap?.slice(0, 3), berat: j?.berat, kuliah: j?.kuliah, langkah: { lakukan: s.langkah.trim() },
+    inti: j?.inti, tahap: j?.tahap, berat: j?.berat, langkah: { lakukan: s.langkah.trim() },
+    nafkah: { ...(a.hidup?.nafkah ?? {}), ...(a.nafkahku.trim() ? { menurut_penulis: a.nafkahku.trim() } : {}) },
   };
   return minta<{ lembar: Lembar }>("lembar", { ...ceritaUntukAI(a, s), rumusan: a.rumusan.trim(), jalan }, [...tulisan(a), s.langkah]);
 }
@@ -133,7 +142,7 @@ export function lembarDariIsian(a: Alur, s: Sekitar): Lembar {
     kulihat: c.lihat || s.tantangan.join(", "),
     kupunya: c.punya,
     kubangun: a.rumusan.trim(),
-    menghidupi: a.nafkahku.trim() || [a.jalan?.nafkah.pembayar, a.jalan?.nafkah.sambil].filter(Boolean).join(" "),
+    menghidupi: a.nafkahku.trim() || [a.hidup?.nafkah.pembayar, a.hidup?.nafkah.sambil].filter(Boolean).join(" "),
     mingguini: s.langkah.trim(),
     khawatir: a.jalan ? [a.jalan.berat.tantangan, a.jalan.berat.akali].filter(Boolean).join(" ") : "",
     minta: "",

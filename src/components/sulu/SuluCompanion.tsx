@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { keselamatanContent } from '@/data/keselamatanContent';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Loader2, Bot, User } from 'lucide-react';
+import { useSudahGulir } from '@/hooks/useSudahGulir';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -22,6 +23,7 @@ const suggestedQuestions = [
 
 export function SuluCompanion() {
   const [open, setOpen] = useState(false);
+  const kecil = useSudahGulir();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -163,10 +165,11 @@ export function SuluCompanion() {
             <Button
               onClick={() => setOpen(true)}
               size="lg"
-              className="rounded-full h-14 px-5 gap-2 shadow-xl"
+              aria-label="Tanya Sulu"
+              className={cn('rounded-full h-12 px-4 gap-2 shadow-xl sm:h-14 sm:px-5', kecil && 'max-sm:w-12 max-sm:p-0')}
             >
               <MessageCircle className="w-5 h-5" />
-              <span className="font-medium">Tanya Sulu</span>
+              <span className={cn('font-medium', kecil && 'max-sm:hidden')}>Tanya Sulu</span>
             </Button>
           </motion.div>
         )}

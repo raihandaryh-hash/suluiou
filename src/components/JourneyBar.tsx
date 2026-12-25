@@ -11,16 +11,18 @@ import {
 type Step = {
   num: number;
   label: string;
+  /** Nama pendek untuk HP: di sana angka saja tidak bercerita, dan Jalan Bakti punya langkah bernomor sendiri. */
+  pendek: string;
   href: string;
   disabled?: boolean;
 };
 
 const steps: Step[] = [
-  { num: 1, label: 'Kenali Dunia', href: '/insight' },
-  { num: 2, label: 'Kenali Dirimu', href: '/kenali-dirimu' },
-  { num: 3, label: 'Kenali Jalan Baktimu', href: '/jalan-bakti' },
-  { num: 4, label: 'Sintesis', href: '/sintesis' },
-  { num: 5, label: 'Rencana Baktimu', href: '/rencana-aksi' },
+  { num: 1, label: 'Kenali Dunia', pendek: 'Dunia', href: '/insight' },
+  { num: 2, label: 'Kenali Dirimu', pendek: 'Dirimu', href: '/kenali-dirimu' },
+  { num: 3, label: 'Kenali Jalan Baktimu', pendek: 'Jalan Bakti', href: '/jalan-bakti' },
+  { num: 4, label: 'Sintesis', pendek: 'Sintesis', href: '/sintesis' },
+  { num: 5, label: 'Rencana Baktimu', pendek: 'Rencana', href: '/rencana-aksi' },
 ];
 
 export default function JourneyBar() {
@@ -32,13 +34,13 @@ export default function JourneyBar() {
         aria-label="Journey progress"
         className="sticky top-0 z-30 h-12 border-b border-border/60 bg-background/75 backdrop-blur-md"
       >
-        <ol className="container mx-auto flex h-full items-center justify-start sm:justify-center gap-1 px-4 sm:gap-2 overflow-x-auto whitespace-nowrap">
+        <ol className="container mx-auto flex h-full items-center justify-between sm:justify-center gap-1 px-4 sm:gap-2 overflow-x-auto whitespace-nowrap">
           {steps.map((s, i) => {
             const active = !s.disabled && pathname === s.href;
             const numBadge = (
               <span
                 className={cn(
-                  'inline-flex h-6 w-6 items-center justify-center rounded-full border text-xs tabular-nums transition-colors shrink-0',
+                  'hidden sm:inline-flex h-6 w-6 items-center justify-center rounded-full border text-xs tabular-nums transition-colors shrink-0',
                   active
                     ? 'border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))]/10'
                     : 'border-border bg-secondary/40 group-hover:border-foreground/40',
@@ -62,8 +64,12 @@ export default function JourneyBar() {
               </span>
             );
 
+            const labelPendek = (
+              <span className={cn('sm:hidden', active && 'border-b-2 border-[hsl(var(--torch-gold))] pb-0.5 text-foreground')}>{s.pendek}</span>
+            );
+
             const itemClass = cn(
-              'group flex items-center gap-2 rounded-md px-2 py-1 font-heading text-sm transition-colors shrink-0',
+              'group flex items-center gap-2 rounded-md px-1.5 py-2 sm:px-2 sm:py-1 font-heading text-sm transition-colors shrink-0',
               s.disabled
                 ? 'text-muted-foreground/70 opacity-50 pointer-events-none cursor-not-allowed'
                 : active
@@ -74,6 +80,7 @@ export default function JourneyBar() {
             const content = s.disabled ? (
               <span aria-disabled className={itemClass} title="Segera hadir">
                 {numBadge}
+                {labelPendek}
                 {labelEl}
               </span>
             ) : (
@@ -84,6 +91,7 @@ export default function JourneyBar() {
                 className={itemClass}
               >
                 {numBadge}
+                {labelPendek}
                 {labelEl}
               </Link>
             );
@@ -102,7 +110,7 @@ export default function JourneyBar() {
                   content
                 )}
                 {i < steps.length - 1 && (
-                  <span aria-hidden className="text-muted-foreground/40 text-xs">
+                  <span aria-hidden className="hidden sm:inline text-muted-foreground/40 text-xs">
                     ›
                   </span>
                 )}

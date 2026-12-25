@@ -25,6 +25,8 @@ export const proposalDiriContent = {
     "Ini rangkuman perjalananmu di Sulu, disusun supaya orang tuamu bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
   pengantarUmum:
     "Ini rangkuman perjalananmu di Sulu, disusun supaya orang yang ingin kamu ajak bicara bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
+  pengantarLembar:
+    "Begini lembarmu akan terlihat. Baca sekali lagi, lalu kirim atau cetak. Di bawahnya ada dua hal lain yang boleh kamu tambahkan.",
   isian: {
     identitas: {
       label: "Kalimat tentang diriku saat ini",

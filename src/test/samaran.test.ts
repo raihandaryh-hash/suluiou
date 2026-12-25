@@ -329,3 +329,12 @@ describe("samaran · temuan sedang pemeriksa kelima a4cc419", () => {
     it(`kata umum tetap: ${x}`, () => { const k = new Samaran(x).samarkan(x); expect(k).toMatch(/Allah|Senin|Anak-anak|Teman-teman/); });
   }
 });
+
+describe("samaran · cerita keluarga tidak berubah arti", () => {
+  for (const x of ["Tiap kemarau ibu-ibu jalan dua jam ambil air", "ibu jualan kue, bapak kerja di sawah", "adik putus sekolah, ibu sakit", "bapak merantau, om menganggur", "bapak ingin aku jadi PNS", "Tanya satu ibu berapa banyak air", "ibu tetangga percaya, bapak modal kecil"]) {
+    it(x, () => { expect(new Samaran(x).samarkan(x)).toBe(x); });
+  }
+  for (const [x, bocor] of [["ibu sari jualan", /sari/], ["bapak budi sakit", /budi/], ["Ibu Jalan datang", /Jalan/], ["bu diana bilang", /diana/], ["kak dimas dan mbak rina", /dimas|rina/]] as const) {
+    it(`nama tetap disamarkan: ${x}`, () => { const s = new Samaran(x); const k = s.samarkan(x); expect(k).not.toMatch(bocor); expect(s.buka(k)).toBe(x); });
+  }
+});

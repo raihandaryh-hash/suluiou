@@ -43,7 +43,7 @@ export const alurBakti = {
     bantuContoh: "Misal: ibu-ibu di kampung",
     tempatLabel: "Ini terjadi di mana?",
     provinsi: "Pilih provinsi",
-    desa: "Desa, kelurahan, atau nama tempatnya (boleh dikosongkan)",
+    desa: "Nama desa atau tempatnya, kalau mau",
     lipatTantangan: "Belum kepikiran? Lihat contoh masalah",
     lipatSiapa: "Lihat siapa saja yang mungkin butuh dibantu",
     lipatDaerah: "Lihat gambaran daerahmu",
@@ -73,7 +73,7 @@ export const alurBakti = {
       "Masih sekolah", "Baru lulus sekolah", "Sedang kuliah", "Sudah bekerja", "Sedang mencari kerja", "Mengurus rumah dan anak",
       "Harus segera punya penghasilan", "Biaya kuliah berat", "Keluarga punya harapan lain untukku",
     ],
-    tambahContoh: "Yang lain, misal: bapak ingin aku jadi PNS",
+    tambahContoh: "Misal: bapak ingin aku jadi PNS",
   },
 
   gagasan: {
@@ -96,7 +96,9 @@ export const alurBakti = {
   },
   hidup: {
     pengantar: "Yang berguna bagi orang biasanya dicari orang. Dari situ rezekinya bisa datang.",
-    memuat: "Sulu sedang menyusun jalannya. Bagian ini agak lama, biasanya sekitar satu menit.",
+    memuat: "Sulu sedang menyusun jalannya. Biasanya kurang dari satu menit.",
+    memuatNafkah: "Sulu sedang memikirkan siapa yang mau membayar dan apa yang perlu dipelajari. Sambil menunggu, baca dulu jalannya di bawah.",
+    mintaNafkah: "Carikan cara menghidupinya",
     minta: "Susunkan jalannya",
     mintaLain: "Susun ulang",
     berubah: "Yang mau kamu bangun sudah berubah sejak jalan ini disusun.",

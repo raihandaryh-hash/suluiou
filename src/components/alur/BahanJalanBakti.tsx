@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { api } from "@/services/api";
 import { jalanBaktiContent as C } from "@/data/jalanBaktiContent";
 import { keselamatanContent } from "@/data/keselamatanContent";
-import { Chip, SectionHeader, Touchpoint } from "@/components/alur/bagian";
+import { Chip, Lipat, SectionHeader, Touchpoint } from "@/components/alur/bagian";
 
 type ProvinceContext = {
   economic_sectors: string[];
@@ -120,7 +120,7 @@ export function BacaanJalanBakti({ sdgTags, onSdg }: { sdgTags: string[]; onSdg:
   );
 }
 
-export function GambaranDaerah({ province }: { province: string }) {
+export function GambaranDaerah({ province, judul }: { province: string; judul: string }) {
   const [provinceCtx, setProvinceCtx] = useState<ProvinceContext | null>(null);
   useEffect(() => {
     let aktif = true;
@@ -128,8 +128,10 @@ export function GambaranDaerah({ province }: { province: string }) {
     api.getProvinceContext(province).then((c) => { if (aktif) setProvinceCtx(c); }).catch(() => { /* blok ini pendukung */ });
     return () => { aktif = false; };
   }, [province]);
+  // Tanpa isi yang sudah diperiksa, lipatannya tidak ditampilkan sama sekali.
+  if (!provinceCtx?.data_verified) return null;
   return (
-    <>
+    <Lipat judul={judul} nama="daerah">
           {province && provinceCtx && provinceCtx.data_verified &&
             (provinceCtx.narrative_hooks.length > 0 ||
               provinceCtx.economic_sectors.length > 0 ||
@@ -206,7 +208,7 @@ export function GambaranDaerah({ province }: { province: string }) {
               <Separator className="my-10" />
             </>
           )}
-    </>
+    </Lipat>
   );
 }
 

@@ -69,11 +69,11 @@ Deno.test("tanpa akun ditolak; tanpa cerita atau rumusan model tidak dipanggil",
   pengguna = semula;
 });
 
-Deno.test("lembar: jalan sebelumnya ikut sebagai jawaban model; peran selain siswa mendapat lembar untuk orang terdekat", () => {
-  const m = bacaMasukan({ ...isi, rumusan: "Aku mau bikin penampung air.", jalan: { inti: { judul: "Air" } } });
-  const siswa = susunPesan("lembar", m, true), umum = susunPesan("lembar", m, false);
-  assertEquals(siswa.pesan.map((x) => x.role), ["user", "model", "user"]);
-  assert(!siswa.arahan.includes("PEMBACA LEMBAR KALI INI") && umum.arahan.includes("PEMBACA LEMBAR KALI INI"));
+Deno.test("hidup dan lembar: jalan sebelumnya ikut di pesan yang sama; peran selain siswa mendapat lembar untuk orang terdekat", () => {
+  const m = bacaMasukan({ ...isi, rumusan: "Aku mau bikin penampung air.", jalan: { inti: { judul: "Air" }, tahap: [{ waktu: "Kelak" }], nafkah: { pembayar: "Warga" } } });
+  const isiPesan = (l: "hidup" | "lembar", ortu: boolean) => { const p = susunPesan(l, m, ortu).pesan; assertEquals(p.map((x) => x.role), ["user"]); return p[0].parts[0].text; };
+  for (const l of ["hidup", "lembar"] as const) assert(isiPesan(l, true).includes('{"t":"inti","judul":"Air"}\n{"t":"tahap","waktu":"Kelak"}\n{"t":"nafkah"'));
+  assert(!isiPesan("lembar", true).includes("PEMBACA LEMBAR KALI INI") && isiPesan("lembar", false).includes("PEMBACA LEMBAR KALI INI"));
 });
 
 Deno.test("pembaca jawaban menerima gaya berbagai model", () => {
@@ -92,12 +92,12 @@ Deno.test("angka karangan dibuang, angka resmi dan angka milik pengguna tetap", 
   assertEquals(f("Modalnya Rp 500.000 saja. Mulai dari tiga tetangga."), "Mulai dari tiga tetangga.");
 });
 
-Deno.test("jalan: teladan yang ditolak disaring, kepala desa boleh, tanda pisah panjang hilang", () => {
-  const h = rapikanJawaban("jalan", [
-    { t: "langkah", lakukan: "Tanya ibu — sore ini" }, { t: "nafkah", pembayar: "Warga", cara: [] },
+Deno.test("hidup: teladan yang ditolak disaring, kepala desa boleh, tanda pisah panjang hilang", () => {
+  const h = rapikanJawaban("hidup", [
+    { t: "nafkah", pembayar: "Warga — sekitar", cara: [] },
     { t: "orang", siapa: "Relawan" }, { t: "orang", siapa: "Kepala desa yang berlatar ilmu tanah" },
-  ]) as { orang: unknown[]; langkah: { lakukan: string } };
-  assertEquals([h.orang.length, h.langkah.lakukan], [1, "Tanya ibu, sore ini"]);
+  ]) as { orang: unknown[]; nafkah: { pembayar: string } };
+  assertEquals([h.orang.length, h.nafkah.pembayar], [1, "Warga, sekitar"]);
 });
 
 Deno.test("penyedia bergaya chat/completions: panggilan biasa dan beraliran", async () => {

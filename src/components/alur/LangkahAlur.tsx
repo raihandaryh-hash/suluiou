@@ -186,31 +186,34 @@ const Baris = ({ nama, children }: { nama: string; children: ReactNode }) => (
 );
 const Sub = ({ children }: { children: ReactNode }) => <h2 className="font-heading text-lg font-semibold text-foreground">{children}</h2>;
 
-export function LangkahMenghidupi({ a, ubah, saran }: { a: Alur; ubah: Ubah; saran: ReactNode }) {
-  const H = T.hidup, j = a.jalan;
+export function LangkahMenghidupi({ a, ubah, saran, saranHidup }: { a: Alur; ubah: Ubah; saran: ReactNode; saranHidup: ReactNode }) {
+  const H = T.hidup, j = a.jalan, h = a.hidup;
   return (
     <div className="space-y-8">
       <p className="rounded-xl bg-secondary/50 p-4 text-[15px] font-medium leading-relaxed text-foreground">{a.rumusan}</p>
       <p className={isi}>{H.pengantar}</p>
+      {h && (
+        <section className={cn(kartu, "space-y-4")} data-uji="nafkah">
+          {h.nafkah.pembayar && <div className="space-y-1"><Sub>{H.pembayar}</Sub><p className={isi}>{h.nafkah.pembayar}</p></div>}
+          {h.nafkah.cara.length > 0 && (
+            <div className="space-y-3">
+              <Sub>{H.cara}</Sub>
+              <ul className="space-y-3">
+                {h.nafkah.cara.map((c) => (
+                  <li key={c.apa} className="border-l-2 border-border pl-3">
+                    <p className={isi}>{c.apa}</p>
+                    {c.jujur && <p className={kecil}>{H.jujur}: {c.jujur}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {h.nafkah.sambil && <div className="space-y-1"><Sub>{H.sambil}</Sub><p className={isi}>{h.nafkah.sambil}</p></div>}
+        </section>
+      )}
+      {saranHidup}
       {j && (
         <>
-          <section className={cn(kartu, "space-y-4")} data-uji="nafkah">
-            {j.nafkah.pembayar && <div className="space-y-1"><Sub>{H.pembayar}</Sub><p className={isi}>{j.nafkah.pembayar}</p></div>}
-            {j.nafkah.cara.length > 0 && (
-              <div className="space-y-3">
-                <Sub>{H.cara}</Sub>
-                <ul className="space-y-3">
-                  {j.nafkah.cara.map((c) => (
-                    <li key={c.apa} className="border-l-2 border-border pl-3">
-                      <p className={isi}>{c.apa}</p>
-                      {c.jujur && <p className={kecil}>{H.jujur}: {c.jujur}</p>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {j.nafkah.sambil && <div className="space-y-1"><Sub>{H.sambil}</Sub><p className={isi}>{j.nafkah.sambil}</p></div>}
-          </section>
           <section className="space-y-4">
             <Sub>{H.tahap}</Sub>
             <ol className="space-y-5 border-l-2 border-[hsl(var(--torch-gold))]/50 pl-5">
@@ -227,10 +230,10 @@ export function LangkahMenghidupi({ a, ubah, saran }: { a: Alur; ubah: Ubah; sar
           {j.berat.tantangan && (
             <section className={cn(kartu, "space-y-2")}><Sub>{H.berat}</Sub><p className={isi}>{j.berat.tantangan}</p><p className={isi}>{j.berat.akali}</p></section>
           )}
-          {j.belajar.length > 0 && (
+          {h && h.belajar.length > 0 && (
             <Lipat judul={H.belajar} nama="belajar">
               <ul className="space-y-6">
-                {j.belajar.map((b) => (
+                {h.belajar.map((b) => (
                   <li key={b.apa} className="space-y-1.5">
                     <p className="font-semibold text-foreground">{b.apa}</p>
                     {b.kenapa && <Baris nama={H.kenapa}>{b.kenapa}</Baris>}
@@ -249,10 +252,10 @@ export function LangkahMenghidupi({ a, ubah, saran }: { a: Alur; ubah: Ubah; sar
               </ul>
             </Lipat>
           )}
-          {j.orang.length > 0 && (
+          {h && h.orang.length > 0 && (
             <Lipat judul={H.orang} nama="orang">
               <ul className="space-y-5">
-                {j.orang.map((o) => (
+                {h.orang.map((o) => (
                   <li key={o.siapa} className="space-y-1.5">
                     <p className="font-semibold text-foreground">{o.siapa}</p>
                     <p className="text-sm leading-relaxed text-foreground/90">{o.kerja}</p>
@@ -262,11 +265,11 @@ export function LangkahMenghidupi({ a, ubah, saran }: { a: Alur; ubah: Ubah; sar
               </ul>
             </Lipat>
           )}
-          {(j.kuliah.ya || j.kuliah.tidak) && (
+          {h && (h.kuliah.ya || h.kuliah.tidak) && (
             <Lipat judul={`${H.kuliah}, ${H.tanpaKuliah.toLowerCase()}`} nama="kuliah">
               <div className="space-y-4">
-                {j.kuliah.ya && <Baris nama={H.kuliah}>{j.kuliah.ya}</Baris>}
-                {j.kuliah.tidak && <Baris nama={H.tanpaKuliah}>{j.kuliah.tidak}</Baris>}
+                {h.kuliah.ya && <Baris nama={H.kuliah}>{h.kuliah.ya}</Baris>}
+                {h.kuliah.tidak && <Baris nama={H.tanpaKuliah}>{h.kuliah.tidak}</Baris>}
               </div>
             </Lipat>
           )}
@@ -274,7 +277,7 @@ export function LangkahMenghidupi({ a, ubah, saran }: { a: Alur; ubah: Ubah; sar
       )}
       {saran}
       <Kolom id="alur-nafkahku" judul={H.sendiriLabel}>
-        <Textarea id="alur-nafkahku" rows={3} maxLength={600} placeholder={j ? H.sendiriContoh : ""} value={a.nafkahku} onChange={(e) => ubah({ nafkahku: e.target.value })} />
+        <Textarea id="alur-nafkahku" rows={3} maxLength={600} placeholder={h ? H.sendiriContoh : ""} value={a.nafkahku} onChange={(e) => ubah({ nafkahku: e.target.value })} />
       </Kolom>
     </div>
   );
@@ -317,7 +320,7 @@ export function LangkahMinggu({ a, ubah, langkah, onLangkah, caraLain, saran }: 
         </section>
       )}
       {saran}
-      <Kolom id="alur-niat" judul={a.jalan?.niat || W.niatBawaan} bantuan={W.niatContoh}>
+      <Kolom id="alur-niat" judul={a.hidup?.niat || W.niatBawaan} bantuan={W.niatContoh}>
         <Textarea id="alur-niat" rows={2} maxLength={400} value={a.niat} onChange={(e) => ubah({ niat: e.target.value })} />
       </Kolom>
       <Lipat judul={W.lipatCaraLain} nama="cara-lain">{caraLain}</Lipat>
@@ -338,7 +341,7 @@ export function LangkahLembar({ a, ubah, untukOrangTua, saran, ringkasan }: { a:
           <section className={cn(kartu, "space-y-5")} data-uji="lembar">
             {L.bagian.map(([k, judul]) => (
               <Kolom key={k} id={`lembar-${k}`} judul={judul}>
-                <Textarea id={`lembar-${k}`} rows={Math.min(7, Math.max(2, Math.ceil((l[k] ?? "").length / 38)))} maxLength={700} value={l[k] ?? ""} onChange={(e) => setKolom(k, e.target.value)} />
+                <Textarea id={`lembar-${k}`} rows={Math.min(7, Math.max(2, Math.ceil((l[k] ?? "").length / 33)))} maxLength={700} value={l[k] ?? ""} onChange={(e) => setKolom(k, e.target.value)} />
               </Kolom>
             ))}
           </section>

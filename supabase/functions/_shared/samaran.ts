@@ -39,6 +39,19 @@ anda kamu kalian engkau kau siswa siswi murid pengguna sedang sulu kakak semua s
 // Nama yang juga kata biasa (War Room nama_umum.js NAMA_KATA_BIASA): tidak dicari dalam huruf kecil, supaya "indah" tetap kata biasa.
 const NAMA_KATA_BIASA = new Set(`indah putri putra budi sari jaya mulia iman amal ikhlas rahmat hidayah rizki rezeki intan permata melati bunga cahya cahaya
 fajar bayu agung bagus dewi ayu kurnia wati santi suci endah rosa mega yoga dian dini nur umi tri eka dwi lia lina risa alam`.split(/\s+/));
+// "Ibu jalan dua jam", "bapak kerja di sawah", "adik putus sekolah": cerita keluarga adalah isi utama Sulu, dan kata kerjanya pernah
+// terganti nama tiruan sebelum sampai ke AI. Berlaku hanya untuk huruf kecil; "Ibu Jalan" berhuruf kapital tetap dianggap nama.
+const KATA_CERITA = new Set(`jalan kerja jualan jual beli masak cuci sakit sehat tua muda sendiri sendirian butuh perlu ingin pengen pengin suka sering jarang selalu
+kadang pernah tidak nggak gak ngga enggak ga tak bukan punya jadi ikut pergi pulang datang ambil angkut angkat bawa cari dapat dapet kasih beri buat bikin
+pakai tahu tau lihat liat dengar rasa takut khawatir kuatir sedih senang marah malu lelah capek capai lapar haus miskin susah sulit meninggal wafat sudah udah
+baru masih akan harus wajib cuma hanya pun jadi tani petani buruh nelayan pedagang tukang sopir ojek rantau merantau sekolah kuliah putus lulus tinggal
+tidur bangun duduk main makan minum urus asuh rawat jaga antar jemput tunggu tanya cerita bicara marahin dukung larang setuju saling banyak satu dua tiga
+empat lima para sana sini situ dekat jauh rumah kampung desa pasar sawah kebun hamil lahiran janda duda yatim lansia nya pada karena sebab supaya agar tapi
+tetapi lalu terus kemudian saat ketika waktu pagi siang sore malam tiap setiap semakin makin lebih paling sangat banget selama sejak sampai hingga oleh
+berapa mana kenapa mengapa seperti adalah ialah biasa dulu nanti besok kandung tiri angkat kos warung tangga ngomong ngobrol nangis ngerti paham percaya izin restu
+uang modal utang hutang gaji motor hp air makanan obat anak cucu suami istri tetangga teman keluarga orang warga lain lainnya dirumah disini disana doang kok sih`.split(/\s+/));
+const KATA_BERIMBUHAN = /^(?:meng|meny|memb|memp|mend|menj|menc|men(?=[aiueo])|ber|ter|di(?!an|mas|nd))\p{Ll}{4,}$|^\p{Ll}{3,}kan$/u;
+const kataCerita = (w: string) => /^\p{Ll}/u.test(w) && (KATA_CERITA.has(w) || KATA_BERIMBUHAN.test(w));
 const KATA = String.raw`\p{L}[\p{L}'’]*(?:-\p{L}[\p{L}'’]*)*`; // tanda hubung ikut: "Ani-Wati" satu nama
 // Tanpa flag i: dengan i, \p{Lu} ikut cocok dengan huruf kecil. Sapaan dibuat tiga varian huruf secara manual.
 const tigaVarian = (alt: string) => alt.split("|").flatMap((w) => [w, w[0].toUpperCase() + w.slice(1), w.toUpperCase()]).join("|");
@@ -63,7 +76,7 @@ function bersihkan(w: string): string | null {
 function namaDariCocok(kataStr: string, wajibKapital: boolean): string | null {
   const kata = kataStr.split(/[ \t]+/);
   const awal = bersihkan(kata[0]);
-  if (!awal || (wajibKapital && !/^\p{Lu}/u.test(awal))) return null;
+  if (!awal || kataCerita(awal) || (wajibKapital && !/^\p{Lu}/u.test(awal))) return null;
   const nama = [awal];
   if (awalKapital(awal) && awal === kata[0]) {
     for (const w of kata.slice(1)) {
