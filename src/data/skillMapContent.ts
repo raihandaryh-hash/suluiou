@@ -20,7 +20,7 @@ export interface SkillLayer { id: number; name: string; subtitle: string; note: 
 export const LAYERS: SkillLayer[] = [
   { id: 0, name: "Sikap dan Disposisi", subtitle: "Ini akar dari segalanya. Bukan yang diajarkan di kelas, tapi terbentuk dari cara kamu menghadapi hidup sehari-hari, pilihan kecil, kegagalan, dan bagaimana kamu bangkit lagi. Tanpa fondasi ini, skill lain mudah goyah.", note: "Contoh: Rasa ingin tahu yang terus menyala, ulet menghadapi kesulitan, jujur pada diri sendiri, dan bertanggung jawab atas pilihanmu.", colors: { bg: "#FEF3C7", border: "#FCD34D", text: "#92400E", pill: "#FFFBEB", pillBorder: "#FDE68A", pillText: "#78350F", dot: "#F59E0B", ring: "#FCD34D" } },
   { id: 1, name: "Kapasitas Manusia", subtitle: "Ini yang membuat manusia sulit digantikan AI, setidaknya untuk waktu yang lama. Mesin bisa menghitung dan mengolah data, tapi belum bisa benar-benar memahami orang, memimpin dengan hati, atau menemukan solusi di situasi yang rumit.", note: "Contoh: Empati, berpikir kritis, kepemimpinan, dan kreativitas.", colors: { bg: "#F0FDFA", border: "#5EEAD4", text: "#134E4A", pill: "#F0FDFA", pillBorder: "#99F6E4", pillText: "#0F766E", dot: "#14B8A6", ring: "#5EEAD4" } },
-  { id: 2, name: "Skill Lintas Bidang", subtitle: "Keterampilan yang berguna di hampir semua pekerjaan. Bisa dilatih melalui kursus, pengalaman, dan latihan berulang, tapi hasilnya akan jauh lebih kuat kalau ditopang oleh Layer 0 dan 1.", note: "Contoh: Komunikasi yang jelas di berbagai situasi, literasi data dan AI, mengajar atau membimbing orang lain, serta kepedulian terhadap lingkungan.", colors: { bg: "#EFF6FF", border: "#93C5FD", text: "#1E3A5F", pill: "#EFF6FF", pillBorder: "#BFDBFE", pillText: "#1D4ED8", dot: "#3B82F6", ring: "#93C5FD" } },
+  { id: 2, name: "Skill Lintas Bidang", subtitle: "Keterampilan yang berguna di hampir semua pekerjaan. Bisa dilatih melalui kursus, pengalaman, dan latihan berulang, tapi hasilnya akan jauh lebih kuat kalau ditopang oleh Lapis 0 dan 1.", note: "Contoh: Komunikasi yang jelas di berbagai situasi, literasi data dan AI, mengajar atau membimbing orang lain, serta kepedulian terhadap lingkungan.", colors: { bg: "#EFF6FF", border: "#93C5FD", text: "#1E3A5F", pill: "#EFF6FF", pillBorder: "#BFDBFE", pillText: "#1D4ED8", dot: "#3B82F6", ring: "#93C5FD" } },
   { id: 3, name: "Domain dan Sektor", subtitle: "Keahlian khusus yang dibutuhkan di bidang atau industri tertentu. Inilah yang biasanya membuatmu dibutuhkan oleh tempat kerja tertentu.", note: "Contoh: Keuangan syariah, energi terbarukan, pendidikan anak, atau pelayanan kesehatan masyarakat.", colors: { bg: "#F8FAFC", border: "#CBD5E1", text: "#334155", pill: "#F8FAFC", pillBorder: "#E2E8F0", pillText: "#475569", dot: "#64748B", ring: "#CBD5E1" } },
 ];
 
@@ -122,41 +122,41 @@ export const CONNECTION_BASIS: ConnectionBasisEntry[] = [
 ];
 
 export const ISTILAH_BRIDGE: { popular: string; layer: string; nodes: { label: string; id: string | null; note?: string }[]; primary: string | false; note?: string }[] = [
-  { popular: "Soft skills", layer: "Layer 0 + Layer 1", nodes: [
-    { label: "Sikap & Disposisi", id: null, note: "(seluruh Layer 0)" },
-    { label: "Kapasitas Manusia", id: null, note: "(seluruh Layer 1)" },
+  { popular: "Soft skills", layer: "Lapis 0 + Lapis 1", nodes: [
+    { label: "Sikap & Disposisi", id: null, note: "(seluruh Lapis 0)" },
+    { label: "Kapasitas Manusia", id: null, note: "(seluruh Lapis 1)" },
   ], primary: false, note: "Soft skills itu istilah populer. Di kajian akademis, isinya biasa disebut sikap dan disposisi, serta kapasitas manusia." },
-  { popular: "Berpikir Kritis / Critical Thinking", layer: "Layer 1", nodes: [
+  { popular: "Berpikir Kritis / Critical Thinking", layer: "Lapis 1", nodes: [
     { label: "Berpikir Analitis", id: "berpikir-analitis" },
     { label: "Berpikir Sistemik", id: "berpikir-sistemik" },
   ], primary: "berpikir-analitis", note: "Dalam OECD Learning Compass, Critical Thinking mencakup kemampuan mengevaluasi bukti dan mempertanyakan asumsi, ini terdistribusi di Berpikir Analitis dan Berpikir Sistemik di peta ini." },
-  { popular: "Teamwork", layer: "Layer 1–2", nodes: [
+  { popular: "Teamwork", layer: "Lapis 1–2", nodes: [
     { label: "Empati", id: "empati" },
     { label: "Kepemimpinan", id: "kepemimpinan" },
     { label: "Komunikasi Kompleks", id: "komunikasi-kompleks" },
   ], primary: "empati" },
-  { popular: "Emotional Intelligence / EQ", layer: "Layer 0–1", nodes: [
+  { popular: "Emotional Intelligence / EQ", layer: "Lapis 0–1", nodes: [
     { label: "Empati", id: "empati" },
     { label: "Kesadaran Diri", id: "kesadaran-diri" },
   ], primary: "empati" },
-  { popular: "Problem solving", layer: "Layer 1", nodes: [
+  { popular: "Problem solving", layer: "Lapis 1", nodes: [
     { label: "Berpikir Analitis", id: "berpikir-analitis" },
     { label: "Berpikir Kreatif", id: "berpikir-kreatif" },
   ], primary: "berpikir-analitis" },
-  { popular: "Komunikasi", layer: "Layer 1–2", nodes: [
+  { popular: "Komunikasi", layer: "Lapis 1–2", nodes: [
     { label: "Komunikasi Kompleks", id: "komunikasi-kompleks" },
     { label: "Empati", id: "empati" },
   ], primary: "komunikasi-kompleks" },
-  { popular: "Kepemimpinan / Leadership", layer: "Layer 1", nodes: [
+  { popular: "Kepemimpinan / Leadership", layer: "Lapis 1", nodes: [
     { label: "Kepemimpinan dan Pengaruh Sosial", id: "kepemimpinan" },
     { label: "Empati", id: "empati" },
   ], primary: "kepemimpinan" },
   // Catatan sumber: skillMapGel2Content.ts (#32, #140).
-  { popular: "Adaptability", layer: "Layer 0", nodes: [
+  { popular: "Adaptability", layer: "Lapis 0", nodes: [
     { label: "Resiliensi", id: "resiliensi" },
     { label: "Rasa Ingin Tahu", id: "rasa-ingin-tahu" },
   ], primary: "resiliensi", note: catatanAdaptability },
-  { popular: "Growth mindset", layer: "Layer 0", nodes: [
+  { popular: "Growth mindset", layer: "Lapis 0", nodes: [
     { label: "Rasa Ingin Tahu", id: "rasa-ingin-tahu" },
     { label: "Resiliensi", id: "resiliensi" },
   ], primary: "rasa-ingin-tahu" },

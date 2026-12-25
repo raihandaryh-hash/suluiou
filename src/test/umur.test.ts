@@ -1,6 +1,6 @@
 // Uji aturan kunci umur Tonggak 2a (manifest v0.6 A.3, A.9; §6.1).
 import { describe, it, expect } from "vitest";
-import { putuskanTulisan, sisaRalat, MASA_RALAT_MS, type MetaUmur } from "../../supabase/functions/_shared/umur";
+import { putuskanTulisan, MASA_RALAT_MS, type MetaUmur } from "../../supabase/functions/_shared/umur";
 
 const t0 = new Date("2026-11-12T08:00:00Z");
 const nanti = (ms: number) => new Date(t0.getTime() + ms);
@@ -19,23 +19,26 @@ describe("kunci umur", () => {
     if (!a.ok) throw new Error();
     const b = putuskanTulisan(a.meta, { peran: "guru", menyatakan18: true }, nanti(MASA_RALAT_MS - 1000));
     expect(b.ok && b.meta.dewasa).toBe(true);
-    expect(sisaRalat(a.meta, nanti(60_000))).toBeGreaterThan(0);
+    expect(b.ok && b.meta.asesmen_perlu_cek).toBeFalsy();
   });
-  it("sesudah masa ralat: ke dewasa ditolak, ke lebih ketat boleh", () => {
+  it("boleh diubah sendiri kapan saja; dari di bawah 18 ke dewasa menandai asesmen", () => {
     const a = putuskanTulisan({}, { peran: "siswa", menyatakan18: false }, t0);
     if (!a.ok) throw new Error();
-    expect(putuskanTulisan(a.meta, { peran: "umum", menyatakan18: true }, nanti(MASA_RALAT_MS + 1000))).toEqual({ ok: false, alasan: "terkunci_arah_longgar" });
+    const b = putuskanTulisan(a.meta, { peran: "umum", menyatakan18: true }, nanti(MASA_RALAT_MS + 1000));
+    expect(b.ok && b.meta.dewasa && b.meta.peran === "umum" && b.meta.asesmen_perlu_cek).toBe(true);
+    if (!b.ok) throw new Error();
+    const c = putuskanTulisan(b.meta, { peran: "guru", menyatakan18: true }, nanti(MASA_RALAT_MS + 2000));
+    expect(c.ok && c.meta.asesmen_perlu_cek).toBe(true);
     const d = putuskanTulisan({}, { peran: "umum", menyatakan18: true }, t0);
     if (!d.ok) throw new Error();
     const k = putuskanTulisan(d.meta, { peran: "siswa", menyatakan18: false }, nanti(MASA_RALAT_MS + 1000));
     expect(k.ok && k.meta.dewasa).toBe(false);
-    expect(sisaRalat(d.meta, nanti(MASA_RALAT_MS + 1000))).toBe(0);
   });
-  it("akun hasil backfill atau aktivasi kode tidak punya masa ralat", () => {
+  it("akun hasil backfill atau aktivasi kode juga boleh berubah, asesmennya tetap tertutup", () => {
     for (const sumber of ["backfill_siswa", "aktivasi_peserta"]) {
       const lama: MetaUmur = { dewasa: false, umur_terkunci: true, umur_sumber: sumber, umur_ditulis_pada: t0.toISOString() };
-      expect(putuskanTulisan(lama, { peran: "umum", menyatakan18: true }, nanti(1000)).ok).toBe(false);
-      expect(sisaRalat(lama, nanti(1000))).toBe(0);
+      const h = putuskanTulisan(lama, { peran: "umum", menyatakan18: true }, nanti(1000));
+      expect(h.ok && h.meta.dewasa && h.meta.asesmen_perlu_cek).toBe(true);
     }
   });
   it("peran tidak dikenal ditolak", () => {

@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
-import { VARIAN_AKTIF } from '@/data/izinKuliahContent';
 import { TEKS_WALI } from '@/data/izinWaliContent';
 import {
   kelolaIzinWali, lihatTautanWali, setujuIzinWali, tarikIzinWali, tautanKelola, tanggalId,
@@ -29,7 +28,7 @@ function Bingkai({ children }: { children: React.ReactNode }) {
 }
 
 function Setuju({ token }: { token: string }) {
-  const t = TEKS_WALI[VARIAN_AKTIF];
+  const t = TEKS_WALI;
   const [keadaan, setKeadaan] = useState<KeadaanTautan | 'memuat' | 'galat'>('memuat');
   const [teks, setTeks] = useState<TeksIzinServer | null>(null);
   const [versi, setVersi] = useState('');
@@ -118,7 +117,7 @@ function Setuju({ token }: { token: string }) {
 }
 
 function Kelola({ kode }: { kode: string }) {
-  const t = TEKS_WALI[VARIAN_AKTIF];
+  const t = TEKS_WALI;
   const [status, setStatus] = useState<{ aktif: boolean; diberikan_pada: string; dicabut_pada: string | null } | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
   const [kirim, setKirim] = useState(false);

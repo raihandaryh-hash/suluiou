@@ -45,8 +45,8 @@ describe("pesan dan sakelar", () => {
     expect(m).toContain("tanpa nama orang nyata");
     expect(m).toContain("jangan menilai rancangan layak atau tidak layak");
   });
-  it("fitur AI baru mati sampai Raihan menyalakannya", () => {
-    expect(PETA_BEKAL_AI_TERBUKA).toBe(false);
+  it("dinyalakan Raihan 25 Des 2026", () => {
+    expect(PETA_BEKAL_AI_TERBUKA).toBe(true);
   });
 });
 

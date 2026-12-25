@@ -153,7 +153,7 @@ const App = () => {
             <Route path="/results" element={<Results />} />
             <Route path="/hasil/:resultId" element={<PublicResult />} />
             <Route path="/suar" element={<Suar />} />
-            {/* B10: halaman publik penjelasan cabang distress (teks DRAF) */}
+            {/* B10: halaman publik penjelasan cabang distress */}
             <Route path="/bila-tidak-baik-baik-saja" element={<BilaTidakBaikBaikSaja />} />
             {/* Tonggak PW: laman orang tua/wali tanpa akun */}
             <Route path="/izin-orang-tua/kelola/:kode" element={<IzinOrangTua />} />

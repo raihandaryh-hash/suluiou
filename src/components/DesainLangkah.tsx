@@ -5,10 +5,6 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { bolehPenuh } from "@/lib/perangkat";
-import { KANAL_PENERIMAAN, TEKS_TARIK, VARIAN_AKTIF } from "@/data/izinKuliahContent";
-import { tautanTarik } from "@/lib/izinKuliah";
-import { TEKS_PINTU } from "@/data/pintuMasukContent";
 
 type Payung = {
   readonly id: string;
@@ -73,7 +69,7 @@ function CopyButton({ text }: { text: string }) {
 
 // "Minta dijembatani" — Jembatan Manusia MVP (spec 1, §3). Admin-mediated:
 // request masuk antrean bridge_requests, admin match manual ke narasumber.
-// Guest (tanpa akun Google) tidak bisa submit — pola sama dengan handleSave
+// Tamu (tanpa akun) tidak bisa submit — pola sama dengan handleSave
 // JalanBakti.tsx (data guest tidak dipersist ke Supabase sama sekali).
 function BridgeRequestForm({
   userId,
@@ -88,29 +84,11 @@ function BridgeRequestForm({
   const [questionText, setQuestionText] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
-  // Tonggak 2a C.3: permintaan jembatan menyimpan data di server, jadi hanya untuk akun berizin.
-  const [boleh, setBoleh] = useState<boolean | null>(null);
-  useEffect(() => { if (userId) void bolehPenuh().then(setBoleh); }, [userId]);
-
-  if (userId && boleh === false) {
-    return (
-      <div className="space-y-2 pt-1">
-        <p className="text-xs text-muted-foreground">{TEKS_PINTU[VARIAN_AKTIF].jembatanTerkunci}</p>
-        <div className="flex flex-wrap gap-2">
-          {KANAL_PENERIMAAN.map((k) => (
-            <a key={k.nomorWa} href={tautanTarik(k.nomorWa, [])} target="_blank" rel="noopener noreferrer" className="text-xs underline">
-              {TEKS_TARIK[VARIAN_AKTIF].tombol} · {k.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    );
-  }
 
   if (!userId) {
     return (
       <p className="text-xs text-muted-foreground italic">
-        Masuk dengan Google untuk minta dijembatani ke narasumber.
+        Masuk dulu untuk minta dijembatani ke narasumber.
       </p>
     );
   }
@@ -182,14 +160,6 @@ export default function DesainLangkah({
   province,
 }: Props) {
   const [langkah, setLangkah] = useState(initialLangkah || "");
-  // L16: salin-prompt ke AI luar hanya untuk izin penuh (dewasa atau peserta berizin formulir sekolah).
-  // Izin wali Tonggak PW hanya membuka penyimpanan isian, bukan fitur ini.
-  const [dewasa, setDewasa] = useState(false);
-  useEffect(() => {
-    let aktif = true;
-    bolehPenuh().then((b) => { if (aktif) setDewasa(b); }).catch(() => {});
-    return () => { aktif = false; };
-  }, []);
   // Langkah yang sama bisa diubah dari kolom di atas halaman; ikuti nilai terbaru.
   useEffect(() => { setLangkah(initialLangkah || ""); }, [initialLangkah]);
   const boxRef = useRef<HTMLTextAreaElement>(null);
@@ -297,7 +267,7 @@ export default function DesainLangkah({
                     </Button>
                   </div>
                 )}
-                {dewasa && (
+                {userId && (
                   <div className="space-y-2 pt-1">
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       {content.aiPromptJudul}

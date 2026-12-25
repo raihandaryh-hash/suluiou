@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { barisPembaca } from "../_shared/usia.ts";
-import { cabangDistress, cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
-import { cabangKlasifikasi } from "../_shared/distressKlasifikasi.ts";
+import { cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
+import { periksaKeadaan } from "../_shared/distressKlasifikasi.ts";
 import { siapkanAI } from "../_shared/ai.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI } from "../_shared/gerbang.ts";
@@ -47,22 +47,14 @@ serve(async (req) => {
   try {
     const { session_id, values_top3, possible_selves, odyssey_plans } = await req.json();
 
-    // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.
-    const cabang = cabangDistress("generate-reflection", corsHeaders, possible_selves, odyssey_plans);
-    if (cabang) return cabang;
     // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     // Kunci AI hilang: jalur tanpa AI lama tetap jalan (narasi cadangan + tandai selesai).
     const siap = await siapkanAI(req, { values_top3, possible_selves, odyssey_plans }).catch((e) => { if (e instanceof GalatKonfigAI) return null; throw e; });
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     if (siap) { const gerbang = await gerbangAI(req, "generate-reflection", corsHeaders, siap); if (gerbang) return gerbang; }
-    // D6 lapis 1b: pengklasifikasi keselamatan, hanya bila lapis 1 tidak cocok. Galat/lewat 3 detik -> lanjut.
-    const cabang1b = siap ? await cabangKlasifikasi(
-      "generate-reflection",
-      corsHeaders,
-      { ai: siap.ai, samaran: siap.samaran },
-      possible_selves, odyssey_plans,
-    ) : null;
-    if (cabang1b) return cabang1b;
+    // Penulisnya dalam bahaya: rujukan. Penulisnya sedang berat: jawaban tetap diberikan, bantuan tampil di sampingnya.
+    const keadaan = siap ? await periksaKeadaan("generate-reflection", corsHeaders, { ai: siap.ai, samaran: siap.samaran }, possible_selves, odyssey_plans) : null;
+    if (keadaan?.respons) return keadaan.respons;
 
     if (!session_id) {
       return new Response(JSON.stringify({ error: "session_id required" }), {
@@ -105,7 +97,7 @@ Rangkai jawaban-jawaban ini menjadi narasi refleksi diri yang koheren. Panjang: 
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: /* B9 lapis kedua, DRAF rumusan */ SYSTEM_PROMPT + barisPembaca(siap.peran) + ARAHAN_LAPIS_KEDUA }] },
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT + barisPembaca(siap.peran) + ARAHAN_LAPIS_KEDUA }] },
             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
             generationConfig: {
               maxOutputTokens: 1024,
@@ -131,8 +123,7 @@ Rangkai jawaban-jawaban ini menjadi narasi refleksi diri yang koheren. Panjang: 
 
         if (aiResp.ok) {
           const data = await aiResp.json();
-          // Blokir filter keamanan penyedia: rujukan tanda_berat, bukan narasi fallback.
-          const blokir = cabangBlokirKeamanan("generate-reflection", corsHeaders, data);
+          const blokir = cabangBlokirKeamanan("generate-reflection", corsHeaders, data, keadaan?.dampingi);
           if (blokir) return blokir;
           const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
           // B9 periksa keluaran: teks rujukan tidak disimpan sebagai narasi.
@@ -156,7 +147,7 @@ Rangkai jawaban-jawaban ini menjadi narasi refleksi diri yang koheren. Panjang: 
 
     if (upErr) console.error("Update error:", upErr);
 
-    return new Response(JSON.stringify({ narrative }), {
+    return new Response(JSON.stringify({ narrative, pertolongan: keadaan?.dampingi ?? undefined }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {

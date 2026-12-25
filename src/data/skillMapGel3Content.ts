@@ -63,7 +63,7 @@ export const petakuContent = {
   pintuHint: "Skill yang biasa tumbuh berdampingan dengan yang sedang kamu latih, beserta cara mulai minggu ini. Ketuk namanya untuk melihat letaknya di peta.",
   sorot: "Sorot Petaku di peta",
   gagal: "Petaku belum bisa dimuat. Coba muat ulang halaman ini.",
-  kosong: "Petamu belum menyala. Isi Kenali Kompetensimu dan pilih medan di Jalan Bakti, lalu kembali ke sini.",
+  kosong: "Petamu belum menyala. Isi Kenali Kompetensimu, atau tandai contoh masalah di Jalan Bakti, lalu kembali ke sini.",
   kosongTombol1: "Kenali Kompetensimu",
   kosongTombol2: "Jalan Bakti",
   catatan: "Petaku hanya membaca isianmu di perangkat atau akunmu. Tidak ada penilaian dan tidak ada skor.",
@@ -130,6 +130,6 @@ export const rancangBekalContent = {
   judulRealita: "Cek keadaan terbaru",
   realitaHint: "Dunia berubah cepat. Jalankan pertanyaan ini di mesin pencari atau AI untuk melihat data dan berita terbaru.",
   sorot: "Sorot di peta",
-  catatan: "Disusun AI sebagai ruang jelajah, bisa keliru. Cek ke orang yang menjalaninya. Tersimpan di perangkat ini saja.",
+  catatan: "Ini tulisan AI. Bisa keliru. Cek ke orang yang menjalaninya. Tersimpan di perangkat ini saja.",
   ulang: "Susun ulang",
 };

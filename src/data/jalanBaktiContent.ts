@@ -362,7 +362,7 @@ export const jalanBaktiContent = {
       ["Ikut ekskul atau komunitas", "Ikut komunitas"],
       ["satu ekskul, komunitas,", "satu komunitas"],
     ] as Array<[string, string]>,
-    // L16 (PUTUSAN ATAS DELEGASI 24 Nov 22.29): siswa memakai Tanya Sulu yang berlapis keselamatan; salin-prompt ke AI luar hanya untuk pengguna dewasa.
+    // L16 (PUTUSAN ATAS DELEGASI 24 Nov 22.29): siswa memakai Tanya Sulu yang berlapis keselamatan; salin-prompt ke AI lain untuk semua akun (KEPUTUSAN Raihan 25 Des 2026 23.36).
     tanyaSuluTombol: "Tanya Sulu soal peran ini",
     tanyaSuluPertanyaan: "Ceritakan peran {peran}: apa yang dikerjakan sehari-hari, kekuatan yang dibutuhkan, dan satu langkah pertama yang bisa kumulai.",
     aiPromptJudul: "Atau tanyakan ini ke AI lain",

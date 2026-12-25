@@ -1,6 +1,6 @@
 // Tonggak 2a · pilihan peran dan umur (manifest v0.6 A.1–A.3, A.9; KEPUTUSAN Raihan 11 Nov 22.24).
 // Alur: pilih peran → (siswa: jenjang · mahasiswa: di IOU?) → (bukan siswa: centang 18+) → layar konfirmasi → simpan di server.
-// Tidak ada pilihan bawaan yang tercentang. Layar konfirmasi menyebut akibat dan masa ralat 15 menit sebelum kunci.
+// Tidak ada pilihan bawaan yang tercentang. Pilihan bisa diubah sendiri kapan saja lewat bagian Akun.
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Loader2, ArrowLeft, School } from 'lucide-react';
@@ -9,7 +9,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { TEKS_PINTU, type PeranPilihan } from '@/data/pintuMasukContent';
-import { VARIAN_AKTIF } from '@/data/izinKuliahContent';
 import { tulisPeran, type Jenjang } from '@/lib/peran';
 import { lupakanCacheIzin } from '@/lib/perangkat';
 
@@ -17,17 +16,19 @@ export type UserTrack = 'siswa' | 'mahasiswa_iou';
 
 interface RoleOnboardingProps {
   onDone: (track: UserTrack) => void | Promise<void>;
+  /** Umur yang sudah pernah dinyatakan, supaya mengganti peran tidak menurunkannya diam-diam. */
+  awalDewasa?: boolean;
 }
 
 const URUTAN: PeranPilihan[] = ['siswa', 'mahasiswa', 'orang_tua', 'guru_bk', 'guru', 'umum'];
 
-export default function RoleOnboarding({ onDone }: RoleOnboardingProps) {
+export default function RoleOnboarding({ onDone, awalDewasa = false }: RoleOnboardingProps) {
   const { toast } = useToast();
-  const t = TEKS_PINTU[VARIAN_AKTIF];
+  const t = TEKS_PINTU;
   const [peran, setPeran] = useState<PeranPilihan | null>(null);
   const [jenjang, setJenjang] = useState<Jenjang | null>(null);
   const [iou, setIou] = useState<boolean | null>(null);
-  const [dewasa18, setDewasa18] = useState(false);
+  const [dewasa18, setDewasa18] = useState(awalDewasa);
   const [konfirmasi, setKonfirmasi] = useState(false);
   const [menyimpan, setMenyimpan] = useState(false);
 
@@ -52,8 +53,7 @@ export default function RoleOnboarding({ onDone }: RoleOnboardingProps) {
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
         <h2 className="text-lg font-heading font-semibold text-foreground text-center">{t.judulKonfirmasi}</h2>
         <p className="text-sm text-foreground">{t.ringkasan(t.peran[peran].label, dewasa)}</p>
-        <p className="text-sm text-muted-foreground">{dewasa ? t.akibatDewasa : t.akibatAnak}</p>
-        <p className="text-sm text-muted-foreground">{t.peringatanKunci}</p>
+        <p className="text-sm text-muted-foreground">{t.akibat}</p>
         <div className="flex flex-col gap-2">
           <Button onClick={simpan} disabled={menyimpan}>
             {menyimpan && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}

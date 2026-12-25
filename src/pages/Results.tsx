@@ -597,7 +597,7 @@ const Results = () => {
             programDipilih={selectedPathways.map((id) => getPathwayName(id))}
             onIzinBerubah={handleIzinBerubah}
           />
-          <PintuAkun />
+          <div className="glass rounded-2xl p-6 md:p-8 mb-12"><PintuAkun /></div>
 
           <SaveToGoogleSection resultId={savedRowId} />
 

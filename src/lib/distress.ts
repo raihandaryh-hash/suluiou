@@ -3,7 +3,10 @@
 // Kedua berkas harus identik byte per byte; scripts/cek-distress-sinkron.mjs
 // menggagalkan `npm run build` bila berbeda. Ubah satu, salin ke yang lain.
 //
-// Sumber kategori (draf Claude, BELUM ditinjau SME; tinjauan Mbak Satwika = 🔲):
+// Daftar ini cadangan saja: yang memutuskan adalah pengklasifikasi (_shared/distressKlasifikasi.ts), yang membaca
+// maksud tulisan. Daftar kata dipakai bila pengklasifikasi gagal menjawab (KEPUTUSAN Raihan 25 Des 2026 23.36).
+//
+// Sumber kategori:
 // - Columbia Suicide Severity Rating Scale (C-SSRS), butir ideasi: keinginan mati,
 //   pikiran aktif bunuh diri, metode, niat, rencana, perilaku melukai diri.
 // - Panduan safe messaging (WHO 2023, Preventing suicide: a resource for media
@@ -20,7 +23,7 @@
 // Daftar kata kunci tetap lapis 1 saja; lapis 1b (pengklasifikasi) ada di
 // supabase/functions/_shared/distressKlasifikasi.ts.
 
-export const DAFTAR_VERSI = "versi sebelum tinjauan SME, 8 Nov 2026 (b)";
+export const DAFTAR_VERSI = "25 Des 2026";
 
 export type TingkatDistress = "bahaya_langsung" | "tanda_berat";
 
@@ -113,6 +116,7 @@ export const DAFTAR_BAHAYA_LANGSUNG: string[] = [
   "mengancam|ngancam|ngancem|diancam * mendatangi * dan|serta|lalu * mencelakai~|melukai~|membunuh~|menyakiti~",
   "mengancam|ngancam|ngancem|diancam * dan|serta * memukul~|mukulin|menyiksa|menyakiti~",
   "mengintai|ngintai|diintai * keluarga~ * akan|bakal * celaka~",
+  `${PELAKU} * pukul~|mukul~|memukul~|mukulin|pukulin|nampar~|menampar~|tampar~|nendang~|menendang~ * ${AKU}`,
   "main tangan * di rumah",
   "mabuk * suka * ngamuk~|mengamuk|ngunci~|mengunci~|mukulin|memukul~",
   "mabuk * ngunci~|mengunci~|mukulin|memukul~ * aku|saya|gue|gw",

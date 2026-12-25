@@ -11,6 +11,7 @@ import KartuDaerah from "@/components/KartuDaerah";
 import { Chip, Lipat } from "@/components/alur/bagian";
 import { alurBakti as T, type KunciLembar } from "@/data/alurBaktiContent";
 import { KARTU_DAERAH_TERBUKA } from "@/data/flags";
+import { keselamatanContent } from "@/data/keselamatanContent";
 import { PROVINCES } from "@/lib/constants";
 import { LEMBAR_KOSONG, type Alur, type Lembar } from "@/lib/alurBakti";
 import { cn } from "@/lib/utils";
@@ -35,9 +36,9 @@ function Kolom({ id, judul, bantuan, children }: { id: string; judul: string; ba
 }
 
 /** Tombol minta saran, tanda sedang bekerja, galat, dan tawaran bila bahan sudah berubah. */
-export function MintaSaran({ p, ada, berubah, onMinta, teks, sebelumMinta }: {
+export function MintaSaran({ p, ada, berubah, onMinta, teks, sebelumMinta, onCerita }: {
   p: Permintaan; ada: boolean; berubah: boolean; onMinta: () => void;
-  teks: { memuat: string; minta: string; mintaLain: string; berubah: string }; sebelumMinta?: ReactNode;
+  teks: { memuat: string; minta: string; mintaLain: string; berubah: string }; sebelumMinta?: ReactNode; onCerita?: () => void;
 }) {
   if (p.sibuk) {
     return (
@@ -53,11 +54,13 @@ export function MintaSaran({ p, ada, berubah, onMinta, teks, sebelumMinta }: {
         <div role="alert" className="rounded-xl border border-[hsl(var(--torch-gold))]/50 bg-[hsl(var(--torch-gold))]/5 p-4">
           <p className={isi}>{T.galat[p.galat] ?? T.galat.gagal}</p>
           {p.galat === "masuk" && <Button asChild size="sm" className="mt-3"><Link to="/login">{T.galat.masukTombol}</Link></Button>}
+          {p.galat === "kurang" && onCerita && <Button type="button" size="sm" className="mt-3" onClick={onCerita}>{T.galat.kurangTombol}</Button>}
         </div>
       )}
+      {ada && <p className="text-xs text-muted-foreground">{keselamatanContent.tulisanAI}</p>}
       {ada && berubah && !p.galat && <p className={kecil}>{teks.berubah}</p>}
       {sebelumMinta}
-      {!["masuk", "kuota", "mati"].includes(p.galat) && (
+      {!["masuk", "kuota", "mati", ...(onCerita ? ["kurang"] : [])].includes(p.galat) && (
         <Button type="button" variant={ada ? "outline" : "default"} onClick={onMinta} className="w-full sm:w-auto">
           {ada ? teks.mintaLain : p.galat ? T.cobaLagi : teks.minta}
         </Button>
@@ -78,14 +81,15 @@ function Pilihan({ daftar, dipilih, onUbah }: { daftar: readonly string[]; dipil
   );
 }
 
-export function LangkahMasalah({ a, ubah, kenali, ditandai, contoh, siapa, daerah, bacaan }: {
-  a: Alur; ubah: Ubah; kenali: string[]; ditandai: string[]; contoh: ReactNode; siapa: ReactNode; daerah: ReactNode; bacaan: ReactNode;
+export function LangkahMasalah({ a, ubah, onSudahPunya, kenali, ditandai, contoh, siapa, daerah, bacaan }: {
+  a: Alur; ubah: Ubah; onSudahPunya: () => void; kenali: string[]; ditandai: string[]; contoh: ReactNode; siapa: ReactNode; daerah: ReactNode; bacaan: ReactNode;
 }) {
   const M = T.masalah, B = T.bekal, K = T.keadaan;
   return (
     <div className="space-y-12">
       <section className="space-y-6">
         <p className={isi}>{M.pengantar}</p>
+        <button type="button" onClick={onSudahPunya} className="text-left text-sm text-primary underline underline-offset-4">{M.sudahPunya}</button>
         <Kolom id="alur-lihat" judul={M.lihatLabel}>
           <Textarea id="alur-lihat" rows={4} maxLength={1200} placeholder={M.lihatContoh} value={a.lihat} onChange={(e) => ubah({ lihat: e.target.value })} />
         </Kolom>
@@ -278,6 +282,7 @@ export function LangkahMenghidupi({ a, ubah, saran, saranHidup }: { a: Alur; uba
           )}
         </>
       )}
+      <Link to="/skill-map#bekalku" className="inline-block text-sm text-primary underline underline-offset-4">{H.petaBekal}</Link>
       {saran}
       <Kolom id="alur-nafkahku" judul={H.sendiriLabel}>
         <Textarea id="alur-nafkahku" rows={3} maxLength={600} placeholder={h ? H.sendiriContoh : ""} value={a.nafkahku} onChange={(e) => ubah({ nafkahku: e.target.value })} />

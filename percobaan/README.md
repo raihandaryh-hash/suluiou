@@ -6,5 +6,4 @@ Satu halaman pribadi berisi layar Sulu yang sebenarnya (kode di `src/`) dan fung
 
 - Bangun: `npx vite build --config percobaan/vite.config.ts` → `percobaan/dist/`.
 - Terbitkan isi `percobaan/dist/` sebagai artifact dengan kemampuan `sample`.
-- Yang berbeda dari Sulu yang tayang: pengklasifikasi keselamatan lapis 1b dimatikan (batas 3 detiknya tidak terkejar di sini;
-  daftar pemicu dan penghentian oleh model tetap jalan), model AI mengikuti artifact, dan cetak tidak tersedia.
+- Yang berbeda dari Sulu yang tayang: penilai tanda bahaya diberi waktu tunggu lebih panjang, model AI mengikuti artifact, dan cetak tidak tersedia.

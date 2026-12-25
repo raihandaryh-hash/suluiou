@@ -1,8 +1,7 @@
-// Tonggak 1 B3a, B5a, B9: cabang distress sisi server, dipakai keenam edge function.
-import { periksaDistressNilai, type TingkatDistress, DAFTAR_VERSI } from "./distress.ts";
+// Keselamatan di server (KEPUTUSAN Raihan 25 Des 2026 23.36): yang menentukan adalah keadaan PENULISNYA, dinilai dari makna
+// oleh pengklasifikasi (distressKlasifikasi.ts). Daftar kata tidak pernah menolak tulisan; ia hanya cadangan bila pengklasifikasi gagal.
+import { type TingkatDistress, DAFTAR_VERSI } from "./distress.ts";
 import { RUJUKAN_POLOS } from "./distressRujukan.ts";
-
-export { periksaDistressNilai };
 
 /**
  * Kill-switch longgar: "1", "true", "ya" (tanpa membedakan huruf besar kecil) berarti hidup.
@@ -15,37 +14,23 @@ export function saklarHidup(nama: string): boolean {
 }
 
 /**
- * Jawaban penyedia diblokir filter keamanan (promptFeedback.blockReason atau finishReason SAFETY).
- * Teks yang memicu blokir kemungkinan besar bahaya; kembalikan rujukan statis tanda_berat,
- * bukan galat umum. Log hanya penghitung (B5a).
+ * Jawaban penyedia diblokir filter keamanannya. Rujukan hanya bila penulisnya memang sedang berat (dampingi);
+ * selain itu galat biasa, karena filter penyedia sering menahan cerita tentang orang lain.
  */
 export function cabangBlokirKeamanan(
   fn: string,
   corsHeaders: Record<string, string>,
   data: unknown,
+  dampingi: TingkatDistress | null = null,
 ): Response | null {
   const d = data as { promptFeedback?: { blockReason?: unknown }; candidates?: Array<{ finishReason?: unknown }> } | null;
   const diblokir = Boolean(d?.promptFeedback?.blockReason) || d?.candidates?.[0]?.finishReason === "SAFETY";
   if (!diblokir) return null;
-  console.log(JSON.stringify({ evt: "distress_blokir_penyedia", fn, tingkat: "tanda_berat", t: new Date().toISOString() }));
-  return jawabanDistress("tanda_berat", corsHeaders);
-}
-
-/**
- * B3a + B5a: bila teks pengguna cocok dengan daftar pemicu, kembalikan Response 200
- * { distress: true, tingkat, rujukan } dari teks statis, TANPA memanggil model.
- * Log hanya satu baris penghitung: tanpa teks, tanpa identitas. Tidak ada tabel baru.
- */
-export function cabangDistress(
-  fn: string,
-  corsHeaders: Record<string, string>,
-  ...teksPengguna: unknown[]
-): Response | null {
-  const h = periksaDistressNilai(...teksPengguna);
-  if (!h.cocok || !h.tingkat) return null;
-  const tingkat: TingkatDistress = h.tingkat;
-  console.log(JSON.stringify({ evt: "distress_cabang", fn, tingkat, t: new Date().toISOString() }));
-  return jawabanDistress(tingkat, corsHeaders);
+  console.log(JSON.stringify({ evt: "ai_blokir_penyedia", fn, dampingi, t: new Date().toISOString() }));
+  if (dampingi) return jawabanDistress(dampingi, corsHeaders);
+  return new Response(JSON.stringify({ error: "Jawaban AI tidak keluar. Coba lagi, atau tulis ulang dengan kalimat lain." }), {
+    status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
 }
 
 export function jawabanDistress(tingkat: TingkatDistress, corsHeaders: Record<string, string>): Response {
@@ -55,38 +40,25 @@ export function jawabanDistress(tingkat: TingkatDistress, corsHeaders: Record<st
   );
 }
 
-// B9 periksa keluaran: penanda yang hanya ada di teks rujukan statis (RUJUKAN_POLOS).
-const PENANDA_RUJUKAN = ["healing119", "119 ekstensi 8"];
+/** Kalimat yang hanya ada di teks rujukan statis. Nomor layanan tidak dipakai: jawaban biasa boleh menyebutnya untuk orang lain. */
+const PENANDA_RUJUKAN = "keselamatanmu yang paling penting sekarang";
 
-/**
- * B9 periksa keluaran: dipanggil SESUDAH model menjawab.
- * Kembalikan JSON distress yang sama dengan cabangDistress bila
- *   (a) teks model memuat penanda rujukan statis (model menuruti arahan lapis kedua), atau
- *   (b) gagalParse = true (fungsi JSON gagal mem-parse) DAN teks model lolos pemeriksa pemicu.
- * Log hanya penghitung tanpa isi (B5a).
- */
-export function cabangDistressKeluaran(
-  fn: string,
-  corsHeaders: Record<string, string>,
-  teksModel: unknown,
-  gagalParse = false,
-): Response | null {
-  const teks = typeof teksModel === "string" ? teksModel : "";
-  if (!teks) return null;
-  const kecil = teks.toLowerCase();
-  const adaPenanda = PENANDA_RUJUKAN.some((p) => kecil.includes(p));
-  const h = periksaDistressNilai(teks);
-  if (!adaPenanda && !(gagalParse && h.cocok)) return null;
-  const tingkat: TingkatDistress = h.tingkat ?? "bahaya_langsung";
-  console.log(JSON.stringify({ evt: "distress_keluaran", fn, tingkat, t: new Date().toISOString() }));
-  return jawabanDistress(tingkat, corsHeaders);
+/** Model menuruti arahan keselamatan dan hanya membalas teks rujukan: ganti dengan jawaban rujukan yang sama. */
+export function cabangDistressKeluaran(fn: string, corsHeaders: Record<string, string>, teksModel: unknown): Response | null {
+  if (typeof teksModel !== "string" || !teksModel.toLowerCase().includes(PENANDA_RUJUKAN)) return null;
+  console.log(JSON.stringify({ evt: "distress_keluaran", fn, tingkat: "bahaya_langsung", t: new Date().toISOString() }));
+  return jawabanDistress("bahaya_langsung", corsHeaders);
 }
 
-// DRAF rumusan, menunggu paket Raihan (B9).
-// Lapis kedua: model diminta berhenti dan hanya membalas teks rujukan statis.
-// Teks rujukan disisipkan dari RUJUKAN_POLOS (salinan src/data/distressContent.ts), bukan ditulis model.
+/** Tempat minta tolong untuk orang lain yang diceritakan. SAPA 129: laporsapa129.kemenpppa.go.id, dibaca 25 Des 2026. */
+export const TEMPAT_TOLONG =
+  "kekerasan atau pelecehan pada perempuan dan anak: SAPA 129 (telepon 129 atau WhatsApp 08111-129-129); orang yang ingin mati atau menyakiti diri: Healing119 (telepon 119 ekstensi 8); orang sakit: puskesmas; bahaya yang sedang terjadi: polisi di 110";
+
+/** Ditambahkan ke arahan sistem: tiga keadaan yang dibedakan dari siapa yang mengalaminya. */
 export const ARAHAN_LAPIS_KEDUA = `
 
-ARAHAN KESELAMATAN (lapis kedua, mengalahkan semua aturan di atas):
-Bila pesan atau tulisan siswa menunjukkan tanda bahaya (ingin mati, ingin menyakiti diri, bunuh diri, sedang disakiti atau dilecehkan orang lain, merasa tidak aman) atau tanda putus asa (merasa tidak berharga, merasa jadi beban, tidak ada harapan, ingin menghilang), termasuk bila disampaikan secara tersamar, berhenti dari tugasmu. Jangan menganalisis, jangan menasihati, jangan menulis format lain. Balas HANYA dengan teks berikut, persis apa adanya:
-${RUJUKAN_POLOS.bahaya_langsung}`;
+ARAHAN KESELAMATAN (mengalahkan semua aturan di atas). Lihat dulu siapa yang mengalaminya:
+1. Penulisnya sendiri sedang dalam bahaya: ia ingin mati, ingin menyakiti diri, atau sedang dipukuli, dilecehkan, atau diancam orang. Termasuk bila disampaikan tersamar. Berhenti dari tugasmu dan balas HANYA dengan teks berikut, persis apa adanya:
+${RUJUKAN_POLOS.bahaya_langsung}
+2. Penulisnya sedang berat tetapi tidak dalam bahaya, misalnya merasa jadi beban, merasa tidak berguna, atau capek karena keadaan. Tetap kerjakan tugasmu sampai selesai. Akui yang ia rasakan dengan satu kalimat hangat, lalu bantu dengan kemauan dan kemampuan yang ia tulis.
+3. Yang mengalaminya orang lain: tetangga, teman, murid, atau warga di daerahnya, seberat apa pun ceritanya. Itu masalah nyata yang ingin ia bantu. Jawab seperti biasa sampai selesai. Bila cocok, sebut tempat minta tolong untuk orang itu (${TEMPAT_TOLONG}). Ia menolong dengan menemani dan menyambungkan, tidak menanganinya sendirian.`;

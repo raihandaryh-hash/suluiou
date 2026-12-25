@@ -361,6 +361,7 @@ export default function JalanBakti() {
     if ("hasil" in j) pakai(j.hasil, bahan);
     ubahData((p) => (p.alur.menunggu === jenis ? { ...p, alur: { ...p.alur, menunggu: "" } } : p));
     if ("distress" in j) setDistress(j.distress);
+    else if (j.pertolongan) setDistress(j.pertolongan);
     setMinta((m) => ({ ...m, [jenis]: { sibuk: false, galat: "galat" in j ? j.galat : "" } }));
   }
 
@@ -424,7 +425,7 @@ export default function JalanBakti() {
   const s = a.langkah;
   const judul = s === 5 && !untukOrangTua ? T.langkah[5].judulUmum : T.langkah[s].judul;
   const jalanBerubah = Boolean(a.jalan) && a.jalanDari !== sidikJalan(a);
-  const saranJalan = <MintaSaran p={minta.jalan} ada={Boolean(a.jalan)} berubah={jalanBerubah} onMinta={jalankanJalan} teks={T.hidup} />;
+  const saranJalan = <MintaSaran p={minta.jalan} ada={Boolean(a.jalan)} berubah={jalanBerubah} onMinta={jalankanJalan} onCerita={() => buka(1)} teks={T.hidup} />;
   const saranHidup = a.jalan && !a.hidup && !minta.jalan.sibuk
     ? <MintaSaran p={minta.hidup} ada={false} berubah={false} onMinta={() => void jalankanHidup()} teks={{ ...T.hidup, memuat: T.hidup.memuatNafkah, minta: T.hidup.mintaNafkah }} />
     : null;
@@ -458,6 +459,7 @@ export default function JalanBakti() {
         <LangkahMasalah
           a={a}
           ubah={ubah}
+          onSudahPunya={() => { buka(2); setTimeout(() => document.getElementById("alur-rumusan")?.focus(), 50); }}
           kenali={kenali}
           ditandai={sekitar.tantangan}
           contoh={<ContohTantangan medan={medanTerpilih} subPicks={d.subPicks} onMedan={selectMedan} onSub={toggleSub} />}
@@ -471,7 +473,7 @@ export default function JalanBakti() {
         <LangkahGagasan
           a={a}
           ubah={ubah}
-          saran={<MintaSaran p={minta.gagasan} ada={Boolean(a.gagasan)} berubah={a.gagasanDari !== sidikCerita(a, sekitar)} onMinta={jalankanGagasan} teks={{ ...T.gagasan }} />}
+          saran={<MintaSaran p={minta.gagasan} ada={Boolean(a.gagasan)} berubah={a.gagasanDari !== sidikCerita(a, sekitar)} onMinta={jalankanGagasan} onCerita={() => buka(1)} teks={{ ...T.gagasan }} />}
           peran={
             <div className="space-y-5">
               {C.gerakan2.tampar.map((p) => <p key={p} className="text-sm leading-relaxed text-foreground/90">{p}</p>)}

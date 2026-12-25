@@ -8,17 +8,10 @@
 // (Buku 11.7, PUTUSAN ATAS DELEGASI). Dibangun 29 Nov 2026 atas KEPUTUSAN Raihan 29 Nov 11.12 («yang penting itu
 // kan fiturnya»). Versi ini tanpa server baru: dibaca dari isian yang sudah ada, dibagikan oleh siswa sendiri.
 // Tanggapan tertulis orang tua di Sulu menyusul bersama rilis fungsi server.
-// Dua varian judul; VARIAN_AKTIF memilih (A atas delegasi; Raihan bisa mengganti ke B).
-
-const JUDUL = {
-  A: "Proposal untuk Ayah dan Ibu",
-  B: "Rancanganku, untuk kita bicarakan bersama",
-} as const;
-export const VARIAN_AKTIF: keyof typeof JUDUL = "A";
 
 export const proposalDiriContent = {
   kicker: "Proposal Diri",
-  judul: JUDUL[VARIAN_AKTIF],
+  judul: "Proposal untuk Ayah dan Ibu",
   // Peran selain siswa (INTENT_KANON butir 8): pembaca = siapa pun yang ingin diajak bicara.
   judulUmum: "Proposal Diri untuk orang yang ingin kuajak bicara",
   pengantar:

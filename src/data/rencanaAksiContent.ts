@@ -33,7 +33,7 @@ export const rencanaAksiContent = {
     hilman: {
       teks: "Menyiapkan kekuatan hari ini bukan sekadar menunggu bakat muncul, melainkan menguasai ilmu dan alat zaman ini.",
       dalil2Arab: "وَاَعِدُّوْا لَهُمْ مَّا اسْتَطَعْتُمْ مِّنْ قُوَّةٍ",
-      dalil2Terjemah: "\"Dan persiapkanlah untuk (menghadapi) mereka kekuatan apa saja yang kamu mampu…\" (QS Al-Anfal: 60) (perlu verifikasi Kemenag)",
+      dalil2Terjemah: "\"Persiapkanlah untuk (menghadapi) mereka apa yang kamu mampu, berupa kekuatan (yang kamu miliki) …\" (QS Al-Anfal: 60, terjemah Kemenag 2019)",
       jembatan: "Kekuatan yang Allah perintahkan untuk disiapkan termasuk menguasai keterampilan dan teknologi yang membuatmu relevan dan bermanfaat di tengah persaingan zaman.",
     },
     refleksiPrompt: "Coba ingat satu momen ketika kamu membantu seseorang tanpa mengharapkan imbalan apa pun.",

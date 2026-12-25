@@ -2,13 +2,12 @@
 // Dipanggil SESUDAH siapkanAI dan SEBELUM pengklasifikasi (cabangKlasifikasi) serta panggilan model,
 // jadi pemanggil tanpa akun tidak pernah memicu satu pun panggilan ke penyedia AI.
 // 1) Tanpa akun sah ("anon": tanpa token, token anon/publishable, token tidak sah, gagal membaca) -> 401.
-// 2) Batas laju per IP lewat sulu_laju_ok_ip (migrasi drizzle 0007). Gagal membaca -> 429 (gagal tertutup).
-import { ipDari, klienLayanan, lajuOk } from "./pintu.ts";
+// 2) Batas laju per akun, bukan per jaringan: satu sekolah atau satu kampung sering berbagi satu jaringan
+//    (KEPUTUSAN Raihan 25 Des 2026 23.36). Gagal membaca -> 429 (gagal tertutup).
+import { klienLayanan, lajuOk } from "./pintu.ts";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
-/** Batas per IP per jendela 10 menit (per /24 = dua kali lipat; IP mitra sekolah memakai pengali). */
-export const BATAS_LAJU_AI = 120;
-/** G3-016: batas per akun (user.id) per jendela 10 menit, tidak dikalikan pengali IP mitra. */
+/** Batas per akun (user.id) per jendela 10 menit. */
 export const BATAS_LAJU_AI_AKUN = 60;
 /**
  * Hemat AI (29 Nov 2026): kuota harian per akun (hari WIB), di atas batas 10 menit. Bawaan 60 permintaan AI per hari,
@@ -55,16 +54,11 @@ export async function gerbangAI(
   return null;
 }
 
-async function lajuBawaan(req: Request, aksi: string, userId?: string | null): Promise<boolean | "kuota"> {
+async function lajuBawaan(_req: Request, aksi: string, userId?: string | null): Promise<boolean | "kuota"> {
   try {
     const layanan = klienLayanan();
-    const ip = ipDari(req).ip;
     const kunciAkun = `uid:${userId && userId.trim() ? userId.trim() : "tanpa-id"}`;
-    const [okIp, okAkun] = await Promise.all([
-      lajuOk(layanan, aksi, BATAS_LAJU_AI, ip),
-      lajuOk(layanan, `${aksi}:uid`, BATAS_LAJU_AI_AKUN, kunciAkun),
-    ]);
-    if (!(okIp && okAkun)) return false;
+    if (!(await lajuOk(layanan, `${aksi}:uid`, BATAS_LAJU_AI_AKUN, kunciAkun))) return false;
     // Kuota harian dihitung hanya bila batas 10 menit lolos, supaya penolakan laju tidak memakan jatah harian.
     return await periksaKuotaHarian(layanan, userId, kunciAkun);
   } catch {
@@ -77,18 +71,19 @@ async function lajuBawaan(req: Request, aksi: string, userId?: string | null): P
  * Urutan:
  *  - SULU_ASESMEN_TERBUKA = "1": semua akun (keputusan Raihan saja, sesudah SME).
  *  - admin: selalu, untuk peninjauan Raihan dan SME.
+ *  - akun yang dulu tercatat di bawah 18 lalu mengubah umurnya sendiri: tetap tertutup sampai admin memeriksanya.
  *  - akun dewasa: hanya bila SULU_ASESMEN_DEWASA_TERBUKA = "1" (keputusan Raihan saja, pasangan flag klien ASESMEN_DEWASA_TERBUKA).
  *  - selain itu: 503 {"error":"asesmen_tertutup"}, kode yang sudah dikenali klien (services/api.ts bacaDitutup).
  */
 export async function gerbangAsesmen(
   fn: string,
   corsHeaders: Record<string, string>,
-  siap: { usia: string; userId?: string | null },
+  siap: { usia: string; userId?: string | null; asesmenPerluCek?: boolean },
   get: (k: string) => string | undefined = (k) => Deno.env.get(k),
   cekAdmin: (uid: string) => Promise<boolean> = adminBawaan,
 ): Promise<Response | null> {
   if ((get("SULU_ASESMEN_TERBUKA") || "").trim() === "1") return null;
-  if (siap.usia === "dewasa" && (get("SULU_ASESMEN_DEWASA_TERBUKA") || "").trim() === "1") return null;
+  if (siap.usia === "dewasa" && !siap.asesmenPerluCek && (get("SULU_ASESMEN_DEWASA_TERBUKA") || "").trim() === "1") return null;
   if (siap.userId) {
     try { if (await cekAdmin(siap.userId)) return null; } catch { /* gagal tertutup */ }
   }

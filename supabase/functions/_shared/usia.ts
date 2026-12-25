@@ -19,6 +19,8 @@ export type IdentitasPermintaan = {
   userId: string | null;
   /** Peran yang dipilih pengguna di pintu masuk (app_metadata.peran, ditulis server); null bila tidak ada. */
   peran?: string | null;
+  /** Umur diubah sendiri dari di bawah 18 menjadi dewasa; asesmen tetap tertutup (umur.ts). */
+  asesmenPerluCek?: boolean;
 };
 
 const PERAN_SAH = ["siswa", "mahasiswa", "orang_tua", "guru_bk", "guru", "umum"];
@@ -60,7 +62,8 @@ export async function identitasPermintaan(
     const userId = typeof rawId === "string" && rawId.trim() ? rawId.trim() : null;
     const rawPeran = (u as { app_metadata?: { peran?: unknown } } | null)?.app_metadata?.peran;
     const peran = typeof rawPeran === "string" && PERAN_SAH.includes(rawPeran) ? rawPeran : null;
-    return { usia, userId, peran };
+    const asesmenPerluCek = (u as { app_metadata?: { asesmen_perlu_cek?: unknown } } | null)?.app_metadata?.asesmen_perlu_cek === true;
+    return asesmenPerluCek ? { usia, userId, peran, asesmenPerluCek } : { usia, userId, peran };
   } catch {
     return { usia: "anon", userId: null }; // termasuk lewat batas waktu
   } finally {

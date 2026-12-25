@@ -1,12 +1,13 @@
 // Alur utuh · bentuk data empat langkah AI (gagasan, jalan, hidup, lembar): membersihkan masukan, menyusun pesan, membaca
 // jawaban baris-JSON. Murni (tanpa Deno dan jaringan) supaya bisa diuji. Teks arahan: susunJalanArahan.ts.
 import { INTI, PEMBACA_LAIN, PENGANTAR_BAHAN, SESUDAH_MENCOBA, TUGAS } from "./susunJalanArahan.ts";
+import { UPAH_RESMI } from "./upahResmi.ts";
 import { BANK_BANGUN } from "./bankBangun.ts";
 import { PERAN_DITOLAK } from "./penolakPeran.ts";
 import { bersihkanKonteks } from "./pesan.ts";
 
 /** Teks tetap yang dikirim ke model; dikecualikan dari samaran supaya contohnya tidak berubah. */
-export const ARAHAN_TETAP = [INTI, ...Object.values(TUGAS), SESUDAH_MENCOBA, PEMBACA_LAIN, PENGANTAR_BAHAN];
+export const ARAHAN_TETAP = [INTI, ...Object.values(TUGAS), SESUDAH_MENCOBA, PEMBACA_LAIN, PENGANTAR_BAHAN, UPAH_RESMI];
 
 export type Langkah = "gagasan" | "jalan" | "hidup" | "lembar";
 export const LANGKAH: Langkah[] = ["gagasan", "jalan", "hidup", "lembar"];
@@ -72,7 +73,7 @@ function blokData(m: Masukan): string {
     ...(m.dicoba ? [`Yang terjadi waktu ia mencoba: ${m.dicoba}`] : []),
     m.angka.length
       ? `ANGKA RESMI (BPS, tingkat kabupaten atau kota): ${m.angka.join(" ")} Pakai hanya bila menolong ceritanya.`
-      : "ANGKA RESMI: tidak ada. Jangan menyebut angka data apa pun.",
+      : "ANGKA RESMI daerahnya: tidak ada. Jangan mengarang angka tentang daerahnya.",
     "</DATA>",
   ].join("\n");
 }
@@ -96,6 +97,7 @@ export function susunPesan(langkah: Langkah, m: Masukan, untukOrangTua: boolean)
     bahan.length ? `<BAHAN>\n${PENGANTAR_BAHAN}\n${bahan.map((x) => `- ${x}`).join("\n")}\n</BAHAN>` : "",
     langkah === "gagasan" ? "" : `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`,
     langkah === "hidup" || langkah === "lembar" ? blokJalan(m.jalan) || "JALAN belum disusun; pakai RUMUSAN dan DATA saja." : "",
+    langkah === "hidup" || langkah === "lembar" ? UPAH_RESMI : "",
     blokData(m),
   ];
   return { arahan: INTI, pesan: [{ role: "user", parts: [{ text: isi.filter(Boolean).join("\n\n") }] }] };
@@ -177,9 +179,6 @@ export function tanpaAngkaKarangan<T>(nilai: T, sumber: string): T {
 
 export const modelBerhenti = (baris: Rekam[]): boolean => baris.some((x) => x.t === "berhenti");
 
-/** "Kepala desa" boleh muncul sebagai teladan (arahan BATAS); tujuan lain yang ditolak tetap disaring. */
-const teladanDitolak = (s: string) => PERAN_DITOLAK.test(s.replace(/kepala\s+desa/gi, ""));
-
 /** Bentuk jawaban untuk klien, atau null bila bagian pokoknya tidak ada. */
 export function rapikanJawaban(langkah: Langkah, baris: Rekam[]): Rekam | null {
   const semua = (t: string) => baris.filter((x) => x.t === t);
@@ -221,7 +220,7 @@ export function rapikanJawaban(langkah: Langkah, baris: Rekam[]): Rekam | null {
         apa: teks(x.apa, 120), kenapa: teks(x.kenapa), cara: teks(x.cara), cari: daftarTeks(x.cari, 3), tanya: teks(x.tanya, 200), di: teks(x.di, 240),
       })).filter((x) => x.apa).slice(0, 3),
       orang: semua("orang").map((x) => ({ siapa: teks(x.siapa, 120), kerja: teks(x.kerja), tiru: teks(x.tiru) }))
-        .filter((x) => x.siapa && !teladanDitolak(x.siapa)).slice(0, 3),
+        .filter((x) => x.siapa && !PERAN_DITOLAK.test(x.siapa)).slice(0, 3),
       kuliah: { ya: teks(k.ya, 700), tidak: teks(k.tidak, 700) },
       niat: teks(satu("niat").tanya, 300),
     };

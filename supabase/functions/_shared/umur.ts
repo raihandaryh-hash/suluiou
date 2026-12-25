@@ -1,4 +1,6 @@
-// Tonggak 2a · aturan kunci umur (manifest v0.6 A.3 dan A.9). Murni, tanpa jaringan, supaya bisa diuji.
+// Peran dan umur akun. Murni, tanpa jaringan, supaya bisa diuji.
+// KEPUTUSAN Raihan 25 Des 2026 23.36: peran dan umur boleh diubah sendiri kapan saja. Yang tetap dijaga hanya asesmen:
+// akun yang tadinya tercatat di bawah 18 tidak membuka asesmen dengan mengubah umurnya sendiri.
 export type Peran = "siswa" | "mahasiswa" | "orang_tua" | "guru_bk" | "guru" | "umum";
 export const PERAN: Peran[] = ["siswa", "mahasiswa", "orang_tua", "guru_bk", "guru", "umum"];
 export type Jenjang = "kelas_10_11" | "kelas_12" | "baru_lulus" | null;
@@ -11,6 +13,8 @@ export interface MetaUmur {
   umur_terkunci?: boolean;
   umur_ditulis_pada?: string; // ISO, tulisan pertama
   umur_sumber?: string; // diri | backfill_* | aktivasi_peserta | admin
+  /** Pernah tercatat di bawah 18 lalu berubah menjadi dewasa: asesmen menunggu pemeriksaan admin. */
+  asesmen_perlu_cek?: boolean;
 }
 
 export const MASA_RALAT_MS = 15 * 60 * 1000;
@@ -29,13 +33,13 @@ export function dewasaDari(p: Permintaan): boolean {
 
 export type Hasil =
   | { ok: true; meta: MetaUmur }
-  | { ok: false; alasan: "peran_tidak_dikenal" | "terkunci_arah_longgar" };
+  | { ok: false; alasan: "peran_tidak_dikenal" };
 
 /**
  * Putuskan tulisan baru.
- * - Belum terkunci: bebas, lalu terkunci dengan stempel tulisan pertama.
- * - Dalam masa ralat 15 menit sejak tulisan pertama oleh diri sendiri: bebas.
- * - Sesudahnya (atau akun hasil backfill/aktivasi): hanya ke arah lebih ketat.
+ * - Selalu boleh diubah sendiri.
+ * - Salah klik yang diperbaiki dalam 15 menit pertama tidak meninggalkan tanda. Sesudah itu (atau akun hasil
+ *   backfill/aktivasi kode), perubahan dari di bawah 18 ke dewasa menandai akun supaya asesmen tetap tertutup.
  */
 export function putuskanTulisan(lama: MetaUmur, p: Permintaan, sekarang: Date): Hasil {
   if (!PERAN.includes(p.peran)) return { ok: false, alasan: "peran_tidak_dikenal" };
@@ -50,14 +54,6 @@ export function putuskanTulisan(lama: MetaUmur, p: Permintaan, sekarang: Date): 
   if (dalamRalat) {
     return { ok: true, meta: { ...lama, peran: p.peran, jenjang, mahasiswa_iou, dewasa: dewasaBaru } };
   }
-  // terkunci: dewasa → bawah 18 boleh; bawah 18 → dewasa ditolak
-  if (dewasaBaru && lama.dewasa !== true) return { ok: false, alasan: "terkunci_arah_longgar" };
-  return { ok: true, meta: { ...lama, peran: p.peran, jenjang, mahasiswa_iou, dewasa: lama.dewasa === true ? dewasaBaru : false } };
-}
-
-/** Sisa masa ralat dalam milidetik (0 bila habis atau tidak berlaku). */
-export function sisaRalat(lama: MetaUmur, sekarang: Date): number {
-  if (!lama.umur_terkunci || lama.umur_sumber !== "diri" || !lama.umur_ditulis_pada) return 0;
-  const sisa = MASA_RALAT_MS - (sekarang.getTime() - Date.parse(lama.umur_ditulis_pada));
-  return sisa > 0 ? sisa : 0;
+  const asesmen_perlu_cek = lama.asesmen_perlu_cek === true || (dewasaBaru && lama.dewasa !== true);
+  return { ok: true, meta: { ...lama, peran: p.peran, jenjang, mahasiswa_iou, dewasa: dewasaBaru, asesmen_perlu_cek } };
 }

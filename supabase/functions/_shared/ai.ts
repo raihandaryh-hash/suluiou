@@ -7,6 +7,7 @@
 import { buatFetchAI, konfigDariEnv, type KonfigAI } from "./penyedia.ts";
 import { cariPribadi, Samaran, type JenisPribadi } from "./samaran.ts";
 import { identitasPermintaan, type StatusUsia } from "./usia.ts";
+import { ARAHAN_LAPIS_KEDUA } from "./distressServer.ts";
 import { buatPencatatPakai, namaFungsiDari } from "./pakai.ts";
 
 export type PersiapanAI = {
@@ -19,6 +20,8 @@ export type PersiapanAI = {
   userId: string | null;
   /** Peran akun dari app_metadata.peran (siswa, mahasiswa, orang_tua, guru_bk, guru, umum); null bila tak ada. */
   peran: string | null;
+  /** Lihat usia.ts: asesmen tetap tertutup walau akun kini dewasa. */
+  asesmenPerluCek?: boolean;
   samaran?: Samaran;
   aiFetch: typeof fetch;
 };
@@ -38,7 +41,7 @@ export async function siapkanAI(
   const ai = konfigDariEnv(env);
   // Hemat AI (29 Nov 2026): meter token per fungsi per hari, tanpa identitas.
   ai.catatPakai = buatPencatatPakai(namaFungsiDari(req.url), ai.model);
-  const { usia, userId, peran } = await identitasPermintaan(req, { supabaseUrl: env("SUPABASE_URL"), anonKey: env("SUPABASE_ANON_KEY") });
+  const { usia, userId, peran, asesmenPerluCek } = await identitasPermintaan(req, { supabaseUrl: env("SUPABASE_URL"), anonKey: env("SUPABASE_ANON_KEY") });
   // Pengaman celah pengakuan jalur mahasiswa (PUTUSAN ATAS DELEGASI 11 Nov 2026, berlaku sampai verifikasi
   // akun mahasiswa IOU di Tonggak 2, paling lambat 16 Jan 2027): hitung pemakaian jalur dewasa tanpa identitas,
   // supaya lonjakan yang tidak cocok dengan jumlah mahasiswa IOU terlihat.
@@ -47,7 +50,8 @@ export async function siapkanAI(
   let samaran: Samaran | undefined;
   if (pakaiSamaran) {
     samaran = new Samaran(JSON.stringify(semuaTeks ?? ""));
+    samaran.biarkan(ARAHAN_LAPIS_KEDUA);
     for (const [jenis, nilai] of [...pribadi, ...cariPribadi(semuaTeks)]) samaran.daftar(jenis, nilai);
   }
-  return { ai, usia, anon: usia === "anon", userId, peran: peran ?? null, samaran, aiFetch: buatFetchAI(ai, samaran) };
+  return { ai, usia, anon: usia === "anon", userId, peran: peran ?? null, asesmenPerluCek: asesmenPerluCek === true, samaran, aiFetch: buatFetchAI(ai, samaran) };
 }

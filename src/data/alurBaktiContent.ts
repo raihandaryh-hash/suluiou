@@ -37,6 +37,7 @@ export const alurBakti = {
 
   masalah: {
     pengantar: "Mulai dari yang dekat: rumah, sekolah, kampung, atau tempat kerjamu. Ceritakan apa adanya. Nanti kita cari bareng apa yang bisa kamu bangun dari situ.",
+    sudahPunya: "Sudah punya pilihan? Mulai dari situ.",
     lihatLabel: "Masalah apa yang sering kamu lihat?",
     lihatContoh: "Misal: tiap kemarau sumur di kampungku kering, ibu-ibu jalan jauh ambil air.",
     bantuLabel: "Siapa yang paling merasakannya?",
@@ -110,6 +111,7 @@ export const alurBakti = {
     bisa: "Kamu jadi bisa",
     berat: "Yang mungkin bikin berhenti",
     belajar: "Yang perlu dipelajari",
+    petaBekal: "Mau tahu skill apa yang perlu disiapkan? Susun peta bekalmu",
     kenapa: "Kenapa",
     latihan: "Latihannya",
     cari: "Cari di internet",
@@ -173,7 +175,8 @@ export const alurBakti = {
     kuota: "Jatah saranmu hari ini sudah habis. Besok terbuka lagi. Sementara itu kamu tetap bisa menulis sendiri.",
     ramai: "Sedang banyak yang memakai Sulu. Tunggu sebentar, lalu coba lagi.",
     jaringan: "Sambungannya terputus. Periksa sinyalmu, lalu coba lagi.",
-    kurang: "Ceritanya masih kurang. Tambahkan sedikit di langkah pertama, ya.",
+    kurang: "Sulu perlu tahu dulu masalah apa yang kamu lihat. Ceritakan sedikit, atau langsung tulis sendiri yang mau kamu bangun di bawah.",
+    kurangTombol: "Ceritakan masalahnya",
     mati: "Saran Sulu sedang dimatikan sementara. Kamu tetap bisa menulis sendiri.",
     gagal: "Belum berhasil. Coba sekali lagi, atau tulis sendiri.",
   } as Record<string, string>,

@@ -1,12 +1,11 @@
 // Tonggak 2a · atur-peran (manifest v0.6 A.3, A.9). Menulis peran dan status umur ke app_metadata dengan service role.
 // Aksi:
-//   baca            → status sekarang + sisa masa ralat
-//   tulis           → { peran, jenjang?, menyatakan18 } sesuai aturan kunci (umur.ts)
-//   minta_buka      → catat permintaan buka kunci untuk admin (tanpa kontak)
-//   buka_kunci      → admin saja: { target } kembalikan ke belum terkunci
+//   baca            → status sekarang
+//   tulis           → { peran, jenjang?, menyatakan18 } ; boleh diubah sendiri kapan saja (umur.ts)
+//   buka_kunci      → admin saja: { target } kembalikan ke belum memilih, termasuk tanda asesmen perlu dicek
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { corsHeaders, jawab, klienLayanan, penggunaPemanggil, adalahAdmin, lajuOk, ipDari } from "../_shared/pintu.ts";
-import { putuskanTulisan, sisaRalat, type MetaUmur, type Permintaan } from "../_shared/umur.ts";
+import { putuskanTulisan, type MetaUmur, type Permintaan } from "../_shared/umur.ts";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -28,7 +27,7 @@ serve(async (req) => {
   switch (isi.aksi) {
     case "baca":
       return jawab(200, { peran: meta.peran ?? null, jenjang: meta.jenjang ?? null, mahasiswa_iou: meta.mahasiswa_iou === true, dewasa: meta.dewasa === true,
-        terkunci: meta.umur_terkunci === true, sisa_ralat_ms: sisaRalat(meta, sekarang) });
+        terkunci: meta.umur_terkunci === true });
 
     case "tulis": {
       const p: Permintaan = { peran: isi.peran as Permintaan["peran"], jenjang: (isi.jenjang ?? null) as Permintaan["jenjang"], mahasiswaIou: isi.mahasiswaIou === true, menyatakan18: isi.menyatakan18 === true };
@@ -36,14 +35,7 @@ serve(async (req) => {
       if (!h.ok) return jawab(409, { galat: h.alasan });
       const { error } = await layanan.auth.admin.updateUserById(pengguna.id, { app_metadata: { ...meta, ...h.meta } });
       if (error) return jawab(500, { galat: "gagal_simpan" });
-      return jawab(200, { peran: h.meta.peran, dewasa: h.meta.dewasa === true, terkunci: true, sisa_ralat_ms: sisaRalat(h.meta, sekarang) });
-    }
-
-    case "minta_buka": {
-      const { error } = await layanan.from("sulu_permintaan_buka_kunci").insert({ user_id: pengguna.id });
-      // pelanggaran indeks unik = sudah ada permintaan terbuka; itu bukan galat bagi pengguna
-      if (error && !String(error.code).startsWith("23")) return jawab(500, { galat: "gagal_simpan" });
-      return jawab(200, { tercatat: true });
+      return jawab(200, { peran: h.meta.peran, dewasa: h.meta.dewasa === true, terkunci: true });
     }
 
     case "buka_kunci": {
@@ -53,7 +45,7 @@ serve(async (req) => {
       if (e1 || !t.user) return jawab(404, { galat: "tidak_ada" });
       const lama = (t.user.app_metadata || {}) as Record<string, unknown>;
       // GoTrue menggabungkan app_metadata; kunci dihapus dengan nilai null (pemeriksa R2).
-      const { error: e2 } = await layanan.auth.admin.updateUserById(target, { app_metadata: { ...lama, umur_terkunci: false, dewasa: false, umur_ditulis_pada: null, umur_sumber: null } });
+      const { error: e2 } = await layanan.auth.admin.updateUserById(target, { app_metadata: { ...lama, umur_terkunci: false, dewasa: false, umur_ditulis_pada: null, umur_sumber: null, asesmen_perlu_cek: null } });
       if (e2) return jawab(500, { galat: "gagal_simpan" });
       await layanan.from("sulu_permintaan_buka_kunci").update({ ditangani_pada: sekarang.toISOString(), ditangani_oleh: pengguna.id })
         .eq("user_id", target).is("ditangani_pada", null);

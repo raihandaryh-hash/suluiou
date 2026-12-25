@@ -1,7 +1,8 @@
 // Satu alur utuh · data yang diserahkan dari satu langkah ke langkah berikutnya, dan permintaan ke fungsi susun-jalan.
 // Tersimpan di baris Jalan Bakti yang sudah ada (kunci `alur`), jadi tidak ada tabel baru.
 import { supabase } from "@/integrations/supabase/client";
-import { periksaDistressNilai, type TingkatDistress } from "@/lib/distress";
+import type { TingkatDistress } from "@/lib/distress";
+import { hanyaPertolongan, pertolonganCadangan, pertolonganDari } from "@/lib/pertolongan";
 import { alurBakti as T, type KunciLembar } from "@/data/alurBaktiContent";
 
 export type LangkahAlur = 1 | 2 | 3 | 4 | 5;
@@ -97,29 +98,33 @@ export const sidikCerita = (a: Alur, s: Sekitar) => JSON.stringify(ceritaUntukAI
 export const sidikJalan = (a: Alur) => a.rumusan.trim() + (a.dicoba ? `|${a.dicoba.trim()}` : "");
 export const sidikLembar = (a: Alur, langkah: string) => [a.rumusan, langkah, a.nafkahku].map((x) => x.trim()).join("|");
 
-export type JawabanAI<H> = { hasil: H } | { distress: TingkatDistress } | { galat: string };
+/** `pertolongan` tampil di samping hasil atau galat; `distress` berarti pertolongan didahulukan dan tidak ada hasil. */
+export type JawabanAI<H> = ({ hasil: H } | { distress: TingkatDistress } | { galat: string }) & { pertolongan?: TingkatDistress | null };
 
 export type JenisSaran = "gagasan" | "jalan" | "hidup" | "lembar";
 
 async function minta<H>(langkah: JenisSaran, isi: Record<string, unknown>, tulisan: string[]): Promise<JawabanAI<H>> {
-  const cek = periksaDistressNilai(...tulisan);
-  if (cek.cocok && cek.tingkat) return { distress: cek.tingkat };
   try {
     const { data, error } = await supabase.functions.invoke("susun-jalan", { body: { langkah, ...isi } });
-    if (data?.distress) return { distress: data.tingkat === "bahaya_langsung" ? "bahaya_langsung" : "tanda_berat" };
-    if (!error && data && !data.error) return { hasil: data as H };
+    const berhenti = hanyaPertolongan(data);
+    if (berhenti) return { distress: berhenti };
+    if (!error && data && !data.error) {
+      const { pertolongan: _, ...hasil } = data;
+      return { hasil: hasil as H, pertolongan: pertolonganDari(data) };
+    }
     const jawaban = (error as { context?: Response } | null)?.context;
-    if (!jawaban || typeof jawaban.status !== "number") return { galat: "jaringan" };
+    if (!jawaban || typeof jawaban.status !== "number") return { galat: "jaringan", pertolongan: pertolonganCadangan(tulisan) };
     let isiGalat: { error?: string; kode?: string } = {};
     try { isiGalat = await jawaban.json(); } catch { /* badan kosong */ }
+    const pertolongan = pertolonganDari(isiGalat) ?? (jawaban.status >= 500 ? pertolonganCadangan(tulisan) : null);
     if (jawaban.status === 401) return { galat: "masuk" };
     if (isiGalat.kode === "kuota_harian") return { galat: "kuota" };
     if (jawaban.status === 429) return { galat: "ramai" };
-    if (isiGalat.error === "ai_mati") return { galat: "mati" };
+    if (isiGalat.error === "ai_mati") return { galat: "mati", pertolongan };
     if (isiGalat.error === "kurang_isi") return { galat: "kurang" };
-    return { galat: "gagal" };
+    return { galat: "gagal", pertolongan };
   } catch {
-    return { galat: "jaringan" };
+    return { galat: "jaringan", pertolongan: pertolonganCadangan(tulisan) };
   }
 }
 

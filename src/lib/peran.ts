@@ -10,7 +10,6 @@ export interface StatusPeran {
   mahasiswa_iou: boolean;
   dewasa: boolean;
   terkunci: boolean;
-  sisa_ralat_ms: number;
 }
 
 async function panggil<T>(isi: Record<string, unknown>): Promise<{ data: T | null; galat: string | null }> {
@@ -33,7 +32,6 @@ export async function tulisPeran(p: { peran: PeranPilihan; jenjang?: Jenjang | n
   return h;
 }
 
-export const mintaBukaKunci = () => panggil<{ tercatat: boolean }>({ aksi: 'minta_buka' });
 export const bukaKunciOlehAdmin = (target: string) => panggil<{ dibuka: boolean }>({ aksi: 'buka_kunci', target });
 
 /** Sudah memilih peran dan umur (tulisan pertama terpakai). Dipakai gerbang onboarding di Login. */

@@ -14,7 +14,7 @@ const sesi = (): Sesi | null => {
   return user ? { access_token: t!, user: structuredClone(user) } : null;
 };
 const kabari = (peristiwa: string) => { const s = sesi(); pendengar.forEach((f) => f(peristiwa, s)); };
-const boleh = () => { const m = sesi()?.user.app_metadata; return m?.masuk_lewat === "kode" || m?.dewasa === true; };
+const boleh = () => sesi() !== null;
 
 export function masukSebagai(a: Akun) { tulis(KUNCI, `sesi:${a.id}`); kabari("SIGNED_IN"); }
 

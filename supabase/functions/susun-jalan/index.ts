@@ -6,11 +6,12 @@
 // sedang dipakai; kosong = model bawaan). Pembaca jawaban, permintaan ulang, dan penyaring tidak bergantung pada penyedia.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { barisPembaca } from "../_shared/usia.ts";
-import { cabangDistress, cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan, jawabanDistress } from "../_shared/distressServer.ts";
-import { cabangKlasifikasi } from "../_shared/distressKlasifikasi.ts";
+import { saklarHidup, cabangBlokirKeamanan, jawabanDistress } from "../_shared/distressServer.ts";
+import { periksaKeadaan } from "../_shared/distressKlasifikasi.ts";
 import { siapkanAI } from "../_shared/ai.ts";
 import { buatFetchAI } from "../_shared/penyedia.ts";
 import { buatPencatatPakai } from "../_shared/pakai.ts";
+import { UPAH_RESMI } from "../_shared/upahResmi.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI } from "../_shared/gerbang.ts";
 import {
@@ -33,16 +34,15 @@ serve(async (req) => {
     const masukan = bacaMasukan(body);
     const tulisan = tulisanPengguna(masukan);
 
-    const cabang = cabangDistress(FN, corsHeaders, ...tulisan);
-    if (cabang) return cabang;
     if (kurangIsi(langkah, masukan)) return json({ error: "kurang_isi" }, 400);
 
     const siap = await siapkanAI(req, body);
     siap.samaran?.biarkan(...ARAHAN_TETAP);
     const gerbang = await gerbangAI(req, FN, corsHeaders, siap);
     if (gerbang) return gerbang;
-    const cabang1b = await cabangKlasifikasi(FN, corsHeaders, { ai: siap.ai, samaran: siap.samaran }, ...tulisan);
-    if (cabang1b) return cabang1b;
+    // Penulisnya dalam bahaya: rujukan. Penulisnya sedang berat: jawaban tetap diberikan, bantuan tampil di sampingnya.
+    const keadaan = await periksaKeadaan(FN, corsHeaders, { ai: siap.ai, samaran: siap.samaran }, ...tulisan);
+    if (keadaan.respons) return keadaan.respons;
 
     const pilihan = Deno.env.get(`AI_MODEL_${langkah.toUpperCase()}`);
     const aiFetch = pilihan
@@ -51,7 +51,7 @@ serve(async (req) => {
     // Lembar orang tua untuk siswa atau yang belum memilih peran; peran lain mendapat lembar untuk orang terdekatnya.
     const { arahan, pesan } = susunPesan(langkah, masukan, !siap.peran || siap.peran === "siswa");
 
-    const arahanPenuh = arahan + barisPembaca(siap.peran) + ARAHAN_LAPIS_KEDUA;
+    const arahanPenuh = arahan + barisPembaca(siap.peran);
 
     // Satu panggilan ke model: teks jawaban, atau Response yang harus langsung dikembalikan.
     const tanya = async (isi: PesanGemini[]): Promise<string | Response> => {
@@ -69,18 +69,18 @@ serve(async (req) => {
         return json({ error: r.status === 429 ? "ramai" : "ai_gagal" }, r.status === 429 ? 429 : 502);
       }
       const data = await r.json();
-      const blokir = cabangBlokirKeamanan(FN, corsHeaders, data);
+      const blokir = cabangBlokirKeamanan(FN, corsHeaders, data, keadaan.dampingi);
       if (blokir) return blokir;
       const teks = String(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "");
-      return cabangDistressKeluaran(FN, corsHeaders, teks) ?? teks;
+      return teks;
     };
-    const sumber = [...masukan.angka, ...tulisan].join(" ");
+    const sumber = [...masukan.angka, ...tulisan, UPAH_RESMI].join(" ");
     const urai = (t: string) => tanpaAngkaKarangan(barisJSON(t), sumber);
 
     const mentah = await tanya(pesan);
     if (mentah instanceof Response) return mentah;
     let baris = urai(mentah);
-    if (modelBerhenti(baris)) return jawabanDistress("tanda_berat", corsHeaders);
+    if (modelBerhenti(baris)) return jawabanDistress("bahaya_langsung", corsHeaders);
 
     // Model apa pun kadang melewatkan baris: minta sekali lagi hanya yang kurang.
     const kurang = yangKurang(langkah, baris);
@@ -92,19 +92,17 @@ serve(async (req) => {
       ]);
       if (typeof ulang === "string") {
         const tambahan = urai(ulang);
-        if (modelBerhenti(tambahan)) return jawabanDistress("tanda_berat", corsHeaders);
+        if (modelBerhenti(tambahan)) return jawabanDistress("bahaya_langsung", corsHeaders);
         baris = gabungBaris(baris, tambahan, kurang);
       } else if (ulang.status === 200) return ulang; // rujukan keselamatan
     }
 
     const hasil = rapikanJawaban(langkah, baris);
     if (!hasil) {
-      const gagalDistress = cabangDistressKeluaran(FN, corsHeaders, mentah, true);
-      if (gagalDistress) return gagalDistress;
       console.error("susun-jalan: jawaban tidak lengkap", langkah, "baris:", baris.length, "panjang:", mentah.length);
       return json({ error: "tidak_terbaca" }, 502);
     }
-    return json(hasil, 200);
+    return json(keadaan.dampingi ? { ...hasil, pertolongan: keadaan.dampingi } : hasil, 200);
   } catch (e) {
     console.error(e);
     return json({ error: "gagal" }, 500);

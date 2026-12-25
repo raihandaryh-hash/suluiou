@@ -26,8 +26,8 @@ export const HASIL_PUBLIK_TERBUKA = false;
  */
 export const SPINE_B_AWAL = '/jalan-bakti';
 
-/** E15: aside dalil Al-Anfal 60 di /rencana-aksi. Tersembunyi sampai Raihan menyetujui terjemahnya. */
-export const DALIL_ANFAL_60_TERBUKA = false;
+/** Aside dalil Al-Anfal 60 di /rencana-aksi. Dibuka Raihan 25 Des 2026 23.50 («tampilkan ayat Al-Anfal di versi percobaan»). */
+export const DALIL_ANFAL_60_TERBUKA = true;
 
 /** E17: tombol "Bagikan ke Orang Tua (WA)" di /ringkasan. Tersembunyi (PAD 11.3); diganti tautan Proposal Diri di Tonggak 2. */
 export const BAGIKAN_ORANG_TUA_TERBUKA = false;
@@ -40,6 +40,6 @@ export const KARTU_DAERAH_TERBUKA = true;
  * termasuk skill di luar Peta Bekal. Memakai fungsi Tanya Sulu (career-chat) yang sudah tayang, dengan lapis
  * distress, samaran, dan gerbang akun yang sama. Dibangun atas permintaan Raihan 29 Nov 2026 12.56
  * («harus ada AI engines yang memang bisa help them explore more specific, tailored»).
- * Fitur AI baru hanya dinyalakan Raihan: ubah ke true lewat PR yang ia tinjau.
+ * Dinyalakan Raihan 25 Des 2026 23.50 («Nyalakan mesin AI di Peta Bekal»).
  */
-export const PETA_BEKAL_AI_TERBUKA = false;
+export const PETA_BEKAL_AI_TERBUKA = true;

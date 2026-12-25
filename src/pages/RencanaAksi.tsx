@@ -192,7 +192,7 @@ export default function RencanaAksi() {
           </p>
         ))}
 
-        {/* Aside: kekuatan (tersembunyi, E15) */}
+        {/* Aside: kekuatan (QS Al-Anfal: 60) */}
         {DALIL_ANFAL_60_TERBUKA && (
         <div className="rounded-xl border border-border bg-secondary/30 px-5 py-5 space-y-3 text-sm">
           <p className="text-foreground/90 leading-relaxed">{H.teks}</p>

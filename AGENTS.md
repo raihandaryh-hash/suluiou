@@ -10,7 +10,6 @@ Pemilik: Chief Sulu (penulis tunggal manifest Sulu). Gerbang akhir: Raihan.
 
 ## Gerbang mekanis (CI)
 - `cari-sebelum-cipta`: badan PR wajib bagian `## Cari sebelum cipta` (pakai / tiru / bangun).
-- `rujukan-niat`: PR yang menyentuh `src/` atau `supabase/functions/` wajib bagian `## Rujukan niat` berisi kutipan atau rujukan Buku bertanggal, dan baris `Peran terdampak:`.
 - Uji deno `pembaca_semua_fungsi_test.ts`: tiap fungsi AI menyuntik baris PEMBACA peka peran.
 - `cek-copy-sulu`, `periksa-anon`, `uji-gerbang-ai`: lihat berkasnya di `.github/workflows/`.
 - `cek-yatim`: komponen atau halaman yang tidak diimpor dari mana pun wajib dipasang, dihapus lewat PR, atau dicatat alasannya di `skrip/yatim-dikenal.json`. Lokal: `node skrip/cek-yatim.mjs [--register <REGISTER_Sulu.json>] [--tayang]` mencetak juga flag tertutup, butir register yang belum tayang, dan PR yang belum tayang.
@@ -23,7 +22,8 @@ npx --yes esbuild@0.21.5 supabase/functions/<fungsi>/index.ts --format=esm
 ```
 
 ## Pagar
-- Satu pintu (INTENT_KANON butir 5): satu fakta menentukan izin menyimpan dan jatah AI, yaitu siapa yang dimasukkan tim. Kode pribadi dari tim = akun siswa, tanpa Google. AI membaca semua yang masuk, untuk semua umur; jangan memasang kunci umur atau izin baru di fungsi AI. Samaran nama dan kontak serta lapis distress tetap. Yang datang sendiri lewat Google dan berumur di bawah 18 menyimpan di perangkat sampai walinya mengizinkan. Asesmen terkunci untuk siswa SMA (butir 4).
+- Satu pintu (INTENT_KANON butir 5): satu fakta menentukan izin menyimpan dan jatah AI, yaitu siapa yang dimasukkan tim. Kode pribadi dari tim = akun siswa, tanpa Google. AI membaca semua yang masuk, untuk semua umur; jangan memasang kunci umur atau izin baru di fungsi AI. Semua akun yang masuk menyimpan di akunnya dan bisa memakai semua fitur, dengan peran dan umur yang bisa diubah sendiri. Samaran nama dan kontak tetap. Tanda bahaya dinilai dari maksud penulisnya (apakah ia sendiri dalam bahaya), bukan dari kata; bila penilainya gagal, jawaban tetap jalan. Asesmen terkunci untuk siswa SMA (butir 4).
+- Jangan memasang pembatas yang tidak diminta Raihan (KEPUTUSAN 25 Des 2026 23.36: «JANGAN MELAKUKAN KEKETATAN YANG TIDAK PERLU!»). Pembatas tanpa kutipannya dilepas, bukan ditanyakan.
 - Flag yang membuka asesmen, hasil publik, atau fitur AI baru hanya dinyalakan Raihan.
 - Merge ke `main` hanya atas kata Raihan; merge bukan rilis (Publish dan deploy fungsi oleh Raihan lewat Lovable).
 - Uji tidak memakai database produksi tanpa izin eksplisit Raihan.

@@ -3,7 +3,9 @@ import JourneyBar from '@/components/JourneyBar';
 import RequireAuth from '@/components/RequireAuth';
 import { ScratchpadPanel, ScratchpadFab } from '@/components/Scratchpad';
 import { cn } from '@/lib/utils';
-import MintaIzinWali from '@/components/MintaIzinWali';
+import PintuAkun from '@/components/PintuAkun';
+import { Lipat } from '@/components/alur/bagian';
+import { TEKS_PINTU } from '@/data/pintuMasukContent';
 
 type Phase = { num: number; label: string; href: string };
 
@@ -68,10 +70,6 @@ function JourneyMap() {
 export default function SpineBLayout() {
   return (
     <RequireAuth>
-      {/* Tonggak PW: kartu minta izin orang tua, hanya untuk akun anak yang belum berizin (satu kali dipasang) */}
-      <div className="mx-auto w-full max-w-[1280px] px-4 pt-4 lg:px-8">
-        <MintaIzinWali ringkas />
-      </div>
       {/* Satu Outlet untuk semua lebar layar: halaman yang menyimpan sendiri tidak boleh terpasang dua kali.
           Mobile/tablet: JourneyBar atas + Coretan (tombol mengambang). Desktop: tiga zona baca. */}
       <div className="lg:mx-auto lg:grid lg:w-full lg:max-w-[1280px] lg:grid-cols-[220px_minmax(0,1fr)_220px] lg:gap-10 lg:px-8 lg:py-10">
@@ -86,6 +84,9 @@ export default function SpineBLayout() {
         <div className="min-w-0 pb-28 lg:pb-0">
           <div className="lg:mx-auto lg:max-w-[68ch]">
             <Outlet />
+            <div className="mx-auto mt-6 max-w-2xl px-6">
+              <Lipat judul={TEKS_PINTU.judulAkun} nama="akun"><PintuAkun /></Lipat>
+            </div>
           </div>
         </div>
 

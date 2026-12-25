@@ -9,6 +9,7 @@ for (const [k, v] of Object.entries({ SUPABASE_URL: "https://uji.supabase.co", S
 const g = (n: number) => ({ t: "gagasan", bentuk: "alat", judul: `Hal ${n}`, gambaran: "Sebuah adegan.", siapa: "ibu", bekal: "tekun", aku: `Aku mau bikin hal ${n}.`, baru: false });
 const GAGASAN = [{ t: "baca", teks: "Simpulnya air." }, g(1), g(2), g(3), g(4), g(5)];
 let jawaban: string[] = [];
+let risiko = "aman";
 let badan: Array<{ system: string; messages: Array<{ role: string; content: string }>; model: string }> = [];
 let pengguna: unknown = { id: "s1", app_metadata: { peran: "siswa" } };
 const asli = globalThis.fetch;
@@ -17,7 +18,7 @@ globalThis.fetch = (async (u: RequestInfo | URL, init?: RequestInit) => {
   if (url.endsWith("/auth/v1/user")) return new Response(JSON.stringify(pengguna ?? {}), { status: pengguna ? 200 : 401 });
   if (url.includes("anthropic.com")) {
     const isi = JSON.parse(String(init?.body));
-    const teks = isi.max_tokens === 32 ? '{"risiko":"aman"}' : (badan.push({ ...isi, system: JSON.stringify(isi.system) }), jawaban.shift() ?? "");
+    const teks = isi.max_tokens === 32 ? JSON.stringify({ risiko }) : (badan.push({ ...isi, system: JSON.stringify(isi.system) }), jawaban.shift() ?? "");
     return new Response(JSON.stringify({ content: [{ type: "text", text: teks }], stop_reason: "end_turn" }), { status: 200 });
   }
   return asli(u, init);
@@ -53,11 +54,16 @@ Deno.test("jawaban yang tidak terbaca dua kali menjadi galat yang bisa dicoba la
   assertEquals((await minta(isi)).status, 502);
 });
 
-Deno.test("model berhenti, atau tulisan berisi tanda bahaya, menghasilkan rujukan", async () => {
+Deno.test("penulis dalam bahaya, menurut penilai atau model, mendapat pertolongan; penulis berat tetap dijawab", async () => {
   jawaban = ['{"t":"berhenti"}'];
   assertEquals((await minta(isi)).d.distress, true);
+  risiko = "bahaya_langsung";
   const r = await minta({ ...isi, lihat: "aku ingin bunuh diri" });
   assertEquals([r.d.distress, badan.length], [true, 0]);
+  risiko = "tanda_berat"; jawaban = [GAGASAN.map((x) => JSON.stringify(x)).join("\n")];
+  const b = await minta({ ...isi, lihat: "Aku merasa jadi beban keluarga, jadi aku mau cari cara" });
+  risiko = "aman";
+  assertEquals([b.status, b.d.gagasan.length, b.d.pertolongan], [200, 5, "tanda_berat"]);
 });
 
 Deno.test("tanpa akun ditolak; tanpa cerita atau rumusan model tidak dipanggil", async () => {
