@@ -1,0 +1,39 @@
+import "./simpanan";
+import { createRoot } from "react-dom/client";
+import { db, siapkanContoh, simpanDb } from "./server";
+import App from "@/App";
+import "@/index.css";
+import { muatUlangKe } from "./ruter";
+
+const SEMINGGU = 7 * 24 * 60 * 60 * 1000;
+
+function seminggu() {
+  const mundur = (d: unknown) => {
+    const alur = (d as { alur?: { langkahPada?: number } } | null)?.alur;
+    if (alur?.langkahPada) alur.langkahPada -= SEMINGGU;
+  };
+  (db.tabel.phase_3_jalan_bakti ?? []).forEach((b) => mundur(b.data));
+  simpanDb();
+  Object.keys(localStorage).filter((k) => k.startsWith("sulu.perangkat.v1.phase_3")).forEach((k) => {
+    const s = JSON.parse(localStorage.getItem(k)!);
+    mundur(s.data);
+    localStorage.setItem(k, JSON.stringify(s));
+  });
+  muatUlangKe("/jalan-bakti");
+}
+
+function Bilah() {
+  const tombol = "underline underline-offset-4";
+  return (
+    <div style={{ background: "#14283c", color: "#fff", padding: "8px 16px", fontSize: 13, display: "flex", flexWrap: "wrap", gap: "4px 16px" }}>
+      <span>Percobaan. Isian hanya tersimpan di peramban ini. Kode siswa: <b>SULU 2345</b></span>
+      <button type="button" className={tombol} onClick={seminggu}>Seminggu kemudian</button>
+      <button type="button" className={tombol} onClick={() => { localStorage.clear(); sessionStorage.clear(); db.tabel = {}; db.akun = []; db.token = {}; void siapkanContoh().then(() => window.location.reload()); }}>Mulai dari awal</button>
+    </div>
+  );
+}
+
+void siapkanContoh().then(() => {
+  createRoot(document.getElementById("bilah")!).render(<Bilah />);
+  createRoot(document.getElementById("root")!).render(<App />);
+});

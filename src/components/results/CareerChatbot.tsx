@@ -13,7 +13,8 @@ import type { Dimension } from '@/data/questions';
 import { useAssessment } from '@/context/AssessmentContext';
 import { api } from '@/services/api';
 import RujukanDistress from '@/components/RujukanDistress';
-import { periksaDistress, type TingkatDistress } from '@/lib/distress';
+import type { TingkatDistress } from '@/lib/distress';
+import { hanyaPertolongan, pertolonganCadangan, pertolonganDari } from '@/lib/pertolongan';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
@@ -65,13 +66,6 @@ export function CareerChatbot({ scores, topSelection }: CareerChatbotProps) {
   const sendMessage = async (text: string) => {
     if (!text.trim() || isLoading) return;
 
-    // B3a/B7: pemeriksa distress di klien, sebelum panggilan AI. Teks tidak dikirim dan tidak disimpan.
-    const cek = periksaDistress(text);
-    if (cek.cocok) {
-      setInput('');
-      setDistress(cek.tingkat);
-      return;
-    }
     setDistress(null);
 
     const userMsg: Msg = { role: 'user', content: text.trim() };
@@ -90,12 +84,13 @@ export function CareerChatbot({ scores, topSelection }: CareerChatbotProps) {
         throw new Error(resp.status === 503 ? keselamatanContent.aiGalatIsi : (err.error || `Error ${resp.status}`));
       }
 
-      // B3a: server mengembalikan JSON { distress: true } tanpa memanggil model.
+      // Penulis sendiri dalam bahaya: server menjawab dengan pertolongan saja.
       if (resp.headers.get('content-type')?.includes('application/json')) {
         const j = await resp.json().catch(() => null);
-        if (j?.distress) {
+        const berhenti = hanyaPertolongan(j);
+        if (berhenti) {
           setMessages(messages);
-          setDistress(j.tingkat === 'bahaya_langsung' ? 'bahaya_langsung' : 'tanda_berat');
+          setDistress(berhenti);
           return;
         }
       }
@@ -124,6 +119,8 @@ export function CareerChatbot({ scores, topSelection }: CareerChatbotProps) {
 
           try {
             const parsed = JSON.parse(jsonStr);
+            const dampingi = pertolonganDari(parsed);
+            if (dampingi) setDistress(dampingi);
             const content = parsed.candidates?.[0]?.content?.parts?.[0]?.text as string | undefined;
             if (content) {
               assistantSoFar += content;
@@ -151,6 +148,7 @@ export function CareerChatbot({ scores, topSelection }: CareerChatbotProps) {
         variant: 'destructive',
       });
       // Remove user message if no response
+      if (!assistantSoFar) setDistress((d) => d ?? pertolonganCadangan(text));
       if (!assistantSoFar) {
         setMessages((prev) => prev.slice(0, -1));
       }
@@ -254,6 +252,7 @@ export function CareerChatbot({ scores, topSelection }: CareerChatbotProps) {
                 </div>
               ))}
 
+              {messages.some((m) => m.role === 'assistant') && <p className="text-xs text-muted-foreground">{keselamatanContent.tulisanAI}</p>}
               {distress && <RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />}
               {isLoading && messages[messages.length - 1]?.role !== 'assistant' && (
                 <div className="flex gap-2">

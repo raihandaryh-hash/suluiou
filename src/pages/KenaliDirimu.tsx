@@ -1,4 +1,3 @@
-import { keselamatanContent } from "@/data/keselamatanContent";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Share2, Loader2 } from "lucide-react";
@@ -9,7 +8,9 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { kenaliDirimuContent as C, type Prompt } from "@/data/kenaliDirimuContent";
-import { bacaFase, simpanFase } from "@/lib/perangkat";
+import { bacaFase } from "@/lib/perangkat";
+import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
+import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 
 const LS_KEY = "sulu_phase2a";
 
@@ -65,18 +66,18 @@ function JournalingPrompt({
 
 // ─── Prompt registry (id → label for share summary) ──────────────
 const PROMPT_LABELS: Record<string, string> = {
-  d1_q1: "Fondasi Keimanan — Ayat/doa yang menenangkan",
-  d1_q2: "Fondasi Keimanan — Nilai Islam yang membimbing",
-  d1_q3: "Fondasi Keimanan — Rutinitas amal",
-  d2_q1: "Karakter — Momen 'ini saya banget'",
-  d2_q2: "Karakter — Yang orang lain perhatikan",
-  d2_q3: "Karakter — Peran yang cocok",
-  d3_q1: "Modal Relasional — Komentar positif",
-  d3_q2: "Modal Relasional — Penyadaran baru",
-  d3_q3: "Modal Relasional — Manfaat ke komunitas",
-  d4_q1: "Adaptabilitas — 5 tahun mendatang",
-  d4_q2: "Adaptabilitas — Yang ingin dihindari",
-  d4_q3: "Adaptabilitas — Sumber keyakinan",
+  d1_q1: "Fondasi Keimanan: Ayat/doa yang menenangkan",
+  d1_q2: "Fondasi Keimanan: Nilai Islam yang membimbing",
+  d1_q3: "Fondasi Keimanan: Rutinitas amal",
+  d2_q1: "Sifat dan kebisaanku: Momen 'ini saya banget'",
+  d2_q2: "Sifat dan kebisaanku: Yang orang lain perhatikan",
+  d2_q3: "Sifat dan kebisaanku: Peran yang cocok",
+  d3_q1: "Orang-orang di sekitarku: Komentar positif",
+  d3_q2: "Orang-orang di sekitarku: Penyadaran baru",
+  d3_q3: "Orang-orang di sekitarku: Manfaat ke komunitas",
+  d4_q1: "Masa depan yang kumau: 5 tahun mendatang",
+  d4_q2: "Masa depan yang kumau: Yang ingin dihindari",
+  d4_q3: "Masa depan yang kumau: Sumber keyakinan",
   free_nikmat: "Nikmat lainnya",
   ach_q1: "Pengalaman & peran",
   ach_q2: "Memberi manfaat nyata",
@@ -98,33 +99,38 @@ export default function KenaliDirimu() {
   const { user, loading: authLoading } = useAuth();
   const [a, setA] = useState<Answers>({});
   const [showAchOpt, setShowAchOpt] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
+  const uid = user?.id ?? null;
+  const [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang");
+  const [ulang, setUlang] = useState(0);
+  // Mirror ke localStorage untuk semua pengguna: Surat Perjalanan (compileSurat) membacanya dari sana.
+  const { status, simpan } = useSimpanOtomatis({ tabel: "phase_2a_inventory", kunciLokal: LS_KEY, uid, data: a, siap: muat === "siap" });
 
   const set = (k: string) => (v: string) => setA((prev) => ({ ...prev, [k]: v }));
 
   // Hydrate
   useEffect(() => {
     if (authLoading) return;
+    setMuat("sedang");
     (async () => {
       try {
-        if (user) {
-          const { data } = await bacaFase("phase_2a_inventory", user.id);
+        if (uid) {
+          const { data, error } = await bacaFase("phase_2a_inventory", uid);
+          if (error) throw error;
+          setA((data?.data ?? {}) as Answers);
           if (data?.data) {
-            setA(data.data as Answers);
             try { localStorage.setItem(LS_KEY, JSON.stringify(data.data)); } catch {}
           }
         } else {
           const raw = localStorage.getItem(LS_KEY);
           if (raw) setA(JSON.parse(raw));
         }
+        setMuat("siap");
       } catch (e) {
         console.error(e);
-      } finally {
-        setHydrated(true);
+        setMuat("gagal");
       }
     })();
-  }, [user, authLoading]);
+  }, [uid, authLoading, ulang]);
 
   // Auto-show optional achievement if it has content
   useEffect(() => {
@@ -138,21 +144,8 @@ export default function KenaliDirimu() {
   }, [a]);
 
   async function handleSave() {
-    setSaving(true);
-    try {
-      // Mirror ke localStorage untuk SEMUA user: Surat Perjalanan (compileSurat) berbasis localStorage.
-      localStorage.setItem(LS_KEY, JSON.stringify(a));
-      if (user) {
-        const { error } = await simpanFase("phase_2a_inventory", user.id, a);
-        if (error) throw error;
-      }
-      toast.success("Catatan tersimpan ✓");
-    } catch (e) {
-      console.error(e);
-      toast.error("Gagal menyimpan, coba lagi");
-    } finally {
-      setSaving(false);
-    }
+    if (await simpan()) toast.success("Catatan tersimpan ✓");
+    else toast.error("Gagal menyimpan, coba lagi");
   }
 
   function handleShareWA() {
@@ -165,13 +158,7 @@ export default function KenaliDirimu() {
     window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, "_blank");
   }
 
-  if (!hydrated) {
-    return (
-      <main className="container mx-auto flex min-h-[60vh] max-w-2xl items-center justify-center px-6">
-        <div role="status" className="flex flex-col items-center gap-3 text-sm text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-hidden />{keselamatanContent.memuatHalaman}</div>
-      </main>
-    );
-  }
+  if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
 
   return (
     <main className="container mx-auto px-6 py-12 max-w-2xl">
@@ -360,16 +347,11 @@ export default function KenaliDirimu() {
 
       {/* ── SAVE + CTA ── */}
       <div className="flex flex-col gap-4">
-        <Button variant="secondary" onClick={handleSave} disabled={saving} className="w-full sm:w-auto">
-          {saving ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              {C.save.saving}
-            </>
-          ) : (
-            C.save.button
-          )}
+        <Button variant="secondary" onClick={handleSave} disabled={status === "sedang"} className="w-full sm:w-auto">
+          {status === "sedang" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {C.save.button}
         </Button>
+        <TandaSimpan status={status} onUlangi={() => void simpan()} />
 
         <p className="text-base text-foreground/90 leading-relaxed mt-4">{C.save.ctaBody}</p>
         <Button

@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { barisPembaca } from "../_shared/usia.ts";
-import { cabangDistress, cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
-import { cabangKlasifikasi } from "../_shared/distressKlasifikasi.ts";
+import { cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
+import { periksaKeadaan } from "../_shared/distressKlasifikasi.ts";
 import { siapkanAI } from "../_shared/ai.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI } from "../_shared/gerbang.ts";
@@ -54,48 +54,24 @@ serve(async (req) => {
 
   try {
     const body = await req.json();
-    let fondasi: { q: string; a: string }[] = Array.isArray(body.fondasi)
+    const fondasi: { q: string; a: string }[] = Array.isArray(body.fondasi)
       ? body.fondasi.map((x: { q: unknown; a: unknown }) => ({ q: clip(x?.q, 120), a: clip(x?.a) }))
       : [];
     const skills: string[] = Array.isArray(body.skills) ? body.skills.map((s: unknown) => clip(s, 80)) : [];
     const bakti: string[] = Array.isArray(body.bakti) ? body.bakti.map((s: unknown) => clip(s, 120)) : [];
     const siapa: string[] = Array.isArray(body.siapa) ? body.siapa.map((s: unknown) => clip(s, 80)) : [];
     // Peran bisa sampai dua per medan; dibatasi delapan supaya prompt tetap fokus.
-    let roles: string[] = Array.isArray(body.roles) ? [...new Set<string>(body.roles.map((s: unknown) => clip(s, 80)))].slice(0, 8) : [];
-    let langkah = clip(body.langkah);
+    const roles: string[] = Array.isArray(body.roles) ? [...new Set<string>(body.roles.map((s: unknown) => clip(s, 240)))].slice(0, 8) : [];
+    const langkah = clip(body.langkah);
 
-    // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.
-    const cabang = cabangDistress(
-      "generate-sintesis",
-      corsHeaders,
-      fondasi,
-      skills,
-      bakti,
-      siapa,
-      roles,
-      body.langkah,
-    );
-    if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     const siap = await siapkanAI(req, body);
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "generate-sintesis", corsHeaders, siap);
     if (gerbang) return gerbang;
-    // D6 lapis 1b: pengklasifikasi keselamatan, hanya bila lapis 1 tidak cocok. Gagal/lewat 3 detik -> gagal tertutup (G2-27).
-    const cabang1b = await cabangKlasifikasi(
-      "generate-sintesis",
-      corsHeaders,
-      { ai: siap.ai, samaran: siap.samaran },
-      Array.isArray(body.fondasi) ? body.fondasi.map((x: { a?: unknown }) => x?.a) : [],
-      body.langkah,
-      // Peran kini bisa teks bebas ("Peran rumusanku: ..."), jadi ikut diperiksa lapis 1b.
-      roles,
-    );
-    if (cabang1b) return cabang1b;
-    // Mode (c), KEPUTUSAN 30 Nov 2026 butir 2: tanpa izin AI dari wali, jawaban tertulis (fondasi), langkah yang ditulis
-    // sendiri, dan peran rumusan sendiri tidak dikirim ke AI untuk di bawah 18; pilihan kemampuan, tantangan, kelompok,
-    // dan peran dari daftar tetap.
-    if (siap.bawah18) { fondasi = []; langkah = ""; roles = roles.filter((r) => !r.startsWith("Peran rumusanku")); }
+    // Penulisnya dalam bahaya: rujukan. Penulisnya sedang berat: jawaban tetap diberikan, bantuan tampil di sampingnya.
+    const keadaan = await periksaKeadaan("generate-sintesis", corsHeaders, { ai: siap.ai, samaran: siap.samaran }, fondasi.map((f) => f.a), skills, bakti, siapa, roles, body.langkah);
+    if (keadaan.respons) return keadaan.respons;
 
     const ctx = [
       fondasi.length
@@ -121,7 +97,7 @@ serve(async (req) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           // G3-015: pisahkan systemInstruction dari pesan pengguna; bungkus konteks siswa dalam <konteks_siswa>.
-          systemInstruction: { parts: [{ text: /* B9 lapis kedua, DRAF rumusan */ SYSTEM_PROMPT + barisPembaca(siap.peran) + ARAHAN_LAPIS_KEDUA }] },
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT + barisPembaca(siap.peran) + ARAHAN_LAPIS_KEDUA }] },
           contents: [{ role: "user", parts: [{ text: `<konteks_siswa>\n${ctx}\n</konteks_siswa>` }] }],
           generationConfig: {
             temperature: 0.65,
@@ -150,23 +126,20 @@ serve(async (req) => {
     }
 
     const data = await response.json();
-    // Blokir filter keamanan penyedia: rujukan tanda_berat, bukan galat umum.
-    const blokir = cabangBlokirKeamanan("generate-sintesis", corsHeaders, data);
+    const blokir = cabangBlokirKeamanan("generate-sintesis", corsHeaders, data, keadaan.dampingi);
     if (blokir) return blokir;
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-    // B9 periksa keluaran: model menuruti arahan lapis kedua, kirim JSON distress yang sama.
+    // Model hanya menjawab dengan pesan pertolongan: kirim sebagai pertolongan, bukan sebagai hasil.
     const keluaranDistress = cabangDistressKeluaran("generate-sintesis", corsHeaders, raw);
     if (keluaranDistress) return keluaranDistress;
     let parsed;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      const gagalDistress = cabangDistressKeluaran("generate-sintesis", corsHeaders, raw, true);
-      if (gagalDistress) return gagalDistress;
       console.error("Parse fail, panjang:", raw.length);
       return json({ error: "Format jawaban AI tidak terbaca, coba lagi." }, 502);
     }
-    return json(parsed, 200);
+    return json(keadaan.dampingi ? { ...parsed, pertolongan: keadaan.dampingi } : parsed, 200);
   } catch (e) {
     console.error(e);
     return json({ error: "Terjadi kesalahan." }, 500);

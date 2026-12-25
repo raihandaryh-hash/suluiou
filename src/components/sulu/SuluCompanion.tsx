@@ -2,13 +2,15 @@ import { useState, useRef, useEffect } from 'react';
 import { keselamatanContent } from '@/data/keselamatanContent';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Loader2, Bot, User } from 'lucide-react';
+import { useSudahGulir } from '@/hooks/useSudahGulir';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { api } from '@/services/api';
 import RujukanDistress from '@/components/RujukanDistress';
-import { periksaDistress, type TingkatDistress } from '@/lib/distress';
+import type { TingkatDistress } from '@/lib/distress';
+import { hanyaPertolongan, pertolonganCadangan, pertolonganDari } from '@/lib/pertolongan';
 import { useProvince } from '@/hooks/useProvince';
 import { buildSuluContext } from '@/lib/buildSuluContext';
 
@@ -22,6 +24,7 @@ const suggestedQuestions = [
 
 export function SuluCompanion() {
   const [open, setOpen] = useState(false);
+  const kecil = useSudahGulir();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -55,13 +58,6 @@ export function SuluCompanion() {
   const sendMessage = async (text: string) => {
     if (!text.trim() || isLoading) return;
 
-    // B3a/B7: pemeriksa distress di klien, sebelum panggilan AI. Teks tidak dikirim dan tidak disimpan.
-    const cek = periksaDistress(text);
-    if (cek.cocok) {
-      setInput('');
-      setDistress(cek.tingkat);
-      return;
-    }
     setDistress(null);
 
     const userMsg: Msg = { role: 'user', content: text.trim() };
@@ -84,12 +80,13 @@ export function SuluCompanion() {
         const err = await resp.json().catch(() => ({ error: 'Unknown error' }));
         throw new Error(resp.status === 503 ? keselamatanContent.aiGalatIsi : (err.error || `Error ${resp.status}`));
       }
-      // B3a: server mengembalikan JSON { distress: true } tanpa memanggil model.
+      // Penulis sendiri dalam bahaya: server menjawab dengan pertolongan saja.
       if (resp.headers.get('content-type')?.includes('application/json')) {
         const j = await resp.json().catch(() => null);
-        if (j?.distress) {
+        const berhenti = hanyaPertolongan(j);
+        if (berhenti) {
           setMessages(messages);
-          setDistress(j.tingkat === 'bahaya_langsung' ? 'bahaya_langsung' : 'tanda_berat');
+          setDistress(berhenti);
           return;
         }
       }
@@ -118,6 +115,8 @@ export function SuluCompanion() {
 
           try {
             const parsed = JSON.parse(jsonStr);
+            const dampingi = pertolonganDari(parsed);
+            if (dampingi) setDistress(dampingi);
             const content = parsed.candidates?.[0]?.content?.parts?.[0]?.text as string | undefined;
             if (content) {
               assistantSoFar += content;
@@ -144,6 +143,7 @@ export function SuluCompanion() {
         description: e instanceof Error ? e.message : 'Coba lagi nanti.',
         variant: 'destructive',
       });
+      if (!assistantSoFar) setDistress((d) => d ?? pertolonganCadangan(text));
       if (!assistantSoFar) setMessages((prev) => prev.slice(0, -1));
     } finally {
       setIsLoading(false);
@@ -163,10 +163,11 @@ export function SuluCompanion() {
             <Button
               onClick={() => setOpen(true)}
               size="lg"
-              className="rounded-full h-14 px-5 gap-2 shadow-xl"
+              aria-label="Tanya Sulu"
+              className={cn('rounded-full h-12 px-4 gap-2 shadow-xl sm:h-14 sm:px-5', kecil && 'max-sm:w-12 max-sm:p-0')}
             >
               <MessageCircle className="w-5 h-5" />
-              <span className="font-medium">Tanya Sulu</span>
+              <span className={cn('font-medium', kecil && 'max-sm:hidden')}>Tanya Sulu</span>
             </Button>
           </motion.div>
         )}
@@ -175,7 +176,7 @@ export function SuluCompanion() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 w-full sm:w-[380px] sm:max-w-[calc(100vw-2rem)] h-[60vh] sm:h-[520px] max-h-[100vh] sm:max-h-[calc(100vh-6rem)] flex flex-col bg-card rounded-2xl border border-border shadow-2xl overflow-hidden"
+            className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-[60] w-full sm:w-[380px] sm:max-w-[calc(100vw-2rem)] h-[75vh] sm:h-[520px] max-h-[100vh] sm:max-h-[calc(100vh-6rem)] flex flex-col bg-card rounded-2xl border border-border shadow-2xl overflow-hidden"
             initial={{ opacity: 0, y: 40, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.9 }}
@@ -242,6 +243,7 @@ export function SuluCompanion() {
                 </div>
               ))}
 
+              {messages.some((m) => m.role === 'assistant') && <p className="text-xs text-muted-foreground">{keselamatanContent.tulisanAI}</p>}
               {distress && <RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />}
               {isLoading && messages[messages.length - 1]?.role !== 'assistant' && (
                 <div className="flex gap-2">

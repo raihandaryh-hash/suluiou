@@ -8,7 +8,6 @@ export const compassHero = {
 export type CompassSection = {
   id: string;
   day: string;
-  date: string;
   speaker: string;
   role: string;
   tag: string;
@@ -24,7 +23,6 @@ export const compassSections: CompassSection[] = [
   {
     id: 'realita',
     day: 'Perspektif 1',
-    date: '3 Juni 2026',
     speaker: 'Evan Indrawijaya, S.E., M.B.A.',
     role: 'Operations Director IOU Indonesia. Sebelumnya: HR Director Danone, Pfizer, Kimberly-Clark Indonesia selama 30 tahun.',
     tag: 'REALITA DUNIA KERJA',
@@ -47,7 +45,6 @@ Kemandirian bukan motivasi. Ini adalah kumpulan kemampuan konkret: belajar hal b
   {
     id: 'akar',
     day: 'Perspektif 2',
-    date: '4 Juni 2026',
     speaker: 'Mochammad Hilman Al Fiqhy, M.A.',
     role: 'Dosen IOU, Kepala Labschool Tarbiyah Sunnah, Direktur Bidang Pendidikan Yayasan Tarbiyah Sunnah.',
     tag: 'AKAR: NILAI DAN IDENTITAS',
@@ -70,7 +67,6 @@ Pohon yang baik punya akar yang kokoh sebelum bisa menghasilkan buah yang berkel
   {
     id: 'cabang',
     day: 'Perspektif 3',
-    date: '5 Juni 2026',
     speaker: 'Sulu',
     role: 'Perspektif psikologi, dirangkum oleh Sulu.',
     tag: 'CABANG: POTENSI DAN SKILL',
@@ -95,7 +91,6 @@ Hampir nol skill yang bisa digantikan sepenuhnya oleh AI saat ini adalah skill y
   {
     id: 'panduan',
     day: 'Perspektif 4',
-    date: '6 Juni 2026',
     speaker: 'Dr. Evi Afifah Hurriyati, S.Si., M.Si.',
     role: 'Wakaprodi Psikologi IOU Indonesia. Peneliti FoMO, social media addiction, dan perkembangan Gen Z.',
     tag: 'PANDUAN UNTUK ORANG TUA',
@@ -140,7 +135,7 @@ export const compassSources = [
   'Mochammad Hilman Al Fiqhy, M.A. — Dosen IOU; materi IOU Fair 2026',
   'Dr. Evi Afifah Hurriyati, S.Si., M.Si. — Wakaprodi Psikologi IOU',
   "QS Al-Isra: 84; QS Ar-Ra'd: 11; QS Ibrahim: 24-25",
-  'Krol & Bartz (2021), DOI: 10.1037/emo0000943 — Self-awareness sebagai prasyarat kausal empati',
+  'Krol & Bartz (2021), DOI: 10.1037/emo0000943 — Kesadaran diri mendahului empati',
   'Pikouli et al. (2023), DOI: 10.3390/jintelligence11090182 — Metakognisi dan analytical thinking',
   'BPS Sakernas 2024-2025 (data informal economy)',
   'WEF Future of Jobs Report 2025 (skill landscape)',

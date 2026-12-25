@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef, createContext, useContext, type ReactNode } from "react";
 import SumberTeks from "@/components/SumberTeks";
-import { Link } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { ArrowRight, ArrowLeftRight, X, ChevronDown, ArrowLeft, Search, Network, List, Maximize2 } from "lucide-react";
 import Logo from "@/components/Logo";
 import { cn } from "@/lib/utils";
@@ -1212,13 +1212,14 @@ function FaqSkillMap() {
 // Halaman penuh /skill-map
 // ─────────────────────────────────────────────────────────────
 export default function SkillMap() {
+  const { hash } = useLocation();
   const [sorot, setSorot] = useState<{ ids: string[]; n: number } | undefined>(undefined);
   return (
     <JejakProvider>
     <div className="min-h-screen bg-background pb-16">
       <header className="border-b border-border">
         <div className="max-w-4xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
-          <Link to="/insight" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <Link to={hash === "#bekalku" ? "/jalan-bakti" : "/insight"} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="w-4 h-4" /> Kembali
           </Link>
           <Logo />

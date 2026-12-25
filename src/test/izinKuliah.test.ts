@@ -55,9 +55,8 @@ describe("jalur tarik", () => {
 });
 
 describe("teks izin berversi", () => {
-  it("tiap varian punya versi P1 dan P2 yang berbeda", () => {
-    const v = [TEKS_IZIN.A.p1.versi, TEKS_IZIN.A.p2.versi, TEKS_IZIN.B.p1.versi, TEKS_IZIN.B.p2.versi];
-    expect(new Set(v).size).toBe(4);
+  it("P1 dan P2 punya versi yang berbeda", () => {
+    expect(TEKS_IZIN.p1.versi).not.toBe(TEKS_IZIN.p2.versi);
   });
   it("teks tanpa em dash", () => {
     expect(JSON.stringify(TEKS_IZIN) + JSON.stringify(TEKS_TARIK)).not.toContain("—");

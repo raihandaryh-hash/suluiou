@@ -57,7 +57,7 @@ export const kenaliDirimuContent = {
     },
     {
       id: "d2",
-      title: "Karakter dan Keterampilan Latent",
+      title: "Sifat dan kebisaanmu",
       subtitle:
         "Setiap orang diciptakan dengan kekuatan dan cara kerja yang unik. Di sini kamu akan mengenali pola yang sudah ada dalam dirimu.",
       prompts: [
@@ -83,7 +83,7 @@ export const kenaliDirimuContent = {
     },
     {
       id: "d3",
-      title: "Modal Relasional",
+      title: "Orang-orang di sekitarmu",
       subtitle:
         "Orang tua, guru, dan sahabat sering melihat kekuatanmu lebih jelas dari yang kamu rasakan sendiri. Mereka adalah cermin yang sudah Allah hadirkan dalam hidupmu.",
       prompts: [
@@ -110,7 +110,7 @@ export const kenaliDirimuContent = {
     },
     {
       id: "d4",
-      title: "Adaptabilitas Karier",
+      title: "Masa depan yang kamu mau",
       subtitle:
         "Allah menjanjikan bahwa bersama setiap kesulitan ada kemudahan. Kamu akan menuliskan masa depan yang kamu impikan sekaligus yang ingin kamu hindari. Keduanya akan membantumu lebih terarah dan yakin.",
       prompts: [

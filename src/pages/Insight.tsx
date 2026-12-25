@@ -912,7 +912,7 @@ type StepId = 1 | 2 | 3 | 4;
 function StepProgress({ step }: { step: StepId }) {
   const labels = stepperSection.labels;
   return (
-    <div className="sticky top-[57px] z-20 -mx-6 border-b border-border bg-background/85 px-6 py-3 backdrop-blur">
+    <div className="sticky top-[57px] z-20 border-b border-border bg-background/85 px-6 py-3 backdrop-blur">
       <div className="container mx-auto flex items-center justify-between text-xs font-medium text-muted-foreground max-w-4xl">
         {([1, 2, 3, 4] as StepId[]).map((s, i) => (
           <div key={s} className="flex items-center gap-2 flex-1">

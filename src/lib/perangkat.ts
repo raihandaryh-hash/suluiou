@@ -1,6 +1,6 @@
 // Tonggak 2a · mode perangkat (manifest v0.6 B.2, C.3, C.7).
-// Pengguna yang belum berizin menyimpan semua datanya hanya di perangkat ini. Server menolak tulisannya
-// (policy restriktif boleh_simpan), jadi klien memutuskan lebih dulu supaya tidak ada galat yang terlihat.
+// Semua akun yang masuk menyimpan di akunnya (KEPUTUSAN Raihan 25 Des 2026 18.29 dan 23.36). Tamu menyimpan di perangkat
+// ini. Server yang memutuskan (boleh_simpan, migrasi 0013); klien bertanya lebih dulu supaya tidak ada galat yang terlihat.
 import { supabase } from '@/integrations/supabase/client';
 
 const AWALAN = 'sulu.perangkat.v1.';
@@ -37,22 +37,7 @@ async function bolehSimpanSekali(paksa: boolean): Promise<boolean> {
   return boleh;
 }
 
-export function lupakanCacheIzin() { cache = null; cachePenuh = null; }
-
-// Tonggak PW: izin wali hanya membuka penyimpanan isian. Fitur yang lebih dari itu (permintaan Jembatan yang
-// berujung kontak, salin prompt ke AI luar) tetap memakai izin penuh: dewasa, admin, atau peserta kelas berizin.
-let cachePenuh: { uid: string; boleh: boolean; pada: number } | null = null;
-export async function bolehPenuh(): Promise<boolean> {
-  const { data: s } = await supabase.auth.getSession();
-  const uid = s.session?.user?.id ?? null;
-  if (!uid) return false;
-  if (cachePenuh && cachePenuh.uid === uid && Date.now() - cachePenuh.pada < CEK_ULANG_MS) return cachePenuh.boleh;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data, error } = await (supabase as any).rpc('boleh_simpan_penuh', { p_uid: uid });
-  const boleh = !error && data === true;
-  cachePenuh = { uid, boleh, pada: Date.now() };
-  return boleh;
-}
+export function lupakanCacheIzin() { cache = null; }
 
 function kunci(nama: string, pemilik: string) { return `${AWALAN}${nama}.${pemilik}`; }
 
@@ -142,28 +127,46 @@ export function bersihkanHpLama() {
 export type TabelFase = 'phase_2a_inventory' | 'phase_2b_skills' | 'phase_3_jalan_bakti' | 'phase_4_sintesis' | 'phase_5_action_plan';
 export const TABEL_FASE: TabelFase[] = ['phase_2a_inventory', 'phase_2b_skills', 'phase_3_jalan_bakti', 'phase_4_sintesis', 'phase_5_action_plan'];
 
+// Draf: tulisan yang belum sampai ke tempat simpannya (jeda simpan, sinyal putus, halaman tertutup). Selama ada, semua
+// halaman membaca draf, dan draf dibuang begitu simpanan yang lebih baru berhasil.
+export function tulisDraf(tabel: TabelFase, userId: string, data: unknown) { tulisPerangkat(`draf_${tabel}`, userId, data); }
+export function bacaDraf(tabel: TabelFase, userId: string): unknown | null { return intipPerangkat<unknown>(`draf_${tabel}`, userId); }
+function buangDraf(tabel: TabelFase, userId: string, sampai: number) {
+  const k = kunci(`draf_${tabel}`, userId);
+  try {
+    const s = JSON.parse(localStorage.getItem(k) ?? 'null') as Simpanan<unknown> | null;
+    if (s && s.disentuh <= sampai) localStorage.removeItem(k);
+  } catch { /* abaikan */ }
+}
+
 /** Baca data fase: server bila berizin, perangkat bila tidak. Bentuk keluaran sama dengan `.select('data').maybeSingle()`. */
-export async function bacaFase(tabel: TabelFase, userId: string): Promise<{ data: { data: unknown } | null }> {
+export async function bacaFase(tabel: TabelFase, userId: string): Promise<{ data: { data: unknown } | null; error?: { message: string } | null }> {
+  const draf = bacaDraf(tabel, userId);
+  if (draf !== null) return { data: { data: draf }, error: null };
   if (await bolehSimpan()) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data } = await (supabase as any).from(tabel).select('data').eq('user_id', userId).maybeSingle();
-    return { data: data ?? null };
+    const { data, error } = await (supabase as any).from(tabel).select('data').eq('user_id', userId).maybeSingle();
+    // Galat diteruskan: halaman yang menyimpan sendiri tidak boleh menganggap "gagal dibaca" sebagai "belum ada isian".
+    return { data: data ?? null, error: error ?? null };
   }
   const d = bacaPerangkat<unknown>(tabel, userId);
   return { data: d === null ? null : { data: d } };
 }
 
 export async function simpanFase(tabel: TabelFase, userId: string, data: unknown): Promise<{ error: { message: string } | null }> {
+  const mulai = Date.now();
   if (await bolehSimpan()) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any).from(tabel).upsert({ user_id: userId, data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
-    return { error: error ?? null };
+    if (error) return { error };
+  } else {
+    tulisPerangkat(tabel, userId, data);
   }
-  tulisPerangkat(tabel, userId, data);
+  buangDraf(tabel, userId, mulai);
   return { error: null };
 }
 
-/** Sesudah aktivasi kode peserta (B.3): unggah data fase perangkat ke akun, lalu hapus dari perangkat. */
+/** Isian yang dulu hanya ada di perangkat dinaikkan ke akun, lalu dihapus dari perangkat. */
 export async function unggahPerangkatKeAkun(userId: string): Promise<number> {
   lupakanCacheIzin();
   if (!(await bolehSimpan(true))) return 0;
@@ -175,9 +178,6 @@ export async function unggahPerangkatKeAkun(userId: string): Promise<number> {
     const { error } = await (supabase as any).from(t).upsert({ user_id: userId, data: d, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
     if (!error) { try { localStorage.removeItem(kunci(t, userId)); } catch { /* */ } n++; }
   }
-  // Tonggak PW: sesudah data berpindah ke akun, penanda pemindahan lama dibuang supaya bila izin wali kelak
-  // ditarik, pindahkanDataServerKePerangkat berjalan lagi (data kembali ke perangkat, lalu dihapus dari server).
-  try { localStorage.removeItem(`${AWALAN}pindah_selesai.${userId}`); } catch { /* */ }
   return n;
 }
 
@@ -193,33 +193,4 @@ export function pindahPemilikPerangkat(dari: string, ke: string) {
     }
     for (const [a, b] of pindah) { const v = localStorage.getItem(a); if (v !== null) localStorage.setItem(b, v); localStorage.removeItem(a); }
   } catch { /* abaikan */ }
-}
-
-/**
- * Data lama akun anak tanpa izin (manifest Putusan 2), juga sesudah izin wali ditarik (Tonggak PW): salin data fase
- * dari server ke perangkat, lalu minta server menghapusnya. Server hanya menghapus bila umur akun terkunci di bawah 18
- * dan akun itu tidak berizin. Salinan perangkat yang sudah ada tidak ditimpa: isian yang ditulis di perangkat sesudah
- * izin ditarik lebih baru daripada salinan server.
- * Hasil: true bila ada data yang baru disalin ke perangkat dan server sudah menghapusnya.
- */
-export async function pindahkanDataServerKePerangkat(userId: string): Promise<boolean> {
-  try {
-    const { data: u } = await supabase.auth.getUser();
-    const meta = (u.user?.app_metadata ?? {}) as Record<string, unknown>;
-    if (meta.umur_terkunci !== true || meta.dewasa === true) return false;
-    if (await bolehSimpan(true)) return false;
-    const KUNCI_SELESAI = `${AWALAN}pindah_selesai.${userId}`;
-    if (localStorage.getItem(KUNCI_SELESAI)) return false;
-    let ada = false;
-    for (const t of TABEL_FASE) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const { data } = await (supabase as any).from(t).select('data').eq('user_id', userId).maybeSingle();
-      if (data?.data && bacaPerangkat<unknown>(t, userId) === null) { tulisPerangkat(t, userId, data.data); ada = true; }
-    }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error } = await (supabase as any).rpc('sulu_hapus_data_sendiri');
-    if (error) return false;
-    localStorage.setItem(KUNCI_SELESAI, String(Date.now()));
-    return ada;
-  } catch { return false; /* coba lagi pada pemuatan berikutnya */ }
 }

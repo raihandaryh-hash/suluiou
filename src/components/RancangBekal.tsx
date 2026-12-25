@@ -1,13 +1,13 @@
 // Peta bekal untuk yang ingin kamu bangun (mesin AI di /skill-map). Logika: src/lib/petaBekalAI.ts.
 // Isi awal dari rumusan Jalan Bakti (siapa, masalah, bangun) bila ada. Hasil disimpan di perangkat saja.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import RujukanDistress from "@/components/RujukanDistress";
 import { useAuth } from "@/hooks/useAuth";
-import { periksaDistress, type TingkatDistress } from "@/lib/distress";
+import type { TingkatDistress } from "@/lib/distress";
 import { muatPerjalanan } from "@/lib/proposalDiri";
 import { mintaPetaBekal, bacaSimpanan, simpanDiPerangkat, type PetaBekalRancangan } from "@/lib/petaBekalAI";
 import { rancangBekalContent as T } from "@/data/skillMapGel3Content";
@@ -15,6 +15,13 @@ import { track } from "@/lib/track";
 
 export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]; n: number }) => void }) {
   const { user, loading } = useAuth();
+  const { hash } = useLocation();
+  // Dari alur Jalan Bakti: langsung ke isian ini, bukan ke puncak halaman peta.
+  useEffect(() => {
+    if (hash !== "#bekalku") return;
+    const t = setTimeout(() => document.getElementById("bekalku")?.scrollIntoView({ block: "start" }), 100);
+    return () => clearTimeout(t);
+  }, [hash]);
   const [bangun, setBangun] = useState("");
   const [untuk, setUntuk] = useState("");
   const [peta, setPeta] = useState<PetaBekalRancangan | null>(null);
@@ -40,7 +47,8 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
     muatPerjalanan(user?.id ?? null)
       .then((m) => {
         if (batal) return;
-        const r = Object.values((m.j.rumusanByMedan ?? {}) as Record<string, { siapa?: string; masalah?: string; bangun?: string }>)[0];
+        const alur = m.j.alur as { rumusan?: string; bantu?: string; lihat?: string } | undefined;
+        const r = alur?.rumusan ? { siapa: alur.bantu, masalah: alur.lihat, bangun: alur.rumusan } : Object.values((m.j.rumusanByMedan ?? {}) as Record<string, { siapa?: string; masalah?: string; bangun?: string }>)[0];
         if (r?.bangun) setBangun(r.bangun);
         const u = [r?.siapa, r?.masalah].filter(Boolean).join(", ");
         if (u) setUntuk(u);
@@ -52,17 +60,12 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
 
   const susun = async () => {
     if (!bangun.trim() || sibuk) return;
-    // Pemeriksa distress di klien, sebelum AI. Teks tidak dikirim bila cocok.
-    const cek = periksaDistress(`${bangun} ${untuk}`);
-    if (cek.cocok) {
-      setDistress(cek.tingkat);
-      return;
-    }
     setDistress(null);
     setGalat(null);
     setSibuk(true);
     const h = await mintaPetaBekal(bangun, untuk);
     setSibuk(false);
+    if (h.pertolongan) setDistress(h.pertolongan);
     if (h.jenis === "ok") {
       setPeta(h.peta);
       simpanDiPerangkat(user?.id, { bangun, untuk, peta: h.peta, pada: Date.now() });
@@ -70,7 +73,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
     } else if (h.jenis === "distress") {
       setDistress(h.tingkat);
     } else {
-      setGalat(h.pesan === "kuota" ? T.galatKuota : h.pesan === "laju" ? T.galatLaju : h.pesan === "izin" ? T.galatIzin : T.galat);
+      setGalat(h.pesan === "kuota" ? T.galatKuota : h.pesan === "laju" ? T.galatLaju : T.galat);
       track("peta_bekal_ai", { method: h.pesan });
     }
   };
@@ -78,7 +81,7 @@ export default function RancangBekal({ onSorot }: { onSorot: (s: { ids: string[]
   const cari = (q: string) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;
 
   return (
-    <section aria-labelledby="judul-rancang-bekal" className="mt-4 rounded-2xl border border-[hsl(var(--torch-gold))]/40 bg-card px-5 py-4">
+    <section id="bekalku" aria-labelledby="judul-rancang-bekal" className="mt-4 scroll-mt-16 rounded-2xl border border-[hsl(var(--torch-gold))]/40 bg-card px-5 py-4">
       <h2 id="judul-rancang-bekal" className="font-heading font-semibold text-lg text-foreground">{T.judul}</h2>
       <p className="text-sm text-foreground/75 mt-1 leading-relaxed">{T.pengantar}</p>
 

@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Lipat } from "@/components/alur/bagian";
 import { kartuDaerahContent as T } from "@/data/kartuDaerahContent";
 
 // Tonggak 2b · A1. Kartu kebutuhan daerah bersumber (kabupaten/kota).
 // Tanpa model, tanpa pembanding, tanpa angka jarak. Pilihan kabupaten/kota
-// hanya hidup di layar ini dan tidak disimpan.
+// hidup di layar ini; bila halaman memberi `onPilih` (satu alur, 25 Des 2026), halaman yang menyimpannya.
 
 type Sumber = { penerbit: string; judul: string; periode_survei: string; tautan_baca: string | null };
 type Kartu = {
@@ -35,16 +36,26 @@ async function ambil<TT>(nama: string): Promise<TT> {
   return (await r.json()) as TT;
 }
 
-export default function KartuDaerah({ province }: { province: string }) {
+type Props = {
+  province: string;
+  /** Mode ringkas di dalam alur: hanya pilihan daerah yang tampak, kartu dan ajakan turun lapangan dilipat. */
+  lipatJudul?: string;
+  awal?: string;
+  onPilih?: (kode: string, nama: string, angka: string[]) => void;
+};
+
+export default function KartuDaerah({ province, lipatJudul, awal = "", onPilih }: Props) {
   const [indeks, setIndeks] = useState<Indeks | null>(null);
   const [kartu, setKartu] = useState<Kartu[] | null>(null);
   const [gagal, setGagal] = useState(false);
-  const [kode, setKode] = useState<string>("");
+  const [kode, setKode] = useState<string>(awal);
+  const provinsiAwal = useRef(province);
 
   useEffect(() => {
     let aktif = true;
     setKartu(null);
-    setKode("");
+    if (provinsiAwal.current !== province) setKode("");
+    provinsiAwal.current = province;
     setGagal(false);
     (async () => {
       try {
@@ -104,24 +115,18 @@ export default function KartuDaerah({ province }: { province: string }) {
   }
   if (!indeks || kartu === null) return null;
 
-  return (
-    <section className="space-y-5 rounded-xl border border-border bg-card p-5" data-uji="kartu-daerah">
-      <div>
-        <h2 className="font-heading text-xl font-semibold text-foreground">
-          {T.judulBagian}: {province}
-        </h2>
-        <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{T.pengantar}</p>
-      </div>
+  const pilih = (k: string) => {
+    setKode(k);
+    const angka = kartu.filter((x) => x.wilayah.kode_bps === k).map((x) => x.ringkasan);
+    onPilih?.(k, wilayah.find((w) => w.kodeBps === k)?.nama ?? "", angka);
+  };
 
-      {wilayah.length === 0 ? (
-        <p className="text-sm text-foreground/85">{T.belumAdaProvinsi}</p>
-      ) : (
-        <>
+  const pilihan = (
           <div className="space-y-2">
             <label className="text-sm text-foreground/85" htmlFor="kartu-daerah-pilih">
               {T.pilihLabel}
             </label>
-            <Select value={kode} onValueChange={setKode}>
+            <Select value={kode} onValueChange={pilih}>
               <SelectTrigger id="kartu-daerah-pilih" className="w-full sm:w-80">
                 <SelectValue placeholder={T.pilihPlaceholder} />
               </SelectTrigger>
@@ -134,7 +139,10 @@ export default function KartuDaerah({ province }: { province: string }) {
               </SelectContent>
             </Select>
           </div>
+  );
 
+  const isi = (
+        <>
           {terpilih.length > 0 && (
             <div className="grid gap-4 sm:grid-cols-2">
               {terpilih.map((k) => {
@@ -195,6 +203,34 @@ export default function KartuDaerah({ province }: { province: string }) {
               <p className="text-xs text-muted-foreground leading-relaxed">{T.lapangan.temani}</p>
             </div>
           )}
+        </>
+  );
+
+  if (lipatJudul) {
+    if (wilayah.length === 0) return null;
+    return (
+      <div className="space-y-3" data-uji="kartu-daerah">
+        {pilihan}
+        {kode && <Lipat judul={lipatJudul} nama="angka-daerah"><div className="space-y-4">{isi}</div></Lipat>}
+      </div>
+    );
+  }
+
+  return (
+    <section className="space-y-5 rounded-xl border border-border bg-card p-5" data-uji="kartu-daerah">
+      <div>
+        <h2 className="font-heading text-xl font-semibold text-foreground">
+          {T.judulBagian}: {province}
+        </h2>
+        <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{T.pengantar}</p>
+      </div>
+
+      {wilayah.length === 0 ? (
+        <p className="text-sm text-foreground/85">{T.belumAdaProvinsi}</p>
+      ) : (
+        <>
+          {pilihan}
+          {isi}
         </>
       )}
     </section>

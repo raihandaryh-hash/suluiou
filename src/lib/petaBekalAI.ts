@@ -2,9 +2,11 @@
 // v1 memakai fungsi Tanya Sulu (career-chat) yang sudah tayang: lapis distress, samaran, gerbang akun ikut berlaku.
 // Keluaran model diminta berupa JSON; klien memvalidasi dan menormalkan (nama skill peta dicocokkan ke simpul).
 // Uji perilaku model 29 Nov (7 kasus lewat fungsi tayang): JSON utuh dengan batas panjang; "Kreativitas" muncul
-// sebagai nama peta (ditangani SINONIM); skill peta kadang masuk "di luar peta" (dipindah); kasus distress
-// dijawab server dengan rujukan tanpa memanggil model; kasus "terkenal dan kaya" diarahkan merumuskan siapa yang dibantu.
+// sebagai nama peta (ditangani SINONIM); skill peta kadang masuk "di luar peta" (dipindah); penulis yang dalam
+// bahaya dijawab server dengan pertolongan; kasus "terkenal dan kaya" diarahkan merumuskan siapa yang dibantu.
 import { api } from "@/services/api";
+import type { TingkatDistress } from "@/lib/distress";
+import { hanyaPertolongan, pertolonganCadangan, pertolonganDari } from "@/lib/pertolongan";
 import { NODES } from "@/data/skillMapContent";
 import { bacaPerangkat, tulisPerangkat } from "@/lib/perangkat";
 
@@ -17,10 +19,12 @@ export interface PetaBekalRancangan {
   kataKunci: string[];
   cekRealita: string;
 }
-export type HasilAI =
+/** `pertolongan` tampil di samping peta atau galat bila penulisnya sedang berat. */
+export type HasilAI = (
   | { jenis: "ok"; peta: PetaBekalRancangan }
   | { jenis: "distress"; tingkat: "bahaya_langsung" | "tanda_berat" }
-  | { jenis: "galat"; pesan: "jaringan" | "status" | "format" | "kuota" | "laju" | "izin"; status?: number };
+  | { jenis: "galat"; pesan: "jaringan" | "status" | "format" | "kuota" | "laju"; status?: number }
+) & { pertolongan?: TingkatDistress | null };
 
 const SIMPUL_UMUM = NODES.filter((n) => n.layer <= 2);
 // Sinonim yang lazim keluar dari model.
@@ -59,7 +63,7 @@ export function susunPesan(bangun: string, untuk: string): string {
 Daftar skill di Peta Bekal Sulu: ${daftar}.
 Susun peta bekal khusus untuk rancangan ini. Balas HANYA satu objek JSON yang ringkas, tanpa teks lain dan tanpa blok kode, bentuknya:
 {"dariPeta":[{"skill":"","kenapa":""}],"diLuarPeta":[{"skill":"","kenapa":"","caraMulai":""}],"urutan":["","",""],"tanyaSiapa":[""],"kataKunci":[""],"cekRealita":""}
-Aturan: dariPeta 3 sampai 4 butir, nama skill disalin persis dari daftar; diLuarPeta 3 sampai 4 skill yang khas untuk rancangan ini dan tidak ada di daftar; tiap "kenapa" dan "caraMulai" paling banyak 18 kata; urutan tepat 3 langkah; tanyaSiapa 2 sampai 3; kataKunci 3 sampai 4; cekRealita satu pertanyaan riset untuk mencari data dan berita terbaru tentang rancangan ini; tanyaSiapa berisi jenis orang (guru, orang tua, praktisi, komunitas atau lembaga resmi), tanpa nama orang nyata dan tanpa ajakan menghubungi orang asing lewat pesan pribadi; jangan menilai rancangan layak atau tidak layak dan jangan menilai kemampuan penggunanya; tanpa angka statistik; tanpa janji penghasilan; bahasa sederhana untuk remaja. Bila rancangan hanya mengejar terkenal atau kaya, langkah pertama di urutan mengajak merumuskan siapa yang ingin ia bantu dan masalah apa yang ingin ia selesaikan.`;
+Aturan: dariPeta 3 sampai 4 butir, nama skill disalin persis dari daftar; diLuarPeta 3 sampai 4 skill yang khas untuk rancangan ini dan tidak ada di daftar; tiap "kenapa" dan "caraMulai" paling banyak 18 kata; urutan tepat 3 langkah; tanyaSiapa 2 sampai 3; kataKunci 3 sampai 4; cekRealita satu pertanyaan riset untuk mencari data dan berita terbaru tentang rancangan ini; tanyaSiapa berisi jenis orang (guru, orang tua, praktisi, komunitas atau lembaga resmi), tanpa nama orang nyata dan tanpa ajakan menghubungi orang asing lewat pesan pribadi; jangan menilai rancangan layak atau tidak layak dan jangan menilai kemampuan penggunanya; tanpa angka statistik; tanpa janji penghasilan; bahasa Indonesia sehari-hari yang sederhana. Bila rancangan hanya mengejar terkenal atau kaya, langkah pertama di urutan mengajak merumuskan siapa yang ingin ia bantu dan masalah apa yang ingin ia selesaikan.`;
 }
 
 const teks = (v: unknown, maks = 220) => (typeof v === "string" ? v.trim().slice(0, maks) : "");
@@ -117,7 +121,7 @@ async function mintaSekali(bangun: string, untuk: string): Promise<HasilAI> {
   try {
     resp = await api.careerChat([{ role: "user", content: susunPesan(bangun, untuk) }], { studentProfile: null });
   } catch {
-    return { jenis: "galat", pesan: "jaringan" };
+    return { jenis: "galat", pesan: "jaringan", pertolongan: pertolonganCadangan(bangun, untuk) };
   }
   if (resp.status === 429) {
     // Gelombang 0 (temuan Neon 3.2): jatah harian habis dibedakan dari laju per menit, supaya pengguna tidak
@@ -125,27 +129,28 @@ async function mintaSekali(bangun: string, untuk: string): Promise<HasilAI> {
     const j = await resp.json().catch(() => null);
     return { jenis: "galat", pesan: j?.kode === "kuota_harian" ? "kuota" : "laju", status: 429 };
   }
-  if (!resp.ok) return { jenis: "galat", pesan: "status", status: resp.status };
-  // KEPUTUSAN 30 Nov 2026 butir 2: di bawah 18 tanpa izin AI dari wali, server mengunci teks bebas (penanda x-sulu-kunci).
-  if (resp.headers.get("x-sulu-kunci") === "izin_wali") return { jenis: "galat", pesan: "izin" };
+  if (!resp.ok) return { jenis: "galat", pesan: "status", status: resp.status, pertolongan: pertolonganCadangan(bangun, untuk) };
   if (resp.headers.get("content-type")?.includes("application/json")) {
     const j = await resp.json().catch(() => null);
-    if (j?.distress) return { jenis: "distress", tingkat: j.tingkat === "bahaya_langsung" ? "bahaya_langsung" : "tanda_berat" };
+    const berhenti = hanyaPertolongan(j);
+    if (berhenti) return { jenis: "distress", tingkat: berhenti };
     return { jenis: "galat", pesan: "format" };
   }
   const isi = await resp.text();
   let out = "";
+  let pertolongan: TingkatDistress | null = null;
   for (const baris of isi.split("\n")) {
     if (!baris.startsWith("data: ")) continue;
     try {
       const p = JSON.parse(baris.slice(6));
+      pertolongan = pertolonganDari(p) ?? pertolongan;
       out += p.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
     } catch {
       /* baris tidak lengkap diabaikan */
     }
   }
   const peta = rapikanKeluaran(out);
-  return peta ? { jenis: "ok", peta } : { jenis: "galat", pesan: "format" };
+  return peta ? { jenis: "ok", peta, pertolongan } : { jenis: "galat", pesan: "format", pertolongan };
 }
 
 // Simpanan di perangkat per akun (mode perangkat: kedaluwarsa 30 hari, ikut terhapus "Hapus dari perangkat ini"),

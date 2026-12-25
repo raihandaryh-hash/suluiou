@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { cabangDistress, cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
-import { cabangKlasifikasi } from "../_shared/distressKlasifikasi.ts";
+import { cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
+import { periksaKeadaan } from "../_shared/distressKlasifikasi.ts";
 import { siapkanAI } from "../_shared/ai.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI, gerbangAsesmen } from "../_shared/gerbang.ts";
@@ -39,7 +39,7 @@ GEOPOLITIK:
 - OKI sebagai pasar alternatif → kemampuan bahasa Arab + fiqh = keunggulan nyata yang langka
 `;
 
-// DRAF rumusan, menunggu paket Raihan (D4: aturan 1 dan 10 diganti peta peluang berjamak; D3: aturan 4 jalur belajar berjamak).
+// (D4: aturan 1 dan 10 diganti peta peluang berjamak; D3: aturan 4 jalur belajar berjamak).
 // Audit niat 24 Nov D1: "konselor karir" bertentangan dengan 1 Jun ("Yakin kita posisikan diri sebagai bimbingan karier?"); diganti peran cermin. Pembaca kini dewasa (asesmen hanya untuk dewasa, KEPUTUSAN 6 Jul).
 const SYSTEM_PROMPT = `Kamu adalah cermin yang membantu seseorang menimbang beberapa kemungkinan arah ke depan. Kamu bukan konselor karier dan tidak menentukan arah siapa pun. Sulu dipakai beragam pengguna (siswa, mahasiswa, orang tua, guru BK, guru, umum); pembaca saat ini disebut di baris PEMBACA. Di aturan di bawah, "siswa" berarti pembaca ini; sesuaikan contoh dan jalur dengan peran pembaca, jangan anggap semua pembaca sedang kuliah.
 Narasi ini harus di-anchor ke realitas Indonesia yang nyata, bukan angan-angan.
@@ -107,16 +107,7 @@ serve(async (req) => {
       selectedPathwayNames,
     } = badan;
 
-    // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.
-    const cabang = cabangDistress(
-      "generate-projection",
-      corsHeaders,
-      studentProfile?.aspiration,
-      studentProfile?.contributionGoal,
-      studentProfile?.familyBackground,
-    );
-    if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     const siap = await siapkanAI(req, badan);
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "generate-projection", corsHeaders, siap);
@@ -124,24 +115,14 @@ serve(async (req) => {
     // Spine A: admin selalu; dewasa bila dibuka Raihan; siswa tertutup (KEPUTUSAN 6 Jul).
     const gerbangA = await gerbangAsesmen("generate-projection", corsHeaders, siap);
     if (gerbangA) return gerbangA;
-    // D6 lapis 1b: pengklasifikasi keselamatan, hanya bila lapis 1 tidak cocok. Galat/lewat 3 detik -> lanjut.
-    const cabang1b = await cabangKlasifikasi(
-      "generate-projection",
-      corsHeaders,
-      { ai: siap.ai, samaran: siap.samaran },
-      studentProfile?.aspiration,
-      studentProfile?.contributionGoal,
-      studentProfile?.familyBackground,
-    );
-    if (cabang1b) return cabang1b;
+    // Penulisnya dalam bahaya: rujukan. Penulisnya sedang berat: jawaban tetap diberikan, bantuan tampil di sampingnya.
+    const keadaan = await periksaKeadaan("generate-projection", corsHeaders, { ai: siap.ai, samaran: siap.samaran }, studentProfile?.aspiration, studentProfile?.contributionGoal, studentProfile?.familyBackground);
+    if (keadaan.respons) return keadaan.respons;
     const selectedNames: string[] = Array.isArray(selectedPathwayNames) ? selectedPathwayNames : [];
     const topTwo: Array<{ dim: string; interpretation: string }> = Array.isArray(topTwoHEXACO) ? topTwoHEXACO : [];
     const tension = tensionPair && typeof tensionPair === 'object' ? tensionPair : null;
 
-    // Mode (c): teks bebas profil (latar keluarga, tujuan kontribusi, aspirasi) tidak dikirim ke AI untuk di bawah 18.
-    const sp = siap.bawah18
-      ? { ...(studentProfile || {}), familyBackground: undefined, contributionGoal: undefined, aspiration: undefined }
-      : (studentProfile || {});
+    const sp = studentProfile || {};
 
     const userPrompt = `Tulis proyeksi 2030 untuk siswa ini, mengikuti aturan editorial di system prompt.
 
@@ -180,7 +161,7 @@ Ingat: 200–240 kata, paragraf mengalir, dilarang sebut kode teknis atau kutip 
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: /* B9 lapis kedua, DRAF rumusan */ SYSTEM_PROMPT + `\nPEMBACA: ${sebutanPembaca(siap.peran)}.\n` + ARAHAN_LAPIS_KEDUA }] },
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT + `\nPEMBACA: ${sebutanPembaca(siap.peran)}.\n` + ARAHAN_LAPIS_KEDUA }] },
             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
             generationConfig: {
               maxOutputTokens: 1024,
@@ -221,8 +202,7 @@ Ingat: 200–240 kata, paragraf mengalir, dilarang sebut kode teknis atau kutip 
     }
 
     const data = await response.json();
-    // Blokir filter keamanan penyedia: rujukan tanda_berat, bukan galat umum.
-    const blokir = cabangBlokirKeamanan("generate-projection", corsHeaders, data);
+    const blokir = cabangBlokirKeamanan("generate-projection", corsHeaders, data, keadaan.dampingi);
     if (blokir) return blokir;
     const projection = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
 
@@ -231,11 +211,11 @@ Ingat: 200–240 kata, paragraf mengalir, dilarang sebut kode teknis atau kutip 
       throw new Error("No content in AI response");
     }
 
-    // B9 periksa keluaran: model menuruti arahan lapis kedua, kirim JSON distress yang sama.
+    // Model hanya menjawab dengan pesan pertolongan: kirim sebagai pertolongan, bukan sebagai hasil.
     const keluaranDistress = cabangDistressKeluaran("generate-projection", corsHeaders, projection);
     if (keluaranDistress) return keluaranDistress;
 
-    return new Response(JSON.stringify({ projection }), {
+    return new Response(JSON.stringify({ projection, pertolongan: keadaan.dampingi ?? undefined }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {

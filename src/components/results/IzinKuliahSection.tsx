@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Loader2, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { TEKS_IZIN, TEKS_TARIK, VARIAN_AKTIF, KANAL_PENERIMAAN } from '@/data/izinKuliahContent';
+import { TEKS_IZIN, TEKS_TARIK, KANAL_PENERIMAAN } from '@/data/izinKuliahContent';
 import { normalkanIzin, tautanTarik, tentukanAlur } from '@/lib/izinKuliah';
 import { TANPA_IZIN, type IzinSkor } from '@/lib/leadScoring';
 
@@ -33,8 +33,8 @@ const tabelIzin = () => (supabase as any).from('sulu_izin');
 
 export function IzinKuliahSection({ resultId, programDipilih, onIzinBerubah }: Props) {
   const { toast } = useToast();
-  const t = TEKS_IZIN[VARIAN_AKTIF];
-  const tt = TEKS_TARIK[VARIAN_AKTIF];
+  const t = TEKS_IZIN;
+  const tt = TEKS_TARIK;
   const [userId, setUserId] = useState<string | null>(null);
   const [sesiDibaca, setSesiDibaca] = useState(false);
   const [menyatakan18, setMenyatakan18] = useState(false);
@@ -185,7 +185,7 @@ export function IzinKuliahSection({ resultId, programDipilih, onIzinBerubah }: P
 
 /** Jalur tarik: tombol ke kanal resmi. Tidak menulis apa pun ke basis data. */
 function JalurTarik({ programDipilih, tanpaBingkai = false }: { programDipilih: string[]; tanpaBingkai?: boolean }) {
-  const tt = TEKS_TARIK[VARIAN_AKTIF];
+  const tt = TEKS_TARIK;
   const isi = (
     <div className="flex flex-wrap gap-3">
       {KANAL_PENERIMAAN.map((k) => (

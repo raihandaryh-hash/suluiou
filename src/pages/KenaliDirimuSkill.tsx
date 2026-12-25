@@ -1,4 +1,3 @@
-import { keselamatanContent } from "@/data/keselamatanContent";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -10,7 +9,9 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { bacaFase, simpanFase } from "@/lib/perangkat";
+import { bacaFase } from "@/lib/perangkat";
+import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
+import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 import { PILIHAN_PENGALAMAN, catatanSkalaBaru, pengantarKompetensi, type Pengalaman } from "@/data/kenaliSkillContent";
 import { KOMPETENSI_KE_PETA, hrefPeta, tautanPeta, mintaMasukan, pesanMasukan } from "@/data/skillMapGel2Content";
 import { track } from "@/lib/track";
@@ -184,15 +185,20 @@ export default function KenaliDirimuSkill() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [d, setD] = useState<SkillData>(EMPTY);
-  const [hydrated, setHydrated] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const uid = user?.id ?? null;
+  const [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang");
+  const [ulang, setUlang] = useState(0);
+  const { status, simpan } = useSimpanOtomatis({ tabel: "phase_2b_skills", kunciLokal: LS_KEY, uid, data: d, siap: muat === "siap" });
 
   useEffect(() => {
     if (authLoading) return;
+    setMuat("sedang");
     (async () => {
       try {
-        if (user) {
-          const { data } = await bacaFase("phase_2b_skills", user.id);
+        if (uid) {
+          const { data, error } = await bacaFase("phase_2b_skills", uid);
+          if (error) throw error;
+          setD(EMPTY);
           if (data?.data) {
             const merged = { ...EMPTY, ...(data.data as SkillData) };
             setD(merged);
@@ -203,13 +209,13 @@ export default function KenaliDirimuSkill() {
           const raw = localStorage.getItem(LS_KEY);
           if (raw) setD({ ...EMPTY, ...JSON.parse(raw) });
         }
+        setMuat("siap");
       } catch (e) {
         console.error(e);
-      } finally {
-        setHydrated(true);
+        setMuat("gagal");
       }
     })();
-  }, [user, authLoading]);
+  }, [uid, authLoading, ulang]);
 
   function setPengalaman(id: string, v: Pengalaman) {
     setD((prev) => ({ ...prev, pengalaman: { ...prev.pengalaman, [id]: v } }));
@@ -232,48 +238,18 @@ export default function KenaliDirimuSkill() {
     });
   }
 
-  // Sebelum pindah ke peta, isian disimpan dulu supaya tidak hilang (halaman ini tidak menyimpan otomatis).
   async function kePeta(href: string) {
-    try {
-      localStorage.setItem(LS_KEY, JSON.stringify(d));
-      if (user) {
-        const { error } = await simpanFase("phase_2b_skills", user.id, d);
-        if (error) {
-          // Simpan gagal: tetap di halaman supaya isian tidak tertimpa versi lama saat kembali.
-          toast.error("Isianmu belum tersimpan. Tekan Simpan dulu, lalu buka peta.");
-          return;
-        }
-      }
-    } catch (e) {
-      console.error(e);
-    }
-    navigate(href);
+    if (await simpan()) navigate(href);
+    // Simpan gagal: tetap di halaman supaya isian tidak tertimpa versi lama saat kembali.
+    else toast.error("Isianmu belum tersimpan. Tekan Simpan dulu, lalu buka peta.");
   }
 
   async function handleSave() {
-    setSaving(true);
-    try {
-      localStorage.setItem(LS_KEY, JSON.stringify(d));
-      if (user) {
-        const { error } = await simpanFase("phase_2b_skills", user.id, d);
-        if (error) throw error;
-      }
-      toast.success("Catatan tersimpan ✓");
-    } catch (e) {
-      console.error(e);
-      toast.error("Gagal menyimpan, coba lagi");
-    } finally {
-      setSaving(false);
-    }
+    if (await simpan()) toast.success("Catatan tersimpan ✓");
+    else toast.error("Gagal menyimpan, coba lagi");
   }
 
-  if (!hydrated) {
-    return (
-      <main className="container mx-auto flex min-h-[60vh] max-w-2xl items-center justify-center px-6">
-        <div role="status" className="flex flex-col items-center gap-3 text-sm text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-hidden />{keselamatanContent.memuatHalaman}</div>
-      </main>
-    );
-  }
+  if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
 
   return (
     <main className="container mx-auto px-6 py-12 max-w-2xl">
@@ -422,10 +398,11 @@ export default function KenaliDirimuSkill() {
 
       {/* ── SAVE + COMING SOON ── */}
       <div className="flex flex-col items-center gap-3 pt-2 pb-12">
-        <Button onClick={handleSave} disabled={saving} size="lg">
-          {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+        <Button onClick={handleSave} disabled={status === "sedang"} size="lg">
+          {status === "sedang" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           Simpan
         </Button>
+        <TandaSimpan status={status} onUlangi={() => void simpan()} />
         <Button variant="outline" size="lg" onClick={() => navigate("/jalan-bakti")}>
           Lanjut: Kenali Jalan Baktimu →
         </Button>

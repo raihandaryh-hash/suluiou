@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { buildSuluContext } from "@/lib/buildSuluContext";
+import { keselamatanContent } from "@/data/keselamatanContent";
 import RujukanDistress from "@/components/RujukanDistress";
-import { periksaDistressNilai, type TingkatDistress } from "@/lib/distress";
+import type { TingkatDistress } from "@/lib/distress";
+import { hanyaPertolongan, pertolonganCadangan, pertolonganDari } from "@/lib/pertolongan";
 import { rumuskanSendiriContent as rs } from "@/data/jalanBaktiContent";
 import { masukDenganGoogle } from "@/lib/masukGoogle";
 
@@ -75,17 +77,12 @@ export default function BroadenRoles({
   }
 
   async function run() {
-    // B3a/B7: pemeriksa distress di klien atas teks bebas siswa, sebelum panggilan AI.
     const ctx = buildSuluContext(province);
     const personSide = {
       skills: ctx.reflection.phase2b || "",
       values: ctx.reflection.phase2a || "",
     };
-    const cek = periksaDistressNilai(personSide.skills, personSide.values);
-    if (cek.cocok) {
-      setDistress(cek.tingkat);
-      return;
-    }
+    setDistress(null);
     setPhase("loading");
     setErrorMsg("");
     try {
@@ -93,11 +90,13 @@ export default function BroadenRoles({
       const { data, error } = await supabase.functions.invoke("broaden-roles", {
         body: { medan, subPicks, siapa, province, personSide },
       });
-      if (data?.distress) {
-        setDistress(data.tingkat === "bahaya_langsung" ? "bahaya_langsung" : "tanda_berat");
+      const berhenti = hanyaPertolongan(data);
+      if (berhenti) {
+        setDistress(berhenti);
         setPhase("idle");
         return;
       }
+      setDistress(pertolonganDari(data));
       const status = (error as { context?: { status?: number } } | null)?.context?.status;
       if (status === 401) {
         setPhase("masuk");
@@ -115,6 +114,7 @@ export default function BroadenRoles({
       setPhase("done");
       reveal(data.roles.length);
     } catch {
+      setDistress((d) => d ?? pertolonganCadangan(personSide.skills, personSide.values));
       setErrorMsg("Belum berhasil menyalakan peran. Coba lagi sebentar.");
       setPhase("error");
     }
@@ -132,9 +132,10 @@ export default function BroadenRoles({
     onPickedChange?.(next);
   }
 
-  if (distress) {
-    return <RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />;
-  }
+  const isi = tampilan();
+  return distress ? <div className="space-y-6"><RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />{isi}</div> : isi;
+
+  function tampilan() {
 
   // Pilihan yang tidak punya kartu di layar (rumusan sendiri, atau sesudah muat ulang) tetap terlihat dan bisa dilepas.
   const judulKartu = new Set(roles.map((r) => r.title));
@@ -284,10 +285,7 @@ export default function BroadenRoles({
           awal={initialRumusan}
           onUbah={onRumusanChange}
           onLepas={(judul) => { if (picked.includes(judul)) togglePick(judul); }}
-          onPakai={(judul, r) => {
-            // Isian bebas diperiksa pagar distress di perangkat sebelum dipakai (lapis 1b di server ikut memeriksa).
-            const cek = periksaDistressNilai(r.siapa, r.masalah, r.bangun);
-            if (cek.cocok) { setDistress(cek.tingkat); return; }
+          onPakai={(judul) => {
             if (!picked.includes(judul) && picked.length < MAX_PICK) togglePick(judul);
           }}
         />
@@ -297,6 +295,7 @@ export default function BroadenRoles({
 
       {revealed >= roles.length && (
         <div className="pt-2 space-y-2">
+          <p className="text-xs text-muted-foreground">{keselamatanContent.tulisanAI}</p>
           <p className="text-sm text-muted-foreground">
             Pilih satu atau dua peran yang paling ingin kamu telusuri lebih jauh
             {picked.length > 0 ? ` (${picked.length}/${MAX_PICK} dipilih)` : ""}.
@@ -310,6 +309,7 @@ export default function BroadenRoles({
       )}
     </div>
   );
+  }
 }
 
 function RumuskanSendiri({

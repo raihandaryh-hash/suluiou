@@ -1,7 +1,9 @@
-// Tonggak 1: teks sementara. Semua teks di sini adalah DRAF dan menunggu
-// paket pilihan Raihan. Jangan di-merge sebagai teks akhir.
+// Teks keadaan sistem dan keterangan AI yang dipakai banyak halaman.
 
 export const keselamatanContent = {
+  /** Dipasang di samping semua tulisan AI (kalimat pilihan Raihan). */
+  tulisanAI: 'Ini tulisan AI. Bisa keliru.',
+
   /** A6: pemberitahuan di /hasil/:resultId saat HASIL_PUBLIK_TERBUKA mati. */
   hasilPublikJudul: 'Halaman hasil ini sedang tidak tersedia',
   hasilPublikIsi: 'Tautan hasil yang dibagikan sedang ditutup sementara. Pemilik hasil tetap bisa membukanya setelah masuk ke akunnya.',

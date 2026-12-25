@@ -45,8 +45,8 @@ describe("pesan dan sakelar", () => {
     expect(m).toContain("tanpa nama orang nyata");
     expect(m).toContain("jangan menilai rancangan layak atau tidak layak");
   });
-  it("fitur AI baru mati sampai Raihan menyalakannya", () => {
-    expect(PETA_BEKAL_AI_TERBUKA).toBe(false);
+  it("dinyalakan Raihan 25 Des 2026", () => {
+    expect(PETA_BEKAL_AI_TERBUKA).toBe(true);
   });
 });
 
@@ -63,9 +63,9 @@ describe("simpanan per akun", () => {
   });
 });
 
-// Gelombang 0 (temuan Neon 3.2) dan KEPUTUSAN 30 Nov butir 2: alasan gagal dibedakan untuk pengguna.
-describe("mintaPetaBekal membedakan kuota, laju, dan kunci izin", () => {
-  it("429 kuota_harian, 429 laju, dan penanda x-sulu-kunci", async () => {
+// Gelombang 0 (temuan Neon 3.2): alasan gagal dibedakan untuk pengguna.
+describe("mintaPetaBekal membedakan kuota dan laju", () => {
+  it("429 kuota_harian dan 429 laju", async () => {
     const { api } = await import("@/services/api");
     const { mintaPetaBekal } = await import("@/lib/petaBekalAI");
     const jawab = (r: Response) => vi.spyOn(api, "careerChat").mockResolvedValueOnce(r);
@@ -73,8 +73,6 @@ describe("mintaPetaBekal membedakan kuota, laju, dan kunci izin", () => {
     expect(await mintaPetaBekal("a", "b")).toEqual({ jenis: "galat", pesan: "kuota", status: 429 });
     jawab(new Response(JSON.stringify({ error: "Terlalu banyak" }), { status: 429, headers: { "Content-Type": "application/json" } }));
     expect(await mintaPetaBekal("a", "b")).toEqual({ jenis: "galat", pesan: "laju", status: 429 });
-    jawab(new Response("data: {}\n\n", { status: 200, headers: { "Content-Type": "text/event-stream", "x-sulu-kunci": "izin_wali" } }));
-    expect(await mintaPetaBekal("a", "b")).toEqual({ jenis: "galat", pesan: "izin" });
     vi.restoreAllMocks();
   });
 });

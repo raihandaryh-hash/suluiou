@@ -3,7 +3,9 @@ import JourneyBar from '@/components/JourneyBar';
 import RequireAuth from '@/components/RequireAuth';
 import { ScratchpadPanel, ScratchpadFab } from '@/components/Scratchpad';
 import { cn } from '@/lib/utils';
-import MintaIzinWali from '@/components/MintaIzinWali';
+import PintuAkun from '@/components/PintuAkun';
+import { Lipat } from '@/components/alur/bagian';
+import { TEKS_PINTU } from '@/data/pintuMasukContent';
 
 type Phase = { num: number; label: string; href: string };
 
@@ -68,38 +70,35 @@ function JourneyMap() {
 export default function SpineBLayout() {
   return (
     <RequireAuth>
-      {/* Tonggak PW: kartu minta izin orang tua, hanya untuk akun anak yang belum berizin (satu kali dipasang) */}
-      <div className="mx-auto w-full max-w-[1280px] px-4 pt-4 lg:px-8">
-        <MintaIzinWali ringkas />
-      </div>
-      {/* Mobile/tablet: JourneyBar atas + Scratchpad (FAB kiri-bawah) */}
-      <div className="lg:hidden">
-        <JourneyBar />
-        {/* Ruang bawah agar tombol mengambang (Coretan, Tanya Sulu) tidak menutupi teks terakhir. */}
-        <div className="pb-28">
-          <Outlet />
+      {/* Satu Outlet untuk semua lebar layar: halaman yang menyimpan sendiri tidak boleh terpasang dua kali.
+          Mobile/tablet: JourneyBar atas + Coretan (tombol mengambang). Desktop: tiga zona baca. */}
+      <div className="lg:mx-auto lg:grid lg:w-full lg:max-w-[1280px] lg:grid-cols-[220px_minmax(0,1fr)_220px] lg:gap-10 lg:px-8 lg:py-10">
+        <div className="contents lg:hidden">
+          <JourneyBar />
         </div>
-        <ScratchpadFab />
-      </div>
-
-      {/* Desktop: 3-zone reading shell */}
-      <div className="hidden lg:grid mx-auto w-full max-w-[1280px] grid-cols-[220px_minmax(0,1fr)_220px] gap-10 px-8 py-10">
-        <aside className="sticky top-10 self-start">
+        <aside className="sticky top-10 hidden self-start lg:block">
           <JourneyMap />
         </aside>
 
-        <main className="min-w-0">
-          <div className="measure mx-auto">
+        {/* Ruang bawah di HP agar tombol mengambang (Coretan, Tanya Sulu) tidak menutupi teks terakhir. */}
+        <div className="min-w-0 pb-28 lg:pb-0">
+          <div className="lg:mx-auto lg:max-w-[68ch]">
             <Outlet />
+            <div className="mx-auto mt-6 max-w-2xl px-6">
+              <Lipat judul={TEKS_PINTU.judulAkun} nama="akun"><PintuAkun /></Lipat>
+            </div>
           </div>
-        </main>
+        </div>
 
         <aside
-          className="sticky top-10 self-start max-h-[calc(100vh-5rem)]"
+          className="sticky top-10 hidden max-h-[calc(100vh-5rem)] self-start lg:block"
           aria-label="Coretan"
         >
           <ScratchpadPanel />
         </aside>
+        <div className="contents lg:hidden">
+          <ScratchpadFab />
+        </div>
       </div>
     </RequireAuth>
   );

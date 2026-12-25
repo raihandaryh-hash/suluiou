@@ -39,6 +39,25 @@ anda kamu kalian engkau kau siswa siswi murid pengguna sedang sulu kakak semua s
 // Nama yang juga kata biasa (War Room nama_umum.js NAMA_KATA_BIASA): tidak dicari dalam huruf kecil, supaya "indah" tetap kata biasa.
 const NAMA_KATA_BIASA = new Set(`indah putri putra budi sari jaya mulia iman amal ikhlas rahmat hidayah rizki rezeki intan permata melati bunga cahya cahaya
 fajar bayu agung bagus dewi ayu kurnia wati santi suci endah rosa mega yoga dian dini nur umi tri eka dwi lia lina risa alam`.split(/\s+/));
+// "Ibu jalan dua jam", "bapak kerja di sawah", "adik putus sekolah": cerita keluarga adalah isi utama Sulu, dan kata kerjanya pernah
+// terganti nama tiruan sebelum sampai ke AI. Berlaku hanya untuk huruf kecil; "Ibu Jalan" berhuruf kapital tetap dianggap nama.
+const KATA_CERITA = new Set(`jalan kerja jualan jual beli masak cuci sakit sehat tua muda sendiri sendirian butuh perlu ingin pengen pengin suka sering jarang selalu
+kadang pernah tidak nggak gak ngga enggak ga tak bukan punya jadi ikut pergi pulang datang ambil angkut angkat bawa cari dapat dapet kasih beri buat bikin
+pakai tahu tau lihat liat dengar rasa takut khawatir kuatir sedih senang marah malu lelah capek capai lapar haus miskin susah sulit meninggal wafat sudah udah
+baru masih akan harus wajib cuma hanya pun jadi tani petani buruh nelayan pedagang tukang sopir ojek rantau merantau sekolah kuliah putus lulus tinggal
+tidur bangun duduk main makan minum urus asuh rawat jaga antar jemput tunggu tanya cerita bicara marahin dukung larang setuju saling banyak satu dua tiga
+empat lima para sana sini situ dekat jauh rumah kampung desa pasar sawah kebun hamil lahiran janda duda yatim lansia nya pada karena sebab supaya agar tapi
+tetapi lalu terus kemudian saat ketika waktu pagi siang sore malam tiap setiap semakin makin lebih paling sangat banget selama sejak sampai hingga oleh
+berapa mana kenapa mengapa seperti adalah ialah biasa dulu nanti besok kandung tiri angkat kos warung tangga ngomong ngobrol nangis ngerti paham percaya izin restu
+uang kelas eks mantan bekas sambil sebelum sesudah setelah kadus kades kasun lurah camat bupati rt rw desa dusun carik bidan dokter mantri perawat polisi mandor bos juragan haji hajah rumahan sma smk smp sd mts ma tk paud semester sy gw gw gue gua lo lu mungkin kayak kayaknya kyknya emang memang jg yg dgn utk krn klo kalo tp bs bgt gmn knp
+bru udh sdh blm tdk gk ngga cari nyari jaman zaman umur usia kecil besar dulunya awal akhir mulai sampe ampe situlah pengalaman hasil sini nenek kakek
+modal utang hutang gaji motor hp air makanan obat anak cucu suami istri tetangga teman keluarga orang warga lain lainnya dirumah disini disana doang kok sih`.split(/\s+/));
+const KATA_BERIMBUHAN = /^(?:meng|meny|memb|memp|mend|menj|menc|men(?=[aiueo])|ber|ter|di(?!an|mas|nd))\p{Ll}{4,}$|^\p{Ll}{3,}kan$/u;
+/** "dr kelas 2", "dr rumah": singkatan "dari", bukan dokter. "dr. Rina", "dr Rina", dan "Dr rina" tetap dibaca sebagai sapaan. */
+const DARI = /^dr[ \t]+\p{Ll}/u;
+/** "ibu-ibu penjahit": bentuk ulang berarti banyak orang, jadi kata huruf kecil sesudahnya bukan nama. */
+const JAMAK = (teks: string, awal: number, m: string) => teks[awal - 1] === "-" && !/\s\p{Lu}/u.test(m);
+const kataCerita = (w: string) => /^\p{Ll}/u.test(w) && (KATA_CERITA.has(w) || KATA_BERIMBUHAN.test(w));
 const KATA = String.raw`\p{L}[\p{L}'’]*(?:-\p{L}[\p{L}'’]*)*`; // tanda hubung ikut: "Ani-Wati" satu nama
 // Tanpa flag i: dengan i, \p{Lu} ikut cocok dengan huruf kecil. Sapaan dibuat tiga varian huruf secara manual.
 const tigaVarian = (alt: string) => alt.split("|").flatMap((w) => [w, w[0].toUpperCase() + w.slice(1), w.toUpperCase()]).join("|");
@@ -63,7 +82,7 @@ function bersihkan(w: string): string | null {
 function namaDariCocok(kataStr: string, wajibKapital: boolean): string | null {
   const kata = kataStr.split(/[ \t]+/);
   const awal = bersihkan(kata[0]);
-  if (!awal || (wajibKapital && !/^\p{Lu}/u.test(awal))) return null;
+  if (!awal || kataCerita(awal) || (wajibKapital && !/^\p{Lu}/u.test(awal))) return null;
   const nama = [awal];
   if (awalKapital(awal) && awal === kata[0]) {
     for (const w of kata.slice(1)) {
@@ -91,6 +110,7 @@ export function cariNamaLain(teks: string): string[] {
   const keluar: string[] = [];
   for (const [re, wajib] of [[POLA_SAPAAN, false], [POLA_KONTEKS, true]] as const) {
     for (const m of teks.matchAll(re)) {
+      if (DARI.test(m[0]) || JAMAK(teks, m.index, m[0])) continue;
       const n = namaDariCocok(m[2] + m[3], wajib || !!m[1]);
       if (!n) continue;
       keluar.push(n);
@@ -156,8 +176,20 @@ export class Samaran {
     return tiruan;
   }
 
-  /** Ganti semua nilai pribadi terdaftar, lalu pola HP dan surel yang tersisa, di sebuah teks. */
+  private arahan: string[] = [];
+  /** Teks arahan yang tetap (contoh dan perintah untuk model): tidak berisi data siapa pun, jadi tidak ikut disamarkan. */
+  biarkan(...arahan: string[]) { this.arahan.push(...arahan.filter(Boolean)); }
+
   samarkan(teks: string): string {
+    for (const a of this.arahan) {
+      const i = teks ? teks.indexOf(a) : -1;
+      if (i >= 0) return this.samarkan(teks.slice(0, i)) + a + this.samarkan(teks.slice(i + a.length));
+    }
+    return this.samarkanData(teks);
+  }
+
+  /** Ganti semua nilai pribadi terdaftar, lalu pola HP dan surel yang tersisa, di sebuah teks. */
+  private samarkanData(teks: string): string {
     if (!teks) return teks;
     // Surel dan HP lebih dulu, supaya nama di dalam alamat surel tidak terganti setengah.
     let hasil = teks.replace(POLA_SUREL, (m) => this.keAsli.has(m) ? m : this.daftar("surel", m)!);
@@ -165,7 +197,8 @@ export class Samaran {
     // Nama orang lain (guru, teman, keluarga) di teks bebas. Nama Berhuruf Awal Besar didaftarkan dan diganti di seluruh teks;
     // nama huruf kecil atau KAPITAL semua hanya diganti di posisi sesudah sapaan, supaya kata biasa di tempat lain tidak tersentuh.
     for (const [re, wajib] of [[POLA_SAPAAN, false], [POLA_KONTEKS, true]] as const) {
-      hasil = hasil.replace(re, (m, tumpuk: string, kata1: string, lanjut: string) => {
+      hasil = hasil.replace(re, (m, tumpuk: string, kata1: string, lanjut: string, awal: number, utuh: string) => {
+        if (DARI.test(m) || JAMAK(utuh, awal, m)) return m;
         // Kata lanjutan hanya diintip (lookahead, temuan pemeriksa kedua): "Pak Budi dan bu Rina" tetap memindai "bu Rina".
         const kataStr = kata1 + lanjut;
         // Sesudah sapaan bertumpuk ("pak ustadz mengisi"), nama wajib berhuruf kapital.

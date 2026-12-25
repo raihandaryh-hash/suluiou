@@ -2,6 +2,9 @@
 // penuh" 10 Nov 22.21 berlaku juga untuk Sulu).
 // - Bawaan: Anthropic Messages API. Kunci: ANTHROPIC_API_KEY. Model: AI_MODEL_ANTHROPIC (bawaan claude-haiku-5-5).
 // - Saklar balik: AI_PROVIDER = "gemini" memakai jalur lama (AI_API_KEY atau GEMINI_API_KEY, AI_BASE_URL, AI_MODEL).
+// - Penyedia lain apa pun yang memakai bentuk "chat/completions" (Raihan 25 Des 2026: "agnostik"): AI_PROVIDER = "openai",
+//   AI_BASE_URL (mis. https://…/v1), AI_API_KEY, AI_MODEL, dan bila perlu AI_TAMBAHAN (JSON untuk badan permintaan,
+//   mis. mematikan mode berpikir). Bentuk ini dipakai DeepSeek, Qwen, OpenRouter, Mistral, dan server vLLM sendiri.
 // - Tanpa kunci Anthropic dan tanpa saklar balik: galat konfigurasi (tidak diam-diam kembali ke Gemini).
 // - Keluaran selalu dibentuk seperti Gemini (candidates[0].content.parts[0].text, finishReason "SAFETY" untuk
 //   penolakan), supaya klien, pemeriksa blokir keamanan, dan pengklasifikasi lama tidak perlu diubah.
@@ -10,7 +13,7 @@
 import type { Samaran } from "./samaran.ts";
 
 export type KonfigAI = {
-  penyedia: "anthropic" | "gemini";
+  penyedia: "anthropic" | "gemini" | "openai";
   apiKey: string;
   model: string;
   baseUrl: string;
@@ -18,6 +21,8 @@ export type KonfigAI = {
   effort?: string;
   /** Hemat AI (29 Nov 2026): prompt caching Anthropic pada arahan sistem. Bawaan hidup; SULU_AI_CACHE = "0" mematikan. */
   cache?: boolean;
+  /** Hanya "openai": isian tambahan di akar badan permintaan (AI_TAMBAHAN). */
+  tambahan?: Record<string, unknown>;
   /** Hemat AI: penerima catatan pemakaian token per panggilan (meter). Tidak memuat isi atau identitas. */
   catatPakai?: (p: PakaiAI) => void;
 };
@@ -71,6 +76,13 @@ export function pakaiDariGemini(u: unknown): PakaiAI {
   return { masuk: Math.max(0, angka(x.promptTokenCount) - cache), keluar: angka(x.candidatesTokenCount), cacheBaca: cache, cacheTulis: 0 };
 }
 
+/** Pemakaian dari usage bergaya chat/completions. */
+export function pakaiDariOpenAI(u: unknown): PakaiAI {
+  const x = (u ?? {}) as Record<string, unknown>;
+  const cache = angka((x.prompt_tokens_details as Record<string, unknown> | undefined)?.cached_tokens);
+  return { masuk: Math.max(0, angka(x.prompt_tokens) - cache), keluar: angka(x.completion_tokens), cacheBaca: cache, cacheTulis: 0 };
+}
+
 function catat(cfg: KonfigAI, p: PakaiAI) {
   if (!cfg.catatPakai) return;
   try { cfg.catatPakai(p); } catch { /* meter tidak boleh mengganggu jawaban */ }
@@ -101,6 +113,13 @@ export function konfigDariEnv(get: (k: string) => string | undefined): KonfigAI 
       model: get("AI_MODEL") || "gemini-2.5-flash",
       baseUrl: get("AI_BASE_URL") || "https://generativelanguage.googleapis.com/v1beta",
     };
+  }
+  if ((get("AI_PROVIDER") || "").toLowerCase() === "openai") {
+    const apiKey = get("AI_API_KEY"), model = get("AI_MODEL"), baseUrl = get("AI_BASE_URL");
+    if (!apiKey || !model || !baseUrl) throw new GalatKonfigAI("AI_API_KEY, AI_MODEL, and AI_BASE_URL are required");
+    let tambahan: Record<string, unknown> = {};
+    try { tambahan = JSON.parse(get("AI_TAMBAHAN") || "{}"); } catch { throw new GalatKonfigAI("AI_TAMBAHAN is not valid JSON"); }
+    return { penyedia: "openai", apiKey, model, baseUrl: baseUrl.replace(/\/+$/, ""), tambahan };
   }
   const apiKey = get("ANTHROPIC_API_KEY");
   if (!apiKey) throw new GalatKonfigAI("ANTHROPIC_API_KEY is not configured");
@@ -145,6 +164,22 @@ function gabungPakai(a: PakaiAI, b: PakaiAI): PakaiAI {
     cacheTulis: Math.max(a.cacheTulis, b.cacheTulis),
   };
 }
+
+function badanOpenAI(cfg: KonfigAI, p: PermintaanAI, stream: boolean): string {
+  return JSON.stringify({
+    model: cfg.model,
+    max_tokens: p.maxTokens,
+    temperature: p.temperature,
+    messages: [...(p.system ? [{ role: "system", content: p.system }] : []), ...p.pesan],
+    ...(stream ? { stream: true } : {}),
+    ...(cfg.tambahan ?? {}),
+  });
+}
+
+const kepalaOpenAI = (cfg: KonfigAI) => ({ "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` });
+
+/** Buang bagian berpikir yang ditulis sebagian model terbuka di awal jawabannya. */
+const tanpaPikiran = (t: string) => t.replace(/^\s*<think>[\s\S]*?<\/think>\s*/i, "");
 
 function badanAnthropic(cfg: KonfigAI, p: PermintaanAI, stream: boolean): string {
   // Claude Haiku 5.5: temperature tidak dikirim; thinking dimatikan (boleh pada effort high ke bawah) supaya
@@ -204,6 +239,14 @@ export async function panggilAI(
     teks = (d?.content ?? []).filter((b: { type?: string }) => b?.type === "text").map((b: { text?: string }) => b.text ?? "").join("");
     tolak = d?.stop_reason === "refusal";
     catat(cfg, pakaiDariAnthropic(d?.usage));
+  } else if (cfg.penyedia === "openai") {
+    const r = await f(`${cfg.baseUrl}/chat/completions`, { method: "POST", headers: kepalaOpenAI(cfg), body: badanOpenAI(cfg, p, false), signal: opsi.signal });
+    if (!r.ok) throw Object.assign(new Error(`status ${r.status}`), { status: r.status });
+    const d = await r.json();
+    const c = d?.choices?.[0];
+    teks = tanpaPikiran(typeof c?.message?.content === "string" ? c.message.content : "");
+    tolak = c?.finish_reason === "content_filter" || Boolean(c?.message?.refusal);
+    catat(cfg, pakaiDariOpenAI(d?.usage));
   } else {
     const r = await f(`${cfg.baseUrl}/models/${cfg.model}:generateContent?key=${cfg.apiKey}`, {
       method: "POST",
@@ -234,13 +277,17 @@ export async function aliranAI(
   const p = samarkanPermintaan(permintaan, opsi.samaran);
   const url = cfg.penyedia === "anthropic"
     ? `${cfg.baseUrl}/messages`
+    : cfg.penyedia === "openai"
+    ? `${cfg.baseUrl}/chat/completions`
     : `${cfg.baseUrl}/models/${cfg.model}:streamGenerateContent?key=${cfg.apiKey}&alt=sse`;
   const r = await f(url, {
     method: "POST",
     headers: cfg.penyedia === "anthropic"
       ? { "content-type": "application/json", "x-api-key": cfg.apiKey, "anthropic-version": "2023-06-01" }
+      : cfg.penyedia === "openai"
+      ? kepalaOpenAI(cfg)
       : { "Content-Type": "application/json" },
-    body: cfg.penyedia === "anthropic" ? badanAnthropic(cfg, p, true) : badanGemini(p),
+    body: cfg.penyedia === "anthropic" ? badanAnthropic(cfg, p, true) : cfg.penyedia === "openai" ? badanOpenAI(cfg, p, true) : badanGemini(p),
     signal: opsi.signal,
   });
   if (!r.ok || !r.body) throw Object.assign(new Error(`status ${r.status}`), { status: r.status });
@@ -269,6 +316,11 @@ export async function aliranAI(
           const pa = bacaPeristiwaAnthropic(ev);
           if (pa.pakai) pakai = gabungPakai(pakai, pa.pakai);
           return [pa];
+        }
+        if (cfg.penyedia === "openai") {
+          const o = ev as { error?: unknown; usage?: unknown; choices?: Array<{ delta?: { content?: string | null }; finish_reason?: string }> };
+          if (o?.usage) pakai = pakaiDariOpenAI(o.usage);
+          return [{ teks: o?.choices?.[0]?.delta?.content ?? "", tolak: o?.choices?.[0]?.finish_reason === "content_filter", galat: Boolean(o?.error) }];
         }
         const g = ev as { usageMetadata?: unknown; promptFeedback?: { blockReason?: unknown }; candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ text?: string }> } }> };
         if (g?.usageMetadata) pakai = pakaiDariGemini(g.usageMetadata);
@@ -376,7 +428,7 @@ export function dariBadanGemini(badan: BadanGemini): PermintaanAI {
   };
 }
 
-/** Anthropic tanpa skema terpaksa: minta JSON lewat instruksi bila permintaan lama memakai responseSchema. */
+/** Penyedia tanpa skema terpaksa: minta JSON lewat instruksi bila permintaan lama memakai responseSchema. */
 function arahanJSON(p: PermintaanAI): PermintaanAI {
   const skema = p.geminiTambahan?.responseSchema;
   if (!skema) return p;
@@ -394,7 +446,7 @@ export function buatFetchAI(cfg: KonfigAI, samaran?: Samaran, fetchFn: typeof fe
     const url = String(masukan);
     const badan = JSON.parse(String(init?.body ?? "{}")) as BadanGemini;
     let p = dariBadanGemini(badan);
-    if (cfg.penyedia === "anthropic") p = arahanJSON(p);
+    if (cfg.penyedia !== "gemini") p = arahanJSON(p);
     const opsi = { samaran, signal: init?.signal ?? undefined, fetchFn };
     try {
       if (url.includes(":streamGenerateContent")) {
@@ -402,7 +454,7 @@ export function buatFetchAI(cfg: KonfigAI, samaran?: Samaran, fetchFn: typeof fe
         return new Response(aliran, { status: 200, headers: { "Content-Type": "text/event-stream" } });
       }
       const d = await panggilAI(cfg, p, opsi);
-      if (cfg.penyedia === "anthropic" && p.geminiTambahan?.responseSchema) {
+      if (cfg.penyedia !== "gemini" && p.geminiTambahan?.responseSchema) {
         const c = d.candidates[0];
         if (c?.content?.parts?.[0]) c.content.parts[0].text = ekstrakJSON(c.content.parts[0].text);
       }

@@ -1,13 +1,13 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { cabangDistress, cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
-import { cabangKlasifikasi } from "../_shared/distressKlasifikasi.ts";
+import { cabangDistressKeluaran, ARAHAN_LAPIS_KEDUA, saklarHidup, cabangBlokirKeamanan } from "../_shared/distressServer.ts";
+import { periksaKeadaan } from "../_shared/distressKlasifikasi.ts";
 import { siapkanAI } from "../_shared/ai.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { gerbangAI, gerbangAsesmen } from "../_shared/gerbang.ts";
 import { sebutanPembaca } from "../_shared/usia.ts";
 
 
-// DRAF rumusan, menunggu paket Raihan (D5: peran lama diganti peran cermin yang tidak menilai).
+// (D5: peran lama diganti peran cermin yang tidak menilai).
 const SYSTEM_PROMPT = `Kamu adalah cermin yang membantu seseorang melihat kembali dirinya dari jawabannya sendiri. Sulu dipakai beragam pengguna (siswa, mahasiswa, orang tua, guru BK, guru, umum); pembaca saat ini disebut di baris PEMBACA. Di aturan di bawah, "siswa" berarti pembaca ini; sesuaikan contoh dan jalur dengan peran pembaca, jangan anggap semua pembaca sedang kuliah. Kamu memantulkan, tidak menilai, tidak mendiagnosis, dan tidak memberi label.
 Tugasmu: tulis narasi yang TERASA PERSONAL — bukan laporan, bukan zodiak, bukan kalimat yang bisa berlaku untuk siapa saja.
 
@@ -66,16 +66,7 @@ serve(async (req) => {
       profile,
     } = badan;
 
-    // B3a + B5a: cabang distress atas teks pengguna, SEBELUM panggilan model. Tidak ada teks yang disimpan.
-    const cabang = cabangDistress(
-      "generate-layer1",
-      corsHeaders,
-      profile?.aspiration,
-      profile?.contributionGoal,
-      profile?.familyBackground,
-    );
-    if (cabang) return cabang;
-    // Penyedia, usia, mode (c), samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21).
+    // Penyedia, usia, samaran (KEPUTUSAN Raihan 11 Nov 2026 10.21; 25 Des 2026 17.27).
     const siap = await siapkanAI(req, badan);
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "generate-layer1", corsHeaders, siap);
@@ -83,21 +74,11 @@ serve(async (req) => {
     // Spine A: admin selalu; dewasa bila dibuka Raihan; siswa tertutup (KEPUTUSAN 6 Jul).
     const gerbangA = await gerbangAsesmen("generate-layer1", corsHeaders, siap);
     if (gerbangA) return gerbangA;
-    // D6 lapis 1b: pengklasifikasi keselamatan, hanya bila lapis 1 tidak cocok. Galat/lewat 3 detik -> lanjut.
-    const cabang1b = await cabangKlasifikasi(
-      "generate-layer1",
-      corsHeaders,
-      { ai: siap.ai, samaran: siap.samaran },
-      profile?.aspiration,
-      profile?.contributionGoal,
-      profile?.familyBackground,
-    );
-    if (cabang1b) return cabang1b;
+    // Penulisnya dalam bahaya: rujukan. Penulisnya sedang berat: jawaban tetap diberikan, bantuan tampil di sampingnya.
+    const keadaan = await periksaKeadaan("generate-layer1", corsHeaders, { ai: siap.ai, samaran: siap.samaran }, profile?.aspiration, profile?.contributionGoal, profile?.familyBackground);
+    if (keadaan.respons) return keadaan.respons;
 
-    // Mode (c): teks bebas profil (latar keluarga, tujuan kontribusi, aspirasi) tidak dikirim ke AI untuk di bawah 18.
-    const safeProfile = siap.bawah18
-      ? { ...(profile || {}), familyBackground: undefined, contributionGoal: undefined, aspiration: undefined }
-      : (profile || {});
+    const safeProfile = profile || {};
     const interp = hexacoInterpretations || {};
     const tension = tensionPair || { label: '(belum terdeteksi)', detail: '' };
 
@@ -144,7 +125,7 @@ Tulis cermin diri untuk siswa ini sekarang. 180–220 kata. Bahasa Indonesia han
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: /* B9 lapis kedua, DRAF rumusan */ SYSTEM_PROMPT + `\nPEMBACA: ${sebutanPembaca(siap.peran)}.\n` + ARAHAN_LAPIS_KEDUA }] },
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT + `\nPEMBACA: ${sebutanPembaca(siap.peran)}.\n` + ARAHAN_LAPIS_KEDUA }] },
             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
             generationConfig: {
               maxOutputTokens: 1024,
@@ -175,15 +156,14 @@ Tulis cermin diri untuk siswa ini sekarang. 180–220 kata. Bahasa Indonesia han
     }
 
     const data = await response.json();
-    // Blokir filter keamanan penyedia: rujukan tanda_berat, bukan galat umum.
-    const blokir = cabangBlokirKeamanan("generate-layer1", corsHeaders, data);
+    const blokir = cabangBlokirKeamanan("generate-layer1", corsHeaders, data, keadaan.dampingi);
     if (blokir) return blokir;
     const layer1 = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
-    // B9 periksa keluaran: model menuruti arahan lapis kedua, kirim JSON distress yang sama.
+    // Model hanya menjawab dengan pesan pertolongan: kirim sebagai pertolongan, bukan sebagai hasil.
     const keluaranDistress = cabangDistressKeluaran("generate-layer1", corsHeaders, layer1);
     if (keluaranDistress) return keluaranDistress;
 
-    return new Response(JSON.stringify({ layer1 }), {
+    return new Response(JSON.stringify({ layer1, pertolongan: keadaan.dampingi ?? undefined }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {

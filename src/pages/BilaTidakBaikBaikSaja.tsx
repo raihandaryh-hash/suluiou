@@ -3,7 +3,7 @@ import { distressContent as D } from '@/data/distressContent';
 import { DaftarRujukan, urutanRujukan } from '@/components/RujukanDistress';
 import { useUserTrack } from '@/hooks/useUserTrack';
 
-/** B10: halaman publik penjelasan cabang distress. Semua teks DRAF dari src/data/distressContent.ts. */
+/** B10: halaman publik penjelasan cabang distress. Teksnya di src/data/distressContent.ts. */
 export default function BilaTidakBaikBaikSaja() {
   const track = useUserTrack();
   const H = D.halaman;

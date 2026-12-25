@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { sintesisContent as S } from "@/data/sintesisContent";
+import { keselamatanContent } from "@/data/keselamatanContent";
 import RujukanDistress from "@/components/RujukanDistress";
-import { periksaDistressNilai, type TingkatDistress } from "@/lib/distress";
+import type { TingkatDistress } from "@/lib/distress";
+import { hanyaPertolongan, pertolonganCadangan, pertolonganDari } from "@/lib/pertolongan";
 
 type Payload = {
   fondasi: { q: string; a: string }[];
@@ -39,12 +41,7 @@ export default function TenunSintesis({
   const [distress, setDistress] = useState<TingkatDistress | null>(null);
 
   async function run() {
-    // B3a/B7: pemeriksa distress di klien atas teks bebas siswa, sebelum panggilan AI.
-    const cek = periksaDistressNilai(payload.fondasi.map((f) => f.a), payload.langkah);
-    if (cek.cocok) {
-      setDistress(cek.tingkat);
-      return;
-    }
+    setDistress(null);
     setPhase("loading");
     setErrorMsg("");
     try {
@@ -52,11 +49,13 @@ export default function TenunSintesis({
       const { data, error } = await supabase.functions.invoke("generate-sintesis", {
         body: payload,
       });
-      if (data?.distress) {
-        setDistress(data.tingkat === "bahaya_langsung" ? "bahaya_langsung" : "tanda_berat");
+      const berhenti = hanyaPertolongan(data);
+      if (berhenti) {
+        setDistress(berhenti);
         setPhase("idle");
         return;
       }
+      setDistress(pertolonganDari(data));
       if (error || !data || data.error || !Array.isArray(data.tenun) || !data.tenun.length) {
         throw new Error(data?.error || error?.message || "empty");
       }
@@ -67,14 +66,16 @@ export default function TenunSintesis({
       onResult?.(t, c);
       setPhase("done");
     } catch {
+      setDistress((d) => d ?? pertolonganCadangan(payload.fondasi.map((f) => f.a), payload.langkah));
       setErrorMsg(C.errorText);
       setPhase("error");
     }
   }
 
-  if (distress) {
-    return <RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />;
-  }
+  const isi = tampilan();
+  return distress ? <div className="space-y-6"><RujukanDistress tingkat={distress} onTutup={() => setDistress(null)} />{isi}</div> : isi;
+
+  function tampilan() {
 
   if (!enough) {
     return <p className="text-sm italic text-muted-foreground">{C.emptyGate}</p>;
@@ -126,7 +127,7 @@ export default function TenunSintesis({
           <p className="text-sm italic leading-relaxed text-muted-foreground">{catatan}</p>
         )}
       </div>
-      <p className="text-xs text-muted-foreground">{C.mirrorNote}</p>
+      <p className="text-xs text-muted-foreground">{keselamatanContent.tulisanAI} {C.mirrorNote}</p>
       <div>
         <Button onClick={run} variant="ghost" size="sm">
           {C.regenerateLabel}
@@ -134,4 +135,5 @@ export default function TenunSintesis({
       </div>
     </div>
   );
+  }
 }

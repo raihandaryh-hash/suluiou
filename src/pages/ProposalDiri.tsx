@@ -1,6 +1,6 @@
 // Proposal Diri (Tonggak 2, R1): satu lembar dari isian perjalanan siswa, untuk dibaca dan dibicarakan bersama
 // orang tua. Isi dan rujukan niat: src/data/proposalDiriContent.ts. Tanpa server baru; dibagikan oleh siswa sendiri.
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, Printer, Copy, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,8 +8,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { track } from "@/lib/track";
+import { alurBakti } from "@/data/alurBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
-import { muatPerjalanan, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
+import { JEDA_SIMPAN_MS } from "@/hooks/useSimpanOtomatis";
+import { muatPerjalanan, pembacaOrangTua, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
 
 function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
   return (
@@ -36,17 +38,16 @@ export default function ProposalDiri() {
   const [tanya, setTanya] = useState("");
   const [menyimpan, setMenyimpan] = useState(false);
 
+  const uid = user?.id ?? null;
   const meta = (user?.app_metadata ?? {}) as Record<string, unknown>;
-  // Varian orang tua untuk siswa; peran lain memakai varian umum. Belum memilih peran: ikut tanda dewasa
-  // (umur_terkunci menyala untuk semua peran yang sudah diset, jadi bukan tanda di bawah 18).
-  const untukOrangTua = typeof meta.peran === "string" && meta.peran ? meta.peran === "siswa" : meta.dewasa !== true;
+  const untukOrangTua = pembacaOrangTua(meta);
   const namaDepan = String((user?.user_metadata as Record<string, unknown> | undefined)?.full_name ?? "").split(/\s+/)[0] ?? "";
 
   useEffect(() => {
     if (loading) return;
     let batal = false;
     (async () => {
-      const m = await muatPerjalanan(user?.id ?? null);
+      const m = await muatPerjalanan(uid);
       if (batal) return;
       setMentah(m);
       const p = susunProposal(m);
@@ -54,7 +55,8 @@ export default function ProposalDiri() {
       setTanya(p.tanya);
     })();
     return () => { batal = true; };
-  }, [user, loading]);
+  // Per akun, bukan per objek user, supaya isian yang sedang diketik tidak tertimpa saat token disegarkan.
+  }, [uid, loading]);
 
   const proposal = useMemo(() => {
     if (!mentah) return null;
@@ -73,6 +75,30 @@ export default function ProposalDiri() {
     toast({ title: ok ? T.toast.tersimpan : T.toast.gagal, variant: ok ? "default" : "destructive" });
     if (ok) track("proposal_diri_simpan", {});
   };
+
+  // Tersimpan sendiri seperti halaman lain: sesudah jeda mengetik, saat pindah aplikasi, dan saat meninggalkan halaman.
+  const kini = useRef({ uid, identitas, tanya, siap: false });
+  kini.current = { uid, identitas: identitas.trim(), tanya: tanya.trim(), siap: Boolean(mentah) };
+  const tersimpan = useRef("");
+  const simpanDiam = useCallback(async () => {
+    const k = kini.current, isi = JSON.stringify([k.identitas, k.tanya]);
+    if (!k.siap || isi === tersimpan.current) return;
+    if (await simpanIsianProposal(k.uid, k.identitas, k.tanya)) tersimpan.current = isi;
+  }, []);
+  useEffect(() => {
+    if (!mentah) return;
+    const p = susunProposal(mentah);
+    tersimpan.current = JSON.stringify([p.identitas.trim(), p.tanya.trim()]);
+  }, [mentah]);
+  useEffect(() => {
+    const t = window.setTimeout(() => void simpanDiam(), JEDA_SIMPAN_MS);
+    return () => window.clearTimeout(t);
+  }, [identitas, tanya, simpanDiam]);
+  useEffect(() => {
+    const sembunyi = () => { if (document.visibilityState === "hidden") void simpanDiam(); };
+    document.addEventListener("visibilitychange", sembunyi);
+    return () => { document.removeEventListener("visibilitychange", sembunyi); void simpanDiam(); };
+  }, [simpanDiam]);
 
   const salin = async () => {
     try {
@@ -95,46 +121,60 @@ export default function ProposalDiri() {
     );
   }
 
+  const usang = proposal.usang && (
+    <p role="alert" className="rounded-md border border-[hsl(var(--torch-gold))]/60 bg-[hsl(var(--torch-gold))]/10 px-4 py-3 text-sm leading-relaxed text-[hsl(var(--ink-deep))] print:hidden">
+      {T.usang} <Link to="/jalan-bakti" className="font-medium underline underline-offset-4">{T.usangTombol}</Link>
+    </p>
+  );
   const U = untukOrangTua ? T.untukOrangTua : T.untukPembaca;
+  // Tanpa lembar, dua isian ini bahan utamanya (di atas). Dengan lembar, keduanya tambahan (di bawah).
+  const isian = (
+    <section className="mb-8 space-y-6 rounded-md border border-border/60 bg-white px-6 py-6 print:hidden">
+      <div>
+        <label htmlFor="pd-identitas" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{I.identitas.label}</label>
+        <p id="pd-identitas-hint" className="mt-1 text-sm text-muted-foreground">{I.identitas.hint}</p>
+        <Textarea id="pd-identitas" aria-describedby="pd-identitas-hint" className="mt-2" rows={3} placeholder={I.identitas.prompt} value={identitas} onChange={(e) => setIdentitas(e.target.value)} />
+      </div>
+      <div>
+        <label htmlFor="pd-tanya" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{untukOrangTua ? I.tanya.label : I.tanya.labelUmum}</label>
+        <p id="pd-tanya-hint" className="mt-1 text-sm text-muted-foreground">{I.tanya.hint}</p>
+        <Textarea id="pd-tanya" aria-describedby="pd-tanya-hint" className="mt-2" rows={3} placeholder={untukOrangTua ? I.tanya.prompt : I.tanya.promptUmum} value={tanya} onChange={(e) => setTanya(e.target.value)} />
+      </div>
+      <Button onClick={simpan} disabled={menyimpan} variant="outline">
+        <Save className="mr-2 h-4 w-4" /> {T.tombol.simpan}
+      </Button>
+    </section>
+  );
 
   return (
     <div className="bg-[hsl(var(--bg-scholarly))] py-8 md:py-14 print:bg-white print:py-0">
       <main className="mx-auto max-w-[760px] px-4 print:max-w-none print:px-0">
         <div className="mb-8 print:hidden">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[hsl(var(--torch-gold))]">{T.kicker}</p>
-          <p className="mt-3 text-[15px] leading-relaxed text-[hsl(var(--ink-deep))]/80">{untukOrangTua ? T.pengantar : T.pengantarUmum}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-[hsl(var(--ink-deep))]/80">{proposal.lembar ? T.pengantarLembar : untukOrangTua ? T.pengantar : T.pengantarUmum}</p>
         </div>
 
         {!proposal.adaIsi ? (
           <div className="rounded-md border border-border/60 bg-white px-6 py-10 text-center">
             <p className="text-[15px] text-[hsl(var(--ink-deep))]/80">{T.kosong}</p>
             <Button asChild className="mt-4">
-              <Link to="/kenali-dirimu">{T.kosongTombol}</Link>
+              <Link to="/jalan-bakti">{T.kosongTombol}</Link>
             </Button>
           </div>
         ) : (
           <>
-            <section className="mb-8 space-y-6 rounded-md border border-border/60 bg-white px-6 py-6 print:hidden">
-              <div>
-                <label htmlFor="pd-identitas" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{I.identitas.label}</label>
-                <p id="pd-identitas-hint" className="mt-1 text-sm text-muted-foreground">{I.identitas.hint}</p>
-                <Textarea id="pd-identitas" aria-describedby="pd-identitas-hint" className="mt-2" rows={3} placeholder={I.identitas.prompt} value={identitas} onChange={(e) => setIdentitas(e.target.value)} />
-              </div>
-              <div>
-                <label htmlFor="pd-tanya" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{untukOrangTua ? I.tanya.label : I.tanya.labelUmum}</label>
-                <p id="pd-tanya-hint" className="mt-1 text-sm text-muted-foreground">{I.tanya.hint}</p>
-                <Textarea id="pd-tanya" aria-describedby="pd-tanya-hint" className="mt-2" rows={3} placeholder={untukOrangTua ? I.tanya.prompt : I.tanya.promptUmum} value={tanya} onChange={(e) => setTanya(e.target.value)} />
-              </div>
-              <Button onClick={simpan} disabled={menyimpan} variant="outline">
-                <Save className="mr-2 h-4 w-4" /> {T.tombol.simpan}
-              </Button>
-            </section>
+            {proposal.lembar && <Link to="/jalan-bakti" className="mb-6 inline-block text-sm text-primary underline underline-offset-4 print:hidden">{T.ubahLembar}</Link>}
+            {!proposal.lembar && isian}
 
             <article className="rounded-md border border-border/60 bg-white px-6 py-10 shadow-[0_10px_40px_-20px_hsl(var(--brand-navy)/0.18)] md:px-12 print:border-0 print:p-0 print:shadow-none">
               <h1 className="font-[Outfit] text-2xl font-semibold leading-tight tracking-tight text-[hsl(var(--ink-deep))] md:text-3xl">
                 {untukOrangTua ? T.judul : T.judulUmum}
               </h1>
               {namaDepan && <p className="mt-2 text-sm text-muted-foreground">{T.dari} {namaDepan}</p>}
+
+              {proposal.lembar && alurBakti.lembar.bagian.map(([k, judul]) => proposal.lembar?.[k]?.trim() && (
+                <Bagian key={k} judul={judul}><p>{proposal.lembar[k]}</p></Bagian>
+              ))}
 
               {(proposal.identitas || proposal.diri.length > 0) && (
                 <Bagian judul={T.bagian.diri}>
@@ -182,6 +222,7 @@ export default function ProposalDiri() {
             </article>
 
             <section className="mx-auto mt-8 flex flex-col gap-3 print:hidden">
+              {usang}
               <Button asChild size="lg" className="w-full sm:w-auto sm:self-center">
                 <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("proposal_diri_bagikan", { method: "wa" })}>
                   <MessageCircle className="mr-2 h-4 w-4" /> {T.tombol.wa}
@@ -196,6 +237,7 @@ export default function ProposalDiri() {
                 </Button>
               </div>
             </section>
+            {proposal.lembar && <div className="mt-10">{isian}</div>}
           </>
         )}
       </main>

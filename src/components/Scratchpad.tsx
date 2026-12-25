@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { PencilLine } from "lucide-react";
+import { useSudahGulir } from '@/hooks/useSudahGulir';
 import {
   Drawer,
   DrawerTrigger,
@@ -68,16 +69,17 @@ export function ScratchpadPanel() {
 // Mobile: tombol di kiri-bawah (jauh dari "Tanya Sulu" di kanan-bawah) → bottom-sheet.
 export function ScratchpadFab() {
   const { text, update } = useScratchpad();
+  const kecil = useSudahGulir();
   return (
     <Drawer>
       <DrawerTrigger asChild>
         <button
           type="button"
           aria-label="Coretan"
-          className="fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-lg"
+          className="fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 rounded-full border border-border bg-card p-3.5 text-sm font-medium text-foreground shadow-lg"
         >
           <PencilLine className="h-4 w-4" />
-          Coretan
+          {!kecil && 'Coretan'}
         </button>
       </DrawerTrigger>
       <DrawerContent>

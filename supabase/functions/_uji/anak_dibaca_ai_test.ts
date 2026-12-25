@@ -1,5 +1,5 @@
-// KEPUTUSAN 30 Nov 2026 butir 2 (Gelombang 0, saran pemeriksa 7): untuk di bawah 18 tanpa izin AI dari wali,
-// teks bebas tidak sampai ke model utama broaden-roles dan generate-sintesis; pilihan terstruktur tetap.
+// KEPUTUSAN Raihan 25 Des 2026 17.27 ("pokoknya AI itu ketika dapat data dia baca"), menggantikan 30 Nov butir 2:
+// tulisan siswa di bawah 18 sampai ke model utama tanpa menunggu izin wali, dengan nama dan kontak tetap disamarkan.
 import { assert, assertEquals } from "jsr:@std/assert@1";
 
 Deno.env.set("SUPABASE_URL", "https://uji.supabase.co");
@@ -8,12 +8,10 @@ Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "layanan-uji");
 Deno.env.set("ANTHROPIC_API_KEY", "palsu");
 
 let badanUtama: string[] = [];
-let izinAI = false;
 let pengguna: unknown = { id: "anak1", app_metadata: {} };
 const fetchAsli = globalThis.fetch;
 globalThis.fetch = (async (u: RequestInfo | URL, init?: RequestInit) => {
   const url = String(u instanceof Request ? u.url : u);
-  if (url.endsWith("/rest/v1/rpc/sulu_izin_ai_aktif")) return new Response(JSON.stringify(izinAI), { status: 200 });
   if (url.endsWith("/auth/v1/user")) return new Response(JSON.stringify(pengguna), { status: 200 });
   if (url.includes("anthropic.com")) {
     const isi = init?.body ? JSON.parse(String(init.body)) : {};
@@ -43,25 +41,21 @@ const badanSintesis = {
   roles: ["Guru BK", `Peran rumusanku: ${RAHASIA}`], langkah: RAHASIA,
 };
 
-Deno.test("broaden-roles: anak tanpa izin -> skill dan nilai tertulis tidak sampai ke model utama", async () => {
-  badanUtama = []; izinAI = false;
+Deno.test("broaden-roles: kemampuan dan nilai yang ditulis siswa sampai ke model utama", async () => {
+  badanUtama = [];
   await (await minta(broaden, badanBroaden)).text();
-  assert(badanUtama.length >= 1, "model utama dipanggil dengan pilihan terstruktur");
-  assert(badanUtama.every((b) => !b.includes(RAHASIA)), "teks bebas tidak terkirim");
-  assert(badanUtama.some((b) => b.includes("Guru yang kelelahan")), "pilihan terstruktur tetap terkirim");
+  assert(badanUtama.some((b) => b.includes(RAHASIA) && b.includes("Guru yang kelelahan")));
 });
 
-Deno.test("generate-sintesis: anak tanpa izin -> fondasi, langkah, dan peran rumusan tidak sampai ke model utama", async () => {
-  badanUtama = []; izinAI = false;
+Deno.test("generate-sintesis: fondasi, langkah, dan peran rumusan siswa sampai ke model utama", async () => {
+  badanUtama = [];
   await (await minta(sintesis, badanSintesis)).text();
-  assert(badanUtama.length >= 1, "model utama dipanggil");
-  assert(badanUtama.every((b) => !b.includes(RAHASIA)), "teks bebas tidak terkirim");
-  assert(badanUtama.some((b) => b.includes("Guru BK")), "peran dari daftar tetap terkirim");
+  assert(badanUtama.some((b) => b.includes(RAHASIA) && b.includes("Peran rumusanku")));
 });
 
-Deno.test("anak dengan izin AI wali -> teks tertulis ikut (dengan samaran)", async () => {
-  badanUtama = []; izinAI = true;
-  await (await minta(broaden, badanBroaden)).text();
-  izinAI = false;
-  assertEquals(badanUtama.some((b) => b.includes(RAHASIA)), true);
+Deno.test("samaran tetap: nomor HP dan surel siswa di bawah 18 tidak sampai ke model utama", async () => {
+  badanUtama = [];
+  await (await minta(broaden, { ...badanBroaden, personSide: { skills: "Hubungi aku di 081234567890 atau anak@contoh.id", values: "jujur" } })).text();
+  assertEquals(badanUtama.length, 1);
+  assert(!badanUtama[0].includes("081234567890") && !badanUtama[0].includes("anak@contoh.id"));
 });

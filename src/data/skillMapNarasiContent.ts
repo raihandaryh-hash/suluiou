@@ -79,21 +79,9 @@ export const setelahPeta = {
 // dari OECD ... bagus menjadi landasan.» (7 Jun) dan siswa «perlu tahu bahwa as a student in this day and age,
 // harus punya 3 skill itu» (10 Jun). Disampaikan apa adanya, tanpa diislamkan; peta konvergensi tetap di dapur
 // («dalam penyampaian ke audiens, harus amanah», 7 Jun). Isi butir = parafrase catatan konsep OECD, bukan terjemah.
-// Dua varian pembuka; VARIAN_TIGA_KOMPETENSI memilih (A atas delegasi; Raihan bisa mengganti ke B).
-const PEMBUKA_TIGA_KOMPETENSI = {
-  A: {
-    kicker: 'Kompas pelajar OECD',
-    headline: 'Menurut OECD, pelajar masa kini butuh tiga kemampuan untuk ikut membentuk masa depan.',
-  },
-  B: {
-    kicker: 'Kompas pelajar OECD',
-    headline: 'OECD merumuskan tiga kemampuan yang perlu dimiliki pelajar zamanmu supaya bisa ikut membentuk masa depan.',
-  },
-} as const;
-export const VARIAN_TIGA_KOMPETENSI: keyof typeof PEMBUKA_TIGA_KOMPETENSI = 'A';
-
 export const tigaKompetensiOecd = {
-  ...PEMBUKA_TIGA_KOMPETENSI[VARIAN_TIGA_KOMPETENSI],
+  kicker: 'Kompas pelajar OECD',
+  headline: 'Menurut OECD, pelajar masa kini butuh tiga kemampuan untuk ikut membentuk masa depan.',
   butir: [
     {
       nama: 'Menciptakan nilai baru',

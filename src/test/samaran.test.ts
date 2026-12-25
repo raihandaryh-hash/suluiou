@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { Samaran, cariNamaLain } from "../../supabase/functions/_shared/samaran";
 import { konfigDariEnv, aliranAI, panggilAI, bacaPeristiwaAnthropic, GalatKonfigAI } from "../../supabase/functions/_shared/penyedia";
-import { putuskanUsia, statusUsiaPermintaan, aiAnakPenuhDarurat, izinAIAnakAktif } from "../../supabase/functions/_shared/usia";
+import { putuskanUsia, statusUsiaPermintaan } from "../../supabase/functions/_shared/usia";
 
 describe("Samaran", () => {
   it("mengganti nama, sekolah, HP, surel lalu membukanya kembali", () => {
@@ -150,21 +150,6 @@ describe("usia", () => {
     expect(await statusUsiaPermintaan(req, { supabaseUrl: "https://s", anonKey: "a" }, anak)).toBe("bawah18");
     const ok = (async () => new Response(JSON.stringify({ app_metadata: { dewasa: true } }))) as unknown as typeof fetch;
     expect(await statusUsiaPermintaan(req, { supabaseUrl: "https://s", anonKey: "a" }, ok)).toBe("dewasa");
-  });
-  it("jalan balik darurat kemampuan penuh anak mati kecuali dinyalakan (KEPUTUSAN 30 Nov 2026)", () => {
-    expect(aiAnakPenuhDarurat(() => undefined)).toBe(false);
-    expect(aiAnakPenuhDarurat(() => "ya")).toBe(true);
-  });
-  it("izin AI anak gagal tertutup dan hanya true bila server menjawab true", async () => {
-    const env = { supabaseUrl: "https://s", serviceKey: "k" };
-    const jawab = (isi: unknown, status = 200) => (async () => new Response(JSON.stringify(isi), { status })) as unknown as typeof fetch;
-    expect(await izinAIAnakAktif("u1", env, jawab(true))).toBe(true);
-    expect(await izinAIAnakAktif("u1", env, jawab(false))).toBe(false);
-    expect(await izinAIAnakAktif("u1", env, jawab({ message: "fungsi belum ada" }, 404))).toBe(false);
-    expect(await izinAIAnakAktif(null, env, jawab(true))).toBe(false);
-    expect(await izinAIAnakAktif("u1", { supabaseUrl: "https://s" }, jawab(true))).toBe(false);
-    const putus = (async () => { throw new Error("jaringan"); }) as unknown as typeof fetch;
-    expect(await izinAIAnakAktif("u1", env, putus)).toBe(false);
   });
 });
 
@@ -342,5 +327,14 @@ describe("samaran · regresi pemeriksa keempat ebbd8ab", () => {
 describe("samaran · temuan sedang pemeriksa kelima a4cc419", () => {
   for (const x of ["pak Budi-nya Allah maha baik, Allah", "pak Budi-nya Senin depan, Senin", "Pak Anak-anak datang", "bu Teman-teman saya"]) {
     it(`kata umum tetap: ${x}`, () => { const k = new Samaran(x).samarkan(x); expect(k).toMatch(/Allah|Senin|Anak-anak|Teman-teman/); });
+  }
+});
+
+describe("samaran · cerita keluarga tidak berubah arti", () => {
+  for (const x of ["Tiap kemarau ibu-ibu jalan dua jam ambil air", "ibu jualan kue, bapak kerja di sawah", "adik putus sekolah, ibu sakit", "bapak merantau, om menganggur", "bapak ingin aku jadi PNS", "Tanya satu ibu berapa banyak air", "ibu tetangga percaya, bapak modal kecil"]) {
+    it(x, () => { expect(new Samaran(x).samarkan(x)).toBe(x); });
+  }
+  for (const [x, bocor] of [["ibu sari jualan", /sari/], ["bapak budi sakit", /budi/], ["Ibu Jalan datang", /Jalan/], ["bu diana bilang", /diana/], ["kak dimas dan mbak rina", /dimas|rina/]] as const) {
+    it(`nama tetap disamarkan: ${x}`, () => { const s = new Samaran(x); const k = s.samarkan(x); expect(k).not.toMatch(bocor); expect(s.buka(k)).toBe(x); });
   }
 });

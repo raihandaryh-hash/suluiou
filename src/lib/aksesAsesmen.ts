@@ -7,7 +7,7 @@
 //  2. Tamu tidak pernah masuk asesmen. Akun Google wajib.
 //  3. Admin selalu bisa masuk, supaya Raihan dan peninjau SME bisa menjalankan asesmen utuh sebelum dibuka.
 //  4. ASESMEN_DEWASA_TERBUKA (Raihan saja) membuka asesmen untuk akun berstatus dewasa (umur 18+ tercatat server).
-//     Akun siswa di bawah 18 tetap tertutup.
+//     Akun siswa di bawah 18 tetap tertutup, juga akun yang mengubah umurnya sendiri dari di bawah 18.
 import { ASESMEN_TERBUKA, ASESMEN_DEWASA_TERBUKA } from '@/data/flags';
 import { getStudentSession } from '@/lib/classSession';
 
@@ -55,7 +55,7 @@ export function asesmenTerbuka(): boolean {
   if (u?.id && adminTercatat(u.id)) return true;
   if (s?.kind !== 'google') return false;
   if (!u?.id || u.id !== s.userId) return false;
-  return ASESMEN_DEWASA_TERBUKA && u.app_metadata?.dewasa === true;
+  return ASESMEN_DEWASA_TERBUKA && u.app_metadata?.dewasa === true && u.app_metadata?.asesmen_perlu_cek !== true;
 }
 
 /** Versi yang menunggu pemeriksaan admin selesai (untuk perutean sesudah login, sebelum useAuth sempat jalan). */

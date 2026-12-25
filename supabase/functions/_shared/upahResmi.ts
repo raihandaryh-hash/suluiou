@@ -1,0 +1,6 @@
+// Upah resmi untuk bahan AI (Raihan 15 Nov 2026: angka upah resmi yang bertanggal boleh muncul).
+// Sumber: BPS, Berita Resmi Statistik No. 113/11/Th. XXIX, 5 November 2026, "Keadaan Ketenagakerjaan Indonesia Agustus 2026",
+// Lampiran 5 (Sakernas Agustus 2026). Dibaca 25 Des 2026. Ganti seluruh blok saat rilis berikutnya keluar.
+export const UPAH_RESMI = `UPAH RESMI, BPS Agustus 2026. Rata-rata upah karyawan sebulan di seluruh Indonesia menurut bidang tempat bekerja:
+semua bidang Rp3,42 juta; pertanian, kehutanan, dan perikanan Rp2,24 juta; penginapan dan makan minum Rp2,59 juta; perdagangan Rp2,94 juta; air bersih dan pengolahan limbah Rp3,07 juta; pendidikan Rp3,21 juta; pabrik dan pengolahan Rp3,43 juta; bangunan dan konstruksi Rp3,57 juta; kesehatan dan layanan sosial Rp3,77 juta; angkutan dan gudang Rp3,98 juta; jasa profesional dan administrasi Rp4,47 juta; pemerintahan Rp4,51 juta; listrik dan gas Rp5,00 juta; penerbitan, telekomunikasi, dan komputer Rp5,11 juta; pertambangan Rp5,14 juta; keuangan dan asuransi Rp5,35 juta.
+Cara memakainya: bila menyebut upah, pakai angka ini apa adanya, sebut "menurut BPS, Agustus 2026", dan jelaskan bahwa itu rata-rata karyawan se-Indonesia. Di daerahnya dan untuk yang baru mulai bisa berbeda. Angka ini untuk karyawan, bukan untuk usaha sendiri. Angka lain tidak boleh dikarang.`;

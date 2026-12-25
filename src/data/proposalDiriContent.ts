@@ -8,23 +8,18 @@
 // (Buku 11.7, PUTUSAN ATAS DELEGASI). Dibangun 29 Nov 2026 atas KEPUTUSAN Raihan 29 Nov 11.12 («yang penting itu
 // kan fiturnya»). Versi ini tanpa server baru: dibaca dari isian yang sudah ada, dibagikan oleh siswa sendiri.
 // Tanggapan tertulis orang tua di Sulu menyusul bersama rilis fungsi server.
-// Dua varian judul; VARIAN_AKTIF memilih (A atas delegasi; Raihan bisa mengganti ke B).
-
-const JUDUL = {
-  A: "Proposal untuk Ayah dan Ibu",
-  B: "Rancanganku, untuk kita bicarakan bersama",
-} as const;
-export const VARIAN_AKTIF: keyof typeof JUDUL = "A";
 
 export const proposalDiriContent = {
   kicker: "Proposal Diri",
-  judul: JUDUL[VARIAN_AKTIF],
+  judul: "Proposal untuk Ayah dan Ibu",
   // Peran selain siswa (INTENT_KANON butir 8): pembaca = siapa pun yang ingin diajak bicara.
   judulUmum: "Proposal Diri untuk orang yang ingin kuajak bicara",
   pengantar:
     "Ini rangkuman perjalananmu di Sulu, disusun supaya orang tuamu bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
   pengantarUmum:
     "Ini rangkuman perjalananmu di Sulu, disusun supaya orang yang ingin kamu ajak bicara bisa melihat sendiri apa yang sudah kamu pikirkan. Lengkapi dua bagian di bawah dengan kata-katamu sendiri, lalu kirim atau cetak.",
+  pengantarLembar:
+    "Begini isi lembarmu. Baca sekali lagi, lalu kirim atau cetak. Di bawahnya ada dua hal lain yang boleh kamu tambahkan. Pesan WhatsApp memuat lembar ini dan dua hal itu; sisanya ada di versi cetak.",
   isian: {
     identitas: {
       label: "Kalimat tentang diriku saat ini",
@@ -54,6 +49,8 @@ export const proposalDiriContent = {
     medan: "Medan",
     peran: "Peran yang kutelusuri",
   },
+  usang: "Rencanamu sudah berubah sejak lembar ini ditulis, jadi isinya masih yang lama.",
+  usangTombol: "Perbarui dulu di Jalan Bakti",
   memuat: "Menyusun proposalmu...",
   waSelengkapnya: "(Sebagian kupersingkat supaya muat di sini. Versi lengkapnya bisa kutunjukkan.)",
   untukOrangTua: {
@@ -74,8 +71,9 @@ export const proposalDiriContent = {
       "Kalau ia mencoba langkah pertamanya, bantuan apa yang bisa kamu berikan?",
     ],
   },
-  kosong: "Belum ada isian dari perjalananmu. Mulai dari Kenali Dirimu, lalu kembali ke sini.",
-  kosongTombol: "Mulai dari Kenali Dirimu",
+  kosong: "Belum ada isian dari perjalananmu. Mulai dari Jalan Bakti, lalu kembali ke sini.",
+  kosongTombol: "Mulai dari Jalan Bakti",
+  ubahLembar: "Ubah isi lembar di Jalan Bakti",
   tombol: {
     simpan: "Simpan",
     wa: "Kirim lewat WhatsApp",
