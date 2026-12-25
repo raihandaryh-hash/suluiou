@@ -1,0 +1,2074 @@
+{
+ "versi": 2,
+ "tanggal": "2026-12-25",
+ "label": "SINTESIS mesin; contoh pembuka cakrawala, bukan daftar tertutup",
+ "asal_judul": "KBJI 2026 BPS, mesin/sumber/kbji/kbji2026_jabatan.csv",
+ "sub_tantangan": {
+  "k1a": [
+   {
+    "bangun": "Jalur konsultasi jarak jauh, supaya petugas di pelosok bisa bertanya ke dokter lain saat menghadapi kasus sulit",
+    "peran": [
+     {
+      "kode_kbji": "2212.09",
+      "judul_kbji": "Dokter spesialis penyakit dalam",
+      "nama_tampil": "Dokter spesialis penyakit dalam",
+      "golongan": "Profesional",
+      "andil": "menjadi tempat bertanya dan ikut memutuskan penanganan pasien dari jauh",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2514.00",
+      "judul_kbji": "Pemrogram aplikasi",
+      "nama_tampil": "Pengembang aplikasi",
+      "golongan": "Profesional",
+      "andil": "membuat aplikasi yang tetap jalan di sinyal lemah",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Klinik di daerah terpencil yang dikelola cukup baik sehingga tenaganya betah bertahan",
+    "peran": [
+     {
+      "kode_kbji": "1342.05",
+      "judul_kbji": "Administrator kesehatan",
+      "nama_tampil": "Administrator kesehatan",
+      "golongan": "Manajer",
+      "andil": "mengatur jadwal, pengganti, dan perlengkapan agar satu orang tidak memikul semuanya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2221.03",
+      "judul_kbji": "Perawat kesehatan masyarakat",
+      "nama_tampil": "Perawat kesehatan masyarakat",
+      "golongan": "Profesional",
+      "andil": "berbagi beban rawat lewat kunjungan rumah supaya klinik tidak kewalahan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Rantai pasok obat dan alat yang sampai sebelum stok habis",
+    "peran": [
+     {
+      "kode_kbji": "2262.00",
+      "judul_kbji": "Apoteker",
+      "nama_tampil": "Apoteker",
+      "golongan": "Profesional",
+      "andil": "menghitung kebutuhan obat dan menjaga mutunya sampai ke tangan pasien",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1324.03",
+      "judul_kbji": "Manajer rantai pasokan",
+      "nama_tampil": "Manajer rantai pasokan",
+      "golongan": "Manajer",
+      "andil": "merancang rute dan jadwal kirim ke tempat yang sulit dijangkau",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3213.02",
+      "judul_kbji": "Asisten apoteker",
+      "nama_tampil": "Asisten apoteker",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menyiapkan obat dan menjaga catatan stoknya",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Peta kebutuhan tenaga kesehatan yang dipakai untuk menentukan penempatan",
+    "peran": [
+     {
+      "kode_kbji": "2131.14",
+      "judul_kbji": "Ahli epidemiologi",
+      "nama_tampil": "Ahli epidemiologi",
+      "golongan": "Profesional",
+      "andil": "membaca pola penyakit untuk menunjukkan daerah yang paling membutuhkan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2422.01",
+      "judul_kbji": "Analis kebijakan",
+      "nama_tampil": "Analis kebijakan",
+      "golongan": "Profesional",
+      "andil": "mengubah peta itu menjadi usulan penempatan dan insentif",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k1b": [
+   {
+    "bangun": "Layanan curhat yang aman dan mudah dijangkau remaja, tersambung ke tenaga ahli",
+    "peran": [
+     {
+      "kode_kbji": "2635.03",
+      "judul_kbji": "Konselor anak dan remaja",
+      "nama_tampil": "Konselor anak dan remaja",
+      "golongan": "Profesional",
+      "andil": "mendengarkan, memetakan masalah, dan menemani remaja sampai menemukan bantuan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2634.01",
+      "judul_kbji": "Psikolog klinis",
+      "nama_tampil": "Psikolog klinis",
+      "golongan": "Profesional",
+      "andil": "menangani remaja yang bebannya sudah mengganggu keseharian",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Program di sekolah yang mengenali murid yang diam-diam kesulitan",
+    "peran": [
+     {
+      "kode_kbji": "2634.02",
+      "judul_kbji": "Psikolog pendidikan",
+      "nama_tampil": "Psikolog pendidikan",
+      "golongan": "Profesional",
+      "andil": "merancang cara mengenali kesulitan murid tanpa mempermalukannya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2635.08",
+      "judul_kbji": "Pekerja sosial",
+      "nama_tampil": "Pekerja sosial",
+      "golongan": "Profesional",
+      "andil": "mendekati murid yang kesulitan dan menyambungkannya ke bantuan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Kelas untuk orang tua agar rumah menjadi tempat pertama untuk bercerita",
+    "peran": [
+     {
+      "kode_kbji": "2635.04",
+      "judul_kbji": "Konselor keluarga",
+      "nama_tampil": "Konselor keluarga",
+      "golongan": "Profesional",
+      "andil": "melatih keluarga berbicara tanpa saling menyalahkan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2641.04",
+      "judul_kbji": "Penulis media interaktif",
+      "nama_tampil": "Penulis media interaktif",
+      "golongan": "Profesional",
+      "andil": "menulis bahan yang terasa dekat bagi orang tua dan anak",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Perawatan lanjutan yang tidak putus bagi remaja dengan gangguan berat",
+    "peran": [
+     {
+      "kode_kbji": "2212.08",
+      "judul_kbji": "Psikiater",
+      "nama_tampil": "Psikiater",
+      "golongan": "Profesional",
+      "andil": "memeriksa dan mengobati dari sisi medis",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2269.03",
+      "judul_kbji": "Okupasi terapis",
+      "nama_tampil": "Terapis okupasi",
+      "golongan": "Profesional",
+      "andil": "melatih kembali kegiatan harian supaya remaja bisa pulih dalam kesehariannya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3221.05",
+      "judul_kbji": "Asisten dokter jiwa (pembantu psikiater)",
+      "nama_tampil": "Asisten psikiater",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menemani perawatan sehari-hari di bawah arahan psikiater",
+      "pintu_nonsarjana": true
+     }
+    ]
+   }
+  ],
+  "k1c": [
+   {
+    "bangun": "Makanan bergizi dari bahan setempat yang murah dan disukai balita",
+    "peran": [
+     {
+      "kode_kbji": "2149.03",
+      "judul_kbji": "Ahli teknik bahan makanan dan minuman",
+      "nama_tampil": "Ahli teknik bahan makanan dan minuman",
+      "golongan": "Profesional",
+      "andil": "mengolah bahan lokal menjadi produk yang awet, aman, dan bergizi",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2265.04",
+      "judul_kbji": "Ahli gizi kesehatan masyarakat",
+      "nama_tampil": "Ahli gizi kesehatan masyarakat",
+      "golongan": "Profesional",
+      "andil": "menyusun takaran gizi yang tepat untuk satu wilayah",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Sistem yang menemukan balita berisiko sebelum terlambat",
+    "peran": [
+     {
+      "kode_kbji": "2131.14",
+      "judul_kbji": "Ahli epidemiologi",
+      "nama_tampil": "Ahli epidemiologi",
+      "golongan": "Profesional",
+      "andil": "mencari tahu di mana dan mengapa kasus menumpuk",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2521.02",
+      "judul_kbji": "Analis basis data",
+      "nama_tampil": "Analis basis data",
+      "golongan": "Profesional",
+      "andil": "menyatukan catatan timbang yang tercecer menjadi satu data yang terbaca",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pendampingan ibu sejak hamil sampai anak berusia dua tahun",
+    "peran": [
+     {
+      "kode_kbji": "2222.01",
+      "judul_kbji": "Bidan",
+      "nama_tampil": "Bidan",
+      "golongan": "Profesional",
+      "andil": "memantau kehamilan, persalinan, dan awal menyusui",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2212.07",
+      "judul_kbji": "Dokter spesialis anak",
+      "nama_tampil": "Dokter spesialis anak",
+      "golongan": "Profesional",
+      "andil": "menangani anak yang tumbuhnya terhambat karena penyakit",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Air dan jamban sehat di lingkungan balita, karena sakit berulang ikut menghambat tumbuh",
+    "peran": [
+     {
+      "kode_kbji": "3257.02",
+      "judul_kbji": "Sanitarian",
+      "nama_tampil": "Sanitarian",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "memeriksa sumber penyakit di air, jamban, dan makanan",
+      "pintu_nonsarjana": true
+     },
+     {
+      "kode_kbji": "2142.07",
+      "judul_kbji": "Ahli teknik penyehatan lingkungan",
+      "nama_tampil": "Ahli teknik penyehatan lingkungan",
+      "golongan": "Profesional",
+      "andil": "merancang sarana air dan sanitasi yang sanggup dirawat warga",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k2a": [
+   {
+    "bangun": "Alat yang memangkas pekerjaan administrasi guru",
+    "peran": [
+     {
+      "kode_kbji": "2511.01",
+      "judul_kbji": "Analis bisnis (ti)",
+      "nama_tampil": "Analis bisnis teknologi",
+      "golongan": "Profesional",
+      "andil": "mengamati hari kerja guru lalu menemukan beban yang bisa dihapus",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2512.03",
+      "judul_kbji": "Pemrogram perangkat lunak",
+      "nama_tampil": "Pemrogram perangkat lunak",
+      "golongan": "Profesional",
+      "andil": "membuat perangkat lunak yang mengambil alih pekerjaan berulang",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Sekolah yang mengatur beban kerja gurunya dengan adil",
+    "peran": [
+     {
+      "kode_kbji": "2421.01",
+      "judul_kbji": "Analis organisasi dan metode",
+      "nama_tampil": "Analis organisasi dan metode",
+      "golongan": "Profesional",
+      "andil": "menata ulang pembagian tugas supaya waktu mengajar terjaga",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2634.03",
+      "judul_kbji": "Psikolog organisasi",
+      "nama_tampil": "Psikolog organisasi",
+      "golongan": "Profesional",
+      "andil": "mengukur kelelahan kerja dan memperbaiki penyebabnya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Bahan ajar siap pakai yang bagus, sehingga guru tidak selalu mulai dari nol",
+    "peran": [
+     {
+      "kode_kbji": "2351.01",
+      "judul_kbji": "Koordinator kurikulum",
+      "nama_tampil": "Koordinator kurikulum",
+      "golongan": "Profesional",
+      "andil": "menyusun alur belajar yang masuk akal untuk satu jenjang",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2351.02",
+      "judul_kbji": "Pengembang metode pendidikan",
+      "nama_tampil": "Pengembang metode pendidikan",
+      "golongan": "Profesional",
+      "andil": "menguji cara mengajar yang benar-benar menolong murid",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "5312.02",
+      "judul_kbji": "Guru pendamping sekolah dasar",
+      "nama_tampil": "Guru pendamping sekolah dasar",
+      "golongan": "Tenaga usaha jasa dan penjualan",
+      "andil": "menyiapkan bahan dan membantu murid di kelas",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Aturan jam kerja dan upah guru yang lebih baik",
+    "peran": [
+     {
+      "kode_kbji": "2422.01",
+      "judul_kbji": "Analis kebijakan",
+      "nama_tampil": "Analis kebijakan",
+      "golongan": "Profesional",
+      "andil": "menyusun usulan aturan berdasarkan data beban guru",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2611.01",
+      "judul_kbji": "Advokat",
+      "nama_tampil": "Advokat",
+      "golongan": "Profesional",
+      "andil": "membela hak guru lewat jalur hukum",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k2b": [
+   {
+    "bangun": "Kelas membaca Al-Qur'an untuk orang dewasa yang malu memulai",
+    "peran": [
+     {
+      "kode_kbji": "3413.02",
+      "judul_kbji": "Penceramah agama",
+      "nama_tampil": "Penceramah agama",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "mengajak orang dewasa mulai belajar dan menghapus rasa malu",
+      "pintu_nonsarjana": true
+     },
+     {
+      "kode_kbji": "1344.01",
+      "judul_kbji": "Manajer pusat komunitas masyarakat",
+      "nama_tampil": "Manajer pusat komunitas masyarakat",
+      "golongan": "Manajer",
+      "andil": "menyediakan tempat dan jadwal yang cocok untuk orang bekerja",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Metode belajar membaca Al-Qur'an yang diuji dan mudah diikuti",
+    "peran": [
+     {
+      "kode_kbji": "2351.02",
+      "judul_kbji": "Pengembang metode pendidikan",
+      "nama_tampil": "Pengembang metode pendidikan",
+      "golongan": "Profesional",
+      "andil": "menguji metode dan membandingkan hasil belajarnya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2310.12",
+      "judul_kbji": "Dosen ilmu keagamaan",
+      "nama_tampil": "Dosen ilmu keagamaan",
+      "golongan": "Profesional",
+      "andil": "menjaga ketepatan bacaan dan keilmuannya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Aplikasi yang mendengarkan bacaan dan menunjukkan letak kelirunya, lalu menyambungkan ke guru",
+    "peran": [
+     {
+      "kode_kbji": "2512.02",
+      "judul_kbji": "Perancang perangkat lunak",
+      "nama_tampil": "Perancang perangkat lunak",
+      "golongan": "Profesional",
+      "andil": "merancang cara aplikasi mengenali bacaan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2513.07",
+      "judul_kbji": "Perancang antarmuka web dan digital",
+      "nama_tampil": "Perancang antarmuka web dan digital",
+      "golongan": "Profesional",
+      "andil": "membuat tampilan yang nyaman bagi anak dan orang tua",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Mushaf dan bahan belajar yang bisa dipakai penyandang disabilitas",
+    "peran": [
+     {
+      "kode_kbji": "2352.03",
+      "judul_kbji": "Guru tunanetra",
+      "nama_tampil": "Guru bagi murid tunanetra",
+      "golongan": "Profesional",
+      "andil": "mengajar membaca Al-Qur'an dengan huruf braille",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2643.04",
+      "judul_kbji": "Juru bahasa isyarat (sign language interpreter)",
+      "nama_tampil": "Juru bahasa isyarat",
+      "golongan": "Profesional",
+      "andil": "menyampaikan pelajaran dalam bahasa isyarat",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k2c": [
+   {
+    "bangun": "Ruang belajar di kampung dengan pembimbing yang tetap",
+    "peran": [
+     {
+      "kode_kbji": "1345.08",
+      "judul_kbji": "Manajer lembaga bimbingan belajar",
+      "nama_tampil": "Manajer lembaga bimbingan belajar",
+      "golongan": "Manajer",
+      "andil": "mengelola tempat, jadwal, dan mutu pengajarnya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2341.01",
+      "judul_kbji": "Guru sekolah dasar",
+      "nama_tampil": "Guru sekolah dasar",
+      "golongan": "Profesional",
+      "andil": "menguatkan dasar membaca dan berhitung sejak dini",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Bimbingan arah studi bagi murid yang tidak punya tempat bertanya",
+    "peran": [
+     {
+      "kode_kbji": "2423.01",
+      "judul_kbji": "Penasihat karier",
+      "nama_tampil": "Penasihat karier",
+      "golongan": "Profesional",
+      "andil": "membantu murid melihat pilihan dan menyusun langkah",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2634.02",
+      "judul_kbji": "Psikolog pendidikan",
+      "nama_tampil": "Psikolog pendidikan",
+      "golongan": "Profesional",
+      "andil": "memahami cara belajar dan hambatan tiap anak",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Bahan belajar mandiri yang bisa dipakai tanpa internet",
+    "peran": [
+     {
+      "kode_kbji": "2513.04",
+      "judul_kbji": "Programmer multimedia",
+      "nama_tampil": "Programmer multimedia",
+      "golongan": "Profesional",
+      "andil": "membuat pelajaran yang membalas jawaban murid",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2166.08",
+      "judul_kbji": "Desainer multimedia",
+      "nama_tampil": "Desainer multimedia",
+      "golongan": "Profesional",
+      "andil": "membuat gambar dan gerak yang memperjelas pelajaran",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Perpustakaan kecil yang hidup dan dikunjungi",
+    "peran": [
+     {
+      "kode_kbji": "2622.03",
+      "judul_kbji": "Pustakawan",
+      "nama_tampil": "Pustakawan",
+      "golongan": "Profesional",
+      "andil": "memilih buku dan menghidupkan kegiatan membaca",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2161.01",
+      "judul_kbji": "Arsitek gedung",
+      "nama_tampil": "Arsitek gedung",
+      "golongan": "Profesional",
+      "andil": "merancang ruang sederhana yang membuat anak betah",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3433.02",
+      "judul_kbji": "Teknisi perpustakaan",
+      "nama_tampil": "Teknisi perpustakaan",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "merawat koleksi dan melayani peminjaman",
+      "pintu_nonsarjana": true
+     }
+    ]
+   }
+  ],
+  "k3a": [
+   {
+    "bangun": "Rumah aman dan keluarga pengganti bagi anak yang kehilangan pengasuhan",
+    "peran": [
+     {
+      "kode_kbji": "2635.08",
+      "judul_kbji": "Pekerja sosial",
+      "nama_tampil": "Pekerja sosial",
+      "golongan": "Profesional",
+      "andil": "mencari keluarga yang tepat dan memantau keadaan anak",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1344.02",
+      "judul_kbji": "Manajer pelayanan keluarga",
+      "nama_tampil": "Manajer pelayanan keluarga",
+      "golongan": "Manajer",
+      "andil": "menjalankan layanan keluarga agar anak tidak berpindah-pindah terus",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pemulihan bagi anak yang pernah mengalami luka batin",
+    "peran": [
+     {
+      "kode_kbji": "2634.01",
+      "judul_kbji": "Psikolog klinis",
+      "nama_tampil": "Psikolog klinis",
+      "golongan": "Profesional",
+      "andil": "membantu anak pulih dari pengalaman berat",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2269.01",
+      "judul_kbji": "Terapis seni",
+      "nama_tampil": "Terapis seni",
+      "golongan": "Profesional",
+      "andil": "membantu anak mengungkapkan yang sulit diucapkan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Bantuan hukum supaya anak punya akta, wali, dan perlindungan",
+    "peran": [
+     {
+      "kode_kbji": "2611.01",
+      "judul_kbji": "Advokat",
+      "nama_tampil": "Advokat",
+      "golongan": "Profesional",
+      "andil": "mewakili kepentingan anak di pengadilan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3411.03",
+      "judul_kbji": "Paralegal",
+      "nama_tampil": "Paralegal",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "mengurus dokumen dan menemani keluarga dalam proses hukum",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Sistem yang mencatat anak yang luput dari sekolah dan layanan",
+    "peran": [
+     {
+      "kode_kbji": "2521.02",
+      "judul_kbji": "Analis basis data",
+      "nama_tampil": "Analis basis data",
+      "golongan": "Profesional",
+      "andil": "mencocokkan data dari beberapa lembaga untuk menemukan anak yang tidak tercatat",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2263.05",
+      "judul_kbji": "Penasihat kebijakan anak dan paud",
+      "nama_tampil": "Penasihat kebijakan anak dan paud",
+      "golongan": "Profesional",
+      "andil": "merancang aturan pengasuhan yang menutup celah itu",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k3b": [
+   {
+    "bangun": "Perawatan di rumah bagi lansia yang tinggal sendiri",
+    "peran": [
+     {
+      "kode_kbji": "2221.07",
+      "judul_kbji": "Spesialis perawat geriatri",
+      "nama_tampil": "Spesialis perawat geriatri",
+      "golongan": "Profesional",
+      "andil": "memantau kesehatan lansia dan melatih keluarganya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1343.02",
+      "judul_kbji": "Koordinator komunitas perawatan lanjut usia",
+      "nama_tampil": "Koordinator perawatan lansia",
+      "golongan": "Manajer",
+      "andil": "mengatur perawat dan jadwal kunjungan di satu wilayah",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3221.02",
+      "judul_kbji": "Asisten perawat",
+      "nama_tampil": "Asisten perawat",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "membantu kegiatan harian lansia di rumahnya",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Pusat kegiatan harian tempat lansia bertemu dan tetap berkegiatan",
+    "peran": [
+     {
+      "kode_kbji": "1344.01",
+      "judul_kbji": "Manajer pusat komunitas masyarakat",
+      "nama_tampil": "Manajer pusat komunitas masyarakat",
+      "golongan": "Manajer",
+      "andil": "menghidupkan kegiatan yang dinanti lansia",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2264.03",
+      "judul_kbji": "Terapis geriatri (terapis lansia)",
+      "nama_tampil": "Terapis lansia",
+      "golongan": "Profesional",
+      "andil": "menjaga lansia tetap kuat bergerak",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Rumah dan lingkungan yang aman bagi langkah yang melambat",
+    "peran": [
+     {
+      "kode_kbji": "2161.01",
+      "judul_kbji": "Arsitek gedung",
+      "nama_tampil": "Arsitek gedung",
+      "golongan": "Profesional",
+      "andil": "merancang rumah tanpa undakan berbahaya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2163.04",
+      "judul_kbji": "Desainer produk industri",
+      "nama_tampil": "Desainer produk",
+      "golongan": "Profesional",
+      "andil": "membuat alat bantu yang ringan dan terjangkau",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Aturan dan pembiayaan perawatan lansia untuk jangka panjang",
+    "peran": [
+     {
+      "kode_kbji": "2263.06",
+      "judul_kbji": "Penasihat kebijakan geriatri",
+      "nama_tampil": "Penasihat kebijakan geriatri",
+      "golongan": "Profesional",
+      "andil": "menyusun kebijakan perawatan lansia",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2120.04",
+      "judul_kbji": "Aktuaris",
+      "nama_tampil": "Aktuaris",
+      "golongan": "Profesional",
+      "andil": "menghitung biaya yang sanggup ditanggung bersama",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k3c": [
+   {
+    "bangun": "Alat bantu gerak yang pas di badan dan harganya terjangkau",
+    "peran": [
+     {
+      "kode_kbji": "3214.04",
+      "judul_kbji": "Prostetis",
+      "nama_tampil": "Prostetis",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "membuat dan menyetel tangan atau kaki palsu",
+      "pintu_nonsarjana": true
+     },
+     {
+      "kode_kbji": "2149.06",
+      "judul_kbji": "Ahli teknik biomedis",
+      "nama_tampil": "Ahli teknik biomedis",
+      "golongan": "Profesional",
+      "andil": "merancang alat bantu baru yang lebih murah",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Tempat kerja dan usaha yang terbuka bagi penyandang disabilitas",
+    "peran": [
+     {
+      "kode_kbji": "2423.06",
+      "judul_kbji": "Ahli penempatan kerja",
+      "nama_tampil": "Ahli penempatan kerja",
+      "golongan": "Profesional",
+      "andil": "mencocokkan kemampuan orang dengan pekerjaan yang tepat",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1212.02",
+      "judul_kbji": "Manajer personalia",
+      "nama_tampil": "Manajer personalia",
+      "golongan": "Manajer",
+      "andil": "mengubah cara merekrut dan bekerja di perusahaan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Informasi yang bisa diakses semua orang",
+    "peran": [
+     {
+      "kode_kbji": "2643.04",
+      "judul_kbji": "Juru bahasa isyarat (sign language interpreter)",
+      "nama_tampil": "Juru bahasa isyarat",
+      "golongan": "Profesional",
+      "andil": "menjembatani percakapan dengan teman tuli",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2513.07",
+      "judul_kbji": "Perancang antarmuka web dan digital",
+      "nama_tampil": "Perancang antarmuka web dan digital",
+      "golongan": "Profesional",
+      "andil": "merancang situs dan aplikasi yang terbaca pembaca layar",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Terapi yang bisa dilanjutkan di rumah",
+    "peran": [
+     {
+      "kode_kbji": "2269.03",
+      "judul_kbji": "Okupasi terapis",
+      "nama_tampil": "Terapis okupasi",
+      "golongan": "Profesional",
+      "andil": "melatih kegiatan harian supaya bisa mandiri",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2266.02",
+      "judul_kbji": "Ahli terapi bicara",
+      "nama_tampil": "Ahli terapi bicara",
+      "golongan": "Profesional",
+      "andil": "melatih kemampuan bicara dan menelan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k4a": [
+   {
+    "bangun": "Sistem angkut dan pilah sampah yang menjangkau rumah di tepi sungai",
+    "peran": [
+     {
+      "kode_kbji": "3132.13",
+      "judul_kbji": "Perencana pengelolaan sampah",
+      "nama_tampil": "Perencana pengelolaan sampah",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "merancang rute, tempat pilah, dan pembiayaannya",
+      "pintu_nonsarjana": true
+     },
+     {
+      "kode_kbji": "3132.12",
+      "judul_kbji": "Kepala fasilitas pengelolaan sampah",
+      "nama_tampil": "Kepala fasilitas pengelolaan sampah",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menjalankan tempat pilah dan olah agar melayani warga setiap hari",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Pabrik daur ulang kecil yang untung dari sampah setempat",
+    "peran": [
+     {
+      "kode_kbji": "3132.07",
+      "judul_kbji": "Operator pres material daur ulang",
+      "nama_tampil": "Operator mesin pres daur ulang",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menjalankan mesin pres dan menjaga mutu bahan daur ulang",
+      "pintu_nonsarjana": true
+     },
+     {
+      "kode_kbji": "2163.04",
+      "judul_kbji": "Desainer produk industri",
+      "nama_tampil": "Desainer produk",
+      "golongan": "Profesional",
+      "andil": "merancang barang yang laku dari bahan daur ulang",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pemantauan mutu sungai yang hasilnya terbuka bagi warga",
+    "peran": [
+     {
+      "kode_kbji": "2133.06",
+      "judul_kbji": "Analis mutu air",
+      "nama_tampil": "Analis mutu air",
+      "golongan": "Profesional",
+      "andil": "mengukur air dan menjelaskan artinya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2133.04",
+      "judul_kbji": "Auditor lingkungan",
+      "nama_tampil": "Auditor lingkungan",
+      "golongan": "Profesional",
+      "andil": "memeriksa kepatuhan pabrik yang membuang limbah",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pemulihan bantaran sungai",
+    "peran": [
+     {
+      "kode_kbji": "2133.10",
+      "judul_kbji": "Spesialis restorasi lingkungan",
+      "nama_tampil": "Spesialis restorasi lingkungan",
+      "golongan": "Profesional",
+      "andil": "mengembalikan tanaman dan kehidupan di tepi sungai",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2162.00",
+      "judul_kbji": "Arsitek pertamanan/lanskap",
+      "nama_tampil": "Arsitek lanskap",
+      "golongan": "Profesional",
+      "andil": "menata bantaran menjadi ruang yang dijaga warga",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k4b": [
+   {
+    "bangun": "Listrik surya untuk desa, sekolah, atau perahu nelayan",
+    "peran": [
+     {
+      "kode_kbji": "2149.15",
+      "judul_kbji": "Ahli teknik sistem energi surya",
+      "nama_tampil": "Ahli teknik sistem energi surya",
+      "golongan": "Profesional",
+      "andil": "menghitung dan merancang sistem yang sesuai kebutuhan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3113.01",
+      "judul_kbji": "Teknisi listrik",
+      "nama_tampil": "Teknisi listrik",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "memasang dan merawatnya agar tidak mangkrak",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Pembangkit skala kecil dari air, panas bumi, atau limbah tani",
+    "peran": [
+     {
+      "kode_kbji": "2151.02",
+      "judul_kbji": "Ahli teknik pembangkit tenaga listrik",
+      "nama_tampil": "Ahli teknik pembangkit listrik",
+      "golongan": "Profesional",
+      "andil": "merancang pembangkit yang cocok dengan sumber setempat",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2114.07",
+      "judul_kbji": "Ahli panas bumi",
+      "nama_tampil": "Ahli panas bumi",
+      "golongan": "Profesional",
+      "andil": "menemukan dan menilai sumber panas bumi",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Usaha energi yang sanggup hidup tanpa terus bergantung pada bantuan",
+    "peran": [
+     {
+      "kode_kbji": "1223.04",
+      "judul_kbji": "Manajer pengembangan bisnis",
+      "nama_tampil": "Manajer pengembangan bisnis",
+      "golongan": "Manajer",
+      "andil": "menyusun cara bayar yang terjangkau bagi warga",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2631.04",
+      "judul_kbji": "Analis ekonomi",
+      "nama_tampil": "Analis ekonomi",
+      "golongan": "Profesional",
+      "andil": "menghitung kelayakan dan manfaatnya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Jaringan dan penyimpanan yang menjaga listrik bersih tetap stabil",
+    "peran": [
+     {
+      "kode_kbji": "2151.03",
+      "judul_kbji": "Ahli teknik distribusi dan transmisi tenaga listrik",
+      "nama_tampil": "Ahli teknik jaringan listrik",
+      "golongan": "Profesional",
+      "andil": "mengatur aliran listrik dari banyak sumber kecil",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2151.01",
+      "judul_kbji": "Ahli teknik listrik (umum)",
+      "nama_tampil": "Ahli teknik listrik (umum)",
+      "golongan": "Profesional",
+      "andil": "merancang penyimpanan listrik",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k4c": [
+   {
+    "bangun": "Peringatan dini yang benar-benar sampai dan dipahami warga",
+    "peran": [
+     {
+      "kode_kbji": "2112.04",
+      "judul_kbji": "Ahli hidrometeorologi",
+      "nama_tampil": "Ahli hidrometeorologi",
+      "golongan": "Profesional",
+      "andil": "memperkirakan banjir dari hujan dan aliran sungai",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2153.01",
+      "judul_kbji": "Insinyur telekomunikasi",
+      "nama_tampil": "Insinyur telekomunikasi",
+      "golongan": "Profesional",
+      "andil": "membangun jalur kabar yang tetap hidup saat listrik padam",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Peta risiko sampai tingkat kampung",
+    "peran": [
+     {
+      "kode_kbji": "2165.10",
+      "judul_kbji": "Ahli sistem informasi geografis (sig)",
+      "nama_tampil": "Ahli pemetaan digital (SIG)",
+      "golongan": "Profesional",
+      "andil": "memetakan rumah, jalur evakuasi, dan titik rawan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2114.01",
+      "judul_kbji": "Ahli geologi (umum)",
+      "nama_tampil": "Ahli geologi",
+      "golongan": "Profesional",
+      "andil": "membaca bahaya longsor dan patahan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Rumah dan bangunan umum yang tahan guncangan",
+    "peran": [
+     {
+      "kode_kbji": "2142.02",
+      "judul_kbji": "Ahli teknik konstruksi bangunan",
+      "nama_tampil": "Ahli teknik konstruksi bangunan",
+      "golongan": "Profesional",
+      "andil": "merancang bangunan kuat dengan bahan yang terjangkau",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3112.01",
+      "judul_kbji": "Inspektur bangunan",
+      "nama_tampil": "Inspektur bangunan",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "memeriksa bangunan sebelum bencana mengujinya",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Rencana tata ruang yang menjauhkan warga dari bahaya",
+    "peran": [
+     {
+      "kode_kbji": "2164.01",
+      "judul_kbji": "Perencana lahan",
+      "nama_tampil": "Perencana lahan",
+      "golongan": "Profesional",
+      "andil": "menentukan lahan yang aman untuk dihuni",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2422.01",
+      "judul_kbji": "Analis kebijakan",
+      "nama_tampil": "Analis kebijakan",
+      "golongan": "Profesional",
+      "andil": "menyusun usulan aturan hunian di zona rawan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k5a": [
+   {
+    "bangun": "Pembukuan sederhana yang membuat pemilik usaha tahu untung ruginya",
+    "peran": [
+     {
+      "kode_kbji": "2411.04",
+      "judul_kbji": "Akuntan manajemen",
+      "nama_tampil": "Akuntan manajemen",
+      "golongan": "Profesional",
+      "andil": "membaca angka usaha dan menunjukkan kebocorannya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2514.00",
+      "judul_kbji": "Pemrogram aplikasi",
+      "nama_tampil": "Pengembang aplikasi",
+      "golongan": "Profesional",
+      "andil": "membuat pencatatan yang mudah dipakai di warung",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Merek, kemasan, dan jalur jual baru untuk produk tetangga",
+    "peran": [
+     {
+      "kode_kbji": "2431.04",
+      "judul_kbji": "Spesialis pemasaran digital",
+      "nama_tampil": "Spesialis pemasaran digital",
+      "golongan": "Profesional",
+      "andil": "membuka pembeli baru lewat saluran digital",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2166.03",
+      "judul_kbji": "Desainer grafis",
+      "nama_tampil": "Desainer grafis",
+      "golongan": "Profesional",
+      "andil": "merancang kemasan yang membuat produk dipercaya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3322.04",
+      "judul_kbji": "Supervisor e-commerce",
+      "nama_tampil": "Supervisor e-commerce",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "mengelola toko daring untuk beberapa usaha tetangga",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Modal bagi hasil yang adil untuk usaha kecil",
+    "peran": [
+     {
+      "kode_kbji": "1346.03",
+      "judul_kbji": "Manajer koperasi",
+      "nama_tampil": "Manajer koperasi",
+      "golongan": "Manajer",
+      "andil": "mengelola modal anggota dengan akad bagi hasil",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2421.02",
+      "judul_kbji": "Konsultan bisnis",
+      "nama_tampil": "Konsultan bisnis",
+      "golongan": "Profesional",
+      "andil": "menilai usaha dan memperbaikinya sebelum modal masuk",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Produksi bersama supaya usaha kecil sanggup melayani pesanan besar",
+    "peran": [
+     {
+      "kode_kbji": "1324.03",
+      "judul_kbji": "Manajer rantai pasokan",
+      "nama_tampil": "Manajer rantai pasokan",
+      "golongan": "Manajer",
+      "andil": "menyatukan pasokan dan pengiriman banyak usaha",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2141.01",
+      "judul_kbji": "Ahli teknik efisiensi industri",
+      "nama_tampil": "Ahli teknik efisiensi industri",
+      "golongan": "Profesional",
+      "andil": "merapikan cara kerja supaya biaya turun",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k5b": [
+   {
+    "bangun": "Bimbingan keluar dari utang, langkah demi langkah",
+    "peran": [
+     {
+      "kode_kbji": "2412.02",
+      "judul_kbji": "Perencana keuangan",
+      "nama_tampil": "Perencana keuangan",
+      "golongan": "Profesional",
+      "andil": "menyusun rencana pelunasan dan dana darurat keluarga",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2635.04",
+      "judul_kbji": "Konselor keluarga",
+      "nama_tampil": "Konselor keluarga",
+      "golongan": "Profesional",
+      "andil": "memulihkan percakapan keluarga yang rusak karena utang",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Koperasi syariah tempat keluarga meminjam tanpa bunga",
+    "peran": [
+     {
+      "kode_kbji": "1346.03",
+      "judul_kbji": "Manajer koperasi",
+      "nama_tampil": "Manajer koperasi",
+      "golongan": "Manajer",
+      "andil": "menjaga koperasi tetap amanah dan sehat",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2411.02",
+      "judul_kbji": "Auditor",
+      "nama_tampil": "Auditor",
+      "golongan": "Profesional",
+      "andil": "memeriksa pembukuan dan aliran dananya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Perlindungan bersama ketika sakit atau gagal panen",
+    "peran": [
+     {
+      "kode_kbji": "2120.04",
+      "judul_kbji": "Aktuaris",
+      "nama_tampil": "Aktuaris",
+      "golongan": "Profesional",
+      "andil": "menghitung iuran tolong-menolong yang adil",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2514.00",
+      "judul_kbji": "Pemrogram aplikasi",
+      "nama_tampil": "Pengembang aplikasi",
+      "golongan": "Profesional",
+      "andil": "membuat layanan yang mudah diikuti dari ponsel",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pembelaan bagi keluarga yang terjerat pinjaman ilegal",
+    "peran": [
+     {
+      "kode_kbji": "2611.01",
+      "judul_kbji": "Advokat",
+      "nama_tampil": "Advokat",
+      "golongan": "Profesional",
+      "andil": "menghadapi penagihan yang melanggar hukum",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2529.01",
+      "judul_kbji": "Spesialis forensik digital",
+      "nama_tampil": "Spesialis forensik digital",
+      "golongan": "Profesional",
+      "andil": "mengamankan bukti digital dari aplikasi pinjaman ilegal",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3411.03",
+      "judul_kbji": "Paralegal",
+      "nama_tampil": "Paralegal",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "membantu keluarga menyiapkan laporan dan dokumen",
+      "pintu_nonsarjana": true
+     }
+    ]
+   }
+  ],
+  "k5c": [
+   {
+    "bangun": "Wakaf produktif: tanah yang menghasilkan untuk umat",
+    "peran": [
+     {
+      "kode_kbji": "3334.02",
+      "judul_kbji": "Manajer properti",
+      "nama_tampil": "Manajer properti",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "mengelola penyewaan dan perawatan aset wakaf",
+      "pintu_nonsarjana": true
+     },
+     {
+      "kode_kbji": "2619.02",
+      "judul_kbji": "Notaris",
+      "nama_tampil": "Notaris",
+      "golongan": "Profesional",
+      "andil": "membantu mengurus akta supaya status tanah wakaf jelas",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Penyaluran zakat yang membantu penerima berdaya",
+    "peran": [
+     {
+      "kode_kbji": "2120.07",
+      "judul_kbji": "Ahli statistika (terapan)",
+      "nama_tampil": "Ahli statistik terapan",
+      "golongan": "Profesional",
+      "andil": "mengukur perubahan keadaan keluarga penerima",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2635.08",
+      "judul_kbji": "Pekerja sosial",
+      "nama_tampil": "Pekerja sosial",
+      "golongan": "Profesional",
+      "andil": "mengenali kebutuhan keluarga dan menyusun jalan keluarnya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Lembaga zakat yang laporannya bisa dibaca siapa pun",
+    "peran": [
+     {
+      "kode_kbji": "2411.02",
+      "judul_kbji": "Auditor",
+      "nama_tampil": "Auditor",
+      "golongan": "Profesional",
+      "andil": "memeriksa aliran dana dan menjaga kepercayaan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2511.03",
+      "judul_kbji": "Perancang sistem (ti)",
+      "nama_tampil": "Perancang sistem",
+      "golongan": "Profesional",
+      "andil": "merancang sistem yang menampilkan pemasukan dan penyaluran",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Layanan yang memudahkan orang menunaikan zakat dan wakaf",
+    "peran": [
+     {
+      "kode_kbji": "2513.07",
+      "judul_kbji": "Perancang antarmuka web dan digital",
+      "nama_tampil": "Perancang antarmuka web dan digital",
+      "golongan": "Profesional",
+      "andil": "membuat alur bayar yang jelas dan tepercaya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2310.12",
+      "judul_kbji": "Dosen ilmu keagamaan",
+      "nama_tampil": "Dosen ilmu keagamaan",
+      "golongan": "Profesional",
+      "andil": "menjaga ketepatan hukum dan perhitungannya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k5d": [
+   {
+    "bangun": "Pelatihan singkat yang disusun bersama perusahaan yang butuh orang",
+    "peran": [
+     {
+      "kode_kbji": "2424.02",
+      "judul_kbji": "Spesialis pengembangan tenaga kerja",
+      "nama_tampil": "Spesialis pengembangan tenaga kerja",
+      "golongan": "Profesional",
+      "andil": "merancang pelatihan sesuai keterampilan yang dibutuhkan perusahaan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2423.02",
+      "judul_kbji": "Analis pekerjaan",
+      "nama_tampil": "Analis pekerjaan",
+      "golongan": "Profesional",
+      "andil": "membaca keterampilan yang sedang dicari",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Usaha baru yang mempekerjakan pemuda setempat",
+    "peran": [
+     {
+      "kode_kbji": "1120.01",
+      "judul_kbji": "Direktur eksekutif/chief executive officer (ceo)",
+      "nama_tampil": "Direktur usaha",
+      "golongan": "Manajer",
+      "andil": "memimpin usaha yang membuka lapangan kerja",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1223.04",
+      "judul_kbji": "Manajer pengembangan bisnis",
+      "nama_tampil": "Manajer pengembangan bisnis",
+      "golongan": "Manajer",
+      "andil": "menemukan pasar yang belum dilayani",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Jalan kembali bagi yang putus sekolah",
+    "peran": [
+     {
+      "kode_kbji": "2635.03",
+      "judul_kbji": "Konselor anak dan remaja",
+      "nama_tampil": "Konselor anak dan remaja",
+      "golongan": "Profesional",
+      "andil": "membantu mengurai hambatan dan menyusun langkah kembali belajar",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2320.04",
+      "judul_kbji": "Guru pendidikan kejuruan menengah atas",
+      "nama_tampil": "Guru pendidikan kejuruan menengah atas",
+      "golongan": "Profesional",
+      "andil": "mengajarkan keterampilan yang bisa langsung dipakai",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Layanan yang mempertemukan pemuda dan pekerjaan di daerahnya",
+    "peran": [
+     {
+      "kode_kbji": "2423.06",
+      "judul_kbji": "Ahli penempatan kerja",
+      "nama_tampil": "Ahli penempatan kerja",
+      "golongan": "Profesional",
+      "andil": "mencocokkan pemuda dengan pekerjaan yang layak",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2514.00",
+      "judul_kbji": "Pemrogram aplikasi",
+      "nama_tampil": "Pengembang aplikasi",
+      "golongan": "Profesional",
+      "andil": "membuat papan kerja lokal yang mudah dipakai",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3333.01",
+      "judul_kbji": "Agen pekerjaan",
+      "nama_tampil": "Agen pekerjaan",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menghubungkan pencari kerja dengan pemberi kerja",
+      "pintu_nonsarjana": true
+     }
+    ]
+   }
+  ],
+  "k6a": [
+   {
+    "bangun": "Pertanian yang hasilnya sepadan, sehingga anak muda mau kembali",
+    "peran": [
+     {
+      "kode_kbji": "1311.01",
+      "judul_kbji": "Manajer pertanian tanaman pangan",
+      "nama_tampil": "Manajer pertanian tanaman pangan",
+      "golongan": "Manajer",
+      "andil": "mengelola lahan sebagai usaha dengan hitungan yang jelas",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2132.01",
+      "judul_kbji": "Ahli agronomi",
+      "nama_tampil": "Ahli agronomi",
+      "golongan": "Profesional",
+      "andil": "meningkatkan hasil tanpa merusak tanah",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Alat dan mesin kecil yang meringankan kerja di sawah",
+    "peran": [
+     {
+      "kode_kbji": "2149.02",
+      "judul_kbji": "Ahli teknik pertanian",
+      "nama_tampil": "Ahli teknik pertanian",
+      "golongan": "Profesional",
+      "andil": "merancang alat yang cocok untuk petak sempit",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3142.09",
+      "judul_kbji": "Teknisi pertanian presisi",
+      "nama_tampil": "Teknisi pertanian presisi",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "memakai sensor dan drone untuk merawat tanaman",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Lahan tidur yang digarap bersama dengan bagi hasil yang adil",
+    "peran": [
+     {
+      "kode_kbji": "1346.03",
+      "judul_kbji": "Manajer koperasi",
+      "nama_tampil": "Manajer koperasi",
+      "golongan": "Manajer",
+      "andil": "mempertemukan pemilik lahan dan penggarap dalam koperasi",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2619.02",
+      "judul_kbji": "Notaris",
+      "nama_tampil": "Notaris",
+      "golongan": "Profesional",
+      "andil": "menyusun perjanjian yang melindungi kedua pihak",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Jalur jual langsung dari petani ke pembeli",
+    "peran": [
+     {
+      "kode_kbji": "1324.03",
+      "judul_kbji": "Manajer rantai pasokan",
+      "nama_tampil": "Manajer rantai pasokan",
+      "golongan": "Manajer",
+      "andil": "memangkas perantara dan menjaga kesegaran barang",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2514.00",
+      "judul_kbji": "Pemrogram aplikasi",
+      "nama_tampil": "Pengembang aplikasi",
+      "golongan": "Profesional",
+      "andil": "membuat pasar digital yang dipakai petani",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k6b": [
+   {
+    "bangun": "Pengolahan hasil bumi di desa asalnya",
+    "peran": [
+     {
+      "kode_kbji": "2149.03",
+      "judul_kbji": "Ahli teknik bahan makanan dan minuman",
+      "nama_tampil": "Ahli teknik bahan makanan dan minuman",
+      "golongan": "Profesional",
+      "andil": "mengubah panen menjadi produk yang tahan lama",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1321.02",
+      "judul_kbji": "Manajer produksi dan operasional industri pengolahan",
+      "nama_tampil": "Manajer produksi dan operasional industri pengolahan",
+      "golongan": "Manajer",
+      "andil": "menjalankan rumah produksi yang bersih dan efisien",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Produk baru dari bagian panen yang selama ini terbuang",
+    "peran": [
+     {
+      "kode_kbji": "1223.02",
+      "judul_kbji": "Manajer pengembangan produk",
+      "nama_tampil": "Manajer pengembangan produk",
+      "golongan": "Manajer",
+      "andil": "mengembangkan produk dari ide sampai siap dijual",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2133.12",
+      "judul_kbji": "Ilmuwan riset ekonomi sirkular",
+      "nama_tampil": "Ilmuwan riset ekonomi sirkular",
+      "golongan": "Profesional",
+      "andil": "meneliti manfaat dari sisa olahan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Merek daerah yang dikenal dan terlindungi",
+    "peran": [
+     {
+      "kode_kbji": "2619.03",
+      "judul_kbji": "Spesialis hak kekayaan intelektual",
+      "nama_tampil": "Spesialis kekayaan intelektual",
+      "golongan": "Profesional",
+      "andil": "mengatur izin pakai merek daerah dan mengawasi kontraknya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2431.03",
+      "judul_kbji": "Spesialis pemasaran",
+      "nama_tampil": "Spesialis pemasaran",
+      "golongan": "Profesional",
+      "andil": "membangun nama produk di pasar yang lebih luas",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Jalan ekspor bagi kelompok tani",
+    "peran": [
+     {
+      "kode_kbji": "1213.04",
+      "judul_kbji": "Manajer mutu",
+      "nama_tampil": "Manajer mutu",
+      "golongan": "Manajer",
+      "andil": "memenuhi syarat mutu negara tujuan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3331.02",
+      "judul_kbji": "Agen pengangkutan (forwarding)",
+      "nama_tampil": "Agen pengiriman ekspor",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "mengurus pengiriman dan dokumennya",
+      "pintu_nonsarjana": true
+     }
+    ]
+   }
+  ],
+  "k6c": [
+   {
+    "bangun": "Benih unggul yang cocok dengan tanah dan iklim setempat",
+    "peran": [
+     {
+      "kode_kbji": "2132.01",
+      "judul_kbji": "Ahli agronomi",
+      "nama_tampil": "Ahli agronomi",
+      "golongan": "Profesional",
+      "andil": "memuliakan tanaman yang lebih tahan dan produktif",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2132.03",
+      "judul_kbji": "Ahli penelitian tanah",
+      "nama_tampil": "Ahli penelitian tanah",
+      "golongan": "Profesional",
+      "andil": "mencocokkan benih dengan sifat tanah",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pangan pokok lokal yang enak dan praktis dimasak",
+    "peran": [
+     {
+      "kode_kbji": "2149.03",
+      "judul_kbji": "Ahli teknik bahan makanan dan minuman",
+      "nama_tampil": "Ahli teknik bahan makanan dan minuman",
+      "golongan": "Profesional",
+      "andil": "mengolah sagu, sorgum, atau umbi menjadi bahan sehari-hari",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3434.02",
+      "judul_kbji": "Chef masakan nusantara",
+      "nama_tampil": "Chef masakan nusantara",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menciptakan masakan yang membuat orang mau berpindah",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Budidaya ikan dan ternak yang efisien",
+    "peran": [
+     {
+      "kode_kbji": "1312.01",
+      "judul_kbji": "Manajer produksi budidaya ikan",
+      "nama_tampil": "Manajer produksi budidaya ikan",
+      "golongan": "Manajer",
+      "andil": "menjalankan budidaya ikan yang untung dan bersih",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2265.06",
+      "judul_kbji": "Ahli nutrisi satwa",
+      "nama_tampil": "Ahli nutrisi satwa",
+      "golongan": "Profesional",
+      "andil": "meracik pakan dari bahan lokal",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Lumbung dan cadangan pangan daerah yang dikelola modern",
+    "peran": [
+     {
+      "kode_kbji": "1324.04",
+      "judul_kbji": "Manajer gudang",
+      "nama_tampil": "Manajer gudang",
+      "golongan": "Manajer",
+      "andil": "menjaga simpanan tetap baik dan tercatat",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2631.04",
+      "judul_kbji": "Analis ekonomi",
+      "nama_tampil": "Analis ekonomi",
+      "golongan": "Profesional",
+      "andil": "membaca harga dan pasokan supaya keputusan tidak terlambat",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k6d": [
+   {
+    "bangun": "Jaringan air bersih desa yang sanggup dirawat warganya",
+    "peran": [
+     {
+      "kode_kbji": "2142.08",
+      "judul_kbji": "Ahli teknik pengairan",
+      "nama_tampil": "Ahli teknik pengairan",
+      "golongan": "Profesional",
+      "andil": "merancang sumber, pipa, dan penampungannya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3132.06",
+      "judul_kbji": "Operator mesin pengolahan air",
+      "nama_tampil": "Operator mesin pengolahan air",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menjaga air tetap layak minum setiap hari",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Penyaring air murah untuk rumah dan sekolah",
+    "peran": [
+     {
+      "kode_kbji": "2145.01",
+      "judul_kbji": "Ahli teknik kimia (umum)",
+      "nama_tampil": "Ahli teknik kimia",
+      "golongan": "Profesional",
+      "andil": "merancang bahan dan cara penyaringannya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2163.04",
+      "judul_kbji": "Desainer produk industri",
+      "nama_tampil": "Desainer produk",
+      "golongan": "Profesional",
+      "andil": "menjadikannya alat yang mudah dipakai dan diganti",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pencarian dan perlindungan mata air",
+    "peran": [
+     {
+      "kode_kbji": "2114.06",
+      "judul_kbji": "Ahli hidrologi",
+      "nama_tampil": "Ahli hidrologi",
+      "golongan": "Profesional",
+      "andil": "menemukan cadangan air dan menghitung batas ambilnya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1311.14",
+      "judul_kbji": "Manajer pengelolaan konservasi air",
+      "nama_tampil": "Manajer konservasi air",
+      "golongan": "Manajer",
+      "andil": "menjaga hutan dan tanah peresapannya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pengujian air yang bisa diminta warga",
+    "peran": [
+     {
+      "kode_kbji": "2133.06",
+      "judul_kbji": "Analis mutu air",
+      "nama_tampil": "Analis mutu air",
+      "golongan": "Profesional",
+      "andil": "menguji air dan menjelaskan risikonya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3257.02",
+      "judul_kbji": "Sanitarian",
+      "nama_tampil": "Sanitarian",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "menemukan sumber pencemaran dan menyarankan perbaikannya",
+      "pintu_nonsarjana": true
+     }
+    ]
+   }
+  ],
+  "k7a": [
+   {
+    "bangun": "Pekerjaan baru di desa yang membuat orang terdidik mau pulang",
+    "peran": [
+     {
+      "kode_kbji": "1120.01",
+      "judul_kbji": "Direktur eksekutif/chief executive officer (ceo)",
+      "nama_tampil": "Direktur usaha",
+      "golongan": "Manajer",
+      "andil": "memimpin usaha yang berpusat di desa",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "1439.09",
+      "judul_kbji": "Koordinator operasional desa wisata",
+      "nama_tampil": "Koordinator operasional desa wisata",
+      "golongan": "Manajer",
+      "andil": "mengelola desa wisata yang keuntungannya kembali ke warga",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Rencana desa yang dibuat dari data dan suara warga",
+    "peran": [
+     {
+      "kode_kbji": "2164.01",
+      "judul_kbji": "Perencana lahan",
+      "nama_tampil": "Perencana lahan",
+      "golongan": "Profesional",
+      "andil": "menata lahan dan ruang bersama",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2165.10",
+      "judul_kbji": "Ahli sistem informasi geografis (sig)",
+      "nama_tampil": "Ahli pemetaan digital (SIG)",
+      "golongan": "Profesional",
+      "andil": "memetakan aset yang belum tergarap",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Internet dan layanan digital yang membuka kerja jarak jauh",
+    "peran": [
+     {
+      "kode_kbji": "2522.02",
+      "judul_kbji": "Administrator jaringan",
+      "nama_tampil": "Administrator jaringan",
+      "golongan": "Profesional",
+      "andil": "membangun dan merawat jaringan desa",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2511.02",
+      "judul_kbji": "Konsultan sistem",
+      "nama_tampil": "Konsultan sistem",
+      "golongan": "Profesional",
+      "andil": "menyusun layanan desa yang cepat dan terbuka",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3513.01",
+      "judul_kbji": "Teknisi jaringan komputer",
+      "nama_tampil": "Teknisi jaringan komputer",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "memasang dan memperbaiki jaringan",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Jaringan perantau yang menanam ilmu dan modal di kampungnya",
+    "peran": [
+     {
+      "kode_kbji": "1346.04",
+      "judul_kbji": "Manajer investasi",
+      "nama_tampil": "Manajer investasi",
+      "golongan": "Manajer",
+      "andil": "mengelola investasi bersama perantau dengan akad bagi hasil",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2632.05",
+      "judul_kbji": "Ahli sosiologi",
+      "nama_tampil": "Ahli sosiologi",
+      "golongan": "Profesional",
+      "andil": "memahami mengapa orang pergi dan hal yang membuat mereka kembali",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ],
+  "k7b": [
+   {
+    "bangun": "Masjid dan yayasan dengan keuangan yang rapi dan terbuka",
+    "peran": [
+     {
+      "kode_kbji": "2411.01",
+      "judul_kbji": "Akuntan keuangan",
+      "nama_tampil": "Akuntan keuangan",
+      "golongan": "Profesional",
+      "andil": "menyusun laporan yang bisa dipertanggungjawabkan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2411.02",
+      "judul_kbji": "Auditor",
+      "nama_tampil": "Auditor",
+      "golongan": "Profesional",
+      "andil": "memeriksa laporan dan memberi saran perbaikan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Rencana jangka panjang lembaga",
+    "peran": [
+     {
+      "kode_kbji": "1213.02",
+      "judul_kbji": "Manajer perencanaan strategis",
+      "nama_tampil": "Manajer perencanaan strategis",
+      "golongan": "Manajer",
+      "andil": "menyusun arah dan ukuran keberhasilan",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2421.01",
+      "judul_kbji": "Analis organisasi dan metode",
+      "nama_tampil": "Analis organisasi dan metode",
+      "golongan": "Profesional",
+      "andil": "merapikan pembagian tugas dan cara kerja",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Usaha milik lembaga yang membiayai layanannya",
+    "peran": [
+     {
+      "kode_kbji": "1223.04",
+      "judul_kbji": "Manajer pengembangan bisnis",
+      "nama_tampil": "Manajer pengembangan bisnis",
+      "golongan": "Manajer",
+      "andil": "menemukan usaha yang cocok dengan kekuatan lembaga",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2421.02",
+      "judul_kbji": "Konsultan bisnis",
+      "nama_tampil": "Konsultan bisnis",
+      "golongan": "Profesional",
+      "andil": "menilai kelayakan usaha dan memperbaiki pengelolaannya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Sistem data jamaah dan program yang dipakai bersama",
+    "peran": [
+     {
+      "kode_kbji": "2511.03",
+      "judul_kbji": "Perancang sistem (ti)",
+      "nama_tampil": "Perancang sistem",
+      "golongan": "Profesional",
+      "andil": "merancang sistem yang sesuai kebiasaan lembaga",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2529.07",
+      "judul_kbji": "Spesialis tata kelola keamanan siber",
+      "nama_tampil": "Spesialis tata kelola keamanan siber",
+      "golongan": "Profesional",
+      "andil": "menjaga data jamaah tetap aman",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3514.01",
+      "judul_kbji": "Administrator website",
+      "nama_tampil": "Administrator website",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "merawat situs dan data lembaga",
+      "pintu_nonsarjana": true
+     }
+    ]
+   }
+  ],
+  "k7c": [
+   {
+    "bangun": "Saluran aduan warga yang dijawab dan bisa dipantau",
+    "peran": [
+     {
+      "kode_kbji": "2511.01",
+      "judul_kbji": "Analis bisnis (ti)",
+      "nama_tampil": "Analis bisnis teknologi",
+      "golongan": "Profesional",
+      "andil": "merancang alur aduan sampai ada tindak lanjut",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2513.06",
+      "judul_kbji": "Pengembang web",
+      "nama_tampil": "Pengembang web",
+      "golongan": "Profesional",
+      "andil": "membangun situs yang mudah dipakai siapa saja",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Liputan mendalam tentang masalah yang jarang diberitakan",
+    "peran": [
+     {
+      "kode_kbji": "2642.09",
+      "judul_kbji": "Wartawan media digital",
+      "nama_tampil": "Wartawan media digital",
+      "golongan": "Profesional",
+      "andil": "menggali cerita warga dan memeriksa faktanya",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2654.01",
+      "judul_kbji": "Sutradara film dokumenter",
+      "nama_tampil": "Sutradara film dokumenter",
+      "golongan": "Profesional",
+      "andil": "mengarahkan film yang mengajak orang mendengar",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "3521.05",
+      "judul_kbji": "Juru kamera video",
+      "nama_tampil": "Juru kamera video",
+      "golongan": "Teknisi dan asisten profesional",
+      "andil": "merekam cerita warga di lapangan",
+      "pintu_nonsarjana": true
+     }
+    ]
+   },
+   {
+    "bangun": "Survei dan data warga yang tidak bisa diabaikan",
+    "peran": [
+     {
+      "kode_kbji": "2120.07",
+      "judul_kbji": "Ahli statistika (terapan)",
+      "nama_tampil": "Ahli statistik terapan",
+      "golongan": "Profesional",
+      "andil": "merancang survei yang jujur dan mewakili warga",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2632.05",
+      "judul_kbji": "Ahli sosiologi",
+      "nama_tampil": "Ahli sosiologi",
+      "golongan": "Profesional",
+      "andil": "menjelaskan arti di balik angkanya",
+      "pintu_nonsarjana": false
+     }
+    ]
+   },
+   {
+    "bangun": "Pendampingan hukum dan usulan aturan bersama warga",
+    "peran": [
+     {
+      "kode_kbji": "2611.01",
+      "judul_kbji": "Advokat",
+      "nama_tampil": "Advokat",
+      "golongan": "Profesional",
+      "andil": "memperjuangkan hak warga lewat jalur hukum",
+      "pintu_nonsarjana": false
+     },
+     {
+      "kode_kbji": "2422.01",
+      "judul_kbji": "Analis kebijakan",
+      "nama_tampil": "Analis kebijakan",
+      "golongan": "Profesional",
+      "andil": "mengubah keluhan menjadi rancangan kebijakan",
+      "pintu_nonsarjana": false
+     }
+    ]
+   }
+  ]
+ }
+}

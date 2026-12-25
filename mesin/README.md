@@ -36,3 +36,9 @@ Tidak ada bagian folder ini yang menyentuh produksi, database, atau data penggun
 2. Tempel blok "Kartu niat" keluaran skrip di baris JAWAB atau LOG-SESI serahan itu: KEPUTUSAN yang mengikat, kode tayang yang sudah melakukan hal serupa, niat U/V yang dijaga.
 3. Bila kode tayang sudah melakukannya, serahan memperkaya yang tayang (KEPUTUSAN 15 Nov 09.16: "enhance, bukan break"); tidak membuat jalur tandingan.
 4. Gerbang deterministik (`commit_aman.py`) menolak keluaran yang memuat jabatan struktural, kader, relawan, pengurus, atau peran berhonor sebagai tujuan.
+
+## Sebelum menjalankan gerbang di komputer baru
+`pip install pyyaml jsonschema rfc3339-validator rfc3987`. Tanpa `rfc3339-validator`, pemeriksa tanggal diam-diam mati dan gerbang melaporkan "G4.1: sesuai: 26 dari 27" (ditemukan 25 Des 2026).
+
+## Keadaan terakhir (25 Des 2026)
+Chat mesin ditutup; penerusnya Project Sulu. Serahan terakhir: bank "mau bangun apa" v2, `sambung/keluaran/bank_bangun_v2.json`, menggantikan `bank_peran_medan.json`. Hasil dan batas uji: `uji/bank_bangun_v2/LAPORAN.md`.

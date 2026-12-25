@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Pekerja Sosial",
+   "whatTheyDo": "Kamu mencarikan rumah aman dan keluarga pengganti bagi anak jalanan, lalu memantau keadaannya.",
+   "demandsMost": "Keberanian bicara untuk membela anak, dengan adil pada anak maupun keluarga.",
+   "whyUnexpected": "Kerja ini sering disangka sekadar bagi bantuan. Padahal ada ilmu dan sertifikasinya.",
+   "pathwayHint": "Salah satu jalur: D4/S1 Kesejahteraan Sosial atau Pekerjaan Sosial, lalu sertifikasi.",
+   "unexpected": false
+  },
+  {
+   "title": "Paralegal",
+   "whatTheyDo": "Kamu mengurus akta dan dokumen anak serta menemani keluarga menjalani proses hukum. Tanpa dokumen, anak mudah luput dari layanan.",
+   "demandsMost": "Berani bicara di loket dan kantor resmi, demi perlakuan yang adil.",
+   "whyUnexpected": "Orang mengira urusan hukum hanya milik pengacara.",
+   "pathwayHint": "Bisa dimulai tanpa gelar sarjana lewat pelatihan paralegal di lembaga bantuan hukum.",
+   "unexpected": true
+  },
+  {
+   "title": "Advokat",
+   "whatTheyDo": "Kamu mewakili kepentingan anak di pengadilan, termasuk soal wali dan perlindungan dari kekerasan.",
+   "demandsMost": "Keberanian bicara dan rasa adil. Dua bekalmu ini paling terpakai di sini.",
+   "whyUnexpected": "Sudut yang jarang dilirik: advokat bisa mengkhususkan diri pada perkara anak.",
+   "pathwayHint": "Salah satu jalur: S1 Hukum, pendidikan profesi advokat, ujian, dan magang. Jalurnya panjang, dan beasiswa bisa dicari.",
+   "unexpected": false
+  },
+  {
+   "title": "Psikolog Klinis Anak",
+   "whatTheyDo": "Kamu membantu anak pulih dari pengalaman berat agar bisa percaya lagi dan kembali belajar.",
+   "demandsMost": "Keberanian yang lembut, tahu kapan bicara dan kapan mendengar.",
+   "whyUnexpected": "Luka batin tidak terlihat, sehingga penolongnya pun sering terlewat.",
+   "pathwayHint": "Salah satu jalur: S1 Psikologi lalu pendidikan profesi psikolog klinis. Jalurnya panjang dan beasiswa bisa dicari.",
+   "unexpected": true
+  },
+  {
+   "title": "Analis Basis Data Layanan Anak",
+   "whatTheyDo": "Kamu mencocokkan data sekolah, kependudukan, dan layanan sosial untuk menemukan anak yang tidak tercatat. Privasi anak kamu jaga ketat.",
+   "demandsMost": "Rasa adil, agar tidak ada anak yang hilang dari hitungan.",
+   "whyUnexpected": "Data jarang dikaitkan dengan anak jalanan.",
+   "pathwayHint": "Bisa lewat kursus basis data dan portofolio, atau S1 Informatika atau Statistika.",
+   "unexpected": true
+  },
+  {
+   "title": "Analis Kebijakan Perlindungan Anak",
+   "whatTheyDo": "Kamu merancang usulan aturan pengasuhan yang menutup celah tempat anak terlantar luput.",
+   "demandsMost": "Berani menyampaikan temuan kepada pengambil keputusan dengan adil dan berdasar.",
+   "whyUnexpected": "Peran perumus di balik aturan jarang terlihat, padahal dampaknya bisa nasional.",
+   "pathwayHint": "Arah yang sedang tumbuh: S1 Kebijakan Publik, Hukum, atau Kesejahteraan Sosial.",
+   "unexpected": true
+  }
+ ],
+ "note": "Kamu tidak perlu memutuskan sekarang, karena ini awal untuk mengenal jalan-jalan yang bisa kamu coba."
+}

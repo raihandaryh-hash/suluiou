@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kepemimpinan & Tata Kelola
+Sub-tantangan yang ia soroti: Lembaga umat yang dikelola seadanya
+Kelompok yang ingin ia bantu: masjid di gampong
+Provinsi: Aceh
+Skill yang ia kenali pada dirinya: teliti mencatat
+Nilai/karakter yang ia sebut: amanah
+</konteks_siswa>

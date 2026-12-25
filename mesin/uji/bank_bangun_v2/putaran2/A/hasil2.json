@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Nutrisionis atau Dietisien",
+      "whatTheyDo": "Kamu menilai status gizi balita dan menyusun makanan dari bahan setempat.",
+      "demandsMost": "Kasih sayang yang sabar saat mendengar keluarga, ditopang ilmu gizi.",
+      "whyUnexpected": "Ahli gizi bukan hanya di rumah sakit. Ia juga bisa merancang menu kampung atau membuka jasa konsultasi.",
+      "pathwayHint": "Salah satu jalur: D3, D4, atau S1 Gizi, lalu registrasi sesuai ketentuan.",
+      "unexpected": false
+    },
+    {
+      "title": "Bidan",
+      "whatTheyDo": "Kamu menjaga kesehatan ibu sejak hamil dan memantau tumbuh kembang anak.",
+      "demandsMost": "Kelembutan membangun kepercayaan ibu.",
+      "whyUnexpected": "Gizi balita sering bermula sebelum anak lahir, di meja periksa bidan.",
+      "pathwayHint": "Salah satu jalur: pendidikan kebidanan, uji kompetensi, dan izin praktik.",
+      "unexpected": false
+    },
+    {
+      "title": "Ahli Teknologi Pangan",
+      "whatTheyDo": "Kamu mengolah ikan atau hasil kebun menjadi makanan anak yang aman, awet, dan bergizi.",
+      "demandsMost": "Ketekunan mencoba resep. Hobi memasakmu jadi bekal awal yang kuat.",
+      "whyUnexpected": "Orang melihat makanannya, jarang melihat ilmuwan yang merancangnya.",
+      "pathwayHint": "Arah yang sedang tumbuh: S1 Teknologi Pangan dengan latihan keamanan pangan.",
+      "unexpected": true
+    },
+    {
+      "title": "Wirausaha Makanan Balita Bergizi",
+      "whatTheyDo": "Kamu membangun usaha makanan pendamping dari bahan lokal yang terjangkau dan berizin.",
+      "demandsMost": "Peduli pada anak sekaligus jujur soal isi dan mutu.",
+      "whyUnexpected": "Memasak bisa jadi usaha yang ikut memperbaiki gizi, bukan sekadar jualan.",
+      "pathwayHint": "Salah satu jalur: belajar gizi atau tata boga, keamanan pangan, perizinan, dan pembukuan.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti Gizi Masyarakat",
+      "whatTheyDo": "Kamu mencari sebab balita kurang gizi di daerahmu dan menguji cara yang berhasil.",
+      "demandsMost": "Kepedulian yang teliti, agar kesimpulan tidak terburu-buru.",
+      "whyUnexpected": "Hasil risetnya bekerja diam-diam lewat kebijakan dan program.",
+      "pathwayHint": "Salah satu jalur: S1 Gizi atau Kesehatan Masyarakat, lalu studi lanjut riset.",
+      "unexpected": true
+    },
+    {
+      "title": "Sanitarian",
+      "whatTheyDo": "Kamu menilai air dan lingkungan rumah, lalu merancang perbaikan agar anak tidak sering sakit.",
+      "demandsMost": "Kesabaran mengajak keluarga mengubah kebiasaan.",
+      "whyUnexpected": "Gizi sering dikira urusan makanan saja, padahal infeksi berulang juga menghambat tumbuh.",
+      "pathwayHint": "Salah satu jalur: pendidikan Kesehatan Lingkungan.",
+      "unexpected": true
+    }
+  ],
+  "note": "Anggap daftar ini pintu awal untuk dijelajahi, tidak perlu kamu kunci sekarang."
+}

@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Keluarga, Anak & Kelompok Rentan
+Sub-tantangan yang ia soroti: Lansia yang terlupakan
+Kelompok yang ingin ia bantu: nenek di kampung
+Provinsi: DI Yogyakarta
+Skill yang ia kenali pada dirinya: bisa membuat aplikasi sederhana
+Nilai/karakter yang ia sebut: telaten
+</konteks_siswa>

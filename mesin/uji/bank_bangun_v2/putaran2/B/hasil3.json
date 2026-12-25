@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Analis Bisnis Teknologi",
+   "whatTheyDo": "Kamu mengamati hari kerja guru SD, lalu menemukan isian dan laporan berulang yang bisa dihapus atau diotomatisasi.",
+   "demandsMost": "Menghargai orang, supaya guru mau jujur soal bebannya. Kerapianmu membantu memetakan alur kerja.",
+   "whyUnexpected": "Orang teknologi tidak selalu menulis kode. Ada yang tugasnya memahami orang dulu.",
+   "pathwayHint": "Salah satu jalur: D3/S1 Sistem Informasi, atau kursus analisis bisnis ditambah portofolio.",
+   "unexpected": true
+  },
+  {
+   "title": "Pemrogram Perangkat Lunak",
+   "whatTheyDo": "Kamu membuat alat yang mengisi rekap nilai dan presensi secara otomatis. Waktu guru kembali untuk mengajar dan beristirahat.",
+   "demandsMost": "Ketelitian dan keteraturan, ditambah mau mendengar pengguna.",
+   "whyUnexpected": "Guru yang lelah bisa ditolong lewat baris kode yang sederhana.",
+   "pathwayHint": "Bisa mulai tanpa sarjana lewat SMK rekayasa perangkat lunak, kursus, dan portofolio. S1 Informatika juga jalur yang baik.",
+   "unexpected": false
+  },
+  {
+   "title": "Analis Organisasi dan Metode",
+   "whatTheyDo": "Kamu menata ulang pembagian tugas di sekolah agar adil. Waktu mengajar dan jeda guru terjaga.",
+   "demandsMost": "Rapi mengatur jadwal dan menghargai tiap orang. Keduanya sangat terpakai di sini.",
+   "whyUnexpected": "Jabatan ini jarang disebut di sekolah, padahal menyentuh langsung sumber kelelahan.",
+   "pathwayHint": "Arah yang bisa ditempuh: S1 Manajemen, Administrasi, atau Teknik Industri.",
+   "unexpected": true
+  },
+  {
+   "title": "Psikolog Industri dan Organisasi",
+   "whatTheyDo": "Kamu mengukur kelelahan kerja guru dan membantu sekolah memperbaiki penyebabnya, bukan sekadar menyuruh guru kuat.",
+   "demandsMost": "Menghargai orang dan menjaga rahasia mereka.",
+   "whyUnexpected": "Psikologi sering dibayangkan hanya untuk konseling pribadi. Ada juga yang memperbaiki tempat kerja.",
+   "pathwayHint": "Salah satu jalur: S1 Psikologi lalu pendidikan profesi psikolog. Jalurnya panjang dan beasiswa bisa dicari.",
+   "unexpected": true
+  },
+  {
+   "title": "Pengembang Kurikulum dan Bahan Ajar",
+   "whatTheyDo": "Kamu menyusun bahan ajar SD yang siap pakai dan berurutan. Guru tidak perlu selalu mulai dari nol.",
+   "demandsMost": "Keteraturan menyusun alur, serta hormat pada pengalaman guru di kelas.",
+   "whyUnexpected": "Orang di balik bahan ajar jarang terlihat. Kamu bisa bekerja di penerbit, lembaga pendidikan, atau lepas.",
+   "pathwayHint": "Salah satu jalur: S1 PGSD atau Teknologi Pendidikan, lalu membangun portofolio bahan ajar.",
+   "unexpected": true
+  },
+  {
+   "title": "Analis Kebijakan Pendidikan",
+   "whatTheyDo": "Kamu menyusun usulan aturan jam kerja dan upah guru berdasarkan data beban mereka.",
+   "demandsMost": "Menghargai suara guru dan sabar mengolah data.",
+   "whyUnexpected": "Perubahan untuk guru bisa lahir dari riset yang rapi, bukan hanya dari ruang kelas.",
+   "pathwayHint": "Arah yang sedang tumbuh: S1 Kebijakan Publik, Statistika, atau Pendidikan, ditambah kemampuan menulis usulan.",
+   "unexpected": true
+  }
+ ],
+ "note": "Jadikan daftar ini bahan untuk bertanya dan mencoba, karena arahmu masih boleh berubah seiring kamu belajar."
+}

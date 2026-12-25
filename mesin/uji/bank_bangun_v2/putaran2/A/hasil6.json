@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Juru Bahasa Isyarat",
+      "whatTheyDo": "Kamu menjembatani orang Tuli dengan layanan seperti kampus, rumah sakit, dan pengadilan.",
+      "demandsMost": "Kesetiaan pada makna dan pada rahasia orang yang kamu layani.",
+      "whyUnexpected": "Kehadirannya sering baru terpikir saat sudah dibutuhkan.",
+      "pathwayHint": "Salah satu jalur: belajar bahasa isyarat bersama komunitas Tuli, lalu pelatihan dan sertifikasi juru bahasa.",
+      "unexpected": true
+    },
+    {
+      "title": "Guru Pendidikan Khusus",
+      "whatTheyDo": "Kamu mengajar murid disabilitas dan merancang cara belajar yang sesuai.",
+      "demandsMost": "Setia mendampingi proses yang bertahap.",
+      "whyUnexpected": "Guru ini juga bisa membuat alat peraga sendiri, cocok dengan hobimu merakit.",
+      "pathwayHint": "Salah satu jalur: S1 Pendidikan Luar Biasa, lalu pendidikan profesi guru.",
+      "unexpected": false
+    },
+    {
+      "title": "Perancang Teknologi Asistif",
+      "whatTheyDo": "Kamu membuat alat seperti penanda getar atau lampu untuk bunyi penting di rumah.",
+      "demandsMost": "Keterampilan merakit dan mau menguji bersama pengguna Tuli.",
+      "whyUnexpected": "Alat bantu sering dianggap barang impor, padahal bisa dirancang di sini.",
+      "pathwayHint": "Arah yang sedang tumbuh: teknik elektro, desain produk, atau portofolio prototipe.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengembang Perangkat Lunak Aksesibilitas",
+      "whatTheyDo": "Kamu membangun aplikasi teks langsung dan layanan digital yang ramah orang Tuli.",
+      "demandsMost": "Ketekunan merakit sistem dan setia pada masukan pengguna.",
+      "whyUnexpected": "Aplikasi terlihat, sedangkan pekerjaan membuatnya bisa diakses semua orang jarang terlihat.",
+      "pathwayHint": "Salah satu jalur: informatika atau belajar pemrograman dengan portofolio.",
+      "unexpected": true
+    },
+    {
+      "title": "Audiolog",
+      "whatTheyDo": "Kamu memeriksa pendengaran dan menjelaskan pilihan dukungan kepada keluarga.",
+      "demandsMost": "Menghormati pilihan orang, karena tidak semua orang Tuli ingin alat dengar.",
+      "whyUnexpected": "Profesi pendengaran ini jarang dikenal di sekolah.",
+      "pathwayHint": "Salah satu jalur: pendidikan audiologi.",
+      "unexpected": true
+    },
+    {
+      "title": "Desainer Komunikasi Visual",
+      "whatTheyDo": "Kamu merancang informasi publik yang jelas lewat gambar, teks, dan video berisyarat.",
+      "demandsMost": "Ketelitian menyusun pesan dan setia menguji pada pembacanya.",
+      "whyUnexpected": "Desain sering dikira urusan promosi, padahal bisa membuka akses.",
+      "pathwayHint": "Salah satu jalur: Desain Komunikasi Visual atau portofolio desain.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan kakakmu bisa jadi teman terbaik untuk memulainya."
+}

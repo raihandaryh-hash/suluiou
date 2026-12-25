@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Keluarga, Anak & Kelompok Rentan
+Sub-tantangan yang ia soroti: Lansia yang terlupakan
+Kelompok yang ingin ia bantu: nenek di kampung
+Provinsi: DI Yogyakarta
+Skill yang ia kenali pada dirinya: bisa membuat aplikasi sederhana
+Nilai/karakter yang ia sebut: telaten
+</konteks_siswa>
+<bahan_bank>
+- Perawatan di rumah bagi lansia yang tinggal sendiri | Spesialis perawat geriatri (memantau kesehatan lansia dan melatih keluarganya); Koordinator perawatan lansia (mengatur perawat dan jadwal kunjungan di satu wilayah)
+- Pusat kegiatan harian tempat lansia bertemu dan tetap berguna | Manajer pusat komunitas masyarakat (menghidupkan kegiatan yang membuat lansia merasa dibutuhkan); Terapis lansia (menjaga lansia tetap kuat bergerak)
+- Rumah dan lingkungan yang aman bagi langkah yang melambat | Arsitek gedung (merancang rumah tanpa undakan berbahaya); Desainer produk (membuat alat bantu yang ringan dan terjangkau)
+- Aturan dan pembiayaan perawatan lansia untuk jangka panjang | Penasihat kebijakan geriatri (menyusun kebijakan perawatan lansia); Aktuaris (menghitung biaya yang sanggup ditanggung bersama)
+</bahan_bank>

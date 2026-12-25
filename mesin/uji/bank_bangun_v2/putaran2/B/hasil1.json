@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Perawat Kesehatan Masyarakat",
+   "whatTheyDo": "Kamu membangun jadwal kunjungan rumah antarpulau, sehingga keluhan warga tertangani sebelum menumpuk di satu klinik. Beban petugas yang berjaga sendiri jadi terbagi.",
+   "demandsMost": "Sabar dan pandai menenangkan, karena kamu masuk ke rumah orang yang sedang cemas.",
+   "whyUnexpected": "Perawat sering dibayangkan hanya di bangsal rumah sakit. Padahal ada yang merancang rawat di tengah kampung.",
+   "pathwayHint": "Salah satu jalur: D3 Keperawatan atau Ners, lalu pelatihan kesehatan masyarakat. Beasiswa daerah atau nasional bisa kamu cari.",
+   "unexpected": false
+  },
+  {
+   "title": "Administrator Kesehatan",
+   "whatTheyDo": "Kamu menata jadwal, petugas pengganti, dan perlengkapan klinik pulau. Tujuannya agar tenaga kesehatan tidak memikul semuanya sendiri dan betah bertahan.",
+   "demandsMost": "Sabar dan mampu meredakan ketegangan saat tim sedang lelah.",
+   "whyUnexpected": "Orang di balik meja jarang terlihat. Padahal keputusan mereka menentukan apakah klinik tetap hidup.",
+   "pathwayHint": "Arah yang bisa ditempuh: S1 Kesehatan Masyarakat peminatan administrasi kesehatan, atau D3/D4 terkait manajemen kesehatan.",
+   "unexpected": true
+  },
+  {
+   "title": "Manajer Rantai Pasok Obat dan Alat Kesehatan",
+   "whatTheyDo": "Kamu merancang rute dan jadwal kapal agar obat tiba di pulau sebelum stok habis. Musim gelombang tinggi masuk dalam hitunganmu.",
+   "demandsMost": "Tetap tenang dan sabar saat kiriman tertunda, sambil menenangkan petugas yang menunggu.",
+   "whyUnexpected": "Logistik jarang dikaitkan dengan kesehatan. Di kepulauan, keduanya sangat dekat.",
+   "pathwayHint": "Salah satu jalur: D3/D4 atau S1 Logistik, lalu pengalaman di distribusi farmasi.",
+   "unexpected": true
+  },
+  {
+   "title": "Tenaga Teknis Kefarmasian (Asisten Apoteker)",
+   "whatTheyDo": "Kamu menyiapkan obat dan menjaga catatan stok di layanan kesehatan pulau. Catatan yang rapi membuat permintaan obat bisa dikirim lebih awal.",
+   "demandsMost": "Sabar dan teliti, sekaligus mampu menjelaskan aturan minum obat dengan menenangkan.",
+   "whyUnexpected": "Peran ini tidak sepopuler dokter, padahal ia menjaga obat tetap ada dan aman.",
+   "pathwayHint": "SMK Farmasi bisa jadi pintu awal tanpa sarjana. Untuk izin praktik tenaga kefarmasian, umumnya kamu perlu melanjutkan ke D3 Farmasi.",
+   "unexpected": false
+  },
+  {
+   "title": "Pengembang Aplikasi Konsultasi Jarak Jauh",
+   "whatTheyDo": "Kamu membuat aplikasi yang tetap jalan di sinyal lemah. Petugas di pulau bisa bertanya ke dokter lain saat menghadapi kasus sulit.",
+   "demandsMost": "Sabar menguji dan memperbaiki, juga menenangkan pengguna yang belum terbiasa dengan teknologi.",
+   "whyUnexpected": "Orang teknologi jarang dibayangkan sebagai penolong pasien. Karyamu bisa menemani petugas yang bertugas sendirian.",
+   "pathwayHint": "Bisa lewat SMK rekayasa perangkat lunak, kursus, dan portofolio, atau S1 Informatika.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Epidemiologi",
+   "whatTheyDo": "Kamu membaca pola penyakit antarpulau dan menunjukkan pulau mana yang paling butuh tenaga. Hasilmu bisa jadi dasar penempatan.",
+   "demandsMost": "Sabar mengumpulkan data dan pandai membuat warga tenang untuk bercerita.",
+   "whyUnexpected": "Kerjanya seperti detektif kesehatan dan jarang terlihat dari luar.",
+   "pathwayHint": "Salah satu jalur: S1 Kesehatan Masyarakat lalu S2 Epidemiologi. Jalurnya panjang, dan beasiswa bisa kamu cari.",
+   "unexpected": true
+  }
+ ],
+ "note": "Anggap enam peran ini peta awal untuk kamu jelajahi pelan-pelan, belum ada yang harus kamu kunci sekarang."
+}

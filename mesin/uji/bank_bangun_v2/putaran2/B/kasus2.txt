@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kesehatan & Kesejahteraan
+Sub-tantangan yang ia soroti: Balita yang kekurangan gizi di usia emasnya
+Kelompok yang ingin ia bantu: adik-adik di kampung
+Provinsi: Sulawesi Barat
+Skill yang ia kenali pada dirinya: suka memasak
+Nilai/karakter yang ia sebut: penyayang
+</konteks_siswa>
+<bahan_bank>
+- Makanan bergizi dari bahan setempat yang murah dan disukai balita | Ahli teknik bahan makanan dan minuman (mengolah bahan lokal menjadi produk yang awet, aman, dan bergizi); Ahli gizi kesehatan masyarakat (menyusun takaran gizi yang tepat untuk satu wilayah)
+- Sistem yang menemukan balita berisiko sebelum terlambat | Ahli epidemiologi (mencari tahu di mana dan mengapa kasus menumpuk); Analis basis data (menyatukan catatan timbang yang tercecer menjadi satu data yang terbaca)
+- Pendampingan ibu sejak hamil sampai anak berusia dua tahun | Bidan (memantau kehamilan, persalinan, dan awal menyusui); Dokter spesialis anak (menangani anak yang tumbuhnya terhambat karena penyakit)
+- Air dan jamban sehat di lingkungan balita, karena sakit berulang ikut menghambat tumbuh | Sanitarian (memeriksa sumber penyakit di air, jamban, dan makanan); Ahli teknik penyehatan lingkungan (merancang sarana air dan sanitasi yang sanggup dirawat warga)
+</bahan_bank>

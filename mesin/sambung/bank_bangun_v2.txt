@@ -1,0 +1,313 @@
+# Bank "mau bangun apa" v2. Label: SINTESIS mesin, 25 Des 2026. Contoh pembuka cakrawala, bukan daftar tertutup.
+# @ sub-tantangan ; = yang bisa dibangun ; - kode KBJI 2026 | andil orangnya dalam bangunan itu
+# + pintu tambahan golongan teknisi/asisten; golongan KBJI bukan bukti syarat ijazah, cek sebelum menulis "tanpa kuliah"
+@ k1a
+= Jalur konsultasi jarak jauh, supaya petugas di pelosok bisa bertanya ke dokter lain saat menghadapi kasus sulit
+- 2212.09 | menjadi tempat bertanya dan ikut memutuskan penanganan pasien dari jauh
+- 2514.00 | membuat aplikasi yang tetap jalan di sinyal lemah
+= Klinik di daerah terpencil yang dikelola cukup baik sehingga tenaganya betah bertahan
+- 1342.05 | mengatur jadwal, pengganti, dan perlengkapan agar satu orang tidak memikul semuanya
+- 2221.03 | berbagi beban rawat lewat kunjungan rumah supaya klinik tidak kewalahan
+= Rantai pasok obat dan alat yang sampai sebelum stok habis
+- 2262.00 | menghitung kebutuhan obat dan menjaga mutunya sampai ke tangan pasien
+- 1324.03 | merancang rute dan jadwal kirim ke tempat yang sulit dijangkau
++ 3213.02 | menyiapkan obat dan menjaga catatan stoknya
+= Peta kebutuhan tenaga kesehatan yang dipakai untuk menentukan penempatan
+- 2131.14 | membaca pola penyakit untuk menunjukkan daerah yang paling membutuhkan
+- 2422.01 | mengubah peta itu menjadi usulan penempatan dan insentif
+@ k1b
+= Layanan curhat yang aman dan mudah dijangkau remaja, tersambung ke tenaga ahli
+- 2635.03 | mendengarkan, memetakan masalah, dan menemani remaja sampai menemukan bantuan
+- 2634.01 | menangani remaja yang bebannya sudah mengganggu keseharian
+= Program di sekolah yang mengenali murid yang diam-diam kesulitan
+- 2634.02 | merancang cara mengenali kesulitan murid tanpa mempermalukannya
+- 2635.08 | mendekati murid yang kesulitan dan menyambungkannya ke bantuan
+= Kelas untuk orang tua agar rumah menjadi tempat pertama untuk bercerita
+- 2635.04 | melatih keluarga berbicara tanpa saling menyalahkan
+- 2641.04 | menulis bahan yang terasa dekat bagi orang tua dan anak
+= Perawatan lanjutan yang tidak putus bagi remaja dengan gangguan berat
+- 2212.08 | memeriksa dan mengobati dari sisi medis
+- 2269.03 | melatih kembali kegiatan harian supaya remaja bisa pulih dalam kesehariannya
++ 3221.05 | menemani perawatan sehari-hari di bawah arahan psikiater
+@ k1c
+= Makanan bergizi dari bahan setempat yang murah dan disukai balita
+- 2149.03 | mengolah bahan lokal menjadi produk yang awet, aman, dan bergizi
+- 2265.04 | menyusun takaran gizi yang tepat untuk satu wilayah
+= Sistem yang menemukan balita berisiko sebelum terlambat
+- 2131.14 | mencari tahu di mana dan mengapa kasus menumpuk
+- 2521.02 | menyatukan catatan timbang yang tercecer menjadi satu data yang terbaca
+= Pendampingan ibu sejak hamil sampai anak berusia dua tahun
+- 2222.01 | memantau kehamilan, persalinan, dan awal menyusui
+- 2212.07 | menangani anak yang tumbuhnya terhambat karena penyakit
+= Air dan jamban sehat di lingkungan balita, karena sakit berulang ikut menghambat tumbuh
+- 3257.02 | memeriksa sumber penyakit di air, jamban, dan makanan
+- 2142.07 | merancang sarana air dan sanitasi yang sanggup dirawat warga
+@ k2a
+= Alat yang memangkas pekerjaan administrasi guru
+- 2511.01 | mengamati hari kerja guru lalu menemukan beban yang bisa dihapus
+- 2512.03 | membuat perangkat lunak yang mengambil alih pekerjaan berulang
+= Sekolah yang mengatur beban kerja gurunya dengan adil
+- 2421.01 | menata ulang pembagian tugas supaya waktu mengajar terjaga
+- 2634.03 | mengukur kelelahan kerja dan memperbaiki penyebabnya
+= Bahan ajar siap pakai yang bagus, sehingga guru tidak selalu mulai dari nol
+- 2351.01 | menyusun alur belajar yang masuk akal untuk satu jenjang
+- 2351.02 | menguji cara mengajar yang benar-benar menolong murid
++ 5312.02 | menyiapkan bahan dan membantu murid di kelas
+= Aturan jam kerja dan upah guru yang lebih baik
+- 2422.01 | menyusun usulan aturan berdasarkan data beban guru
+- 2611.01 | membela hak guru lewat jalur hukum
+@ k2b
+= Kelas membaca Al-Qur'an untuk orang dewasa yang malu memulai
+- 3413.02 | mengajak orang dewasa mulai belajar dan menghapus rasa malu
+- 1344.01 | menyediakan tempat dan jadwal yang cocok untuk orang bekerja
+= Metode belajar membaca Al-Qur'an yang diuji dan mudah diikuti
+- 2351.02 | menguji metode dan membandingkan hasil belajarnya
+- 2310.12 | menjaga ketepatan bacaan dan keilmuannya
+= Aplikasi yang mendengarkan bacaan dan menunjukkan letak kelirunya, lalu menyambungkan ke guru
+- 2512.02 | merancang cara aplikasi mengenali bacaan
+- 2513.07 | membuat tampilan yang nyaman bagi anak dan orang tua
+= Mushaf dan bahan belajar yang bisa dipakai penyandang disabilitas
+- 2352.03 | mengajar membaca Al-Qur'an dengan huruf braille
+- 2643.04 | menyampaikan pelajaran dalam bahasa isyarat
+@ k2c
+= Ruang belajar di kampung dengan pembimbing yang tetap
+- 1345.08 | mengelola tempat, jadwal, dan mutu pengajarnya
+- 2341.01 | menguatkan dasar membaca dan berhitung sejak dini
+= Bimbingan arah studi bagi murid yang tidak punya tempat bertanya
+- 2423.01 | membantu murid melihat pilihan dan menyusun langkah
+- 2634.02 | memahami cara belajar dan hambatan tiap anak
+= Bahan belajar mandiri yang bisa dipakai tanpa internet
+- 2513.04 | membuat pelajaran yang membalas jawaban murid
+- 2166.08 | membuat gambar dan gerak yang memperjelas pelajaran
+= Perpustakaan kecil yang hidup dan dikunjungi
+- 2622.03 | memilih buku dan menghidupkan kegiatan membaca
+- 2161.01 | merancang ruang sederhana yang membuat anak betah
++ 3433.02 | merawat koleksi dan melayani peminjaman
+@ k3a
+= Rumah aman dan keluarga pengganti bagi anak yang kehilangan pengasuhan
+- 2635.08 | mencari keluarga yang tepat dan memantau keadaan anak
+- 1344.02 | menjalankan layanan keluarga agar anak tidak berpindah-pindah terus
+= Pemulihan bagi anak yang pernah mengalami luka batin
+- 2634.01 | membantu anak pulih dari pengalaman berat
+- 2269.01 | membantu anak mengungkapkan yang sulit diucapkan
+= Bantuan hukum supaya anak punya akta, wali, dan perlindungan
+- 2611.01 | mewakili kepentingan anak di pengadilan
+- 3411.03 | mengurus dokumen dan menemani keluarga dalam proses hukum
+= Sistem yang mencatat anak yang luput dari sekolah dan layanan
+- 2521.02 | mencocokkan data dari beberapa lembaga untuk menemukan anak yang tidak tercatat
+- 2263.05 | merancang aturan pengasuhan yang menutup celah itu
+@ k3b
+= Perawatan di rumah bagi lansia yang tinggal sendiri
+- 2221.07 | memantau kesehatan lansia dan melatih keluarganya
+- 1343.02 | mengatur perawat dan jadwal kunjungan di satu wilayah
++ 3221.02 | membantu kegiatan harian lansia di rumahnya
+= Pusat kegiatan harian tempat lansia bertemu dan tetap berkegiatan
+- 1344.01 | menghidupkan kegiatan yang dinanti lansia
+- 2264.03 | menjaga lansia tetap kuat bergerak
+= Rumah dan lingkungan yang aman bagi langkah yang melambat
+- 2161.01 | merancang rumah tanpa undakan berbahaya
+- 2163.04 | membuat alat bantu yang ringan dan terjangkau
+= Aturan dan pembiayaan perawatan lansia untuk jangka panjang
+- 2263.06 | menyusun kebijakan perawatan lansia
+- 2120.04 | menghitung biaya yang sanggup ditanggung bersama
+@ k3c
+= Alat bantu gerak yang pas di badan dan harganya terjangkau
+- 3214.04 | membuat dan menyetel tangan atau kaki palsu
+- 2149.06 | merancang alat bantu baru yang lebih murah
+= Tempat kerja dan usaha yang terbuka bagi penyandang disabilitas
+- 2423.06 | mencocokkan kemampuan orang dengan pekerjaan yang tepat
+- 1212.02 | mengubah cara merekrut dan bekerja di perusahaan
+= Informasi yang bisa diakses semua orang
+- 2643.04 | menjembatani percakapan dengan teman tuli
+- 2513.07 | merancang situs dan aplikasi yang terbaca pembaca layar
+= Terapi yang bisa dilanjutkan di rumah
+- 2269.03 | melatih kegiatan harian supaya bisa mandiri
+- 2266.02 | melatih kemampuan bicara dan menelan
+@ k4a
+= Sistem angkut dan pilah sampah yang menjangkau rumah di tepi sungai
+- 3132.13 | merancang rute, tempat pilah, dan pembiayaannya
+- 3132.12 | menjalankan tempat pilah dan olah agar melayani warga setiap hari
+= Pabrik daur ulang kecil yang untung dari sampah setempat
+- 3132.07 | menjalankan mesin pres dan menjaga mutu bahan daur ulang
+- 2163.04 | merancang barang yang laku dari bahan daur ulang
+= Pemantauan mutu sungai yang hasilnya terbuka bagi warga
+- 2133.06 | mengukur air dan menjelaskan artinya
+- 2133.04 | memeriksa kepatuhan pabrik yang membuang limbah
+= Pemulihan bantaran sungai
+- 2133.10 | mengembalikan tanaman dan kehidupan di tepi sungai
+- 2162.00 | menata bantaran menjadi ruang yang dijaga warga
+@ k4b
+= Listrik surya untuk desa, sekolah, atau perahu nelayan
+- 2149.15 | menghitung dan merancang sistem yang sesuai kebutuhan
+- 3113.01 | memasang dan merawatnya agar tidak mangkrak
+= Pembangkit skala kecil dari air, panas bumi, atau limbah tani
+- 2151.02 | merancang pembangkit yang cocok dengan sumber setempat
+- 2114.07 | menemukan dan menilai sumber panas bumi
+= Usaha energi yang sanggup hidup tanpa terus bergantung pada bantuan
+- 1223.04 | menyusun cara bayar yang terjangkau bagi warga
+- 2631.04 | menghitung kelayakan dan manfaatnya
+= Jaringan dan penyimpanan yang menjaga listrik bersih tetap stabil
+- 2151.03 | mengatur aliran listrik dari banyak sumber kecil
+- 2151.01 | merancang penyimpanan listrik
+@ k4c
+= Peringatan dini yang benar-benar sampai dan dipahami warga
+- 2112.04 | memperkirakan banjir dari hujan dan aliran sungai
+- 2153.01 | membangun jalur kabar yang tetap hidup saat listrik padam
+= Peta risiko sampai tingkat kampung
+- 2165.10 | memetakan rumah, jalur evakuasi, dan titik rawan
+- 2114.01 | membaca bahaya longsor dan patahan
+= Rumah dan bangunan umum yang tahan guncangan
+- 2142.02 | merancang bangunan kuat dengan bahan yang terjangkau
+- 3112.01 | memeriksa bangunan sebelum bencana mengujinya
+= Rencana tata ruang yang menjauhkan warga dari bahaya
+- 2164.01 | menentukan lahan yang aman untuk dihuni
+- 2422.01 | menyusun usulan aturan hunian di zona rawan
+@ k5a
+= Pembukuan sederhana yang membuat pemilik usaha tahu untung ruginya
+- 2411.04 | membaca angka usaha dan menunjukkan kebocorannya
+- 2514.00 | membuat pencatatan yang mudah dipakai di warung
+= Merek, kemasan, dan jalur jual baru untuk produk tetangga
+- 2431.04 | membuka pembeli baru lewat saluran digital
+- 2166.03 | merancang kemasan yang membuat produk dipercaya
++ 3322.04 | mengelola toko daring untuk beberapa usaha tetangga
+= Modal bagi hasil yang adil untuk usaha kecil
+- 1346.03 | mengelola modal anggota dengan akad bagi hasil
+- 2421.02 | menilai usaha dan memperbaikinya sebelum modal masuk
+= Produksi bersama supaya usaha kecil sanggup melayani pesanan besar
+- 1324.03 | menyatukan pasokan dan pengiriman banyak usaha
+- 2141.01 | merapikan cara kerja supaya biaya turun
+@ k5b
+= Bimbingan keluar dari utang, langkah demi langkah
+- 2412.02 | menyusun rencana pelunasan dan dana darurat keluarga
+- 2635.04 | memulihkan percakapan keluarga yang rusak karena utang
+= Koperasi syariah tempat keluarga meminjam tanpa bunga
+- 1346.03 | menjaga koperasi tetap amanah dan sehat
+- 2411.02 | memeriksa pembukuan dan aliran dananya
+= Perlindungan bersama ketika sakit atau gagal panen
+- 2120.04 | menghitung iuran tolong-menolong yang adil
+- 2514.00 | membuat layanan yang mudah diikuti dari ponsel
+= Pembelaan bagi keluarga yang terjerat pinjaman ilegal
+- 2611.01 | menghadapi penagihan yang melanggar hukum
+- 2529.01 | mengamankan bukti digital dari aplikasi pinjaman ilegal
++ 3411.03 | membantu keluarga menyiapkan laporan dan dokumen
+@ k5c
+= Wakaf produktif: tanah yang menghasilkan untuk umat
+- 3334.02 | mengelola penyewaan dan perawatan aset wakaf
+- 2619.02 | membantu mengurus akta supaya status tanah wakaf jelas
+= Penyaluran zakat yang membantu penerima berdaya
+- 2120.07 | mengukur perubahan keadaan keluarga penerima
+- 2635.08 | mengenali kebutuhan keluarga dan menyusun jalan keluarnya
+= Lembaga zakat yang laporannya bisa dibaca siapa pun
+- 2411.02 | memeriksa aliran dana dan menjaga kepercayaan
+- 2511.03 | merancang sistem yang menampilkan pemasukan dan penyaluran
+= Layanan yang memudahkan orang menunaikan zakat dan wakaf
+- 2513.07 | membuat alur bayar yang jelas dan tepercaya
+- 2310.12 | menjaga ketepatan hukum dan perhitungannya
+@ k5d
+= Pelatihan singkat yang disusun bersama perusahaan yang butuh orang
+- 2424.02 | merancang pelatihan sesuai keterampilan yang dibutuhkan perusahaan
+- 2423.02 | membaca keterampilan yang sedang dicari
+= Usaha baru yang mempekerjakan pemuda setempat
+- 1120.01 | memimpin usaha yang membuka lapangan kerja
+- 1223.04 | menemukan pasar yang belum dilayani
+= Jalan kembali bagi yang putus sekolah
+- 2635.03 | membantu mengurai hambatan dan menyusun langkah kembali belajar
+- 2320.04 | mengajarkan keterampilan yang bisa langsung dipakai
+= Layanan yang mempertemukan pemuda dan pekerjaan di daerahnya
+- 2423.06 | mencocokkan pemuda dengan pekerjaan yang layak
+- 2514.00 | membuat papan kerja lokal yang mudah dipakai
++ 3333.01 | menghubungkan pencari kerja dengan pemberi kerja
+@ k6a
+= Pertanian yang hasilnya sepadan, sehingga anak muda mau kembali
+- 1311.01 | mengelola lahan sebagai usaha dengan hitungan yang jelas
+- 2132.01 | meningkatkan hasil tanpa merusak tanah
+= Alat dan mesin kecil yang meringankan kerja di sawah
+- 2149.02 | merancang alat yang cocok untuk petak sempit
+- 3142.09 | memakai sensor dan drone untuk merawat tanaman
+= Lahan tidur yang digarap bersama dengan bagi hasil yang adil
+- 1346.03 | mempertemukan pemilik lahan dan penggarap dalam koperasi
+- 2619.02 | menyusun perjanjian yang melindungi kedua pihak
+= Jalur jual langsung dari petani ke pembeli
+- 1324.03 | memangkas perantara dan menjaga kesegaran barang
+- 2514.00 | membuat pasar digital yang dipakai petani
+@ k6b
+= Pengolahan hasil bumi di desa asalnya
+- 2149.03 | mengubah panen menjadi produk yang tahan lama
+- 1321.02 | menjalankan rumah produksi yang bersih dan efisien
+= Produk baru dari bagian panen yang selama ini terbuang
+- 1223.02 | mengembangkan produk dari ide sampai siap dijual
+- 2133.12 | meneliti manfaat dari sisa olahan
+= Merek daerah yang dikenal dan terlindungi
+- 2619.03 | mengatur izin pakai merek daerah dan mengawasi kontraknya
+- 2431.03 | membangun nama produk di pasar yang lebih luas
+= Jalan ekspor bagi kelompok tani
+- 1213.04 | memenuhi syarat mutu negara tujuan
+- 3331.02 | mengurus pengiriman dan dokumennya
+@ k6c
+= Benih unggul yang cocok dengan tanah dan iklim setempat
+- 2132.01 | memuliakan tanaman yang lebih tahan dan produktif
+- 2132.03 | mencocokkan benih dengan sifat tanah
+= Pangan pokok lokal yang enak dan praktis dimasak
+- 2149.03 | mengolah sagu, sorgum, atau umbi menjadi bahan sehari-hari
+- 3434.02 | menciptakan masakan yang membuat orang mau berpindah
+= Budidaya ikan dan ternak yang efisien
+- 1312.01 | menjalankan budidaya ikan yang untung dan bersih
+- 2265.06 | meracik pakan dari bahan lokal
+= Lumbung dan cadangan pangan daerah yang dikelola modern
+- 1324.04 | menjaga simpanan tetap baik dan tercatat
+- 2631.04 | membaca harga dan pasokan supaya keputusan tidak terlambat
+@ k6d
+= Jaringan air bersih desa yang sanggup dirawat warganya
+- 2142.08 | merancang sumber, pipa, dan penampungannya
+- 3132.06 | menjaga air tetap layak minum setiap hari
+= Penyaring air murah untuk rumah dan sekolah
+- 2145.01 | merancang bahan dan cara penyaringannya
+- 2163.04 | menjadikannya alat yang mudah dipakai dan diganti
+= Pencarian dan perlindungan mata air
+- 2114.06 | menemukan cadangan air dan menghitung batas ambilnya
+- 1311.14 | menjaga hutan dan tanah peresapannya
+= Pengujian air yang bisa diminta warga
+- 2133.06 | menguji air dan menjelaskan risikonya
+- 3257.02 | menemukan sumber pencemaran dan menyarankan perbaikannya
+@ k7a
+= Pekerjaan baru di desa yang membuat orang terdidik mau pulang
+- 1120.01 | memimpin usaha yang berpusat di desa
+- 1439.09 | mengelola desa wisata yang keuntungannya kembali ke warga
+= Rencana desa yang dibuat dari data dan suara warga
+- 2164.01 | menata lahan dan ruang bersama
+- 2165.10 | memetakan aset yang belum tergarap
+= Internet dan layanan digital yang membuka kerja jarak jauh
+- 2522.02 | membangun dan merawat jaringan desa
+- 2511.02 | menyusun layanan desa yang cepat dan terbuka
++ 3513.01 | memasang dan memperbaiki jaringan
+= Jaringan perantau yang menanam ilmu dan modal di kampungnya
+- 1346.04 | mengelola investasi bersama perantau dengan akad bagi hasil
+- 2632.05 | memahami mengapa orang pergi dan hal yang membuat mereka kembali
+@ k7b
+= Masjid dan yayasan dengan keuangan yang rapi dan terbuka
+- 2411.01 | menyusun laporan yang bisa dipertanggungjawabkan
+- 2411.02 | memeriksa laporan dan memberi saran perbaikan
+= Rencana jangka panjang lembaga
+- 1213.02 | menyusun arah dan ukuran keberhasilan
+- 2421.01 | merapikan pembagian tugas dan cara kerja
+= Usaha milik lembaga yang membiayai layanannya
+- 1223.04 | menemukan usaha yang cocok dengan kekuatan lembaga
+- 2421.02 | menilai kelayakan usaha dan memperbaiki pengelolaannya
+= Sistem data jamaah dan program yang dipakai bersama
+- 2511.03 | merancang sistem yang sesuai kebiasaan lembaga
+- 2529.07 | menjaga data jamaah tetap aman
++ 3514.01 | merawat situs dan data lembaga
+@ k7c
+= Saluran aduan warga yang dijawab dan bisa dipantau
+- 2511.01 | merancang alur aduan sampai ada tindak lanjut
+- 2513.06 | membangun situs yang mudah dipakai siapa saja
+= Liputan mendalam tentang masalah yang jarang diberitakan
+- 2642.09 | menggali cerita warga dan memeriksa faktanya
+- 2654.01 | mengarahkan film yang mengajak orang mendengar
++ 3521.05 | merekam cerita warga di lapangan
+= Survei dan data warga yang tidak bisa diabaikan
+- 2120.07 | merancang survei yang jujur dan mewakili warga
+- 2632.05 | menjelaskan arti di balik angkanya
+= Pendampingan hukum dan usulan aturan bersama warga
+- 2611.01 | memperjuangkan hak warga lewat jalur hukum
+- 2422.01 | mengubah keluhan menjadi rancangan kebijakan

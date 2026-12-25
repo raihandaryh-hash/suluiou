@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Bumi & Lingkungan
+Sub-tantangan yang ia soroti: Energi bersih melimpah yang belum tergarap
+Kelompok yang ingin ia bantu: desa tanpa listrik
+Provinsi: Sumba, Nusa Tenggara Timur
+Skill yang ia kenali pada dirinya: bisa memperbaiki alat elektronik
+Nilai/karakter yang ia sebut: tekun
+</konteks_siswa>

@@ -1,0 +1,6 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kepemimpinan & Tata Kelola
+Sub-tantangan yang ia soroti: Suara warga yang tidak sampai ke pengambil keputusan
+Kelompok yang ingin ia bantu: warga kampung
+Provinsi: Papua
+</konteks_siswa>

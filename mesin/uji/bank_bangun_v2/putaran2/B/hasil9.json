@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Desainer Grafis Kemasan",
+   "whatTheyDo": "Kamu memadukan foto dan desain kemasan agar dagangan para ibu dipercaya pembeli baru.",
+   "demandsMost": "Mata yang peka. Kemampuan memotretmu langsung terpakai.",
+   "whyUnexpected": "Desain sering dikira urusan merek besar. Lauk dan kue rumahan juga membutuhkannya.",
+   "pathwayHint": "Bisa tanpa sarjana lewat SMK desain, kursus, dan portofolio.",
+   "unexpected": false
+  },
+  {
+   "title": "Spesialis Pemasaran Digital",
+   "whatTheyDo": "Kamu membuka pembeli baru untuk jualan tetangga lewat katalog, foto produk, dan iklan yang jujur.",
+   "demandsMost": "Kejelian membaca pembeli, dibantu hasil fotomu.",
+   "whyUnexpected": "Kemampuan menjual secara daring bisa jadi jasa bagi banyak warung sekaligus.",
+   "pathwayHint": "Arah yang sedang tumbuh: kursus pemasaran digital dan portofolio, atau S1 Manajemen atau Komunikasi.",
+   "unexpected": false
+  },
+  {
+   "title": "Pengelola Toko Daring Bersama",
+   "whatTheyDo": "Kamu mengurus pesanan, foto, dan pengiriman beberapa usaha ibu di satu toko daring.",
+   "demandsMost": "Kepercayaan dan hormat, karena kamu memegang dagangan orang yang lebih tua.",
+   "whyUnexpected": "Ibu penjual tidak harus mengurus aplikasi sendiri. Kamu bisa jadi pengelolanya.",
+   "pathwayHint": "Bisa dimulai tanpa gelar lewat kursus e-commerce dan praktik, lalu dijadikan usaha sendiri.",
+   "unexpected": true
+  },
+  {
+   "title": "Akuntan Manajemen",
+   "whatTheyDo": "Kamu membaca angka usaha dan menunjukkan di mana untung bocor, mulai dari pembukuan sederhana.",
+   "demandsMost": "Sabar dan santun menjelaskan angka kepada ibu yang lebih berpengalaman.",
+   "whyUnexpected": "Akuntan sering dibayangkan hanya di perusahaan besar.",
+   "pathwayHint": "Salah satu jalur: SMK akuntansi sebagai awal, lalu D3/S1 Akuntansi.",
+   "unexpected": true
+  },
+  {
+   "title": "Manajer Koperasi Syariah",
+   "whatTheyDo": "Kamu mengelola modal anggota dengan akad bagi hasil agar usaha kecil bisa tumbuh secara adil.",
+   "demandsMost": "Amanah dan hormat pada musyawarah anggota.",
+   "whyUnexpected": "Koperasi sering dikira sekadar simpan pinjam. Ia bisa jadi mesin tumbuh usaha warga.",
+   "pathwayHint": "Salah satu jalur: S1 Ekonomi Syariah atau Manajemen, ditambah pelatihan perkoperasian.",
+   "unexpected": true
+  },
+  {
+   "title": "Manajer Rantai Pasok Usaha Bersama",
+   "whatTheyDo": "Kamu menyatukan pasokan dan produksi beberapa usaha rumahan agar sanggup melayani pesanan besar.",
+   "demandsMost": "Kemampuan menjaga kepercayaan antaribu dan membagi tugas dengan adil.",
+   "whyUnexpected": "Orang di balik kiriman besar jarang terlihat.",
+   "pathwayHint": "Arah yang bisa ditempuh: D3/S1 Logistik atau Teknik Industri.",
+   "unexpected": true
+  }
+ ],
+ "note": "Ini titik awal untuk dicoba pelan-pelan, misalnya dengan membantu satu usaha dulu sebelum memilih arah."
+}

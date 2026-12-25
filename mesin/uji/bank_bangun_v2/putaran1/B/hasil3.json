@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Ilustrator komunikasi lingkungan",
+   "whatTheyDo": "Menggambar panduan pilah sampah dan peta angkut yang mudah dipahami rumah di tepi sungai. Gambar bisa bekerja saat tulisan panjang diabaikan.",
+   "demandsMost": "Menyederhanakan hal rumit lewat gambar. Bakat visualmu langsung terpakai.",
+   "whyUnexpected": "Menggambar sering dikira hanya untuk hiburan.",
+   "pathwayHint": "Bisa dimulai dari SMK atau kursus desain grafis dan portofolio, tanpa harus sarjana.",
+   "unexpected": true
+  },
+  {
+   "title": "Desainer produk daur ulang",
+   "whatTheyDo": "Merancang barang yang laku dari sampah setempat, misalnya perabot dari plastik olahan. Sampah jadi punya harga sehingga tidak dibuang ke sungai.",
+   "demandsMost": "Daya cipta yang diawali sketsa dan uji bentuk.",
+   "whyUnexpected": "Sampah jarang dibayangkan sebagai bahan rancangan.",
+   "pathwayHint": "Salah satu jalur lewat Desain Produk, atau portofolio dan pelatihan di bengkel daur ulang.",
+   "unexpected": true
+  },
+  {
+   "title": "Arsitek lanskap",
+   "whatTheyDo": "Menata bantaran menjadi ruang yang enak dipakai dan dijaga warga. Rancangannya perlu menghormati cara hidup tepi sungai.",
+   "demandsMost": "Peka membaca ruang dan kebiasaan orang.",
+   "whyUnexpected": "Kebanyakan orang mengenal arsitek gedung, bukan perancang ruang terbuka dan sungai.",
+   "pathwayHint": "Salah satu jalur lewat S1 Arsitektur Lanskap. Kemampuan menggambar sangat membantu.",
+   "unexpected": true
+  },
+  {
+   "title": "Perencana pengelolaan sampah",
+   "whatTheyDo": "Merancang rute angkut, titik pilah, dan pembiayaan yang menjangkau rumah di atas atau di tepi air.",
+   "demandsMost": "Ketertiban berpikir dan peduli pada hal yang sering luput.",
+   "whyUnexpected": "Urusan sampah sering dilihat hanya pada petugas angkut, bukan pada perancang sistemnya.",
+   "pathwayHint": "Salah satu jalur lewat Teknik Lingkungan atau Perencanaan Wilayah.",
+   "unexpected": true
+  },
+  {
+   "title": "Analis mutu air",
+   "whatTheyDo": "Mengukur kualitas sungai dan menjelaskan artinya dengan bahasa yang dipahami warga. Gambar dan grafikmu bisa membuat hasilnya terbuka.",
+   "demandsMost": "Teliti dan jujur pada data.",
+   "whyUnexpected": "Kerja laboratorium jarang dikaitkan dengan hak warga untuk tahu.",
+   "pathwayHint": "Bisa lewat SMK analis kimia atau D3 Analis, lalu pelatihan pengambilan contoh air.",
+   "unexpected": false
+  },
+  {
+   "title": "Manajer proyek ekonomi sirkular",
+   "whatTheyDo": "Menjalankan usaha yang membeli sampah terpilah warga dan mengolahnya jadi bahan baku. Sungai bersih karena ada alasan ekonomi untuk menyimpan sampah.",
+   "demandsMost": "Berani memimpin dan konsisten menjaga kebersihan.",
+   "whyUnexpected": "Istilahnya masih baru, padahal akarnya dekat dengan usaha pengepul yang sudah ada.",
+   "pathwayHint": "Salah satu jalur lewat studi lingkungan, teknik industri, atau bisnis, ditambah pengalaman usaha kecil.",
+   "unexpected": false
+  }
+ ],
+ "note": "Kamu tidak perlu memilih sekarang, cukup mulai dari satu hal yang paling membuatmu ingin mencoba."
+}

@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Konselor anak dan remaja",
+   "whatTheyDo": "Membangun ruang curhat yang aman bagi anak asrama. Ia menemani mereka sampai tersambung ke tenaga ahli bila perlu.",
+   "demandsMost": "Mendengarkan tanpa buru-buru menilai. Telingamu yang peka jadi modal awal yang baik.",
+   "whyUnexpected": "Konselor sering dikira hanya mengurus murid yang melanggar aturan. Padahal ia bisa merancang layanan agar remaja berani datang sendiri.",
+   "pathwayHint": "Salah satu jalur lewat S1 Bimbingan Konseling atau Psikologi, lalu pelatihan konseling. Latih juga cara menjaga rahasia.",
+   "unexpected": false
+  },
+  {
+   "title": "Psikolog pendidikan",
+   "whatTheyDo": "Merancang cara mengenali anak asrama yang diam-diam kewalahan, tanpa membuatnya malu. Pengasuh jadi tahu kapan perlu bertindak.",
+   "demandsMost": "Ketelitian mengamati perubahan kecil. Kesabaranmu akan sering terpakai.",
+   "whyUnexpected": "Kerjanya lebih banyak di balik sistem daripada di ruang praktik.",
+   "pathwayHint": "Salah satu jalur lewat S1 Psikologi, lalu pendidikan profesi atau magister bidang pendidikan.",
+   "unexpected": true
+  },
+  {
+   "title": "Penulis media interaktif",
+   "whatTheyDo": "Membuat cerita pilihan atau modul daring tempat remaja mengenali perasaannya. Bahannya bisa dipakai juga oleh orang tua dan pengasuh.",
+   "demandsMost": "Menulis dengan empati. Kegemaranmu menulis bisa tumbuh di sini.",
+   "whyUnexpected": "Tidak banyak yang mengira tulisan bisa dirancang sebagai alat bantu kesehatan jiwa.",
+   "pathwayHint": "Arah yang sedang tumbuh: bangun portofolio cerita interaktif, bisa lewat kursus atau belajar mandiri tanpa gelar sarjana. Minta tenaga ahli memeriksa isinya.",
+   "unexpected": true
+  },
+  {
+   "title": "Terapis okupasi",
+   "whatTheyDo": "Melatih remaja dengan gangguan berat agar kembali mampu tidur teratur, belajar, dan bergaul. Pemulihannya terasa dalam hidup harian di asrama.",
+   "demandsMost": "Kesabaran menghadapi kemajuan yang pelan.",
+   "whyUnexpected": "Namanya jarang terdengar, dan sering disangka hanya untuk pasien fisik.",
+   "pathwayHint": "Salah satu jalur lewat D3 atau D4 Terapi Okupasi.",
+   "unexpected": true
+  },
+  {
+   "title": "Psikolog klinis",
+   "whatTheyDo": "Menangani remaja yang bebannya sudah mengganggu keseharian. Ia juga bisa merancang alur rujukan dari asrama ke layanan kesehatan.",
+   "demandsMost": "Keteguhan menjaga kepercayaan dan rahasia.",
+   "whyUnexpected": "Kamu mungkin mengenalnya dari ruang praktik saja. Ia juga bisa membangun sistem rujukan untuk daerah yang tenaga ahlinya terbatas.",
+   "pathwayHint": "Salah satu jalur lewat S1 Psikologi lalu pendidikan profesi psikolog klinis.",
+   "unexpected": false
+  },
+  {
+   "title": "Perawat kesehatan jiwa",
+   "whatTheyDo": "Memantau remaja di Puskesmas atau klinik dan menjembatani asrama dengan dokter. Perawatannya jadi tidak putus di tengah jalan.",
+   "demandsMost": "Sabar dan sigap membaca tanda bahaya.",
+   "whyUnexpected": "Orang sering hanya membayangkan perawat di ruang rawat inap. Peran di urusan jiwa remaja jarang dibicarakan.",
+   "pathwayHint": "Salah satu jalur lewat D3 atau S1 Keperawatan, lalu pelatihan keperawatan jiwa.",
+   "unexpected": true
+  }
+ ],
+ "note": "Ini baru pintu pertama untuk dijelajahi, jadi kamu boleh mencoba, bertanya, dan berubah arah dengan tenang."
+}

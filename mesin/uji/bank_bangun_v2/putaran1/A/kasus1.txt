@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kesehatan & Kesejahteraan
+Sub-tantangan yang ia soroti: Remaja yang memendam masalahnya sendirian
+Kelompok yang ingin ia bantu: remaja di asrama
+Provinsi: Nusa Tenggara Timur
+Skill yang ia kenali pada dirinya: pendengar yang baik, suka menulis
+Nilai/karakter yang ia sebut: sabar
+</konteks_siswa>

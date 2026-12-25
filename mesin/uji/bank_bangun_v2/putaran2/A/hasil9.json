@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Fotografer Produk",
+      "whatTheyDo": "Kamu memotret dagangan agar terlihat jujur dan menarik, mulai dari dagangan ibu.",
+      "demandsMost": "Kepandaian memotretmu dan jujur terhadap rupa asli barang.",
+      "whyUnexpected": "Foto bisa jadi jasa usaha yang membantu penjualan, bukan sekadar hobi.",
+      "pathwayHint": "Salah satu jalur: latihan dan portofolio, atau pendidikan fotografi.",
+      "unexpected": false
+    },
+    {
+      "title": "Spesialis Pemasaran Digital",
+      "whatTheyDo": "Kamu merancang katalog, pesan, dan iklan lalu mengukur mana yang mendatangkan pembeli.",
+      "demandsMost": "Peka pada gambar dan mau membaca angka.",
+      "whyUnexpected": "Yang terlihat hanya unggahan, bukan strategi di baliknya.",
+      "pathwayHint": "Arah yang sedang tumbuh: pemasaran atau komunikasi, ditambah sertifikasi dan portofolio.",
+      "unexpected": false
+    },
+    {
+      "title": "Konsultan Bisnis UMKM",
+      "whatTheyDo": "Kamu menemukan sebab usaha tidak maju, lalu membantu menata harga, stok, dan arus uang.",
+      "demandsMost": "Hormat saat memberi saran, terutama kepada pedagang yang lebih tua.",
+      "whyUnexpected": "Jarang terbayang bahwa warung pun bisa dibantu secara profesional.",
+      "pathwayHint": "Salah satu jalur: manajemen atau akuntansi, lalu sertifikasi konsultan atau pendamping usaha.",
+      "unexpected": true
+    },
+    {
+      "title": "Desainer Kemasan",
+      "whatTheyDo": "Kamu merancang kemasan yang melindungi produk dan membawa ciri Minang.",
+      "demandsMost": "Mata visual yang kamu latih dari memotret.",
+      "whyUnexpected": "Kemasan sering dianggap bungkus saja, padahal bisa membuka pasar baru.",
+      "pathwayHint": "Salah satu jalur: desain produk atau komunikasi visual, dengan portofolio.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis Pembiayaan Syariah",
+      "whatTheyDo": "Kamu menilai usaha kecil dan menyusun pembiayaan yang sesuai syariah dan tidak memberatkan.",
+      "demandsMost": "Amanah dan teliti membaca kemampuan usaha.",
+      "whyUnexpected": "Keputusan modal yang tepat dibuat oleh orang yang jarang terlihat di pasar.",
+      "pathwayHint": "Salah satu jalur: perbankan syariah, ekonomi Islam, atau akuntansi.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli Teknologi Pangan",
+      "whatTheyDo": "Kamu meningkatkan daya simpan, keamanan, dan mutu makanan agar bisa dijual lebih jauh.",
+      "demandsMost": "Tekun menguji sambil menghormati resep keluarga.",
+      "whyUnexpected": "Resep warisan bisa naik kelas lewat ilmu, bila jualan ibu berupa makanan.",
+      "pathwayHint": "Salah satu jalur: S1 atau D3 Teknologi Pangan.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan mengobrol dengan ibumu bisa jadi langkah pertama yang baik."
+}

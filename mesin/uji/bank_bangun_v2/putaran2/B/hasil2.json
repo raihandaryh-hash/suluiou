@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Ahli Teknologi Pangan",
+   "whatTheyDo": "Kamu mengolah bahan setempat, misalnya ikan dan umbi, menjadi makanan balita yang murah, aman, dan awet. Gizinya kamu uji, bukan dikira-kira.",
+   "demandsMost": "Penyayang dan telaten mencoba. Hobi memasakmu jadi bekal yang pas untuk bereksperimen rasa.",
+   "whyUnexpected": "Memasak ternyata bisa jadi riset. Peran ini jarang dikaitkan dengan gizi anak kampung.",
+   "pathwayHint": "SMK pengolahan hasil pangan bisa jadi pintu awal, lalu D3/S1 Teknologi Pangan bila ingin merancang produk sendiri.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Gizi",
+   "whatTheyDo": "Kamu menyusun takaran dan menu balita yang cocok dengan bahan di daerahmu. Kamu juga mengajak ibu memasaknya bersama.",
+   "demandsMost": "Rasa sayang dan kesabaran mendengar. Kemampuan memasakmu membuat saranmu bisa langsung dipraktikkan.",
+   "whyUnexpected": "Ahli gizi sering dibayangkan hanya di rumah sakit. Kamu juga bisa bekerja untuk satu wilayah atau membuka jasa sendiri.",
+   "pathwayHint": "Salah satu jalur: D3/D4 atau S1 Gizi, lalu uji kompetensi. Beasiswa bisa kamu cari.",
+   "unexpected": false
+  },
+  {
+   "title": "Pemilik Usaha Makanan Bergizi Balita",
+   "whatTheyDo": "Kamu memproduksi dan menjual makanan tambahan dari bahan lokal dengan harga terjangkau. Ibu yang sibuk punya pilihan sehat yang disukai anak.",
+   "demandsMost": "Penyayang dan jujur soal mutu. Kesukaanmu memasak bisa jadi modal awal.",
+   "whyUnexpected": "Usaha dapur jarang dilihat sebagai cara melawan kekurangan gizi.",
+   "pathwayHint": "Bisa mulai tanpa sarjana lewat SMK tata boga atau pelatihan keamanan pangan. Urus izin edar sesuai ketentuan, terutama karena produknya untuk balita.",
+   "unexpected": true
+  },
+  {
+   "title": "Bidan",
+   "whatTheyDo": "Kamu memantau ibu sejak hamil, saat bersalin, sampai awal menyusui. Tanda anak berisiko bisa kamu tangkap lebih dini.",
+   "demandsMost": "Sifat penyayang, karena ibu perlu merasa aman untuk bercerita.",
+   "whyUnexpected": "Bidan dikenal untuk persalinan. Perannya dalam mencegah kekurangan gizi sering terlewat.",
+   "pathwayHint": "Salah satu jalur: D3 Kebidanan atau S1 lalu profesi Bidan. Perlu izin praktik, dan beasiswa bisa dicari.",
+   "unexpected": false
+  },
+  {
+   "title": "Sanitarian",
+   "whatTheyDo": "Kamu memeriksa air, jamban, dan kebersihan makanan di kampung. Anak yang jarang sakit punya peluang tumbuh lebih baik.",
+   "demandsMost": "Peduli dan teliti. Pengetahuanmu di dapur berguna saat menilai kebersihan makanan.",
+   "whyUnexpected": "Gizi ternyata juga urusan air dan jamban. Peran ini jarang terdengar.",
+   "pathwayHint": "Arah yang bisa ditempuh: D3/D4 Sanitasi Lingkungan.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Epidemiologi",
+   "whatTheyDo": "Kamu mencari tahu di dusun mana kasus menumpuk dan apa penyebabnya. Bantuan jadi tiba di tempat yang tepat sebelum terlambat.",
+   "demandsMost": "Kepedulian yang tekun, karena di balik setiap angka ada anak.",
+   "whyUnexpected": "Kerja meneliti pola jarang terlihat, padahal pengaruhnya luas sampai kebijakan.",
+   "pathwayHint": "Salah satu jalur: S1 Kesehatan Masyarakat, lalu pendalaman epidemiologi. Jalurnya panjang dan beasiswa bisa dicari.",
+   "unexpected": true
+  }
+ ],
+ "note": "Ini baru langkah pertama untuk melihat-lihat, jadi nikmati prosesnya dan coba dulu mana yang paling membuatmu penasaran."
+}

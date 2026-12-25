@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Ekonomi Adil & Keuangan
+Sub-tantangan yang ia soroti: Keluarga yang ingin lepas dari riba
+Kelompok yang ingin ia bantu: keluarga saya sendiri
+Provinsi: Jawa Barat
+Skill yang ia kenali pada dirinya: teliti berhitung
+Nilai/karakter yang ia sebut: amanah
+</konteks_siswa>
+<bahan_bank>
+- Bimbingan keluar dari utang, langkah demi langkah | Perencana keuangan (menyusun rencana pelunasan dan dana darurat keluarga); Konselor keluarga (memulihkan percakapan keluarga yang rusak karena utang)
+- Koperasi syariah tempat keluarga meminjam tanpa bunga | Manajer koperasi (menjaga koperasi tetap amanah dan sehat); Auditor (memeriksa kesesuaian pembukuan dan akadnya)
+- Perlindungan bersama ketika sakit atau gagal panen | Aktuaris (menghitung iuran tolong-menolong yang adil); Pengembang aplikasi (membuat layanan yang mudah diikuti dari ponsel)
+- Pembelaan bagi keluarga yang terjerat pinjaman ilegal | Advokat (menghadapi penagihan yang melanggar hukum); Spesialis keamanan siber (menelusuri aplikasi yang mencuri data peminjam)
+</bahan_bank>

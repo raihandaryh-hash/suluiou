@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Perencana Keuangan Syariah",
+      "whatTheyDo": "Kamu membantu keluarga menyusun anggaran, melunasi utang, dan beralih ke akad yang bebas riba. Keluargamu bisa menjadi tempat pertamamu belajar.",
+      "demandsMost": "Amanah menjaga rahasia keuangan orang dan teliti menghitung.",
+      "whyUnexpected": "Perencana keuangan sering dikira hanya untuk orang kaya.",
+      "pathwayHint": "Salah satu jalur adalah studi Keuangan atau Ekonomi Syariah dan sertifikasi perencana keuangan.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis Pembiayaan Syariah",
+      "whatTheyDo": "Kamu menilai kemampuan keluarga atau usaha dan menyusun pembiayaan yang adil. Keputusanmu memberi jalan keluar dari pinjaman berbunga.",
+      "demandsMost": "Teliti berhitung dan jujur menilai risiko.",
+      "whyUnexpected": "Di balik bank syariah ada analis yang jarang terlihat nasabah.",
+      "pathwayHint": "Salah satu jalur adalah Perbankan Syariah atau Akuntansi Syariah.",
+      "unexpected": false
+    },
+    {
+      "title": "Auditor Syariah",
+      "whatTheyDo": "Kamu memeriksa apakah akad dan praktik lembaga keuangan sesuai prinsip syariah. Keluarga jadi lebih tenang memilih layanan.",
+      "demandsMost": "Amanah dan berani menyampaikan temuan apa adanya.",
+      "whyUnexpected": "Pekerjaan ini berlangsung di belakang layar.",
+      "pathwayHint": "Salah satu jalur adalah Akuntansi ditambah fikih muamalah dan sertifikasi yang relevan.",
+      "unexpected": true
+    },
+    {
+      "title": "Aktuaris Syariah",
+      "whatTheyDo": "Kamu menghitung risiko dan iuran untuk takaful, yaitu perlindungan dengan prinsip tolong-menolong. Ini memberi keluarga pilihan menghadapi musibah tanpa riba.",
+      "demandsMost": "Kuat di matematika dan sangat teliti.",
+      "whyUnexpected": "Namanya jarang terdengar di sekolah.",
+      "pathwayHint": "Salah satu jalur adalah Aktuaria atau Matematika, lalu ujian profesi aktuaris dan pendalaman syariah.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengelola Koperasi Syariah (BMT)",
+      "whatTheyDo": "Kamu menjalankan simpan dan pembiayaan syariah yang dekat dengan warga. Keluarga kecil punya pilihan selain rentenir.",
+      "demandsMost": "Amanah memegang dana bersama.",
+      "whyUnexpected": "BMT sering terlihat kecil, padahal dampaknya bisa terasa sampai satu kecamatan.",
+      "pathwayHint": "Salah satu jalur adalah Ekonomi Syariah dan pelatihan pengelolaan koperasi syariah.",
+      "unexpected": false
+    },
+    {
+      "title": "Perancang Produk Teknologi Keuangan Syariah",
+      "whatTheyDo": "Kamu merancang aplikasi atau layanan pembiayaan dan pencatatan yang sesuai syariah. Jangkauannya bisa nasional.",
+      "demandsMost": "Teliti pada angka dan alur, serta menjaga amanah data pengguna.",
+      "whyUnexpected": "Teknologi keuangan sering dikira hanya soal kode.",
+      "pathwayHint": "Arah yang sedang tumbuh: gabungan fikih muamalah, keuangan, dan desain produk.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan langkah kecil bersama keluargamu sudah sangat berarti tanpa harus langsung memilih jalan."
+}

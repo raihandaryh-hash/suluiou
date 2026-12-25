@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Pengembang aplikasi perawatan lansia",
+   "whatTheyDo": "Membuat pengingat obat, jadwal kunjungan, dan tombol minta bantuan bagi simbah serta keluarganya. Tampilannya harus sangat mudah.",
+   "demandsMost": "Telaten menguji bersama pemakai sepuh. Kemampuanmu membuat aplikasi bisa tumbuh ke arah ini.",
+   "whyUnexpected": "Aplikasi sering dibuat untuk anak muda, sementara kebutuhan orang tua terlewat.",
+   "pathwayHint": "Bisa dimulai dari SMK, kursus, atau portofolio aplikasi, tanpa harus sarjana.",
+   "unexpected": true
+  },
+  {
+   "title": "Koordinator perawatan lansia",
+   "whatTheyDo": "Mengatur perawat dan jadwal kunjungan di satu wilayah agar simbah yang sendirian tetap terpantau. Aplikasimu bisa jadi alat kerjanya.",
+   "demandsMost": "Teliti mengatur dan sabar berkomunikasi dengan keluarga.",
+   "whyUnexpected": "Layanan rawat rumah masih jarang dibicarakan sebagai bidang kerja yang bisa dipimpin.",
+   "pathwayHint": "Arah yang sedang tumbuh: keperawatan atau kesejahteraan sosial, atau mulai dari pelatihan caregiver lalu naik pengalaman.",
+   "unexpected": true
+  },
+  {
+   "title": "Perawat geriatri",
+   "whatTheyDo": "Memantau kesehatan lansia di rumah dan melatih keluarganya merawat.",
+   "demandsMost": "Telaten dan peka pada perubahan kecil.",
+   "whyUnexpected": "Perawat sering dibayangkan di rumah sakit saja, padahal bisa membuka layanan kunjungan.",
+   "pathwayHint": "Salah satu jalur lewat D3 atau S1 Keperawatan, lalu pelatihan geriatri.",
+   "unexpected": false
+  },
+  {
+   "title": "Desainer produk alat bantu",
+   "whatTheyDo": "Membuat pegangan, kursi mandi, atau tongkat yang ringan dan terjangkau untuk rumah kampung.",
+   "demandsMost": "Mau mengamati langsung lalu memperbaiki berulang.",
+   "whyUnexpected": "Alat bantu sering dianggap barang jadi dari toko, bukan sesuatu yang bisa dirancang ulang.",
+   "pathwayHint": "Salah satu jalur lewat Desain Produk, atau portofolio dan magang di bengkel.",
+   "unexpected": true
+  },
+  {
+   "title": "Arsitek",
+   "whatTheyDo": "Merancang atau mengubah rumah agar langkah yang melambat tetap aman, tanpa undakan berbahaya.",
+   "demandsMost": "Peka pada gerak sehari-hari penghuni.",
+   "whyUnexpected": "Sudut yang jarang disadari: rumah lama di kampung juga butuh perancang.",
+   "pathwayHint": "Salah satu jalur lewat S1 Arsitektur lalu sertifikasi profesi.",
+   "unexpected": false
+  },
+  {
+   "title": "Manajer pusat komunitas lansia",
+   "whatTheyDo": "Menghidupkan tempat berkumpul harian agar simbah tetap berkarya dan dibutuhkan. Bisa berbentuk yayasan atau usaha sosial.",
+   "demandsMost": "Hangat dan konsisten.",
+   "whyUnexpected": "Jarang terpikir bahwa mengelola kebersamaan adalah sebuah profesi.",
+   "pathwayHint": "Salah satu jalur lewat Kesejahteraan Sosial atau manajemen, ditambah pengalaman mengelola kegiatan.",
+   "unexpected": true
+  }
+ ],
+ "note": "Perhatianmu pada simbah adalah awal yang berharga, dan kamu bebas menjelajahi arah ini tanpa terburu-buru."
+}

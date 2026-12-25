@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Guru Al-Qur'an untuk orang dewasa",
+   "whatTheyDo": "Membuka kelas kecil yang menjaga kehormatan bapak-bapak pemula, misalnya privat atau selepas jam kerja. Bisa mengajar di lembaga, privat, atau membuka tempat belajar sendiri.",
+   "demandsMost": "Rendah hati agar murid tidak merasa dikecilkan. Pengalaman tilawahmu jadi bekal yang baik.",
+   "whyUnexpected": "Mengajar orang dewasa butuh cara yang berbeda dari mengajar anak, dan ini jarang dibahas.",
+   "pathwayHint": "Salah satu jalur lewat pesantren, tahsin bersanad, atau sertifikasi metode baca Al-Qur'an, tanpa harus sarjana.",
+   "unexpected": false
+  },
+  {
+   "title": "Pengembang metode pendidikan",
+   "whatTheyDo": "Menyusun dan menguji cara belajar membaca yang cepat dan tetap benar untuk lidah orang dewasa.",
+   "demandsMost": "Sabar mencoba, mencatat, dan memperbaiki.",
+   "whyUnexpected": "Buku metode yang dipakai di kelas ada perancangnya, tetapi jarang dikenal.",
+   "pathwayHint": "Salah satu jalur lewat Pendidikan Agama Islam atau Teknologi Pendidikan, disertai tahsin yang kuat.",
+   "unexpected": true
+  },
+  {
+   "title": "Perancang perangkat lunak",
+   "whatTheyDo": "Merancang aplikasi yang menyimak bacaan, menandai yang keliru, lalu menyambungkan ke guru. Bapak-bapak bisa berlatih dulu tanpa dilihat orang.",
+   "demandsMost": "Teliti, dan mau bekerja bersama ahli bacaan.",
+   "whyUnexpected": "Teknologi jarang dibayangkan sebagai jalan dakwah belajar.",
+   "pathwayHint": "Salah satu jalur lewat Informatika, atau kursus pemrograman dan portofolio.",
+   "unexpected": true
+  },
+  {
+   "title": "Perancang antarmuka digital",
+   "whatTheyDo": "Membuat tampilan berhuruf besar dan alur sederhana agar orang tua tidak canggung memakainya.",
+   "demandsMost": "Empati pada pemakai yang baru belajar.",
+   "whyUnexpected": "Kenyamanan layar sering dianggap sepele, padahal menentukan orang lanjut atau berhenti.",
+   "pathwayHint": "Bisa dimulai dari kursus desain antarmuka dan portofolio, tanpa harus sarjana.",
+   "unexpected": true
+  },
+  {
+   "title": "Guru Al-Qur'an braille",
+   "whatTheyDo": "Mengajar tunanetra, termasuk orang dewasa, membaca mushaf braille. Ia juga bisa membantu menyiapkan bahan belajarnya.",
+   "demandsMost": "Kesabaran dan rasa hormat pada cara belajar tiap orang.",
+   "whyUnexpected": "Kebutuhan ini jarang terlihat bila kita tidak mengenal orang yang mengalaminya.",
+   "pathwayHint": "Salah satu jalur lewat pelatihan braille Arab, ditambah tahsin atau studi pendidikan khusus.",
+   "unexpected": true
+  },
+  {
+   "title": "Manajer pusat komunitas",
+   "whatTheyDo": "Mengatur tempat, jadwal, dan pengajar agar pekerja bisa belajar tanpa merasa jadi tontonan. Pusatnya bisa berbentuk lembaga atau usaha sosial.",
+   "demandsMost": "Ramah dan rapi mengelola.",
+   "whyUnexpected": "Di balik kelas yang hidup ada orang yang mengelola, bukan hanya yang mengajar.",
+   "pathwayHint": "Salah satu jalur lewat studi manajemen atau pendidikan masyarakat, atau pengalaman mengelola lembaga belajar.",
+   "unexpected": true
+  }
+ ],
+ "note": "Niat baikmu punya banyak pintu, dan kamu boleh menjelajahinya pelan-pelan sebelum memilih."
+}

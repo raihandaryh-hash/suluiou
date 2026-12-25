@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Ekonomi Adil & Keuangan
+Sub-tantangan yang ia soroti: Pemuda seusiamu yang tidak sekolah dan tidak bekerja
+Kelompok yang ingin ia bantu: teman-teman putus sekolah
+Provinsi: Bekasi, Jawa Barat
+Skill yang ia kenali pada dirinya: mudah berteman
+Nilai/karakter yang ia sebut: tidak gampang menyerah
+</konteks_siswa>

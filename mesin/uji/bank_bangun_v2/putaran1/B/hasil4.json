@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Perencana keuangan syariah",
+   "whatTheyDo": "Menyusun urutan pelunasan utang, dana darurat, dan anggaran rumah tanpa bunga. Keluargamu bisa jadi latihan pertama, dengan izin mereka.",
+   "demandsMost": "Amanah menjaga rahasia keuangan. Ketelitian hitungmu sangat pas.",
+   "whyUnexpected": "Banyak yang mengira perencana keuangan hanya untuk orang kaya.",
+   "pathwayHint": "Salah satu jalur lewat studi keuangan atau ekonomi syariah, lalu sertifikasi perencana keuangan.",
+   "unexpected": false
+  },
+  {
+   "title": "Manajer koperasi syariah",
+   "whatTheyDo": "Membangun tempat keluarga bisa mendapat pembiayaan tanpa bunga dengan akad yang jelas. Ia menjaga koperasi tetap sehat dan dipercaya.",
+   "demandsMost": "Kejujuran saat memegang uang orang lain.",
+   "whyUnexpected": "Koperasi sering dianggap urusan lama, padahal bisa jadi jalan keluar dari riba.",
+   "pathwayHint": "Bisa dimulai dari SMK atau diploma akuntansi dan perbankan syariah, lalu pelatihan perkoperasian. Gelar sarjana tidak selalu wajib.",
+   "unexpected": false
+  },
+  {
+   "title": "Auditor syariah",
+   "whatTheyDo": "Memeriksa apakah pembukuan dan akad lembaga keuangan benar-benar sesuai syariah. Ia membantu keluarga bisa percaya pada tempatnya meminjam.",
+   "demandsMost": "Teliti dan berani jujur.",
+   "whyUnexpected": "Kerja memeriksa akad jarang terlihat karena berlangsung di balik layar.",
+   "pathwayHint": "Salah satu jalur lewat Akuntansi atau Ekonomi Syariah, lalu sertifikasi audit atau pengawasan syariah.",
+   "unexpected": true
+  },
+  {
+   "title": "Aktuaris",
+   "whatTheyDo": "Menghitung iuran tolong-menolong yang adil agar sakit atau gagal panen tidak memaksa keluarga berutang. Hitungannya menentukan dana itu bertahan atau tidak.",
+   "demandsMost": "Kekuatan berhitung dan tanggung jawab jangka panjang.",
+   "whyUnexpected": "Profesi ini jarang dikenalkan di sekolah, apalagi dalam bentuk asuransi syariah.",
+   "pathwayHint": "Salah satu jalur lewat Matematika, Statistika, atau Aktuaria, lalu ujian sertifikasi profesi.",
+   "unexpected": true
+  },
+  {
+   "title": "Advokat perlindungan konsumen keuangan",
+   "whatTheyDo": "Membela keluarga yang ditagih dengan cara melanggar hukum oleh pinjaman ilegal. Ia juga bisa mengajarkan hak mereka sebelum masalah membesar.",
+   "demandsMost": "Keberanian yang disertai ketenangan.",
+   "whyUnexpected": "Orang sering mengira pengacara hanya untuk perkara besar.",
+   "pathwayHint": "Salah satu jalur lewat S1 Hukum atau Hukum Ekonomi Syariah, lalu pendidikan dan ujian advokat.",
+   "unexpected": true
+  },
+  {
+   "title": "Spesialis keamanan siber",
+   "whatTheyDo": "Menelusuri aplikasi pinjaman yang mencuri data dan membantu menutup celahnya. Keluarga jadi lebih aman dari teror penagihan.",
+   "demandsMost": "Teliti mengikuti jejak kecil.",
+   "whyUnexpected": "Kaitannya dengan riba dan utang jarang disadari.",
+   "pathwayHint": "Bisa dimulai dari SMK TKJ, sertifikasi keamanan, dan portofolio latihan yang sah.",
+   "unexpected": true
+  }
+ ],
+ "note": "Langkah pertamamu boleh kecil, dan daftar ini hanya bahan untuk dijelajahi bersama keluarga dengan tenang."
+}

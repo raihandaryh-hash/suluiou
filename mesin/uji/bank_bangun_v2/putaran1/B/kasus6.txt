@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pendidikan & Ilmu
+Sub-tantangan yang ia soroti: Al-Qur'an yang belum terbaca
+Kelompok yang ingin ia bantu: bapak-bapak yang malu belajar
+Provinsi: Lampung
+Skill yang ia kenali pada dirinya: pernah ikut lomba tilawah
+Nilai/karakter yang ia sebut: rendah hati
+</konteks_siswa>
+<bahan_bank>
+- Kelas membaca Al-Qur'an untuk orang dewasa yang malu memulai | Penceramah agama (mengajar dengan sabar dan menghapus rasa malu); Manajer pusat komunitas masyarakat (menyediakan tempat dan jadwal yang cocok untuk orang bekerja)
+- Metode belajar membaca Al-Qur'an yang teruji cepat dan benar | Pengembang metode pendidikan (menguji metode dan membandingkan hasil belajarnya); Dosen ilmu keagamaan (menjaga ketepatan bacaan dan keilmuannya)
+- Aplikasi yang mendengarkan bacaan dan menunjukkan letak kelirunya, lalu menyambungkan ke guru | Perancang perangkat lunak (merancang cara aplikasi mengenali bacaan); Perancang antarmuka web dan digital (membuat tampilan yang nyaman bagi anak dan orang tua)
+- Mushaf dan bahan belajar yang bisa dipakai penyandang disabilitas | Guru tunanetra (mengajar membaca Al-Qur'an dengan huruf braille); Juru bahasa isyarat (menyampaikan pelajaran dalam bahasa isyarat)
+</bahan_bank>

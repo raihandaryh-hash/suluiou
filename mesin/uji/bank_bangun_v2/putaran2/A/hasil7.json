@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Teknisi Pembangkit Listrik Tenaga Surya",
+      "whatTheyDo": "Kamu memasang dan merawat panel serta baterai untuk rumah dan fasilitas desa.",
+      "demandsMost": "Keterampilan elektronikmu dan ketekunan mencari gangguan.",
+      "whyUnexpected": "Merawat sering terlupakan, padahal sistem rusak membuat desa gelap lagi.",
+      "pathwayHint": "Salah satu jalur: SMK atau D3 kelistrikan, lalu sertifikasi pemasangan surya.",
+      "unexpected": false
+    },
+    {
+      "title": "Insinyur Energi Terbarukan",
+      "whatTheyDo": "Kamu menghitung potensi surya, angin, dan air lalu merancang jaringan listrik desa.",
+      "demandsMost": "Tekun menghitung dan menguji sebelum membangun.",
+      "whyUnexpected": "Siswa melihat panelnya, jarang melihat perancang sistemnya.",
+      "pathwayHint": "Arah yang sedang tumbuh: S1 Teknik Elektro atau Teknik Energi Terbarukan.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti Sumber Daya Energi",
+      "whatTheyDo": "Kamu mengukur matahari, angin, dan aliran air di Sumba agar rancangan berdasar data.",
+      "demandsMost": "Tekun mengambil data berulang dalam waktu lama.",
+      "whyUnexpected": "Kerja pengukuran sunyi, tetapi menentukan berhasil tidaknya proyek.",
+      "pathwayHint": "Salah satu jalur: fisika, teknik, atau ilmu atmosfer, lalu riset.",
+      "unexpected": true
+    },
+    {
+      "title": "Wirausaha Layanan Energi",
+      "whatTheyDo": "Kamu membangun usaha pemasangan dan perawatan listrik dengan iuran yang terjangkau.",
+      "demandsMost": "Ketekunan melayani dan jujur soal kemampuan alat.",
+      "whyUnexpected": "Bengkel elektronik bisa tumbuh menjadi penyedia energi.",
+      "pathwayHint": "Salah satu jalur: keahlian kelistrikan bersertifikat ditambah belajar usaha.",
+      "unexpected": true
+    },
+    {
+      "title": "Manajer Proyek Energi",
+      "whatTheyDo": "Kamu memimpin pembangunan dari survei sampai serah terima, termasuk rencana perawatannya.",
+      "demandsMost": "Tekun mengawal detail dan mau mendengar warga.",
+      "whyUnexpected": "Teknologi bagus bisa gagal tanpa orang yang mengatur biaya dan jadwal.",
+      "pathwayHint": "Salah satu jalur: teknik atau manajemen, pengalaman lapangan, lalu sertifikasi manajemen proyek.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis Pembiayaan Energi Hijau",
+      "whatTheyDo": "Kamu menyusun cara mendanai listrik desa lewat investasi, pembiayaan syariah, atau hibah.",
+      "demandsMost": "Ketelitian menghitung biaya sepanjang umur sistem.",
+      "whyUnexpected": "Uang jarang dibayangkan sebagai bagian dari kerja lingkungan.",
+      "pathwayHint": "Salah satu jalur: ekonomi, keuangan syariah, atau akuntansi dengan pemahaman energi.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan kemampuanmu memperbaiki alat sudah jadi modal untuk mencoba."
+}

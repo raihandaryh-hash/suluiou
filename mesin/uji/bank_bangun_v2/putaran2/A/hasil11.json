@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Penguji Cita Rasa Kopi",
+      "whatTheyDo": "Kamu menilai mutu dan rasa kopi sehingga petani punya dasar menuntut harga lebih baik.",
+      "demandsMost": "Jujur dalam menilai, ditambah lidah yang terlatih.",
+      "whyUnexpected": "Minum kopi itu biasa, tetapi menilainya adalah keahlian bersertifikat.",
+      "pathwayHint": "Salah satu jalur: pelatihan cupping dan sertifikasi penilai kopi.",
+      "unexpected": true
+    },
+    {
+      "title": "Penyangrai Kopi",
+      "whatTheyDo": "Kamu mengolah biji mentah menjadi kopi sangrai bernilai lebih, di perusahaan atau usaha sendiri.",
+      "demandsMost": "Senang mencoba profil rasa dan jujur mencatat hasilnya.",
+      "whyUnexpected": "Orang mengenal penyeduhnya, jarang penyangrainya.",
+      "pathwayHint": "Salah satu jalur: pelatihan sangrai, keamanan pangan, dan portofolio rasa.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli Teknologi Pangan",
+      "whatTheyDo": "Kamu memperbaiki pascapanen dan merancang produk olahan kopi yang aman dan konsisten.",
+      "demandsMost": "Kesukaanmu mencoba resep yang dipadu uji teliti.",
+      "whyUnexpected": "Nilai tambah sering lahir di laboratorium dan ruang olah.",
+      "pathwayHint": "Salah satu jalur: S1 Teknologi Pangan atau Teknologi Industri Pertanian.",
+      "unexpected": true
+    },
+    {
+      "title": "Manajer Usaha Koperasi Kopi",
+      "whatTheyDo": "Kamu mengelola pengolahan dan penjualan bersama agar keuntungan lebih banyak tinggal di petani.",
+      "demandsMost": "Jujur dan terbuka soal uang serta timbangan.",
+      "whyUnexpected": "Koperasi sering dianggap simpan pinjam saja, padahal bisa jadi perusahaan petani.",
+      "pathwayHint": "Salah satu jalur: agribisnis atau manajemen, dengan pengalaman usaha.",
+      "unexpected": true
+    },
+    {
+      "title": "Spesialis Ekspor",
+      "whatTheyDo": "Kamu mengurus pembeli luar negeri, syarat mutu, dokumen, dan kontrak kopi.",
+      "demandsMost": "Jujur menyampaikan mutu dan teliti pada kesepakatan.",
+      "whyUnexpected": "Jalur dari kebun ke pasar dunia jarang terlihat dari kampung.",
+      "pathwayHint": "Salah satu jalur: perdagangan internasional atau agribisnis, ditambah pelatihan ekspor.",
+      "unexpected": true
+    },
+    {
+      "title": "Agronom",
+      "whatTheyDo": "Kamu meneliti dan memperbaiki budidaya supaya mutu kopi terjaga sejak di pohon.",
+      "demandsMost": "Jujur membaca hasil uji kebun.",
+      "whyUnexpected": "Bertani juga punya jalur ilmiah yang bisa kamu jalani sebagai konsultan atau pengusaha.",
+      "pathwayHint": "Salah satu jalur: S1 Agroteknologi.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan secangkir kopi buatanmu bisa jadi percobaan pertama."
+}

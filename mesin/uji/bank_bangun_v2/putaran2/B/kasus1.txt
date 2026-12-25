@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kesehatan & Kesejahteraan
+Sub-tantangan yang ia soroti: Tenaga kesehatan yang bertugas sendirian di pelosok
+Kelompok yang ingin ia bantu: warga pulau
+Provinsi: Maluku
+Skill yang ia kenali pada dirinya: pandai menenangkan orang
+Nilai/karakter yang ia sebut: sabar
+</konteks_siswa>
+<bahan_bank>
+- Jalur konsultasi jarak jauh, supaya petugas di pelosok bisa bertanya ke dokter lain saat menghadapi kasus sulit | Dokter spesialis penyakit dalam (menjadi tempat bertanya dan ikut memutuskan penanganan pasien dari jauh); Pengembang aplikasi (membuat aplikasi yang tetap jalan di sinyal lemah)
+- Klinik di daerah terpencil yang dikelola cukup baik sehingga tenaganya betah bertahan | Administrator kesehatan (mengatur jadwal, pengganti, dan perlengkapan agar satu orang tidak memikul semuanya); Perawat kesehatan masyarakat (berbagi beban rawat lewat kunjungan rumah supaya klinik tidak kewalahan)
+- Rantai pasok obat dan alat yang sampai sebelum stok habis | Apoteker (menghitung kebutuhan obat dan menjaga mutunya sampai ke tangan pasien); Manajer rantai pasokan (merancang rute dan jadwal kirim ke tempat yang sulit dijangkau); Asisten apoteker (menyiapkan obat dan menjaga catatan stoknya)
+- Peta kebutuhan tenaga kesehatan yang dipakai untuk menentukan penempatan | Ahli epidemiologi (membaca pola penyakit untuk menunjukkan daerah yang paling membutuhkan); Analis kebijakan (mengubah peta itu menjadi usulan penempatan dan insentif)
+</bahan_bank>

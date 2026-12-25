@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Guru Al-Qur'an untuk Orang Dewasa",
+      "whatTheyDo": "Kamu mengajar bapak-bapak membaca dari dasar dengan kelas kecil atau privat yang menjaga kehormatan mereka. Kamu bisa mengajar di lembaga atau mandiri.",
+      "demandsMost": "Rendah hati dan sabar, sehingga mereka tidak merasa dinilai.",
+      "whyUnexpected": "Guru ngaji sering dibayangkan hanya mengajar anak-anak.",
+      "pathwayHint": "Salah satu jalur adalah tahsin bersanad atau bersertifikat dan belajar cara mengajar orang dewasa. Pengalaman tilawahmu bisa jadi bekal awal.",
+      "unexpected": false
+    },
+    {
+      "title": "Pengembang Kurikulum Baca Al-Qur'an",
+      "whatTheyDo": "Kamu menyusun modul singkat yang cocok untuk pekerja dewasa. Modulmu bisa dipakai banyak masjid dan lembaga.",
+      "demandsMost": "Teliti dan mau mendengar kesulitan murid.",
+      "whyUnexpected": "Orang melihat gurunya, jarang melihat penyusun metodenya.",
+      "pathwayHint": "Salah satu jalur adalah Pendidikan Agama Islam atau Ilmu Al-Qur'an, ditambah desain pembelajaran.",
+      "unexpected": true
+    },
+    {
+      "title": "Perancang Aplikasi Belajar Al-Qur'an",
+      "whatTheyDo": "Kamu merancang latihan membaca yang bisa dipakai diam-diam di rumah. Ini menolong yang malu memulai di depan orang.",
+      "demandsMost": "Empati pada orang yang gugup belajar.",
+      "whyUnexpected": "Teknologi jarang terpikir sebagai jalan dakwah mengajar baca.",
+      "pathwayHint": "Arah yang sedang tumbuh: desain pengalaman pengguna atau teknologi pendidikan bersama guru tahsin.",
+      "unexpected": true
+    },
+    {
+      "title": "Produser Audio dan Video Pembelajaran",
+      "whatTheyDo": "Kamu merekam contoh bacaan dan pelajaran pendek yang jelas. Bapak-bapak bisa mengulang kapan saja.",
+      "demandsMost": "Cermat menjaga ketepatan bacaan dan kualitas rekaman.",
+      "whyUnexpected": "Di balik video belajar ada produser yang jarang disorot.",
+      "pathwayHint": "Salah satu jalur adalah belajar produksi audio visual dan tahsin yang baik.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti Pendidikan Al-Qur'an",
+      "whatTheyDo": "Kamu meneliti mengapa orang dewasa berhenti belajar dan metode apa yang membantu. Temuanmu bisa berguna sampai tingkat nasional.",
+      "demandsMost": "Jujur pada data dan rendah hati menerima masukan.",
+      "whyUnexpected": "Meneliti cara orang belajar mengaji jarang dibayangkan sebagai pekerjaan.",
+      "pathwayHint": "Salah satu jalur adalah studi pendidikan lalu belajar metode riset.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengelola Lembaga Pendidikan Al-Qur'an",
+      "whatTheyDo": "Kamu membangun tempat belajar dewasa dengan jadwal yang ramah bagi pekerja. Kamu juga menyiapkan guru yang lembut.",
+      "demandsMost": "Memimpin dengan amanah dan mau melayani.",
+      "whyUnexpected": "Lembaga mengaji bisa dikelola profesional, bukan hanya kegiatan sambilan.",
+      "pathwayHint": "Salah satu jalur adalah belajar manajemen pendidikan dan tahsin, lalu memulai kelas kecil.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, jadi kamu tidak perlu mengunci pilihan sekarang."
+}

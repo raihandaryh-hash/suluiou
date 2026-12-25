@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Ahli teknik pengairan",
+   "whatTheyDo": "Merancang sumber, pompa, pipa, dan penampungan agar air sampai dekat rumah. Para ibu tidak perlu lagi memikulnya jauh.",
+   "demandsMost": "Kuat menghitung dan tahan di lapangan. Kesukaanmu pada fisika terpakai pada tekanan dan aliran.",
+   "whyUnexpected": "Keran di rumah jarang membuat orang bertanya siapa perancangnya.",
+   "pathwayHint": "Salah satu jalur lewat Teknik Pengairan, Sipil, atau Lingkungan.",
+   "unexpected": false
+  },
+  {
+   "title": "Ahli hidrologi",
+   "whatTheyDo": "Mencari cadangan air dan menghitung berapa boleh diambil agar tidak cepat habis.",
+   "demandsMost": "Sabar mengumpulkan data dan tangguh turun ke lapangan.",
+   "whyUnexpected": "Ilmu tentang air yang tersembunyi jarang dikenalkan di sekolah.",
+   "pathwayHint": "Salah satu jalur lewat Teknik Pengairan, Geofisika, Geologi, atau Geografi.",
+   "unexpected": true
+  },
+  {
+   "title": "Operator pengolahan air",
+   "whatTheyDo": "Menjalankan pompa dan penyaring agar air tetap layak minum setiap hari. Ia juga merawat alat supaya jaringan tidak mati di tengah jalan.",
+   "demandsMost": "Disiplin dan bertanggung jawab.",
+   "whyUnexpected": "Orang baru menyadari peran ini saat air berhenti mengalir.",
+   "pathwayHint": "Bisa dimulai dari SMK teknik, magang, dan sertifikasi kompetensi, tanpa gelar sarjana.",
+   "unexpected": true
+  },
+  {
+   "title": "Sanitarian",
+   "whatTheyDo": "Memeriksa dan memperbaiki sumber pencemaran di sekitar sumur dan mata air. Ia menjaga air yang sudah ada tetap aman.",
+   "demandsMost": "Teliti dan sabar menjelaskan kepada warga.",
+   "whyUnexpected": "Kesehatan sering dikaitkan dengan dokter, bukan penjaga lingkungan air.",
+   "pathwayHint": "Salah satu jalur lewat D3 atau D4 Kesehatan Lingkungan.",
+   "unexpected": true
+  },
+  {
+   "title": "Desainer produk penyaring air",
+   "whatTheyDo": "Mengubah teknologi saring menjadi alat rumah yang murah, mudah dipakai, dan mudah diganti bagiannya.",
+   "demandsMost": "Gigih menguji rancangan sampai benar-benar bekerja.",
+   "whyUnexpected": "Fisika dan desain jarang dibayangkan bertemu dalam satu pekerjaan.",
+   "pathwayHint": "Salah satu jalur lewat Desain Produk atau Teknik, atau portofolio purwarupa yang diuji dengan benar.",
+   "unexpected": true
+  },
+  {
+   "title": "Analis mutu air",
+   "whatTheyDo": "Menguji air atas permintaan warga dan menjelaskan risikonya dengan jelas.",
+   "demandsMost": "Jujur pada hasil uji.",
+   "whyUnexpected": "Kerja laboratorium sering terasa jauh, padahal hasilnya menentukan apa yang diminum keluarga.",
+   "pathwayHint": "Bisa lewat SMK analis kimia atau D3 Analis, lalu pelatihan uji air.",
+   "unexpected": false
+  }
+ ],
+ "note": "Ini titik awal untuk dijelajahi, jadi beri dirimu waktu mencoba sebelum menentukan arah."
+}

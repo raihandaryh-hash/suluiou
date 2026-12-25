@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Bumi & Lingkungan
+Sub-tantangan yang ia soroti: Desa yang belum siap saat bencana datang
+Kelompok yang ingin ia bantu: keluarga di pesisir
+Provinsi: Sulawesi Tengah
+Skill yang ia kenali pada dirinya: suka peta
+Nilai/karakter yang ia sebut: waspada
+</konteks_siswa>
+<bahan_bank>
+- Peringatan dini yang benar-benar sampai dan dipahami warga | Ahli hidrometeorologi (memperkirakan banjir dari hujan dan aliran sungai); Insinyur telekomunikasi (membangun jalur kabar yang tetap hidup saat listrik padam)
+- Peta risiko sampai tingkat kampung | Ahli pemetaan digital (SIG) (memetakan rumah, jalur evakuasi, dan titik rawan); Ahli geologi (membaca bahaya longsor dan patahan)
+- Rumah dan bangunan umum yang tahan guncangan | Ahli teknik konstruksi bangunan (merancang bangunan kuat dengan bahan yang terjangkau); Inspektur bangunan (memeriksa bangunan sebelum bencana mengujinya)
+- Rencana tata ruang yang menjauhkan warga dari bahaya | Perencana lahan (menentukan lahan yang aman untuk dihuni); Analis kebijakan (menyusun usulan aturan hunian di zona rawan)
+</bahan_bank>

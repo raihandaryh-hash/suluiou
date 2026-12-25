@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Bumi & Lingkungan
+Sub-tantangan yang ia soroti: Sungai yang penuh sampah
+Kelompok yang ingin ia bantu: warga tepi sungai
+Provinsi: Kalimantan Selatan
+Skill yang ia kenali pada dirinya: jago menggambar
+Nilai/karakter yang ia sebut: peduli kebersihan
+</konteks_siswa>

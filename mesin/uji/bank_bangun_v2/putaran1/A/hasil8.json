@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Ahli Teknik Penyediaan Air Minum",
+      "whatTheyDo": "Kamu merancang pipa, pompa, dan tampungan agar air sampai ke rumah. Ini mengurangi jalan jauh para ibu.",
+      "demandsMost": "Tangguh menghadapi medan sulit dan kuat berhitung. Minatmu pada fisika sangat terpakai.",
+      "whyUnexpected": "Keran di rumah jarang membuat orang berpikir tentang perancangnya.",
+      "pathwayHint": "Salah satu jalur adalah Teknik Lingkungan atau Teknik Sipil.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli Hidrogeologi",
+      "whatTheyDo": "Kamu mencari dan menilai sumber air tanah supaya pengambilannya aman dan bertahan lama.",
+      "demandsMost": "Tekun membaca data lapangan dengan logika fisika.",
+      "whyUnexpected": "Ilmu tentang air di bawah tanah jarang dikenalkan di sekolah.",
+      "pathwayHint": "Salah satu jalur adalah Teknik Geologi atau Geofisika, lalu pendalaman hidrogeologi.",
+      "unexpected": true
+    },
+    {
+      "title": "Insinyur Pompa Tenaga Surya",
+      "whatTheyDo": "Kamu merancang dan memasang pompa bertenaga matahari untuk desa yang sulit listrik. Kamu bisa bekerja di perusahaan atau membuka usaha.",
+      "demandsMost": "Gigih mencoba dan memperbaiki sistem di lapangan.",
+      "whyUnexpected": "Fisika listrik dan air jarang dibayangkan bertemu di dapur seorang ibu.",
+      "pathwayHint": "Arah yang sedang tumbuh: Teknik Elektro atau Teknik Mesin dengan pelatihan panel surya.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis Mutu Air",
+      "whatTheyDo": "Kamu menguji air agar aman diminum keluarga dan menyarankan cara pengolahannya.",
+      "demandsMost": "Teliti dan jujur pada hasil uji.",
+      "whyUnexpected": "Air yang jernih belum tentu aman, dan pekerjaan pengujinya jarang terlihat.",
+      "pathwayHint": "Salah satu jalur adalah analis kimia, Kimia, atau Kesehatan Lingkungan.",
+      "unexpected": true
+    },
+    {
+      "title": "Tenaga Sanitasi Lingkungan",
+      "whatTheyDo": "Kamu memastikan sumber air, penampungan, dan kebiasaan rumah tangga mendukung kesehatan. Kamu bisa bekerja di puskesmas atau konsultan.",
+      "demandsMost": "Tangguh turun ke lapangan dan sabar menjelaskan.",
+      "whyUnexpected": "Orang mengenal dokter, tetapi jarang mengenal penjaga kesehatan lewat air.",
+      "pathwayHint": "Salah satu jalur adalah studi Kesehatan Lingkungan.",
+      "unexpected": false
+    },
+    {
+      "title": "Pengusaha Layanan Air Bersih",
+      "whatTheyDo": "Kamu mengelola layanan sambungan atau pengantaran air yang terjangkau dan terawat. Ibu-ibu mendapat kembali waktu dan tenaganya.",
+      "demandsMost": "Tangguh mengelola usaha dan adil pada pelanggan.",
+      "whyUnexpected": "Air sering dikira urusan pemerintah saja.",
+      "pathwayHint": "Salah satu jalur adalah belajar teknik air dasar dan manajemen usaha.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, jadi ikuti dulu rasa ingin tahumu tanpa harus mengunci pilihan sekarang."
+}

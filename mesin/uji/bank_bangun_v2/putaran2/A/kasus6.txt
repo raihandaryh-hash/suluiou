@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Keluarga, Anak & Kelompok Rentan
+Sub-tantangan yang ia soroti: Penyandang disabilitas yang terisolasi
+Kelompok yang ingin ia bantu: kakak saya yang tuli
+Provinsi: Jawa Timur
+Skill yang ia kenali pada dirinya: suka merakit barang
+Nilai/karakter yang ia sebut: setia
+</konteks_siswa>

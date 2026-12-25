@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Ahli Pemetaan Digital (SIG)",
+   "whatTheyDo": "Kamu memetakan rumah, jalur evakuasi, dan titik rawan sampai tingkat kampung pesisir.",
+   "demandsMost": "Ketelitian dan kewaspadaan. Kesukaanmu pada peta jadi bekal utama.",
+   "whyUnexpected": "Peta bukan cuma gambar di buku, tetapi alat penyelamat.",
+   "pathwayHint": "Bisa mulai lewat SMK geomatika atau kursus SIG dan portofolio peta, atau D3/S1 Geografi atau Geodesi.",
+   "unexpected": true
+  },
+  {
+   "title": "Perencana Tata Ruang",
+   "whatTheyDo": "Kamu menentukan lahan yang aman untuk dihuni dan jalur lari ke tempat tinggi.",
+   "demandsMost": "Waspada membaca risiko jangka panjang lewat peta.",
+   "whyUnexpected": "Keselamatan sering diputuskan jauh sebelum bencana, di meja perencanaan.",
+   "pathwayHint": "Salah satu jalur: S1 Perencanaan Wilayah dan Kota. Beasiswa bisa kamu cari.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Geologi",
+   "whatTheyDo": "Kamu membaca bahaya patahan, longsor, dan tanah yang bisa kehilangan kekuatan saat gempa.",
+   "demandsMost": "Kewaspadaan membaca tanda alam dan peta bawah tanah.",
+   "whyUnexpected": "Geologi sering dikira hanya soal tambang.",
+   "pathwayHint": "Salah satu jalur: S1 Teknik Geologi. Kuliah dan kerja lapangannya panjang, dan beasiswa bisa dicari.",
+   "unexpected": false
+  },
+  {
+   "title": "Insinyur Telekomunikasi",
+   "whatTheyDo": "Kamu membangun jalur peringatan yang tetap hidup saat listrik padam, sampai ke keluarga pesisir.",
+   "demandsMost": "Waspada dan memikirkan cadangan saat satu alat gagal.",
+   "whyUnexpected": "Peringatan dini tidak berguna bila pesannya tidak sampai. Orang di balik jalurnya jarang terlihat.",
+   "pathwayHint": "Salah satu jalur: D3/S1 Teknik Telekomunikasi. SMK jaringan bisa jadi pijakan awal.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Hidrometeorologi",
+   "whatTheyDo": "Kamu memperkirakan banjir dari hujan dan aliran sungai agar warga bisa bersiap lebih awal.",
+   "demandsMost": "Waspada membaca perubahan, sering lewat peta sebaran hujan.",
+   "whyUnexpected": "Profesi ini jarang dikenal di luar berita cuaca.",
+   "pathwayHint": "Salah satu jalur: S1 Meteorologi, Hidrologi, atau Geografi, termasuk sekolah kedinasan bidang meteorologi.",
+   "unexpected": true
+  },
+  {
+   "title": "Pengawas Bangunan",
+   "whatTheyDo": "Kamu memeriksa rumah dan bangunan umum sebelum guncangan mengujinya, lalu menyarankan perbaikan.",
+   "demandsMost": "Kewaspadaan pada retak kecil dan sambungan lemah.",
+   "whyUnexpected": "Pencegahan jarang disorot, padahal bangunan kuat melindungi satu keluarga.",
+   "pathwayHint": "SMK teknik bangunan ditambah sertifikat kompetensi bisa jadi pintu tanpa sarjana. D3/S1 Teknik Sipil juga jalur yang baik.",
+   "unexpected": false
+  }
+ ],
+ "note": "Ini awal penjelajahanmu, jadi mulai saja dari memetakan lingkungan sekitarmu sambil terus melihat pilihan lain."
+}
