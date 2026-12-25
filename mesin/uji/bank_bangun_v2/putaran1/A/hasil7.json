@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Perawat Lansia",
+      "whatTheyDo": "Kamu merawat lansia di rumah atau pusat layanan dan mengajari keluarga cara mendampingi. Nenek di kampung bisa terpantau rutin.",
+      "demandsMost": "Telaten mengurus hal kecil setiap hari.",
+      "whyUnexpected": "Perawatan lansia di rumah sering dikira cukup ditangani keluarga saja.",
+      "pathwayHint": "Salah satu jalur adalah pendidikan Keperawatan dengan pendalaman keperawatan gerontik.",
+      "unexpected": false
+    },
+    {
+      "title": "Pengembang Aplikasi Kesehatan Lansia",
+      "whatTheyDo": "Kamu membuat pengingat obat, kontak darurat, dan jadwal kunjungan yang mudah dipakai. Kemampuanmu membuat aplikasi sederhana bisa tumbuh di sini.",
+      "demandsMost": "Telaten menguji aplikasi bersama lansia sampai mereka nyaman.",
+      "whyUnexpected": "Aplikasi sering dibuat untuk anak muda, bukan untuk nenek.",
+      "pathwayHint": "Salah satu jalur adalah Informatika atau belajar mandiri dengan portofolio proyek.",
+      "unexpected": false
+    },
+    {
+      "title": "Terapis Okupasi",
+      "whatTheyDo": "Kamu melatih lansia agar tetap mandiri makan, mandi, dan beraktivitas. Kamu juga menyarankan penyesuaian rumah agar aman.",
+      "demandsMost": "Sabar dan kreatif mencari cara yang cocok.",
+      "whyUnexpected": "Profesi ini masih jarang dikenal siswa.",
+      "pathwayHint": "Salah satu jalur adalah pendidikan vokasi Terapi Okupasi.",
+      "unexpected": true
+    },
+    {
+      "title": "Perancang Alat Bantu Lansia",
+      "whatTheyDo": "Kamu merancang alat atau perabot yang memudahkan lansia bergerak dan meminta pertolongan. Karyamu bisa dipakai jauh di luar kampung.",
+      "demandsMost": "Peka mengamati kesulitan sehari-hari.",
+      "whyUnexpected": "Benda sederhana di rumah nenek jarang dilihat sebagai peluang rancangan.",
+      "pathwayHint": "Salah satu jalur adalah Desain Produk atau Teknik, ditambah dasar ergonomi.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengusaha Layanan Pendampingan Lansia",
+      "whatTheyDo": "Kamu membangun layanan kunjungan, teman bicara, dan antar kontrol dengan petugas terlatih. Lansia tidak lagi sendirian dan keluarga terbantu.",
+      "demandsMost": "Amanah dan teratur memimpin tim.",
+      "whyUnexpected": "Menemani lansia jarang dibayangkan sebagai usaha yang profesional.",
+      "pathwayHint": "Arah yang sedang tumbuh: belajar pelatihan caregiver dan kewirausahaan.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti Gerontologi",
+      "whatTheyDo": "Kamu meneliti kehidupan lansia dan apa yang membuat mereka sehat serta dihargai. Temuanmu bisa membantu kebijakan daerah hingga nasional.",
+      "demandsMost": "Tekun mengamati dalam waktu lama.",
+      "whyUnexpected": "Ilmu tentang penuaan jarang dikenalkan di sekolah.",
+      "pathwayHint": "Salah satu jalur adalah Kesehatan Masyarakat, Psikologi, atau Sosiologi dengan minat penuaan.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan rasa sayangmu pada nenek adalah bekal yang baik tanpa harus buru-buru memilih."
+}

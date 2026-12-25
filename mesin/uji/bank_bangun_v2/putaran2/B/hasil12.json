@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Akuntan Lembaga Nirlaba",
+   "whatTheyDo": "Kamu menyusun laporan keuangan masjid yang rapi dan terbuka, sehingga jamaah tahu ke mana dana mengalir.",
+   "demandsMost": "Amanah dan teliti mencatat, dua bekal yang sudah kamu kenali.",
+   "whyUnexpected": "Akuntansi sering dikaitkan dengan perusahaan, padahal masjid juga membutuhkannya.",
+   "pathwayHint": "Salah satu jalur: SMK akuntansi sebagai awal, lalu D3/S1 Akuntansi atau Akuntansi Syariah.",
+   "unexpected": false
+  },
+  {
+   "title": "Auditor",
+   "whatTheyDo": "Kamu memeriksa laporan yayasan dan masjid, lalu menyarankan perbaikan agar kepercayaan terjaga.",
+   "demandsMost": "Kejujuran dan ketelitian, termasuk berani menyampaikan temuan dengan santun.",
+   "whyUnexpected": "Pemeriksaan keuangan lembaga umat jarang terbayang sebagai ladang kerja.",
+   "pathwayHint": "Salah satu jalur: S1 Akuntansi lalu sertifikasi auditor. Jalurnya panjang dan beasiswa bisa dicari.",
+   "unexpected": false
+  },
+  {
+   "title": "Analis Organisasi dan Metode",
+   "whatTheyDo": "Kamu merapikan pembagian tugas, alur kas, dan arsip masjid agar tidak bergantung pada satu orang.",
+   "demandsMost": "Teliti mencatat cara kerja yang berjalan, lalu memperbaikinya.",
+   "whyUnexpected": "Jabatan ini jarang terdengar, padahal inti dari lembaga yang tertata.",
+   "pathwayHint": "Arah yang bisa ditempuh: S1 Manajemen, Administrasi, atau Manajemen Dakwah.",
+   "unexpected": true
+  },
+  {
+   "title": "Perancang Sistem Informasi",
+   "whatTheyDo": "Kamu merancang pencatatan jamaah, zakat, dan program yang sesuai kebiasaan masjid.",
+   "demandsMost": "Amanah menjaga data dan teliti pada rincian.",
+   "whyUnexpected": "Masjid jarang dibayangkan sebagai pengguna teknologi yang serius.",
+   "pathwayHint": "Salah satu jalur: D3/S1 Sistem Informasi, atau kursus dan portofolio.",
+   "unexpected": true
+  },
+  {
+   "title": "Administrator Website dan Data",
+   "whatTheyDo": "Kamu merawat situs dan data masjid, serta menayangkan laporan kas yang mudah dibaca jamaah.",
+   "demandsMost": "Ketelitian memperbarui data dan amanah menjaga akses.",
+   "whyUnexpected": "Keterbukaan butuh orang yang merawatnya setiap pekan.",
+   "pathwayHint": "Bisa tanpa sarjana lewat SMK, kursus, dan portofolio.",
+   "unexpected": true
+  },
+  {
+   "title": "Konsultan Bisnis Usaha Lembaga",
+   "whatTheyDo": "Kamu menilai dan merapikan usaha milik masjid yang halal, agar hasilnya membiayai layanan jamaah.",
+   "demandsMost": "Amanah, karena modalnya titipan umat.",
+   "whyUnexpected": "Masjid bisa punya sumber biaya sendiri, dan perancangnya jarang terlihat.",
+   "pathwayHint": "Salah satu jalur: S1 Manajemen atau Ekonomi Syariah, ditambah pengalaman usaha dan sertifikasi konsultan.",
+   "unexpected": true
+  }
+ ],
+ "note": "Ini titik awal untuk dijelajahi, dan kamu boleh memulainya dari merapikan satu catatan kecil di masjid gampongmu."
+}

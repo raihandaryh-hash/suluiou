@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Teknisi Listrik Tenaga Surya",
+   "whatTheyDo": "Kamu memasang dan merawat panel serta baterai di rumah, sekolah, dan fasilitas desa agar tidak mangkrak.",
+   "demandsMost": "Ketekunan merawat. Kemampuanmu memperbaiki elektronik jadi bekal langsung.",
+   "whyUnexpected": "Sudut yang sering terlewat: perawatan sama pentingnya dengan pemasangan, dan bisa jadi usaha sendiri.",
+   "pathwayHint": "Bisa tanpa sarjana lewat SMK ketenagalistrikan, pelatihan PLTS, dan sertifikat kompetensi.",
+   "unexpected": false
+  },
+  {
+   "title": "Ahli Teknik Sistem Energi Surya",
+   "whatTheyDo": "Kamu menghitung kebutuhan listrik desa dan merancang sistem surya yang pas, tidak kurang dan tidak boros.",
+   "demandsMost": "Tekun berhitung, dibantu pemahamanmu soal rangkaian.",
+   "whyUnexpected": "Orang melihat panelnya, jarang melihat perancangnya.",
+   "pathwayHint": "Salah satu jalur: D4/S1 Teknik Elektro atau Energi Terbarukan. Beasiswa bisa kamu cari.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Teknik Jaringan Listrik Mikro",
+   "whatTheyDo": "Kamu mengatur aliran dan penyimpanan dari sumber kecil, seperti surya dan angin, agar listrik desa stabil.",
+   "demandsMost": "Ketelitian melacak gangguan, kebiasaan yang sudah kamu latih saat memperbaiki alat.",
+   "whyUnexpected": "Jaringan kecil antardusun jarang dikenal sebagai bidang tersendiri.",
+   "pathwayHint": "Arah yang sedang tumbuh: D4/S1 Teknik Elektro arus kuat.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Teknik Pembangkit Skala Kecil",
+   "whatTheyDo": "Kamu merancang pembangkit yang cocok dengan sumber setempat, seperti air, angin, atau limbah tani.",
+   "demandsMost": "Tekun mengukur dan menguji di lapangan.",
+   "whyUnexpected": "Tiap desa punya sumber berbeda, dan jarang ada yang membayangkan merancang khusus untuknya.",
+   "pathwayHint": "Salah satu jalur: S1 Teknik Elektro, Mesin, atau Energi. Jalurnya cukup panjang dan beasiswa bisa dicari.",
+   "unexpected": true
+  },
+  {
+   "title": "Pemilik Usaha Layanan Energi Desa",
+   "whatTheyDo": "Kamu menjual dan merawat listrik surya dengan cara bayar yang terjangkau dan jelas akadnya. Layanan tidak terus bergantung pada bantuan.",
+   "demandsMost": "Ketekunan dan jujur soal biaya. Keahlian servismu menekan ongkos perawatan.",
+   "whyUnexpected": "Listrik desa sering dikira hanya urusan proyek besar.",
+   "pathwayHint": "Bisa dimulai tanpa sarjana dari jasa servis dan pasang, lalu belajar pembukuan dan perizinan usaha.",
+   "unexpected": true
+  },
+  {
+   "title": "Analis Ekonomi Energi",
+   "whatTheyDo": "Kamu menghitung apakah sebuah rencana listrik desa layak dan bermanfaat, sehingga modal mau masuk.",
+   "demandsMost": "Tekun mengumpulkan data biaya dan kebutuhan warga.",
+   "whyUnexpected": "Energi juga butuh orang yang pandai berhitung uang.",
+   "pathwayHint": "Salah satu jalur: S1 Ekonomi, Statistika, atau Teknik Industri.",
+   "unexpected": true
+  }
+ ],
+ "note": "Anggap ini peta pertama, dan kamu bebas mencoba satu alat kecil dulu sebelum menentukan arah."
+}

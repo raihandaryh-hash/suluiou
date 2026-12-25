@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Instruktur Pelatihan Kerja",
+      "whatTheyDo": "Kamu mengajarkan keterampilan seperti las, servis, atau komputer kepada anak muda yang putus sekolah.",
+      "demandsMost": "Mudah berteman, agar peserta tidak malu memulai lagi.",
+      "whyUnexpected": "Mengajar tidak harus di sekolah, dan lembaga kursus bisa kamu dirikan.",
+      "pathwayHint": "Salah satu jalur: kuasai satu keahlian, lalu sertifikasi kompetensi dan metodologi instruktur.",
+      "unexpected": false
+    },
+    {
+      "title": "Spesialis Rekrutmen",
+      "whatTheyDo": "Kamu mencocokkan pencari kerja dengan perusahaan dan membuka jalur masuk yang adil.",
+      "demandsMost": "Keluwesan membangun hubungan dan gigih mencari peluang.",
+      "whyUnexpected": "Di kawasan industri, orang melihat pabriknya, bukan siapa yang memilih pekerjanya.",
+      "pathwayHint": "Salah satu jalur: psikologi atau manajemen SDM, ditambah sertifikasi.",
+      "unexpected": false
+    },
+    {
+      "title": "Konselor Karier",
+      "whatTheyDo": "Kamu membantu anak muda mengenali bekalnya dan memilih langkah belajar atau kerja.",
+      "demandsMost": "Akrab, mendengar, dan tidak cepat menyerah pada seseorang.",
+      "whyUnexpected": "Orang yang bingung arah jarang tahu ada ahli untuk itu.",
+      "pathwayHint": "Salah satu jalur: psikologi atau bimbingan konseling, lalu pelatihan konseling karier.",
+      "unexpected": true
+    },
+    {
+      "title": "Perancang Program Pelatihan",
+      "whatTheyDo": "Kamu menyusun pelatihan yang sesuai kebutuhan industri dan bisa diikuti lulusan tak tamat.",
+      "demandsMost": "Gigih menguji ulang sampai pesertanya benar-benar bisa.",
+      "whyUnexpected": "Peserta melihat kelasnya, jarang melihat perancangnya.",
+      "pathwayHint": "Salah satu jalur: teknologi pendidikan atau pengembangan SDM.",
+      "unexpected": true
+    },
+    {
+      "title": "Wirausaha Sosial",
+      "whatTheyDo": "Kamu membangun usaha yang sengaja melatih dan mempekerjakan anak muda putus sekolah.",
+      "demandsMost": "Daya juang dan kemampuan merangkul tim.",
+      "whyUnexpected": "Membuka lapangan kerja bisa jadi cita-cita, bukan hanya mencarinya.",
+      "pathwayHint": "Salah satu jalur: mulai usaha kecil sambil belajar keuangan dan manajemen.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis Pasar Tenaga Kerja",
+      "whatTheyDo": "Kamu meneliti keterampilan yang dicari dan sebab anak muda tersisih, lalu memberi usulan.",
+      "demandsMost": "Tekun menelusuri data dan mau turun bertanya.",
+      "whyUnexpected": "Kerjanya memengaruhi program besar tetapi jarang tampak.",
+      "pathwayHint": "Salah satu jalur: statistik, ekonomi, atau sosiologi.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, jadi kamu boleh berubah pikiran sambil belajar."
+}

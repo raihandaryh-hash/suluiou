@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Guru Sekolah Dasar",
+      "whatTheyDo": "Kamu mengajar dan bisa membangun cara kerja tim guru yang saling meringankan.",
+      "demandsMost": "Menghargai orang, termasuk rekan yang sedang lelah.",
+      "whyUnexpected": "Guru juga bisa merancang bahan ajar bersama sehingga beban tidak diulang sendiri-sendiri.",
+      "pathwayHint": "Salah satu jalur: S1 PGSD, lalu pendidikan profesi guru.",
+      "unexpected": false
+    },
+    {
+      "title": "Tenaga Administrasi Sekolah",
+      "whatTheyDo": "Kamu menata data, surat, dan jadwal agar guru punya lebih banyak waktu mengajar.",
+      "demandsMost": "Kerapian mengatur jadwal, bekal yang sudah kamu punya.",
+      "whyUnexpected": "Perannya jarang dipuji, padahal administrasi yang berantakan sering jatuh ke meja guru.",
+      "pathwayHint": "Salah satu jalur: SMK manajemen perkantoran atau pendidikan administrasi.",
+      "unexpected": false
+    },
+    {
+      "title": "Pengembang Kurikulum",
+      "whatTheyDo": "Kamu merancang kurikulum dan perangkat ajar yang padat manfaat serta masuk akal dikerjakan.",
+      "demandsMost": "Menghargai masukan guru yang akan memakainya.",
+      "whyUnexpected": "Siswa melihat pelajarannya, jarang melihat siapa yang menyusunnya.",
+      "pathwayHint": "Salah satu jalur: pengalaman mengajar lalu studi pengembangan kurikulum.",
+      "unexpected": true
+    },
+    {
+      "title": "Perancang Teknologi Pembelajaran",
+      "whatTheyDo": "Kamu membuat alat dan bahan digital yang memangkas pekerjaan berulang guru.",
+      "demandsMost": "Kerapian menyusun alur dan mau menguji bersama pengguna.",
+      "whyUnexpected": "Teknologi yang baik terasa biasa saja, sehingga perancangnya tak terlihat.",
+      "pathwayHint": "Arah yang sedang tumbuh: S1 Teknologi Pendidikan atau portofolio desain pembelajaran.",
+      "unexpected": true
+    },
+    {
+      "title": "Psikolog Pendidikan",
+      "whatTheyDo": "Kamu memahami sumber kelelahan guru dan membantu sekolah memperbaiki dukungannya.",
+      "demandsMost": "Mendengar dengan hormat dan menjaga rahasia.",
+      "whyUnexpected": "Psikolog di sekolah sering dikira hanya untuk murid.",
+      "pathwayHint": "Salah satu jalur: S1 Psikologi lalu pendidikan profesi psikolog.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis Kebijakan Pendidikan",
+      "whatTheyDo": "Kamu meneliti beban kerja guru dan menyusun usulan perbaikan dari tingkat daerah sampai nasional.",
+      "demandsMost": "Ketelitian dan sikap adil pada banyak suara.",
+      "whyUnexpected": "Kerjanya berupa kajian, jauh dari ruang kelas yang kamu lihat.",
+      "pathwayHint": "Salah satu jalur: studi pendidikan, administrasi publik, atau statistik, ditambah latihan menulis kajian.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan rasa peduli pada gurumu sudah langkah yang baik."
+}

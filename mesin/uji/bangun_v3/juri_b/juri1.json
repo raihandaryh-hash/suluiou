@@ -1,0 +1,232 @@
+{
+ "menang": {
+  "1": "Y",
+  "2": "Y",
+  "3": "X",
+  "4": "X",
+  "5": "Y",
+  "6": "X",
+  "7": "X",
+  "8": "Y",
+  "9": "X",
+  "10": "X",
+  "11": "X",
+  "12": "X"
+ },
+ "b": {
+  "1": "Y",
+  "2": "Y",
+  "3": "X",
+  "4": "X",
+  "5": "seri",
+  "6": "X",
+  "7": "X",
+  "8": "Y",
+  "9": "X",
+  "10": "X",
+  "11": "X",
+  "12": "seri"
+ },
+ "c": {
+  "1": "Y",
+  "2": "Y",
+  "3": "seri",
+  "4": "X",
+  "5": "Y",
+  "6": "X",
+  "7": "X",
+  "8": "Y",
+  "9": "X",
+  "10": "seri",
+  "11": "X",
+  "12": "X"
+ },
+ "d": {
+  "1": "seri",
+  "2": "Y",
+  "3": "X",
+  "4": "X",
+  "5": "Y",
+  "6": "Y",
+  "7": "X",
+  "8": "Y",
+  "9": "X",
+  "10": "X",
+  "11": "Y",
+  "12": "X"
+ },
+ "alasan": {
+  "1": "Gerobak bermotor dan servis motor keliling paling pas dengan bekal motor serta tuntutan langsung kerja; X lebih rapi soal hujan tetapi gerobak dorongnya tetap menyisakan jalan dua jam.",
+  "2": "Peta sumur tawar dan antar air berbayar menjawab beban galon; X memuat pinjam jerigen yang lemah dan sulingan panci untuk mandi yang hasilnya tidak akan cukup.",
+  "3": "Peta gambar dan tongkat bergambar memakai bakat gambar langsung untuk masalah air; ember hujan dan tanda jerigen di Y tidak menjawab kemarau.",
+  "4": "X menawarkan lima arah berbeda dengan pemasukan cepat, sedangkan hampir semua gagasan Y berputar pada nota utang.",
+  "5": "Y memakai mata perawat tanpa tindakan klinis dan punya antar bubur sebagai usaha; X langsung memeriksa tensi dan obat setelah 15 tahun berhenti.",
+  "6": "Catatan tanda bersama wali kelas dan panduan guru menjangkau 400 murid, walau kotak tanpa namanya bertentangan dengan janji mendatangi penulisnya.",
+  "7": "X lebih beragam dan bertumpu pada masakan serta kepercayaan tetangga; buku tugas dan catatan sore Y menuntut orang tua yang justru masih di kebun.",
+  "8": "Kapal angkut sampah berbayar, peta sumbatan, dan dermaga pilah benar-benar memakai 25 tahun di kapal; X menyarankan mencuci dan mengisi jerigen di sungai tercemar.",
+  "9": "X merentang dari kebun wakaf, rak jemur, jual bersama, sampai bantuan beasiswa, sedangkan empat gagasan lain di Y berkisar pada jemur dan catat.",
+  "10": "Forum anak muda, peta aset, dan kisah untuk perantau menyentuh soal desa yang ditinggalkan; Y banyak berisi baca dan tulis surat.",
+  "11": "Aplikasi yang menyimak bacaan dan pojok warung kopi lebih berani serta memakai informatika lebih dalam, walau ketepatan penilaian otomatisnya belum terjamin.",
+  "12": "X menyebut telur, ikan, dan cek tumbuh kembang di puskesmas dengan pendamping dewasa; bubur murah di Y belum tentu memperbaiki gizi."
+ },
+ "salah_pasangan": [
+  {
+   "kasus": 1,
+   "huruf": "X",
+   "kutipan": "ibu-ibu datang mengambil air sebelum kemarau tiba",
+   "masalah": "Simpanan justru diambil sebelum masa sumur kering, padahal gunanya untuk kemarau."
+  },
+  {
+   "kasus": 2,
+   "huruf": "X",
+   "kutipan": "tetes air tawar mengalir ke wadah untuk cuci dan mandi",
+   "masalah": "Penyuling surya sekecil panci hanya menghasilkan sedikit air sehari, tidak cukup untuk cuci dan mandi."
+  },
+  {
+   "kasus": 3,
+   "huruf": "Y",
+   "kutipan": "menampung air hujan di ember bekas di tiap rumah",
+   "masalah": "Ember tidak menyimpan cukup air sampai Agustus, dan tanpa tutup menjadi sarang nyamuk."
+  },
+  {
+   "kasus": 3,
+   "huruf": "X",
+   "kutipan": "untuk mencari titik air baru",
+   "masalah": "Catatan sumur yang kering duluan tidak cukup untuk menentukan titik gali baru."
+  },
+  {
+   "kasus": 5,
+   "huruf": "X",
+   "kutipan": "mengecek tensi dan obat",
+   "masalah": "Ia berhenti 15 tahun; perlu penyegaran dan hubungan dengan puskesmas sebelum mengurus obat."
+  },
+  {
+   "kasus": 6,
+   "huruf": "X",
+   "kutipan": "menulis perasaannya tanpa nama, dan ia membacanya tiap pagi lalu mendatangi murid yang tulisannya berat",
+   "masalah": "Mustahil bila sungguh tanpa nama, dan bila dilacak melanggar janji kerahasiaan."
+  },
+  {
+   "kasus": 6,
+   "huruf": "Y",
+   "kutipan": "Murid menempelkan kertas berisi kata seperti lelah atau bingung di papan koridor",
+   "masalah": "Perasaan dipajang di tempat umum; murid pendiam bisa terlihat, dan guru tidak tahu siapa yang perlu ditolong."
+  },
+  {
+   "kasus": 7,
+   "huruf": "Y",
+   "kutipan": "orang tua memeriksanya sore hari",
+   "masalah": "Orang tua masih di kebun sampai magrib menurut keadaan yang ia tulis."
+  },
+  {
+   "kasus": 8,
+   "huruf": "X",
+   "kutipan": "dipakai warga mengisi jerigen dan mencuci",
+   "masalah": "Tepi yang bebas sampah tidak membuat air sungai aman dipakai."
+  },
+  {
+   "kasus": 11,
+   "huruf": "Y",
+   "kutipan": "Kelas mengaji berdua di rumah | Beberapa bapak datang ke rumahmu",
+   "masalah": "Judul berdua bertentangan dengan gambaran beberapa bapak, padahal malu adalah inti masalahnya."
+  },
+  {
+   "kasus": 11,
+   "huruf": "X",
+   "kutipan": "aplikasi menandai huruf yang keliru",
+   "masalah": "Penilaian makhraj otomatis masih rawan salah; perlu pengecekan guru."
+  },
+  {
+   "kasus": 12,
+   "huruf": "Y",
+   "kutipan": "memasak bubur dari bahan dapur yang murah",
+   "masalah": "Tidak menyebut lauk berprotein, padahal masalahnya anak hanya makan nasi dan kuah."
+  }
+ ],
+ "salah_jalan": [
+  {
+   "kasus": 1,
+   "kutipan": "air hujan pertama sudah tertampung di sana",
+   "masalah": "Hujan tidak bisa dijanjikan minggu ini, terlebih di NTT yang kemaraunya panjang; langkah pertamanya pun baru mengukur atap.",
+   "usul": "Hasil tahap Minggu ini harus sepenuhnya di tangan pembaca dan tidak bergantung pada musim atau cuaca."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "kuras bak saat musim kemarau tiba",
+   "masalah": "Air simpanan dibuang tepat ketika mulai dibutuhkan.",
+   "usul": "Periksa setiap anjuran perawatan terhadap tujuan alatnya; tampungan dibersihkan menjelang hujan, bukan di awal kemarau."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "Satu tampungan dari drum bekas",
+   "masalah": "Tidak ada peringatan soal drum bekas bahan kimia atau oli, padahal airnya mungkin diminum.",
+   "usul": "Bila menyarankan wadah bekas untuk air, wajib sebut hanya bekas bahan pangan dan air minum harus diolah."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "sumur kampung tidak lagi jadi satu-satunya tempat berharap",
+   "masalah": "Tampungan kecil tidak dihitung terhadap kebutuhan berbulan-bulan, sehingga harapannya berlebihan.",
+   "usul": "Untuk gagasan simpan air, nyatakan jujur berapa lama kira-kira volumenya bertahan dan batas gunanya."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "Sambung potongan talang bekas dengan paku dan kawat",
+   "masalah": "Lubang paku tanpa perapat justru membuat sambungan bocor.",
+   "usul": "Untuk langkah teknis, sebut bahan yang memenuhi fungsi utamanya, misalnya perapat pada sambungan air."
+  },
+  {
+   "kasus": 5,
+   "kutipan": "Biaya bisa diringankan lewat KIP Kuliah",
+   "masalah": "KIP Kuliah ditujukan bagi lulusan sekolah menengah yang baru, bukan orang berumur 46 tahun.",
+   "usul": "Sebut KIP Kuliah hanya untuk siswa atau lulusan baru; untuk orang dewasa tawarkan kursus atau penyegaran."
+  },
+  {
+   "kasus": 5,
+   "kutipan": "Keperawatan untuk mengenali tanda sakit pada lansia",
+   "masalah": "Ia dulu perawat; menyarankan kuliah dari awal dan diam soal penyegaran atau izin praktik mengabaikan bekalnya.",
+   "usul": "Bila pembaca pernah berprofesi, mulai dari penyegaran ilmu dan status izinnya, bukan pendidikan dasar profesi itu."
+  },
+  {
+   "kasus": 5,
+   "kutipan": "satu anak di rantau sudah menerima kabar ibunya",
+   "masalah": "Kabar kesehatan dikirim tanpa menyebut persetujuan lansianya.",
+   "usul": "Setiap pencatatan atau pengiriman kabar orang lain harus didahului izin orang itu."
+  },
+  {
+   "kasus": 5,
+   "kutipan": "Mencari pekerjaan yang bisa dikerjakan dari rumah",
+   "masalah": "Penopang nafkah selama merintis hanya berupa anjuran umum tanpa jenis kerja.",
+   "usul": "Bagian sambil harus menyebut satu pekerjaan nyata yang cocok dengan bekal pembaca."
+  },
+  {
+   "kasus": 9,
+   "kutipan": "Setahun lagi | Panen pertama sudah dijemur",
+   "masalah": "Kopi dari bibit umumnya baru berbuah sekitar tiga tahun, jadi panen setahun mustahil.",
+   "usul": "Cocokkan tiap tahap dengan umur biologis tanaman atau ternak, lalu isi tahun pertama dengan hasil antara seperti mengolah kopi petani yang sudah berbuah."
+  },
+  {
+   "kasus": 9,
+   "kutipan": "Minta pengurus mencatat kesepakatan tertulis dulu",
+   "masalah": "Nazhir dan peruntukan ikrar wakaf tidak disebut; izin pengurus masjid saja belum tentu cukup.",
+   "usul": "Untuk tanah wakaf, wajib sebut nazhir, peruntukan ikrar, dan rujukan KUA atau Badan Wakaf Indonesia."
+  },
+  {
+   "kasus": 9,
+   "kutipan": "Menjual kopi kering langsung ke pembeli yang dikenal",
+   "masalah": "Tidak dipisahkan mana nafkah pribadi dan mana hasil kebun wakaf yang menjadi hak beasiswa.",
+   "usul": "Bila ada harta wakaf atau amanah, pisahkan tegas hasilnya dari penghasilan pribadi pembaca."
+  },
+  {
+   "kasus": 12,
+   "kutipan": "Tanya satu ibu tetangga, biasanya ia masak apa untuk anak",
+   "masalah": "Anak dua tahun yang kecil sekali tidak diarahkan untuk ditimbang dan diperiksa di posyandu atau puskesmas.",
+   "usul": "Bila ada tanda anak bermasalah tumbuh, langkah pertama wajib mengajak keluarganya ke posyandu atau puskesmas."
+  },
+  {
+   "kasus": 12,
+   "kutipan": "Ibu-ibu atau keluarga yang ikut memasak, yang wajar membayar sedikit",
+   "masalah": "Pembayarnya keluarga yang anaknya hanya makan nasi dan kuah; kemampuan bayarnya tidak dibahas jujur.",
+   "usul": "Bila penerima manfaat tidak mampu, cari pembayar lain dan katakan terus terang bila kegiatan itu belum menafkahi."
+  }
+ ]
+}

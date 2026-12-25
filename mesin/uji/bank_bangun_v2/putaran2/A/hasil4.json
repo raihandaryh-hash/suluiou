@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Guru Sekolah Dasar",
+      "whatTheyDo": "Kamu membimbing anak perkebunan belajar membaca, berhitung, dan percaya diri.",
+      "demandsMost": "Bercerita dengan hidup, supaya pelajaran terasa dekat.",
+      "whyUnexpected": "Di kawasan kebun, guru juga bisa merancang belajar yang mengikuti irama hidup keluarga.",
+      "pathwayHint": "Salah satu jalur: S1 PGSD, lalu pendidikan profesi guru.",
+      "unexpected": false
+    },
+    {
+      "title": "Guru Pendidikan Anak Usia Dini",
+      "whatTheyDo": "Kamu membangun dasar bahasa dan kebiasaan belajar sejak kecil.",
+      "demandsMost": "Kesabaran dan cerita yang menarik perhatian anak.",
+      "whyUnexpected": "Bimbingan paling awal sering terlewat, dan lembaganya bisa kamu rintis sendiri.",
+      "pathwayHint": "Salah satu jalur: S1 PG PAUD.",
+      "unexpected": false
+    },
+    {
+      "title": "Penulis Buku Anak",
+      "whatTheyDo": "Kamu menulis cerita berlatar kebun dan budaya setempat agar anak mau membaca.",
+      "demandsMost": "Kemampuan bercerita yang diasah lewat banyak revisi.",
+      "whyUnexpected": "Orang hafal bukunya, jarang membayangkan menulisnya sebagai profesi.",
+      "pathwayHint": "Salah satu jalur: sastra atau pendidikan bahasa, ditambah portofolio karya.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengembang Media Pembelajaran",
+      "whatTheyDo": "Kamu membuat audio, komik, atau modul yang bisa dipakai tanpa internet lancar.",
+      "demandsMost": "Menerjemahkan pelajaran sulit menjadi cerita sederhana.",
+      "whyUnexpected": "Peran ini bekerja di belakang layar tetapi bisa menjangkau banyak kebun sekaligus.",
+      "pathwayHint": "Arah yang sedang tumbuh: Teknologi Pendidikan atau desain komunikasi visual.",
+      "unexpected": true
+    },
+    {
+      "title": "Spesialis Tanggung Jawab Sosial Perusahaan",
+      "whatTheyDo": "Kamu merancang dukungan perusahaan perkebunan untuk ruang belajar dan pembimbing yang berkelanjutan.",
+      "demandsMost": "Meyakinkan pihak perusahaan dengan cerita yang jujur dari lapangan.",
+      "whyUnexpected": "Siswa jarang tahu bahwa di dalam perusahaan ada orang yang mengurus dampak sosial.",
+      "pathwayHint": "Salah satu jalur: komunikasi, ilmu sosial, atau manajemen, lalu pengalaman pengembangan masyarakat.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti Pendidikan",
+      "whatTheyDo": "Kamu mencari tahu mengapa anak kebun belajar sendirian dan cara apa yang membantu.",
+      "demandsMost": "Rasa ingin tahu untuk mendengar cerita keluarga dengan teliti.",
+      "whyUnexpected": "Temuannya jarang terlihat, padahal bisa mengubah cara daerah melayani sekolah.",
+      "pathwayHint": "Salah satu jalur: S1 pendidikan atau sosiologi, lalu studi lanjut riset.",
+      "unexpected": true
+    }
+  ],
+  "note": "Daftar ini hanya titik awal untuk dijelajahi, jadi kamu boleh mencoba dulu sebelum memilih."
+}

@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kepemimpinan & Tata Kelola
+Sub-tantangan yang ia soroti: Lembaga umat yang dikelola seadanya
+Kelompok yang ingin ia bantu: masjid di gampong
+Provinsi: Aceh
+Skill yang ia kenali pada dirinya: teliti mencatat
+Nilai/karakter yang ia sebut: amanah
+</konteks_siswa>
+<bahan_bank>
+- Masjid dan yayasan dengan keuangan yang rapi dan terbuka | Akuntan keuangan (menyusun laporan yang bisa dipertanggungjawabkan); Auditor (memeriksa laporan dan memberi saran perbaikan)
+- Rencana jangka panjang lembaga | Manajer perencanaan strategis (menyusun arah dan ukuran keberhasilan); Analis organisasi dan metode (merapikan pembagian tugas dan cara kerja)
+- Usaha milik lembaga yang membiayai layanannya | Manajer pengembangan bisnis (menemukan usaha yang cocok dengan kekuatan lembaga); Konsultan bisnis (menilai kelayakan usaha dan memperbaiki pengelolaannya)
+- Sistem data jamaah dan program yang dipakai bersama | Perancang sistem (merancang sistem yang sesuai kebiasaan lembaga); Spesialis tata kelola keamanan siber (menjaga data jamaah tetap aman); Administrator website (merawat situs dan data lembaga)
+</bahan_bank>

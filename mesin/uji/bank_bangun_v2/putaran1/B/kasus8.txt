@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pangan, Air & Keberlanjutan
+Sub-tantangan yang ia soroti: Air bersih yang belum mengalir ke semua rumah
+Kelompok yang ingin ia bantu: ibu-ibu yang berjalan jauh mengambil air
+Provinsi: Nusa Tenggara Barat
+Skill yang ia kenali pada dirinya: suka fisika
+Nilai/karakter yang ia sebut: tangguh
+</konteks_siswa>
+<bahan_bank>
+- Jaringan air bersih desa yang sanggup dirawat warganya | Ahli teknik pengairan (merancang sumber, pipa, dan penampungannya); Operator mesin pengolahan air (menjaga air tetap layak minum setiap hari)
+- Penyaring air murah untuk rumah dan sekolah | Ahli teknik kimia (merancang bahan dan cara penyaringannya); Desainer produk (menjadikannya alat yang mudah dipakai dan diganti)
+- Pencarian dan perlindungan mata air | Ahli hidrologi (menemukan cadangan air dan menghitung batas ambilnya); Manajer konservasi air (menjaga hutan dan tanah peresapannya)
+- Pengujian air yang bisa diminta warga | Analis mutu air (menguji air dan menjelaskan risikonya); Sanitarian (memperbaiki sumber pencemaran di sekitar sumur)
+</bahan_bank>

@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pendidikan & Ilmu
+Sub-tantangan yang ia soroti: Guru yang kelelahan
+Kelompok yang ingin ia bantu: guru SD saya
+Provinsi: Banten
+Skill yang ia kenali pada dirinya: rapi mengatur jadwal
+Nilai/karakter yang ia sebut: menghargai orang
+</konteks_siswa>

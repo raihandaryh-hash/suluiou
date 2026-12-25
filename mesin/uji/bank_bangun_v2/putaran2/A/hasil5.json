@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Pekerja Sosial Profesional",
+      "whatTheyDo": "Kamu menilai kebutuhan anak jalanan, menghubungkannya ke keluarga, sekolah, dan layanan, lalu mengawal kasusnya.",
+      "demandsMost": "Sikap adil dan berani bicara untuk hak anak, tanpa mengabaikan suaranya.",
+      "whyUnexpected": "Ini profesi dengan ilmu dan sertifikasi, bukan sekadar kegiatan amal.",
+      "pathwayHint": "Salah satu jalur: S1 Kesejahteraan Sosial atau Pekerjaan Sosial, lalu sertifikasi.",
+      "unexpected": false
+    },
+    {
+      "title": "Advokat",
+      "whatTheyDo": "Kamu membela anak yang haknya dilanggar dan membantu urusan hukum identitas atau pengasuhannya.",
+      "demandsMost": "Berani bicara dengan bukti dan tetap adil.",
+      "whyUnexpected": "Pengacara sering dibayangkan mengurus perkara besar, bukan anak yang tak punya pendamping.",
+      "pathwayHint": "Salah satu jalur: S1 Hukum, pendidikan advokat, dan ujian profesi.",
+      "unexpected": false
+    },
+    {
+      "title": "Psikolog Anak",
+      "whatTheyDo": "Kamu membantu anak pulih dari pengalaman berat dan membangun rasa aman.",
+      "demandsMost": "Kesabaran mendengar tanpa menghakimi.",
+      "whyUnexpected": "Luka batin anak jalanan tidak kelihatan, begitu juga orang yang merawatnya.",
+      "pathwayHint": "Salah satu jalur: S1 Psikologi lalu pendidikan profesi psikolog.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis Kebijakan Perlindungan Anak",
+      "whatTheyDo": "Kamu meneliti mengapa anak luput dari layanan dan mengusulkan perbaikan aturan serta anggaran.",
+      "demandsMost": "Keberanian menyampaikan temuan yang tidak nyaman.",
+      "whyUnexpected": "Dampaknya luas tetapi dikerjakan lewat data dan naskah.",
+      "pathwayHint": "Salah satu jalur: hukum, kebijakan publik, atau kesejahteraan sosial.",
+      "unexpected": true
+    },
+    {
+      "title": "Jurnalis Data dan Investigasi",
+      "whatTheyDo": "Kamu mengungkap pola penelantaran dan eksploitasi dengan bukti, sambil melindungi identitas anak.",
+      "demandsMost": "Berani bertanya dan adil pada semua pihak.",
+      "whyUnexpected": "Jurnalisme jarang dipandang sebagai jalan melindungi anak.",
+      "pathwayHint": "Salah satu jalur: jurnalistik atau ilmu komunikasi, ditambah portofolio liputan.",
+      "unexpected": true
+    },
+    {
+      "title": "Wirausaha Sosial",
+      "whatTheyDo": "Kamu membangun usaha yang membuka pelatihan dan penghasilan bagi keluarga rentan, agar anak tak perlu di jalan.",
+      "demandsMost": "Berani menawarkan gagasan dan adil dalam membagi hasil.",
+      "whyUnexpected": "Akar masalah sering ada di ekonomi keluarga.",
+      "pathwayHint": "Salah satu jalur: belajar manajemen usaha, lalu mulai dari usaha kecil yang teruji.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan kamu tidak harus memutuskan semuanya sekarang."
+}

@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Psikolog Klinis Remaja",
+      "whatTheyDo": "Kamu membantu remaja asrama memahami dan mengolah beban yang lama dipendam. Kamu juga bisa merancang cara deteksi dini bersama sekolah.",
+      "demandsMost": "Sabar mendengar tanpa cepat menghakimi. Bekalmu sebagai pendengar cocok sekali di sini.",
+      "whyUnexpected": "Profesi ini dikenal, tetapi tidak hanya bekerja di ruang praktik. Kamu bisa membangun sistem dukungan untuk satu asrama penuh.",
+      "pathwayHint": "Salah satu jalur adalah S1 Psikologi lalu pendidikan profesi psikolog.",
+      "unexpected": false
+    },
+    {
+      "title": "Konselor Sekolah dan Asrama",
+      "whatTheyDo": "Kamu menjadi tempat bercerita yang aman dan menyusun program bimbingan. Kamu melatih pembina asrama mengenali tanda remaja yang menarik diri.",
+      "demandsMost": "Kepercayaan yang dibangun pelan-pelan, butuh kesabaranmu.",
+      "whyUnexpected": "Banyak orang mengira guru BK hanya mengurus pelanggaran. Padahal ia bisa mengubah suasana asrama.",
+      "pathwayHint": "Salah satu jalur adalah S1 Bimbingan dan Konseling, lalu pendidikan profesi konselor.",
+      "unexpected": false
+    },
+    {
+      "title": "Perawat Kesehatan Jiwa",
+      "whatTheyDo": "Kamu memantau kesehatan jiwa remaja lewat puskesmas atau klinik sekolah. Kamu menghubungkan yang butuh bantuan lanjut ke tenaga yang tepat.",
+      "demandsMost": "Peka membaca perubahan kecil pada orang lain.",
+      "whyUnexpected": "Perawat sering dibayangkan hanya merawat luka. Sisi jiwanya jarang terlihat.",
+      "pathwayHint": "Salah satu jalur adalah pendidikan Keperawatan dan profesi Ners, lalu pendalaman keperawatan jiwa.",
+      "unexpected": true
+    },
+    {
+      "title": "Penulis Konten Edukasi Kesehatan",
+      "whatTheyDo": "Kamu menulis buku, modul, atau komik yang membuat remaja merasa dimengerti. Tulisanmu menunjukkan cara meminta bantuan dengan aman.",
+      "demandsMost": "Menulis jernih dan penuh empati. Ini dekat dengan kegemaranmu menulis.",
+      "whyUnexpected": "Menulis jarang dianggap pekerjaan kesehatan. Padahal satu modul bisa menjangkau banyak asrama.",
+      "pathwayHint": "Salah satu jalur adalah studi Komunikasi, Kesehatan Masyarakat, atau Psikologi disertai portofolio tulisan.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti Kesehatan Masyarakat",
+      "whatTheyDo": "Kamu meneliti mengapa remaja asrama enggan bercerita dan menguji cara yang membantu. Hasilnya bisa jadi dasar kebijakan sekolah di NTT dan daerah lain.",
+      "demandsMost": "Teliti dan sabar mengumpulkan cerita. Kemampuanmu mendengar berguna saat wawancara.",
+      "whyUnexpected": "Peneliti jarang terlihat karena kerjanya di balik kebijakan.",
+      "pathwayHint": "Salah satu jalur adalah S1 Kesehatan Masyarakat atau Psikologi, lalu belajar metode riset.",
+      "unexpected": true
+    },
+    {
+      "title": "Perancang Layanan Digital Kesehatan Jiwa",
+      "whatTheyDo": "Kamu merancang layanan cerita atau konseling jarak jauh yang aman dan menjaga rahasia. Ini membantu daerah yang jauh dari psikolog.",
+      "demandsMost": "Empati pada pengguna dan ketekunan mencoba ulang rancangan.",
+      "whyUnexpected": "Teknologi kesehatan sering dikira hanya urusan pemrogram. Pendengar yang baik sangat dibutuhkan untuk merancangnya.",
+      "pathwayHint": "Arah yang sedang tumbuh: belajar desain pengalaman pengguna bersama dasar psikologi.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini baru titik awal untuk dijelajahi, jadi kamu boleh mencoba, bertanya, dan berubah arah pelan-pelan."
+}

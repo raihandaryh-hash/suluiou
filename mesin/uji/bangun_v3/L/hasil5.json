@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Perawat geriatri",
+      "whatTheyDo": "Merawat lansia yang sakit atau perlu pemantauan rutin, termasuk obat dan tekanan darah. Ia bekerja di rumah sakit, klinik, atau layanan perawatan di rumah.",
+      "demandsMost": "Ketelitian memantau kondisi lansia dan kesabaran menghadapi keluhan yang berulang. Sifat telaten yang kamu sebut sangat pas dengan pekerjaan ini.",
+      "whyUnexpected": "Banyak yang mengira perawat hanya bekerja di rumah sakit, padahal lansia juga butuh perawatan di rumah. Sudut ini mungkin sudah pernah kamu rasakan dari pengalaman dulu.",
+      "pathwayHint": "Pengalaman keperawatan yang pernah kamu miliki bisa diperbarui lewat pelatihan geriatri dan uji kompetensi. Ini salah satu jalur yang bisa dijajaki kembali setelah jeda panjang.",
+      "unexpected": false
+    },
+    {
+      "title": "Pemilik layanan perawatan lansia di rumah",
+      "whatTheyDo": "Membuka usaha yang mendatangi rumah lansia untuk perawatan harian, pemantauan obat, dan kunjungan rutin. Usahanya bisa dikelola bersama beberapa perawat.",
+      "demandsMost": "Tanggung jawab kepada keluarga pasien dan ketelitian mengatur jadwal. Pengalamanmu sebagai perawat menjadi modal yang nyata.",
+      "whyUnexpected": "Layanan lansia di rumah belum banyak dikenal, padahal banyak keluarga tinggal berjauhan dari orang tuanya. Sudut ini mungkin belum kamu pikirkan.",
+      "pathwayHint": "Perizinan usaha layanan kesehatan dan pengelolaan usaha kecil, bisa dimulai dari pengalaman yang sudah kamu miliki. Ini salah satu jalur yang sedang berkembang.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli gerontologi",
+      "whatTheyDo": "Mempelajari proses menua serta kebutuhan lansia dari sisi kesehatan, sosial, dan ekonomi. Ia menyusun pendekatan agar lansia tetap berdaya.",
+      "demandsMost": "Kemampuan membaca data dan kepekaan pada kebutuhan lansia. Ketelatenan dalam mengamati perubahan kecil juga sangat dibutuhkan.",
+      "whyUnexpected": "Bidang ini jarang dibahas di sekolah, padahal kebutuhan lansia semakin kompleks. Sudut ini sering luput dari perhatian.",
+      "pathwayHint": "S1 keperawatan, kesehatan masyarakat, atau psikologi, lalu pendalaman gerontologi. Arahnya sedang berkembang dan bisa ditempuh bertahap.",
+      "unexpected": true
+    },
+    {
+      "title": "Fisioterapis geriatri",
+      "whatTheyDo": "Membantu lansia memulihkan gerak, keseimbangan, dan kemandirian sehari-hari. Ia bekerja di klinik atau praktik mandiri.",
+      "demandsMost": "Kesabaran melatih gerakan yang diulang-ulang dan ketelitian menilai kondisi tubuh. Ketelatenanmu menjadi kekuatan utama di sini.",
+      "whyUnexpected": "Banyak yang tidak sadar fisioterapi sangat membantu lansia tetap mandiri di rumah. Sudut ini sering luput dari perhatian.",
+      "pathwayHint": "D4 atau S1 fisioterapi, lalu sertifikasi sesuai aturan. Ini jalur yang butuh waktu, tetapi hasilnya bisa dirasakan langsung oleh pasien.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengasuh lansia bersertifikat",
+      "whatTheyDo": "Mendampingi aktivitas harian lansia seperti makan, mandi, dan minum obat. Ia bisa bekerja untuk keluarga atau lewat agen perawatan.",
+      "demandsMost": "Ketelitian dan kesabaran yang tetap terjaga di hari yang berat. Sifat telaten yang kamu miliki sangat dibutuhkan di sini.",
+      "whyUnexpected": "Peran ini sering dianggap kerja kasar, padahal menuntut keterampilan dan empati. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "Pelatihan pengasuhan lansia dan sertifikat kompetensi kerja. Ini salah satu jalur yang bisa ditempuh dengan waktu yang relatif singkat.",
+      "unexpected": false
+    },
+    {
+      "title": "Terapis okupasi",
+      "whatTheyDo": "Membantu lansia tetap bisa beraktivitas sehari-hari, misalnya berpakaian dan memasak sendiri. Ia juga menyarankan penyesuaian rumah agar lebih aman.",
+      "demandsMost": "Kreativitas menyusun latihan dan kesabaran menemani proses pemulihan. Pengalamanmu mengenali kebutuhan pasien menjadi bekal yang kuat.",
+      "whyUnexpected": "Terapi okupasi jarang dikenal, padahal ia membantu lansia tetap mandiri lebih lama di rumah. Sudut ini mungkin belum pernah kamu dengar.",
+      "pathwayHint": "S1 atau profesi terapi okupasi, lalu praktik di klinik atau rumah pasien. Ini arah yang sedang tumbuh.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu tetapkan."
+}

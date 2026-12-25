@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Teknisi alat dan mesin pertanian",
+   "whatTheyDo": "Merawat dan memodifikasi traktor, pompa, dan mesin panen agar kerja petani sepuh lebih ringan. Ia bisa membuka bengkel keliling sendiri.",
+   "demandsMost": "Ketekunan mencari sumber kerusakan. Kemampuanmu membenahi motor adalah bekal yang dekat sekali.",
+   "whyUnexpected": "Bengkel sering dibayangkan hanya untuk kendaraan jalan raya.",
+   "pathwayHint": "Bisa dimulai dari SMK teknik mesin atau alat pertanian, magang di bengkel, atau sertifikasi kompetensi. Gelar sarjana tidak wajib untuk masuk.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli teknik pertanian",
+   "whatTheyDo": "Merancang alat kecil yang pas untuk petak sempit dan kuat dipakai lansia. Rancangannya bisa diproduksi bengkel lokal.",
+   "demandsMost": "Kerja keras menguji dan memperbaiki rancangan berkali-kali.",
+   "whyUnexpected": "Jarang terpikir bahwa mesin sawah bisa dirancang khusus untuk tubuh yang sudah tua.",
+   "pathwayHint": "Salah satu jalur lewat S1 Teknik Pertanian atau D4 Mekanisasi Pertanian.",
+   "unexpected": true
+  },
+  {
+   "title": "Teknisi pertanian presisi",
+   "whatTheyDo": "Memakai sensor dan drone untuk memantau tanaman dan menyemprot lebih hemat tenaga. Petani tua tidak perlu memanggul tangki seharian.",
+   "demandsMost": "Teliti merawat alat dan membaca datanya.",
+   "whyUnexpected": "Sawah jarang dibayangkan sebagai tempat kerja teknologi.",
+   "pathwayHint": "Arah yang sedang tumbuh: pelatihan dan sertifikasi pilot drone, ditambah belajar elektronika dasar. SMK bisa jadi pintu masuk.",
+   "unexpected": true
+  },
+  {
+   "title": "Manajer pertanian tanaman pangan",
+   "whatTheyDo": "Mengelola lahan milik petani yang sudah lelah sebagai usaha dengan hitungan jelas. Hasil yang sepadan membuat anak muda mau ikut.",
+   "demandsMost": "Disiplin mengatur modal, jadwal tanam, dan orang.",
+   "whyUnexpected": "Bertani sering dilihat sebagai kerja tenaga saja, bukan usaha yang dipimpin.",
+   "pathwayHint": "Salah satu jalur lewat S1 atau D4 Agribisnis, atau pengalaman lapangan yang diperkuat kursus manajemen usaha tani.",
+   "unexpected": false
+  },
+  {
+   "title": "Manajer koperasi",
+   "whatTheyDo": "Menggabungkan pemilik lahan dan penggarap dengan bagi hasil yang jelas. Lahan tidur bisa hidup lagi dan petani tua tetap mendapat bagian.",
+   "demandsMost": "Kejujuran dan kegigihan membangun kepercayaan.",
+   "whyUnexpected": "Koperasi sering dikira hanya toko kecil atau simpan pinjam.",
+   "pathwayHint": "Salah satu jalur lewat studi agribisnis, manajemen, atau pelatihan dan sertifikasi perkoperasian.",
+   "unexpected": false
+  },
+  {
+   "title": "Ahli agronomi",
+   "whatTheyDo": "Meneliti cara menaikkan panen tanpa merusak tanah. Ia mengubah hasil uji menjadi langkah yang mudah dijalankan petani.",
+   "demandsMost": "Ketekunan mengamati dari musim ke musim.",
+   "whyUnexpected": "Pekerjaan meneliti di petak sawah jarang dikenalkan di sekolah.",
+   "pathwayHint": "Salah satu jalur lewat S1 Agroteknologi atau Agronomi.",
+   "unexpected": true
+  }
+ ],
+ "note": "Anggap daftar ini peta awal untuk dicoba pelan-pelan, bukan keputusan yang harus kamu kunci sekarang."
+}

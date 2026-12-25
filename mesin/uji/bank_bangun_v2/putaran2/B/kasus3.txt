@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pendidikan & Ilmu
+Sub-tantangan yang ia soroti: Guru yang kelelahan
+Kelompok yang ingin ia bantu: guru SD saya
+Provinsi: Banten
+Skill yang ia kenali pada dirinya: rapi mengatur jadwal
+Nilai/karakter yang ia sebut: menghargai orang
+</konteks_siswa>
+<bahan_bank>
+- Alat yang memangkas pekerjaan administrasi guru | Analis bisnis teknologi (mengamati hari kerja guru lalu menemukan beban yang bisa dihapus); Pemrogram perangkat lunak (membuat perangkat lunak yang mengambil alih pekerjaan berulang)
+- Sekolah yang mengatur beban kerja gurunya dengan adil | Analis organisasi dan metode (menata ulang pembagian tugas supaya waktu mengajar terjaga); Psikolog organisasi (mengukur kelelahan kerja dan memperbaiki penyebabnya)
+- Bahan ajar siap pakai yang bagus, sehingga guru tidak selalu mulai dari nol | Koordinator kurikulum (menyusun alur belajar yang masuk akal untuk satu jenjang); Pengembang metode pendidikan (menguji cara mengajar yang benar-benar menolong murid); Guru pendamping sekolah dasar (menyiapkan bahan dan membantu murid di kelas)
+- Aturan jam kerja dan upah guru yang lebih baik | Analis kebijakan (menyusun usulan aturan berdasarkan data beban guru); Advokat (membela hak guru lewat jalur hukum)
+</bahan_bank>

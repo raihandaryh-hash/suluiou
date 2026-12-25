@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Analis Sistem Informasi Geografis",
+      "whatTheyDo": "Kamu memetakan rumah, jalur evakuasi, dan daerah rawan di pesisir.",
+      "demandsMost": "Kesukaanmu pada peta, ditambah kewaspadaan memeriksa data.",
+      "whyUnexpected": "Peta digital dipakai setiap hari, tetapi pembuatnya jarang dikenal.",
+      "pathwayHint": "Salah satu jalur: geografi, geomatika, atau pelatihan SIG dengan portofolio peta.",
+      "unexpected": true
+    },
+    {
+      "title": "Surveyor Pemetaan",
+      "whatTheyDo": "Kamu mengukur garis pantai dan ketinggian tanah sebagai dasar rencana aman.",
+      "demandsMost": "Teliti dan waspada di lapangan.",
+      "whyUnexpected": "Orang melihat petanya, jarang melihat pengukurannya.",
+      "pathwayHint": "Salah satu jalur: SMK geomatika atau Teknik Geodesi, lalu sertifikasi.",
+      "unexpected": true
+    },
+    {
+      "title": "Perencana Wilayah",
+      "whatTheyDo": "Kamu merancang tata ruang pesisir, tempat evakuasi, dan arah pembangunan.",
+      "demandsMost": "Waspada pada risiko jangka panjang dan adil pada warga.",
+      "whyUnexpected": "Perlindungan dimulai jauh sebelum bencana, di atas rencana tata ruang.",
+      "pathwayHint": "Salah satu jalur: S1 Perencanaan Wilayah dan Kota.",
+      "unexpected": true
+    },
+    {
+      "title": "Insinyur Sipil",
+      "whatTheyDo": "Kamu merancang rumah, jalan, dan bangunan pelindung yang lebih tahan gempa dan gelombang.",
+      "demandsMost": "Kecermatan, karena salah hitung berisiko bagi keluarga.",
+      "whyUnexpected": "Insinyur juga bisa fokus pada ketahanan rumah warga biasa, bukan hanya gedung besar.",
+      "pathwayHint": "Salah satu jalur: S1 Teknik Sipil dengan minat kegempaan atau pantai.",
+      "unexpected": false
+    },
+    {
+      "title": "Ahli Geologi",
+      "whatTheyDo": "Kamu meneliti patahan, tanah yang bisa mencair, dan jejak tsunami untuk menilai bahaya.",
+      "demandsMost": "Waspada membaca tanda dan sabar di lapangan.",
+      "whyUnexpected": "Ilmu bumi jarang dikaitkan dengan keselamatan rumah sehari-hari.",
+      "pathwayHint": "Salah satu jalur: S1 Teknik Geologi atau Geofisika.",
+      "unexpected": true
+    },
+    {
+      "title": "Perawat Gawat Darurat",
+      "whatTheyDo": "Kamu menolong korban dan melatih kesiapan layanan sebelum keadaan darurat.",
+      "demandsMost": "Sigap, tenang, dan waspada.",
+      "whyUnexpected": "Kesiapan fasilitas kesehatan disusun jauh sebelum sirene berbunyi.",
+      "pathwayHint": "Salah satu jalur: pendidikan keperawatan, lalu pelatihan kegawatdaruratan.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, jadi kamu bisa mulai dari satu peta kecil kampungmu."
+}

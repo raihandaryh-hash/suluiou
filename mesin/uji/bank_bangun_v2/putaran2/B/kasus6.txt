@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Keluarga, Anak & Kelompok Rentan
+Sub-tantangan yang ia soroti: Penyandang disabilitas yang terisolasi
+Kelompok yang ingin ia bantu: kakak saya yang tuli
+Provinsi: Jawa Timur
+Skill yang ia kenali pada dirinya: suka merakit barang
+Nilai/karakter yang ia sebut: setia
+</konteks_siswa>
+<bahan_bank>
+- Alat bantu gerak yang pas di badan dan harganya terjangkau | Prostetis (membuat dan menyetel tangan atau kaki palsu); Ahli teknik biomedis (merancang alat bantu baru yang lebih murah)
+- Tempat kerja dan usaha yang terbuka bagi penyandang disabilitas | Ahli penempatan kerja (mencocokkan kemampuan orang dengan pekerjaan yang tepat); Manajer personalia (mengubah cara merekrut dan bekerja di perusahaan)
+- Informasi yang bisa diakses semua orang | Juru bahasa isyarat (menjembatani percakapan dengan teman tuli); Perancang antarmuka web dan digital (merancang situs dan aplikasi yang terbaca pembaca layar)
+- Terapi yang bisa dilanjutkan di rumah | Terapis okupasi (melatih kegiatan harian supaya bisa mandiri); Ahli terapi bicara (melatih kemampuan bicara dan menelan)
+</bahan_bank>

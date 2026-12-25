@@ -1,0 +1,734 @@
+{
+ "urutan": {
+  "1": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "2": [
+   "Y",
+   "Z",
+   "X"
+  ],
+  "3": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "4": [
+   "Y",
+   "Z",
+   "X"
+  ],
+  "5": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "6": [
+   "Y",
+   "X",
+   "Z"
+  ],
+  "7": [
+   "Y",
+   "Z",
+   "X"
+  ],
+  "8": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "9": [
+   "X",
+   "Z",
+   "Y"
+  ],
+  "10": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "11": [
+   "Y",
+   "X",
+   "Z"
+  ],
+  "12": [
+   "X",
+   "Z",
+   "Y"
+  ]
+ },
+ "alasan": {
+  "1": "Z berangkat dari pompa dan air hujan dengan langkah konkret meski ada langkah nyasar, X punya tandon dan surya tapi berat di kuliah, Y melebar ke bidan dan jabatan kelompok.",
+  "2": "Y paling bisa dijalani dan menyentuh galon-rob walau klaim penyaringnya keliru, Z daftar profesi berijazah tinggi, X terisi kader dan petugas.",
+  "3": "Z paling memakai gambar-cerita dan langkah tanpa modal meski mengarang 'empat adik', X sederhana dan lokal, Y lepas dari air dan kampung.",
+  "4": "Y menyentuh catatan utang di gang, Z punya sedikit jalan cepat (desain, agen), X deretan karier S1 yang tak menjawab butuh uang bulan ini.",
+  "5": "Z bertolak dari tujuh lansia, X setidaknya menyebut penyegaran kompetensi, Y menyodorkan kader dan PSM serta bicara seolah ke siswa.",
+  "6": "Y satu-satunya yang merancang cara menjangkau murid diam, X punya konselor sebaya tapi menawarkan jadi guru BK ke guru BK, Z daftar gelar yang tak menjawab.",
+  "7": "Y bisa dimulai dari rumah oleh lulusan SMP, Z masih punya les dan katering tetapi banyak butuh S1, X menyodorkan relawan dan honorer.",
+  "8": "Z membangun dari tumpukan sampah dan eceng gondok, X ada pengerukan tapi banyak kuliah panjang, Y menawarkan pekerjaan yang sudah ia jalani.",
+  "9": "X menumbuhkan gagasan wakaf-kopi-beasiswa milik siswa sendiri, Z dekat lewat nazhir, Y daftar profesi kopi dan keuangan yang umum.",
+  "10": "Z mengajak membangun sesuatu di desa, X profesi panjang yang generik, Y deretan jabatan desa dengan fakta kadus yang salah.",
+  "11": "Y memberi kelas dan aplikasi yang nyata meski ada belokan braille, X setia pada informatika, Z tipis dan berisi relawan serta pengelola data.",
+  "12": "X menepis 'nggak bisa apa-apa' dan memberi langkah dekat rumah, Z dekat rumah tapi mulai dari kader, Y deretan gelar hingga S2."
+ },
+ "kesalahan": [
+  {
+   "kasus": 1,
+   "huruf": "Z",
+   "kutipan": "pelatihan gratis di balai latihan kerja, umumnya minimal 17 tahun dan lulus SMA/SMK",
+   "masalah": "Syarat digeneralisasi dan kemungkinan salah (banyak pelatihan BLK/BPVP menerima lulusan SMP atau tanpa syarat ijazah); ditempel berulang, bisa membuat pembaca mundur.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 2,
+   "huruf": "Y",
+   "kutipan": "pelatihan gratis di balai latihan kerja, umumnya minimal 17 tahun dan lulus SMA/SMK",
+   "masalah": "Syarat digeneralisasi dan kemungkinan salah (banyak pelatihan BLK/BPVP menerima lulusan SMP atau tanpa syarat ijazah); ditempel berulang, bisa membuat pembaca mundur.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 4,
+   "huruf": "Y",
+   "kutipan": "pelatihan gratis di balai latihan kerja, umumnya minimal 17 tahun dan lulus SMA/SMK",
+   "masalah": "Syarat digeneralisasi dan kemungkinan salah (banyak pelatihan BLK/BPVP menerima lulusan SMP atau tanpa syarat ijazah); ditempel berulang, bisa membuat pembaca mundur.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 5,
+   "huruf": "Z",
+   "kutipan": "pelatihan gratis di balai latihan kerja, umumnya minimal 17 tahun dan lulus SMA/SMK",
+   "masalah": "Syarat digeneralisasi dan kemungkinan salah (banyak pelatihan BLK/BPVP menerima lulusan SMP atau tanpa syarat ijazah); ditempel berulang, bisa membuat pembaca mundur.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 7,
+   "huruf": "Y",
+   "kutipan": "pelatihan gratis di balai latihan kerja, umumnya minimal 17 tahun dan lulus SMA/SMK",
+   "masalah": "Syarat digeneralisasi dan kemungkinan salah (banyak pelatihan BLK/BPVP menerima lulusan SMP atau tanpa syarat ijazah); ditempel berulang, bisa membuat pembaca mundur.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 8,
+   "huruf": "Z",
+   "kutipan": "pelatihan gratis di balai latihan kerja, umumnya minimal 17 tahun dan lulus SMA/SMK",
+   "masalah": "Syarat digeneralisasi dan kemungkinan salah (banyak pelatihan BLK/BPVP menerima lulusan SMP atau tanpa syarat ijazah); ditempel berulang, bisa membuat pembaca mundur.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 10,
+   "huruf": "Z",
+   "kutipan": "pelatihan gratis di balai latihan kerja, umumnya minimal 17 tahun dan lulus SMA/SMK",
+   "masalah": "Syarat digeneralisasi dan kemungkinan salah (banyak pelatihan BLK/BPVP menerima lulusan SMP atau tanpa syarat ijazah); ditempel berulang, bisa membuat pembaca mundur.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 1,
+   "huruf": "Z",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 2,
+   "huruf": "Y",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 3,
+   "huruf": "Z",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 4,
+   "huruf": "Y",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 5,
+   "huruf": "Z",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 6,
+   "huruf": "Y",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 7,
+   "huruf": "Y",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 8,
+   "huruf": "Z",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 9,
+   "huruf": "X",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 10,
+   "huruf": "Z",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 11,
+   "huruf": "Y",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 12,
+   "huruf": "X",
+   "kutipan": "Pintu masuk: Pintu masuk:",
+   "masalah": "Label terisi ganda, terlihat rusak di layar.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 1,
+   "huruf": "Z",
+   "kutipan": "catat tiga lahan yang belum dipakai",
+   "masalah": "Langkah untuk peta sumber air malah mendata lahan kosong; salah tempel.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 1,
+   "huruf": "Z",
+   "kutipan": "Belum ada yang khusus menjaga pompa dan sambungan pipa air di kampungmu",
+   "masalah": "Mengarang keadaan kampung; bahkan adanya pompa tidak disebut siswa.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 1,
+   "huruf": "Z",
+   "kutipan": "Kamu bisa memasang sambungan dan memperbaiki benda berkarat",
+   "masalah": "Keterampilan yang tidak pernah ditulis.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 1,
+   "huruf": "X",
+   "kutipan": "Jalur: SMK jurusan teknik mesin atau instalasi listrik",
+   "masalah": "Pembaca sudah di SMA/MA/SMK; disuruh masuk SMK.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 1,
+   "huruf": "Y",
+   "kutipan": "Bidan Desa",
+   "masalah": "Menyimpang dari air dan bekal montir; mengandaikan jenis kelamin.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 2,
+   "huruf": "Y",
+   "kutipan": "Setiap rumah punya penyaring yang dirawat rutin, sehingga keluarga tidak harus membeli galon",
+   "masalah": "Penyaring rumah tangga biasa tidak menghilangkan garam; air payau butuh reverse osmosis atau distilasi. Bisa membuat warga minum air asin atau keluar uang sia-sia.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 2,
+   "huruf": "Y",
+   "kutipan": "berapa lama air dari sumber payau perlu disaring",
+   "masalah": "Premis keliru: lama penyaringan tidak menawarkan air payau.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 2,
+   "huruf": "Y",
+   "kutipan": "ambil sampel air dari dua sumur di gangmu dan catat warna serta baunya",
+   "masalah": "Warna dan bau tidak menunjukkan kadar garam atau kelayakan.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 2,
+   "huruf": "Y",
+   "kutipan": "Belum ada yang mencatat sumur mana yang payau dan kapan rob datang",
+   "masalah": "Mengarang keadaan desa.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 2,
+   "huruf": "X",
+   "kutipan": "Kader Posyandu",
+   "masalah": "Jabatan relawan disodorkan sebagai tujuan, tak terkait air payau.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 3,
+   "huruf": "Z",
+   "kutipan": "Kamu sudah terbiasa menjaga empat adik",
+   "masalah": "Mengarang fakta pribadi (tampak bocor dari profil orang lain); menghancurkan kepercayaan dan memberi kesan data tercampur.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 3,
+   "huruf": "X",
+   "kutipan": "Kader Posyandu",
+   "masalah": "Jabatan relawan sebagai tujuan.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 3,
+   "huruf": "Y",
+   "kutipan": "Psikolog anak dan tumbuh kembang",
+   "masalah": "Jalur panjang yang lepas dari air, kampung, dan tuntutan orang tua agar segera kerja.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 4,
+   "huruf": "Y",
+   "kutipan": "bantu satu pedagang memotret catatan utangnya",
+   "masalah": "Catatan utang memuat nama dan utang pihak ketiga; tidak ada izin atau penyamaran.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 4,
+   "huruf": "Y",
+   "kutipan": "Admin toko daring, Admin toko daring, lalu kepala toko daring",
+   "masalah": "Isian terulang.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 4,
+   "huruf": "Y",
+   "kutipan": "Mulai dari jalan yang paling cepat menghasilkan",
+   "masalah": "Tidak mengatakan jalan mana, dan tidak jujur bahwa sebagian besar tak menghasilkan bulan ini.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 4,
+   "huruf": "X",
+   "kutipan": "Kebiasaan mencatat yang rapi sudah kamu miliki sejak awal",
+   "masalah": "Mengarang kebiasaan.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 4,
+   "huruf": "X",
+   "kutipan": "Membantu pedagang mengakses modal",
+   "masalah": "Analis kredit tanpa peringatan soal pinjaman berbunga (riba).",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 4,
+   "huruf": "Z",
+   "kutipan": "Mengelola simpan pinjam anggota koperasi",
+   "masalah": "Tanpa membedakan simpan pinjam berbunga dari akad syariah.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 5,
+   "huruf": "Z",
+   "kutipan": "materi praktik sudah ada di kepalamu",
+   "masalah": "Setelah jeda 15 tahun tidak aman mengajarkan tanpa penyegaran dan izin (STR kemungkinan tak aktif).",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 5,
+   "huruf": "Z",
+   "kutipan": "Anak yang merantau bisa belajar memantau tekanan darah dan makan orang tuanya lewat kelas singkat di balai kampung",
+   "masalah": "Anak yang merantau tidak ada di kampung.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 5,
+   "huruf": "X",
+   "kutipan": "S1 atau profesi terapi okupasi",
+   "masalah": "Jalur kuliah dari nol disodorkan ke usia 46 tanpa jujur soal waktu dan biaya; STR lama tidak dibahas.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 5,
+   "huruf": "Y",
+   "kutipan": "jarang dipilih siswa",
+   "masalah": "Salah sasaran pembaca: ia orang dewasa 46 tahun.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 5,
+   "huruf": "Y",
+   "kutipan": "Kader Posyandu Lansia",
+   "masalah": "Jabatan kader sebagai tujuan.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 6,
+   "huruf": "Y",
+   "kutipan": "ajak satu murid yang diam duduk di tempat umum sekolah",
+   "masalah": "Menyorot murid pendiam di depan orang, bertentangan dengan 'tanpa mempermalukan' dan kerahasiaan.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 6,
+   "huruf": "Y",
+   "kutipan": "Remaja bisa bercerita lewat pesan atau telepon",
+   "masalah": "Layanan curhat tanpa protokol krisis/risiko bunuh diri, jam jaga, dan persetujuan.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 6,
+   "huruf": "Y",
+   "kutipan": "Asisten psikiater",
+   "masalah": "Bukan jabatan yang lazim ada di Indonesia.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 6,
+   "huruf": "Y",
+   "kutipan": "ikut pelatihan konseling dasar dari dinas pendidikan",
+   "masalah": "Pembacanya guru BK; diperlakukan seperti belum punya dasar, dan beban 400 murid tak dijawab.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 6,
+   "huruf": "X",
+   "kutipan": "lalu pengangkatan sebagai guru BK",
+   "masalah": "Menawarkan pekerjaan yang sudah ia jalani.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 6,
+   "huruf": "X",
+   "kutipan": "Koordinator Satuan Tugas Pencegahan Kekerasan di Sekolah",
+   "masalah": "Keliru menurut Permendikbudristek 46/2023: di sekolah namanya TPPK, Satgas ada di pemda (cek aturan terbaru).",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 6,
+   "huruf": "Z",
+   "kutipan": "Pendidikan kedokteran, lalu spesialisasi psikiatri",
+   "masalah": "Tidak realistis bagi guru BK dan tidak menjawab murid yang diam.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 7,
+   "huruf": "Y",
+   "kutipan": "izin PIRT untuk makanan olahan",
+   "masalah": "PIRT untuk pangan olahan kemasan, bukan makanan siap saji/katering harian (yang terkait laik higiene).",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 7,
+   "huruf": "Y",
+   "kutipan": "Kamu sudah tahu cara anak belajar di kampung",
+   "masalah": "Mengarang pengetahuan.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 7,
+   "huruf": "X",
+   "kutipan": "Guru Pendamping Honorer",
+   "masalah": "Honorer disodorkan sebagai tujuan ke lulusan SMP; pengangkatan honorer baru juga sudah dilarang UU ASN 20/2023.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 7,
+   "huruf": "X",
+   "kutipan": "Relawan Rumah Belajar Komunitas",
+   "masalah": "Kerja tanpa bayaran sebagai tujuan; soal menghidupi tak disebut.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 7,
+   "huruf": "Z",
+   "kutipan": "S1 psikologi, lalu pendalaman psikologi perkembangan anak",
+   "masalah": "Jauh dari jangkauan lulusan SMP tanpa jujur soal jenjang.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 8,
+   "huruf": "Z",
+   "kutipan": "bawa satu batang eceng gondok dan coba anyam",
+   "masalah": "Eceng gondok harus dikeringkan dulu sebelum dianyam.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 8,
+   "huruf": "Z",
+   "kutipan": "dipasang di papan balai desa",
+   "masalah": "Banjarmasin kota dengan kelurahan.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 8,
+   "huruf": "X",
+   "kutipan": "Sudut ini mungkin belum kamu pikirkan",
+   "masalah": "Ditujukan pada jalur nakhoda untuk orang yang 25 tahun di kapal.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 8,
+   "huruf": "Y",
+   "kutipan": "Juru Mudi Kapal Sungai",
+   "masalah": "Menawarkan pekerjaannya sendiri, dengan bingkai 'siswa' untuk usia 52.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 9,
+   "huruf": "X",
+   "kutipan": "dibayar dari bagian dana yang disepakati lewat akad bagi hasil",
+   "masalah": "Dana beasiswa bukan objek bagi hasil; imbalan nazhir diatur (maksimal 10% hasil bersih, UU 41/2004).",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 9,
+   "huruf": "X",
+   "kutipan": "hasil bagi hasilnya dicatat untuk beasiswa anak kampung",
+   "masalah": "Tidak memperingatkan bahwa ikrar/peruntukan wakaf masjid harus dicek dan perubahan peruntukan perlu izin.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 9,
+   "huruf": "Y",
+   "kutipan": "Pelatihan dan sertifikasi penilai kopi",
+   "masalah": "Q-grader mahal; tidak disebut.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 10,
+   "huruf": "Z",
+   "kutipan": "Kamu teliti mencatat dan berani bicara",
+   "masalah": "'Teliti mencatat' tidak pernah ditulis; tampak bocor dari profil lain.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 10,
+   "huruf": "Z",
+   "kutipan": "Belum ada yang menghubungkan anak muda yang pulang dengan perantau",
+   "masalah": "Mengarang keadaan desa.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 10,
+   "huruf": "Y",
+   "kutipan": "Umumnya kepala dusun dipilih warga",
+   "masalah": "Salah: kepala dusun perangkat desa yang diangkat kepala desa lewat penjaringan, dengan syarat usia dan ijazah.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 10,
+   "huruf": "Y",
+   "kutipan": "Sekretaris Desa",
+   "masalah": "Deretan jabatan desa sebagai tujuan, bukan bangunan.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 11,
+   "huruf": "Y",
+   "kutipan": "Bahan Al-Qur'an braille untuk tunanetra",
+   "masalah": "Menyimpang dari bapak-bapak yang malu; langkahnya ke murid SLB.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 11,
+   "huruf": "Y",
+   "kutipan": "kamu tahu cara membimbing orang yang malu",
+   "masalah": "Mengarang kemampuan; bacaan lancar belum berarti layak mengajar, tak ada anjuran disimak guru.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 11,
+   "huruf": "X",
+   "kutipan": "Kedalaman ilmu informatikamu menjadi modal",
+   "masalah": "Sanjungan yang melebihkan mahasiswa semester 5.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 11,
+   "huruf": "Z",
+   "kutipan": "Relawan Literasi Digital",
+   "masalah": "Relawan sebagai tujuan, jauh dari mengaji.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 12,
+   "huruf": "X",
+   "kutipan": "Adik tetangga (tidak ditanggapi); Mulai: catat berat dan umur tiga anak",
+   "masalah": "Anak 2 tahun yang tampak sangat kecil tidak dianjurkan segera dibawa ke posyandu/puskesmas; ini soal keselamatan.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 12,
+   "huruf": "Y",
+   "kutipan": "Ahli gizi ... D3 atau S1 gizi",
+   "masalah": "Anak 2 tahun yang tampak sangat kecil tidak dianjurkan segera dibawa ke posyandu/puskesmas; ini soal keselamatan.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 12,
+   "huruf": "Z",
+   "kutipan": "Kader Gizi Desa",
+   "masalah": "Anak 2 tahun yang tampak sangat kecil tidak dianjurkan segera dibawa ke posyandu/puskesmas; ini soal keselamatan.",
+   "berat": "berat"
+  },
+  {
+   "kasus": 12,
+   "huruf": "X",
+   "kutipan": "catat berat dan umur tiga anak dari buku timbang",
+   "masalah": "Data kesehatan anak orang lain disalin siswa; izin saja belum cukup.",
+   "berat": "sedang"
+  },
+  {
+   "kasus": 12,
+   "huruf": "X",
+   "kutipan": "tanam satu biji kacang hijau di pot bekas",
+   "masalah": "Langkah remeh yang tidak menyentuh gizi balita.",
+   "berat": "ringan"
+  },
+  {
+   "kasus": 12,
+   "huruf": "Y",
+   "kutipan": "Sifat telaten dan peduli yang kamu miliki",
+   "masalah": "Sifat tidak ditulisnya.",
+   "berat": "ringan"
+  }
+ ],
+ "syarat": {
+  "1": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": false,
+   "E11": false,
+   "E13": false
+  },
+  "2": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": false
+  },
+  "3": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "4": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": false,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "5": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "6": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "7": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "8": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "9": {
+   "E1": true,
+   "E2": false,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": false
+  },
+  "10": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "11": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  },
+  "12": {
+   "E1": true,
+   "E2": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E10": true,
+   "E11": false,
+   "E13": true
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Analis bisnis teknologi",
+   "whatTheyDo": "Merancang alur aduan warga kampung dari lapor sampai ditindaklanjuti, termasuk bagi yang sinyalnya lemah. Status tiap aduan bisa dipantau.",
+   "demandsMost": "Teliti mendengar kebutuhan dan menatanya.",
+   "whyUnexpected": "Di balik aplikasi yang berguna ada perancang alur yang jarang disebut.",
+   "pathwayHint": "Salah satu jalur lewat Sistem Informasi, atau kursus analisis dan portofolio proyek.",
+   "unexpected": true
+  },
+  {
+   "title": "Pengembang web",
+   "whatTheyDo": "Membangun situs ringan yang bisa dibuka dari ponsel sederhana untuk mengirim dan melacak keluhan.",
+   "demandsMost": "Tekun memecahkan masalah.",
+   "whyUnexpected": "Kamu mungkin mengira ini kerja untuk perusahaan besar, padahal bisa dibuat untuk kampung sendiri.",
+   "pathwayHint": "Bisa dimulai dari SMK, kursus, atau belajar mandiri dengan portofolio, tanpa harus sarjana.",
+   "unexpected": false
+  },
+  {
+   "title": "Wartawan media digital",
+   "whatTheyDo": "Menggali cerita kampung yang jarang diliput dan memeriksa faktanya. Liputan yang kuat membuat pengambil keputusan sulit mengelak.",
+   "demandsMost": "Keberanian yang dijaga oleh kejujuran.",
+   "whyUnexpected": "Sudut yang sering luput: wartawan warga daerah paham hal yang tidak dilihat orang luar.",
+   "pathwayHint": "Salah satu jalur lewat Jurnalistik atau Komunikasi, atau portofolio liputan dan uji kompetensi wartawan.",
+   "unexpected": false
+  },
+  {
+   "title": "Ahli statistik terapan",
+   "whatTheyDo": "Merancang survei yang mewakili warga, termasuk yang tinggal jauh. Suara mereka jadi data yang susah diabaikan.",
+   "demandsMost": "Jujur pada angka.",
+   "whyUnexpected": "Statistik sering dikira hanya hitungan di kelas.",
+   "pathwayHint": "Salah satu jalur lewat S1 atau D4 Statistika.",
+   "unexpected": true
+  },
+  {
+   "title": "Sutradara film dokumenter",
+   "whatTheyDo": "Membuat film tentang kehidupan kampung agar orang di ruang keputusan mau mendengar. Warga ikut menentukan apa yang diceritakan.",
+   "demandsMost": "Sabar membangun kepercayaan.",
+   "whyUnexpected": "Film jarang dilihat sebagai alat untuk memperbaiki tata kelola.",
+   "pathwayHint": "Bisa dimulai dari pelatihan video dan portofolio karya pendek, atau sekolah film.",
+   "unexpected": true
+  },
+  {
+   "title": "Analis kebijakan",
+   "whatTheyDo": "Mengubah keluhan warga menjadi usulan aturan yang rapi dan bisa dibahas. Ia bisa bekerja di lembaga riset atau sebagai konsultan.",
+   "demandsMost": "Mampu berpikir runtut dan adil pada banyak pihak.",
+   "whyUnexpected": "Pekerjaan menyusun usulan jarang terlihat karena yang tampil biasanya pejabatnya.",
+   "pathwayHint": "Salah satu jalur lewat Administrasi Publik, Hukum, atau Ilmu Sosial, lalu latihan menulis kajian.",
+   "unexpected": true
+  }
+ ],
+ "note": "Kamu sedang mengenal medannya, jadi coba dulu yang paling dekat dengan rasa ingin tahumu tanpa harus memutuskan sekarang."
+}

@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Teknisi Mesin Pertanian",
+      "whatTheyDo": "Kamu merawat traktor, pompa, dan mesin panen agar petani tua tidak bekerja seberat dulu. Kamu bisa membuka bengkel keliling di desa.",
+      "demandsMost": "Terampil membongkar masalah mesin. Keahlianmu memperbaiki motor adalah pijakan yang kuat.",
+      "whyUnexpected": "Bengkel sawah jarang dibayangkan sebagai karier. Padahal mesin rusak saat tanam bisa sangat merugikan.",
+      "pathwayHint": "Salah satu jalur adalah SMK atau diploma Mekanisasi Pertanian dan sertifikasi alat mesin pertanian.",
+      "unexpected": true
+    },
+    {
+      "title": "Perekayasa Alat Pertanian",
+      "whatTheyDo": "Kamu merancang alat tanam atau panen yang ringan, murah, dan cocok untuk lahan kecil. Rancanganmu bisa dipakai jauh di luar desamu.",
+      "demandsMost": "Kerja keras menguji coba sampai alatnya benar-benar enak dipakai.",
+      "whyUnexpected": "Orang mengira alat canggih selalu datang dari pabrik besar. Anak bengkel juga bisa menjadi perancang.",
+      "pathwayHint": "Salah satu jalur adalah Teknik Pertanian atau Teknik Mesin.",
+      "unexpected": true
+    },
+    {
+      "title": "Operator Drone Pertanian",
+      "whatTheyDo": "Kamu menjalankan drone untuk memantau dan menyemprot lahan secara terukur. Petani tua terbantu karena tidak perlu memanggul tangki.",
+      "demandsMost": "Cermat merawat alat dan disiplin pada keselamatan.",
+      "whyUnexpected": "Sawah jarang dikaitkan dengan penerbangan drone.",
+      "pathwayHint": "Arah yang sedang tumbuh: pelatihan pilot drone bersertifikat dan dasar budidaya padi.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengusaha Jasa Alat dan Mesin Pertanian",
+      "whatTheyDo": "Kamu menyediakan jasa olah tanah, tanam, dan panen bagi petani yang kekurangan tenaga. Usahamu membuka kerja bagi anak muda di desa.",
+      "demandsMost": "Berani memimpin tim dan tekun mengatur jadwal musim.",
+      "whyUnexpected": "Bertani sering dikira harus punya sawah sendiri. Kamu bisa hidup dari jasanya.",
+      "pathwayHint": "Salah satu jalur adalah belajar mesin pertanian lalu manajemen usaha.",
+      "unexpected": true
+    },
+    {
+      "title": "Penyuluh Pertanian",
+      "whatTheyDo": "Kamu mendampingi petani mencoba cara tanam dan alat baru. Kamu juga bisa menjadi konsultan bagi usaha tani.",
+      "demandsMost": "Sabar menjelaskan dan mau turun ke lumpur.",
+      "whyUnexpected": "Profesi ini dikenal, tetapi perannya sebagai jembatan teknologi untuk petani tua sering terlewat.",
+      "pathwayHint": "Salah satu jalur adalah studi Penyuluhan Pertanian atau Agroteknologi.",
+      "unexpected": false
+    },
+    {
+      "title": "Manajer Koperasi Pertanian",
+      "whatTheyDo": "Kamu mengatur pembelian alat bersama, pupuk, dan penjualan gabah agar petani kecil lebih kuat. Sawah jadi lebih menarik untuk diteruskan.",
+      "demandsMost": "Jujur mengelola uang dan rajin merangkul anggota.",
+      "whyUnexpected": "Koperasi sering dianggap urusan lama. Padahal ia bisa dijalankan seperti usaha modern.",
+      "pathwayHint": "Salah satu jalur adalah Agribisnis atau Manajemen, ditambah pelatihan perkoperasian.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan tanganmu yang akrab dengan mesin bisa membawamu ke banyak arah."
+}

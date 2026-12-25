@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Akuntan",
+      "whatTheyDo": "Kamu menata pembukuan dan laporan kas masjid agar mudah dipahami jamaah.",
+      "demandsMost": "Ketelitian mencatat dan amanah, dua bekal yang sudah kamu sebut.",
+      "whyUnexpected": "Akuntan sering dikira hanya untuk perusahaan, padahal lembaga umat juga butuh.",
+      "pathwayHint": "Salah satu jalur: S1 atau D3 Akuntansi dengan pendalaman akuntansi syariah.",
+      "unexpected": false
+    },
+    {
+      "title": "Auditor Syariah",
+      "whatTheyDo": "Kamu memeriksa apakah dana umat dikelola sesuai syariah dan bisa dipertanggungjawabkan.",
+      "demandsMost": "Amanah dan berani mencatat temuan apa adanya.",
+      "whyUnexpected": "Orang jarang membayangkan ada pemeriksa khusus untuk urusan ini.",
+      "pathwayHint": "Salah satu jalur: akuntansi atau ekonomi syariah, lalu sertifikasi audit.",
+      "unexpected": true
+    },
+    {
+      "title": "Manajer Lembaga Zakat dan Wakaf",
+      "whatTheyDo": "Kamu memimpin penghimpunan dan penyaluran agar dana umat berdampak nyata.",
+      "demandsMost": "Amanah dan rapi menjaga catatan.",
+      "whyUnexpected": "Mengurus zakat bisa menjadi profesi dengan standar, bukan kerja sambilan.",
+      "pathwayHint": "Salah satu jalur: ekonomi Islam atau manajemen, lalu sertifikasi amil.",
+      "unexpected": true
+    },
+    {
+      "title": "Perancang Pengelolaan Wakaf Produktif",
+      "whatTheyDo": "Kamu merancang agar tanah atau dana wakaf menghasilkan manfaat yang terus mengalir.",
+      "demandsMost": "Teliti menghitung risiko dan setia pada amanah wakif.",
+      "whyUnexpected": "Wakaf sering hanya dibayangkan sebagai tanah masjid atau makam.",
+      "pathwayHint": "Arah yang sedang tumbuh: keuangan syariah atau bisnis, ditambah sertifikasi nazhir.",
+      "unexpected": true
+    },
+    {
+      "title": "Konsultan Tata Kelola Lembaga Nirlaba",
+      "whatTheyDo": "Kamu menyusun pembagian tugas, aturan kas, dan cara melapor untuk banyak lembaga umat.",
+      "demandsMost": "Ketelitian melihat celah dan adab dalam memberi saran.",
+      "whyUnexpected": "Kerapian lembaga bisa menjadi keahlian yang dicari, mulai dari lokal sampai lebih luas.",
+      "pathwayHint": "Salah satu jalur: manajemen, hukum, atau akuntansi, lalu pengalaman di lembaga.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengembang Sistem Informasi",
+      "whatTheyDo": "Kamu membangun aplikasi sederhana untuk mencatat kas, aset, dan jadwal secara terbuka.",
+      "demandsMost": "Teliti menyusun data agar tidak ada yang tercecer.",
+      "whyUnexpected": "Masjid jarang dibayangkan sebagai tempat teknologi ikut menguatkan.",
+      "pathwayHint": "Salah satu jalur: informatika atau sistem informasi, dengan portofolio aplikasi.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, dan catatanmu yang rapi sudah bisa jadi latihan pertama."
+}

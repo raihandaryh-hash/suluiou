@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Teknisi instalasi pengolahan air minum",
+      "whatTheyDo": "Memasang dan merawat alat penjernih air, termasuk sistem penyaring yang memisahkan kadar asin dari air tawar. Ia memastikan air yang keluar layak diminum.",
+      "demandsMost": "Ketelitian membaca tekanan, kadar, dan kondisi filter. Sifat tekun yang kamu sebut cocok untuk perawatan rutin yang tidak boleh terlewat.",
+      "whyUnexpected": "Pengolahan air minum sering dianggap urusan pabrik, padahal di pesisir alatnya bisa dipasang langsung di kampung. Sudut ini mungkin belum pernah kamu lihat.",
+      "pathwayHint": "SMK teknik kimia atau mesin, lalu pelatihan operasi instalasi air. Ini salah satu jalur yang bisa dijajaki sambil memahami kondisi air di rumahmu sendiri.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli hidrogeologi pesisir",
+      "whatTheyDo": "Meneliti air laut yang merembes ke air tanah, lalu menentukan sumur yang masih layak dipakai. Ia bekerja dengan contoh air, peta, dan pengukuran lapangan.",
+      "demandsMost": "Kemampuan membaca data dan ketelitian saat mengambil sampel. Kesabaran menunggu hasil uji juga penting.",
+      "whyUnexpected": "Dampak rob pada air tanah jarang dipelajari di sekolah, padahal menyangkut kebutuhan harian keluarga. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "S1 teknik geologi atau hidrogeologi, lalu pendalaman air tanah pesisir. Ini arah yang sedang tumbuh seiring meningkatnya perhatian pada rob.",
+      "unexpected": true
+    },
+    {
+      "title": "Sanitarian (ahli kesehatan lingkungan)",
+      "whatTheyDo": "Memeriksa kualitas air, sanitasi rumah, dan pengolahan air di masyarakat. Ia memberi saran teknis agar air yang dipakai warga aman.",
+      "demandsMost": "Ketelitian mencatat dan menguji sampel air. Kemampuan berbicara dengan warga secara sederhana membuat saran teknis lebih mudah diterima.",
+      "whyUnexpected": "Profesi ini sering disalahpahami sebagai petugas kebersihan biasa. Padahal ia ikut menjaga keamanan air dan kesehatan keluarga.",
+      "pathwayHint": "D3 atau S1 kesehatan lingkungan, lalu pelatihan uji kualitas air. Ini salah satu jalur yang bisa dijajaki dengan pendidikan vokasi.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengusaha depo air minum isi ulang",
+      "whatTheyDo": "Mengelola depo yang mengolah air menjadi air minum layak untuk rumah tangga. Usaha ini bisa melayani kebutuhan harian satu kampung.",
+      "demandsMost": "Ketekunan menjaga mutu dan kebersihan setiap hari. Rasa tanggung jawab sangat terasa dalam usaha seperti ini.",
+      "whyUnexpected": "Usaha ini tampak biasa, padahal ia menjawab kebutuhan air minum langsung di tempat tinggal. Sudut ini mungkin belum terpikir saat kamu melihat galon yang sudah biasa dibeli.",
+      "pathwayHint": "Pelatihan higiene pengolahan air dan pengelolaan usaha kecil. Ini salah satu jalur yang bisa dijajaki bertahap.",
+      "unexpected": false
+    },
+    {
+      "title": "Perencana wilayah pesisir",
+      "whatTheyDo": "Menyusun rencana wilayah yang memperhitungkan ancaman rob, sumber air, dan permukiman. Hasilnya dipakai untuk menentukan lokasi sumur atau sistem air bersih.",
+      "demandsMost": "Kemampuan membaca peta dan berpikir jangka panjang. Ketekunan menyusun data dari berbagai sumber juga dibutuhkan.",
+      "whyUnexpected": "Peran ini jarang terlihat karena bekerja di balik layar kebijakan. Sudut ini mungkin belum kamu bayangkan.",
+      "pathwayHint": "S1 perencanaan wilayah dan kota, lalu sertifikasi perencana sesuai aturan. Ini salah satu jalur yang bisa dimulai dengan pertanyaan tentang kampung sendiri.",
+      "unexpected": true
+    },
+    {
+      "title": "Mekanik mesin perahu dan pompa",
+      "whatTheyDo": "Merawat mesin tempel perahu nelayan agar tetap siap melaut. Ia juga memperbaiki pompa air yang sering rusak karena lembap.",
+      "demandsMost": "Kemampuan membetulkan mesin dan ketekunan memeriksa setiap komponen. Keahlianmu membetulkan motor bapak sudah menjadi modal awal.",
+      "whyUnexpected": "Mekanik perahu dianggap pekerjaan pinggiran, padahal kapal dan pompa di pesisir saling bergantung. Sudut ini jarang muncul dalam bayangan orang muda.",
+      "pathwayHint": "SMK teknik mesin atau kapal, lalu praktik di bengkel dan sertifikasi kompetensi. Ini salah satu jalur yang terbuka bagi orang yang suka bekerja dengan tangan.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan keputusan yang harus segera kamu ambil."
+}

@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pangan, Air & Keberlanjutan
+Sub-tantangan yang ia soroti: Hasil bumi dijual mentah, untungnya mengalir ke tempat lain
+Kelompok yang ingin ia bantu: petani kopi
+Provinsi: Bengkulu
+Skill yang ia kenali pada dirinya: suka mencoba resep
+Nilai/karakter yang ia sebut: jujur
+</konteks_siswa>
+<bahan_bank>
+- Pengolahan hasil bumi di desa asalnya | Ahli teknik bahan makanan dan minuman (mengubah panen menjadi produk yang tahan lama); Manajer produksi dan operasional industri pengolahan (menjalankan rumah produksi yang bersih dan efisien)
+- Produk baru dari bagian panen yang selama ini terbuang | Manajer pengembangan produk (mengembangkan produk dari ide sampai siap dijual); Ilmuwan riset ekonomi sirkular (meneliti manfaat dari sisa olahan)
+- Merek daerah yang dikenal dan terlindungi | Spesialis kekayaan intelektual (mengatur izin pakai merek daerah dan mengawasi kontraknya); Spesialis pemasaran (membangun nama produk di pasar yang lebih luas)
+- Jalan ekspor bagi kelompok tani | Manajer mutu (memenuhi syarat mutu negara tujuan); Agen pengiriman ekspor (mengurus pengiriman dan dokumennya)
+</bahan_bank>

@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Konselor Remaja",
+   "whatTheyDo": "Kamu membantu teman yang berhenti sekolah mengurai hambatannya dan menyusun jalan kembali belajar atau kursus.",
+   "demandsMost": "Mudah berteman dan tidak gampang menyerah, karena percaya butuh waktu.",
+   "whyUnexpected": "Konselor sering dibayangkan hanya di ruang BK sekolah.",
+   "pathwayHint": "Salah satu jalur: S1 Bimbingan Konseling atau Psikologi. Beasiswa bisa kamu cari.",
+   "unexpected": false
+  },
+  {
+   "title": "Instruktur Pelatihan Keterampilan Kerja",
+   "whatTheyDo": "Kamu mengajarkan keterampilan yang bisa langsung dipakai, seperti las, servis motor, atau menjahit.",
+   "demandsMost": "Keakraban yang membuat peserta berani mencoba lagi.",
+   "whyUnexpected": "Mengajar tidak harus di sekolah. Balai latihan dan lembaga kursus juga tempatnya.",
+   "pathwayHint": "Bisa dari SMK atau magang, lalu sertifikat kompetensi dan sertifikat instruktur.",
+   "unexpected": true
+  },
+  {
+   "title": "Spesialis Pengembangan Tenaga Kerja",
+   "whatTheyDo": "Kamu merancang pelatihan singkat bersama pabrik dan perusahaan di Bekasi sesuai keterampilan yang mereka cari.",
+   "demandsMost": "Mudah menjalin hubungan dan gigih saat ajakan ditolak.",
+   "whyUnexpected": "Jembatan antara industri dan pemuda ini jarang terlihat.",
+   "pathwayHint": "Salah satu jalur: S1 Manajemen SDM, Psikologi, atau Pendidikan.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Penempatan Kerja",
+   "whatTheyDo": "Kamu mencocokkan pemuda dengan pekerjaan yang layak dan menghubungkan mereka ke pemberi kerja yang tepercaya.",
+   "demandsMost": "Luwes bergaul dan tidak menyerah mencari lowongan yang cocok.",
+   "whyUnexpected": "Mencarikan kerja ternyata bisa jadi profesi tersendiri.",
+   "pathwayHint": "Bisa mulai dari diploma atau pelatihan SDM dan pengalaman rekrutmen. S1 juga jalur yang baik.",
+   "unexpected": true
+  },
+  {
+   "title": "Pemilik Usaha Jasa Lokal",
+   "whatTheyDo": "Kamu membangun usaha seperti bengkel, katering, atau jasa kebersihan yang mempekerjakan dan melatih pemuda sekitar.",
+   "demandsMost": "Gigih dan punya jaringan pertemanan luas.",
+   "whyUnexpected": "Membuka lapangan kerja juga sebuah tujuan, bukan hanya melamar.",
+   "pathwayHint": "Bisa dimulai tanpa gelar lewat magang di usaha sejenis, kursus, lalu belajar pembukuan.",
+   "unexpected": false
+  },
+  {
+   "title": "Pengembang Aplikasi Lowongan Lokal",
+   "whatTheyDo": "Kamu membuat papan kerja yang mudah dipakai untuk mempertemukan pemuda dengan pekerjaan di sekitar rumah.",
+   "demandsMost": "Gigih memperbaiki aplikasi, dan luwes mengumpulkan masukan pengguna.",
+   "whyUnexpected": "Teknologi kecil untuk satu kota jarang dibayangkan sebagai karya.",
+   "pathwayHint": "Bisa lewat SMK, kursus pemrograman, dan portofolio, atau S1 Informatika.",
+   "unexpected": true
+  }
+ ],
+ "note": "Belum perlu memilih sekarang, karena ini hanya awal untuk menjelajahi jalan yang bisa kamu dan temanmu coba."
+}

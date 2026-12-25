@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Pengembang aplikasi belajar membaca Al-Qur'an",
+      "whatTheyDo": "Membuat aplikasi yang melatih bacaan dengan umpan balik suara, sehingga belajar terasa aman tanpa rasa malu. Ia juga menguji fitur bersama pengguna.",
+      "demandsMost": "Ketelitian memastikan tajwid dan umpan balik sudah tepat. Kerendahan hati yang kamu sebut cocok, karena pengguna dewasa sering datang dengan rasa canggung.",
+      "whyUnexpected": "Banyak yang mengira aplikasi belajar agama hanya untuk anak-anak, padahal orang dewasa juga membutuhkannya. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "Informatika atau rekayasa perangkat lunak, lalu portofolio aplikasi dan masukan dari guru ngaji. Ini jalur yang sejalan dengan bidang yang sudah kamu tekuni.",
+      "unexpected": false
+    },
+    {
+      "title": "Perancang pengalaman belajar (instructional designer)",
+      "whatTheyDo": "Menyusun alur belajar digital yang runtut, dari materi sampai latihan. Ia memastikan peserta bisa melangkah sesuai kemampuannya.",
+      "demandsMost": "Kemampuan berpikir sistematis dan empati kepada peserta yang berbeda tingkat. Kedalaman ilmu informatikamu menjadi modal yang kuat.",
+      "whyUnexpected": "Peran ini jarang dikenal, padahal banyak materi belajar membutuhkan desain yang rapi. Sudut ini mungkin belum kamu lihat.",
+      "pathwayHint": "Informatika, lalu pelatihan desain pembelajaran dan portofolio modul. Ini arah yang sedang tumbuh di dunia pendidikan digital.",
+      "unexpected": true
+    },
+    {
+      "title": "Analis data pendidikan",
+      "whatTheyDo": "Membaca data latihan peserta untuk melihat bagian mana yang sulit dipahami. Hasilnya dipakai untuk memperbaiki materi.",
+      "demandsMost": "Ketelitian membaca pola data dan kejujuran menyampaikan temuan. Kemampuan teknis informatika menjadi dasar kerjanya.",
+      "whyUnexpected": "Bidang ini jarang terlihat di jurusan informatika, padahal data belajar penting untuk perbaikan. Sudut ini mungkin belum pernah kamu bayangkan.",
+      "pathwayHint": "Informatika dengan minat pada statistik atau data, lalu proyek analisis pendidikan. Ini salah satu jalur yang sejalan dengan bidang yang kamu tekuni.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengajar tahsin untuk orang dewasa",
+      "whatTheyDo": "Mengajar bacaan Al-Qur'an untuk orang dewasa dengan pendekatan yang sabar dan tidak menghakimi. Ia juga menyusun jadwal yang sesuai kesibukan peserta.",
+      "demandsMost": "Kesabaran dan kemampuan membuat peserta merasa nyaman. Bacaan Quran yang lancar menjadi modal utama.",
+      "whyUnexpected": "Peran guru tahsin dewasa jarang dibayangkan, padahal banyak orang dewasa malu memulai. Sudut ini mungkin belum kamu pikirkan.",
+      "pathwayHint": "Pendidikan ilmu Al-Qur'an atau sertifikasi pengajar tahsin, lalu praktik mengajar. Ini salah satu jalur yang bisa dijalani berdampingan dengan keahlian informatika.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengembang perangkat lunak",
+      "whatTheyDo": "Membangun dan merawat aplikasi untuk banyak pengguna, di perusahaan atau secara mandiri. Ia menulis kode dan menguji sistemnya.",
+      "demandsMost": "Ketekunan memecahkan masalah dan kerendahan hati menerima masukan. Kedua sifat ini penting dalam tim pengembangan.",
+      "whyUnexpected": "Peran ini sudah sering dibayangkan, tetapi sudut pandang melayani komunitas belum banyak dibahas. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "S1 informatika, lalu portofolio proyek dan sertifikasi sesuai bidang. Ini jalur umum yang sejalan dengan jurusanmu.",
+      "unexpected": false
+    },
+    {
+      "title": "Peneliti teknologi pembelajaran berbasis AI",
+      "whatTheyDo": "Meneliti cara teknologi membantu proses belajar, termasuk umpan balik otomatis. Hasilnya diuji agar aman dan tepat sasaran.",
+      "demandsMost": "Ketelitian metodologi dan kesabaran menjalankan eksperimen. Dasar informatika yang sudah kamu kuasai menjadi pijakan awal.",
+      "whyUnexpected": "Bidang penelitian ini jarang terlihat dari bangku kuliah S1. Sudut ini mungkin belum pernah kamu bayangkan.",
+      "pathwayHint": "S2 informatika atau teknologi pendidikan, lalu riset dan publikasi. Ini arah yang bisa ditempuh setelah sarjana tanpa meninggalkan informatika.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu kunci."
+}

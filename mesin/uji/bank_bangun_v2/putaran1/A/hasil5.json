@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Analis Kebijakan Publik",
+      "whatTheyDo": "Kamu mengolah keluhan dan data warga kampung menjadi usulan yang bisa dipakai pengambil keputusan. Kamu bisa bekerja di lembaga riset, pemerintah, atau konsultan.",
+      "demandsMost": "Jernih berpikir dan adil menimbang berbagai suara.",
+      "whyUnexpected": "Orang sering hanya melihat pejabat yang memutuskan, bukan penyusun bahan keputusannya.",
+      "pathwayHint": "Salah satu jalur adalah Administrasi Publik atau Ilmu Pemerintahan.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti Sosial",
+      "whatTheyDo": "Kamu mendengar warga secara mendalam dan menuliskan temuan yang sulit diabaikan.",
+      "demandsMost": "Sabar mendengar dan jujur pada data.",
+      "whyUnexpected": "Peneliti jarang terlihat walau temuannya bisa mengubah arah program.",
+      "pathwayHint": "Salah satu jalur adalah Antropologi atau Sosiologi, lalu belajar metode riset.",
+      "unexpected": true
+    },
+    {
+      "title": "Jurnalis",
+      "whatTheyDo": "Kamu meliput persoalan kampung di Papua agar didengar lebih luas. Kamu bisa bekerja di media atau lepas.",
+      "demandsMost": "Berani dan teliti memeriksa fakta.",
+      "whyUnexpected": "Liputan dari kampung masih punya ruang besar untuk digarap anak daerah sendiri.",
+      "pathwayHint": "Salah satu jalur adalah Jurnalistik atau Komunikasi disertai portofolio liputan.",
+      "unexpected": false
+    },
+    {
+      "title": "Pengacara Bantuan Hukum",
+      "whatTheyDo": "Kamu membantu warga memahami hak dan menyampaikan pengaduan lewat jalur resmi. Perkara mereka jadi tidak mudah dikesampingkan.",
+      "demandsMost": "Teguh membela keadilan dengan cara yang tertib.",
+      "whyUnexpected": "Orang sering membayangkan pengacara hanya di kota besar.",
+      "pathwayHint": "Salah satu jalur adalah S1 Hukum, pendidikan profesi advokat, dan ujian advokat.",
+      "unexpected": false
+    },
+    {
+      "title": "Perancang Sistem Aspirasi Warga (Analis Sistem)",
+      "whatTheyDo": "Kamu merancang saluran aduan lewat pesan singkat, suara, atau aplikasi yang tetap bisa dipakai saat sinyal lemah. Aduan bisa dilacak sampai dijawab.",
+      "demandsMost": "Logis memecah masalah dan mau memahami kebiasaan warga.",
+      "whyUnexpected": "Teknologi jarang dibayangkan sebagai jalan menyampaikan suara kampung.",
+      "pathwayHint": "Arah yang sedang tumbuh: Sistem Informasi atau belajar analisis sistem dengan proyek nyata.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli Pemetaan Partisipatif",
+      "whatTheyDo": "Kamu memetakan wilayah, kebutuhan, dan tempat penting bersama warga. Peta itu membantu suara mereka hadir dalam perencanaan.",
+      "demandsMost": "Menghormati adat dan teliti mencatat.",
+      "whyUnexpected": "Peta sering dikira hanya dibuat orang luar.",
+      "pathwayHint": "Salah satu jalur adalah Geografi atau Geodesi dan pelatihan GIS.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, jadi kamu boleh mengenali dirimu pelan-pelan sebelum memilih."
+}

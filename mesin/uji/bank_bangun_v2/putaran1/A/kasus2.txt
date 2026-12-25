@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pangan, Air & Keberlanjutan
+Sub-tantangan yang ia soroti: Sawah yang ditinggal anak mudanya
+Kelompok yang ingin ia bantu: petani tua
+Provinsi: Jawa Tengah
+Skill yang ia kenali pada dirinya: bisa memperbaiki motor
+Nilai/karakter yang ia sebut: kerja keras
+</konteks_siswa>

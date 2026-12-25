@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Juru Bahasa Isyarat",
+   "whatTheyDo": "Kamu menjembatani percakapan teman tuli di kampus, klinik, dan tempat kerja, sehingga mereka tidak tertinggal.",
+   "demandsMost": "Kesetiaan dan amanah menyampaikan pesan apa adanya.",
+   "whyUnexpected": "Profesi ini masih jarang dikenal, padahal sangat dibutuhkan keluarga seperti keluargamu.",
+   "pathwayHint": "Bisa dimulai tanpa sarjana: belajar BISINDO langsung dari komunitas Tuli, lalu ikut pelatihan juru bahasa.",
+   "unexpected": true
+  },
+  {
+   "title": "Teknisi Elektronik Alat Bantu",
+   "whatTheyDo": "Kamu merakit dan memperbaiki alat seperti bel lampu atau alarm getar untuk rumah orang tuli.",
+   "demandsMost": "Kesukaan merakit barang, ditambah setia mendampingi sampai alatnya benar-benar cocok.",
+   "whyUnexpected": "Alat sederhana untuk rumah tuli jarang dipikirkan sebagai bidang kerja.",
+   "pathwayHint": "SMK elektronika, kursus, dan portofolio alat buatanmu bisa jadi pintu. Bisa juga dikembangkan jadi usaha sendiri.",
+   "unexpected": true
+  },
+  {
+   "title": "Ahli Teknik Biomedis",
+   "whatTheyDo": "Kamu merancang alat bantu yang lebih terjangkau, termasuk perangkat penanda suara bagi pengguna tuli.",
+   "demandsMost": "Tangan yang suka merakit dan ketekunan menguji ulang.",
+   "whyUnexpected": "Insinyur jarang dibayangkan bekerja bersama penyandang disabilitas.",
+   "pathwayHint": "Salah satu jalur: S1 Teknik Biomedis atau Teknik Elektro. Beasiswa bisa kamu cari.",
+   "unexpected": true
+  },
+  {
+   "title": "Perancang Antarmuka Web dan Digital",
+   "whatTheyDo": "Kamu merancang aplikasi yang semua informasinya bisa dipahami tanpa suara, dengan teks dan isyarat visual yang jelas.",
+   "demandsMost": "Setia pada kebutuhan pengguna, dengan mengujinya bersama teman tuli.",
+   "whyUnexpected": "Desain ternyata menentukan siapa yang bisa ikut dan siapa yang tertinggal.",
+   "pathwayHint": "Bisa lewat kursus desain antarmuka dan portofolio, atau D3/S1 Desain atau Informatika.",
+   "unexpected": false
+  },
+  {
+   "title": "Ahli Penempatan Kerja",
+   "whatTheyDo": "Kamu mencocokkan kemampuan penyandang disabilitas dengan pekerjaan yang tepat dan membantu perusahaan bersiap.",
+   "demandsMost": "Kesetiaan mendampingi sampai orangnya betah bekerja.",
+   "whyUnexpected": "Peran ini jarang terdengar, padahal bisa membuka jalan keluar dari keterasingan.",
+   "pathwayHint": "Salah satu jalur: S1 Psikologi, Manajemen SDM, atau Pendidikan Luar Biasa.",
+   "unexpected": true
+  },
+  {
+   "title": "Manajer Personalia",
+   "whatTheyDo": "Kamu mengubah cara merekrut dan rapat di perusahaan agar karyawan tuli bisa ikut penuh.",
+   "demandsMost": "Kesetiaan pada keadilan, serta mau belajar cara komunikasi orang lain.",
+   "whyUnexpected": "Kamu mungkin mengira HRD hanya urusan administrasi. Padahal ia bisa membuka pintu bagi orang tuli.",
+   "pathwayHint": "Salah satu jalur: S1 Manajemen atau Psikologi, lalu pengalaman di bidang SDM.",
+   "unexpected": false
+  }
+ ],
+ "note": "Ini titik awal untuk dijelajahi, dan ngobrol dengan kakakmu bisa jadi langkah pertama yang menyenangkan."
+}

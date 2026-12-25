@@ -1,0 +1,7 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pendidikan & Ilmu
+Sub-tantangan yang ia soroti: Murid yang belajar tanpa ada yang membimbing
+Kelompok yang ingin ia bantu: anak perkebunan sawit
+Provinsi: Kalimantan Barat
+Skill yang ia kenali pada dirinya: suka bercerita
+</konteks_siswa>

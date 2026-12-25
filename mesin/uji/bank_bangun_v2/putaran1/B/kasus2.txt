@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pangan, Air & Keberlanjutan
+Sub-tantangan yang ia soroti: Sawah yang ditinggal anak mudanya
+Kelompok yang ingin ia bantu: petani tua
+Provinsi: Jawa Tengah
+Skill yang ia kenali pada dirinya: bisa memperbaiki motor
+Nilai/karakter yang ia sebut: kerja keras
+</konteks_siswa>
+<bahan_bank>
+- Pertanian yang hasilnya sepadan, sehingga anak muda mau kembali | Manajer pertanian tanaman pangan (mengelola lahan sebagai usaha dengan hitungan yang jelas); Ahli agronomi (meningkatkan hasil tanpa merusak tanah)
+- Alat dan mesin kecil yang meringankan kerja di sawah | Ahli teknik pertanian (merancang alat yang cocok untuk petak sempit); Teknisi pertanian presisi (memakai sensor dan drone untuk merawat tanaman)
+- Lahan tidur yang digarap bersama dengan bagi hasil yang adil | Manajer koperasi (mempertemukan pemilik lahan dan penggarap dalam koperasi); Notaris (menyusun perjanjian yang melindungi kedua pihak)
+- Jalur jual langsung dari petani ke pembeli | Manajer rantai pasokan (memangkas perantara dan menjaga kesegaran barang); Pengembang aplikasi (membuat pasar digital yang dipakai petani)
+</bahan_bank>

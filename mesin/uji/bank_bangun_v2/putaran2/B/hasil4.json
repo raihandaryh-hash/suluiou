@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Guru Sekolah Dasar",
+   "whatTheyDo": "Kamu menguatkan baca dan hitung anak-anak kebun sejak dini, sebagai pembimbing yang hadir tetap.",
+   "demandsMost": "Kesabaran dan kesetiaan hadir. Kesukaanmu bercerita membuat pelajaran mudah melekat.",
+   "whyUnexpected": "Sudut yang sering terlewat: kamu bisa mengajar di sekolah, lembaga sendiri, atau les di sekitar kebun.",
+   "pathwayHint": "Salah satu jalur: S1 PGSD, lalu pendidikan profesi guru bila diperlukan. Beasiswa bisa kamu cari.",
+   "unexpected": false
+  },
+  {
+   "title": "Pemilik Lembaga Bimbingan Belajar",
+   "whatTheyDo": "Kamu membuka ruang belajar di permukiman kebun dengan jadwal yang mengikuti jam kerja orang tua. Kamu menjaga mutu dan pembimbingnya.",
+   "demandsMost": "Kemampuan meyakinkan lewat cerita, kepada orang tua maupun pemilik tempat.",
+   "whyUnexpected": "Les sering dikira hanya ada di kota.",
+   "pathwayHint": "Bisa dimulai tanpa sarjana: ikuti pelatihan mengajar, mulai dari kelompok kecil, lalu belajar mengelola usaha.",
+   "unexpected": true
+  },
+  {
+   "title": "Programmer Multimedia Pembelajaran",
+   "whatTheyDo": "Kamu membuat pelajaran yang bisa menjawab balik isian murid dan jalan tanpa internet.",
+   "demandsMost": "Daya cerita untuk menyusun pelajaran seperti petualangan, ditambah ketekunan memperbaiki.",
+   "whyUnexpected": "Teknologi belajar tidak harus daring. Ini jarang disadari.",
+   "pathwayHint": "Bisa lewat SMK, kursus pemrograman, dan portofolio, atau S1 Informatika.",
+   "unexpected": true
+  },
+  {
+   "title": "Desainer Multimedia",
+   "whatTheyDo": "Kamu membuat gambar, animasi, dan audio cerita yang membantu murid paham walau tidak ada guru di sampingnya.",
+   "demandsMost": "Kemampuan bercerita, inti dari karya yang membuat anak mau lanjut belajar.",
+   "whyUnexpected": "Bercerita bisa jadi profesi yang dibayar, dari penerbit sampai lembaga pendidikan.",
+   "pathwayHint": "SMK multimedia, kursus, dan portofolio bisa jadi pintu masuk. D3/S1 Desain juga jalur yang baik.",
+   "unexpected": true
+  },
+  {
+   "title": "Psikolog Pendidikan",
+   "whatTheyDo": "Kamu memahami cara belajar dan hambatan tiap anak, lalu menyusun bantuan yang pas.",
+   "demandsMost": "Mendengar dengan empati. Cerita bisa kamu pakai untuk membuat anak terbuka.",
+   "whyUnexpected": "Kesulitan belajar sering dikira malas. Peran ini membantu melihat sebab sebenarnya.",
+   "pathwayHint": "Salah satu jalur: S1 Psikologi lalu pendidikan profesi. Jalurnya panjang, dan beasiswa bisa dicari.",
+   "unexpected": true
+  },
+  {
+   "title": "Pustakawan",
+   "whatTheyDo": "Kamu menghidupkan perpustakaan kecil di kampung kebun dengan buku pilihan dan jam mendongeng.",
+   "demandsMost": "Kesukaan bercerita yang membuat anak datang lagi.",
+   "whyUnexpected": "Pustakawan sering dikira hanya menjaga rak. Ia bisa menjadi penggerak minat baca.",
+   "pathwayHint": "Salah satu jalur: D3/S1 Ilmu Perpustakaan. Tugas teknisi perpustakaan bisa jadi pijakan lewat pelatihan.",
+   "unexpected": true
+  }
+ ],
+ "note": "Ini hanya pintu pembuka, jadi jelajahi dulu dengan santai dan lihat mana yang membuat ceritamu paling hidup."
+}

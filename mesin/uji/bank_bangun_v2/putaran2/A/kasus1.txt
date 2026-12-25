@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kesehatan & Kesejahteraan
+Sub-tantangan yang ia soroti: Tenaga kesehatan yang bertugas sendirian di pelosok
+Kelompok yang ingin ia bantu: warga pulau
+Provinsi: Maluku
+Skill yang ia kenali pada dirinya: pandai menenangkan orang
+Nilai/karakter yang ia sebut: sabar
+</konteks_siswa>

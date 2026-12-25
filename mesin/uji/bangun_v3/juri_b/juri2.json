@@ -1,0 +1,208 @@
+{
+ "menang": {
+  "1": "X",
+  "2": "Y",
+  "3": "X",
+  "4": "X",
+  "5": "Y",
+  "6": "X",
+  "7": "Y",
+  "8": "Y",
+  "9": "X",
+  "10": "X",
+  "11": "X",
+  "12": "X"
+ },
+ "b": {
+  "1": "seri",
+  "2": "Y",
+  "3": "X",
+  "4": "X",
+  "5": "seri",
+  "6": "X",
+  "7": "X",
+  "8": "Y",
+  "9": "X",
+  "10": "X",
+  "11": "X",
+  "12": "X"
+ },
+ "c": {
+  "1": "Y",
+  "2": "Y",
+  "3": "X",
+  "4": "X",
+  "5": "Y",
+  "6": "X",
+  "7": "Y",
+  "8": "Y",
+  "9": "X",
+  "10": "X",
+  "11": "X",
+  "12": "seri"
+ },
+ "d": {
+  "1": "seri",
+  "2": "Y",
+  "3": "X",
+  "4": "X",
+  "5": "Y",
+  "6": "Y",
+  "7": "seri",
+  "8": "Y",
+  "9": "X",
+  "10": "X",
+  "11": "Y",
+  "12": "X"
+ },
+ "alasan": {
+  "1": "X membaca soal simpan air dan menautkan bekal motor ke servis pompa/talang, sedangkan Y membocorkan kata 'ia' dan menyelipkan servis motor yang lepas dari air, walau gerobak motornya lebih berani.",
+  "2": "Y punya peta sumur tawar dan antar air keliling yang bisa menghidupi, serta tidak mengklaim penyuling panci cukup untuk mandi.",
+  "3": "X lebih beragam dan ada jasa berbayar, sedangkan Y memuat tanda jerigen yang remeh dan ember hujan yang tak berguna untuk kemarau.",
+  "4": "X lebih beragam dan memberi dua jalan uang cepat, sedangkan Y berputar pada kertas utang termasuk map plastik yang remeh.",
+  "5": "Y punya usaha bubur sebagai pintu nafkah dan menyebut puskesmas, sedangkan X tidak punya satu pun jalan berpenghasilan.",
+  "6": "X melibatkan wali kelas dan guru sehingga sedikit menjawab 400 murid sendirian, walau kotak tanpa namanya kontradiktif.",
+  "7": "Y lebih terikat pada bimbingan belajar dan menggabungkan warung dengan jam belajar.",
+  "8": "Y memakai keahlian nakhoda untuk kapal angkut sampah berbayar dan perahu pembersih, lebih besar dari ide X.",
+  "9": "X lebih beragam (jual bersama, bantu beasiswa), sedangkan tiga ide Y mengulang urusan jemur.",
+  "10": "X menawarkan peta aset dan kisah untuk perantau yang menjawab kepergian anak muda, sedangkan Y lebih kecil dan seragam.",
+  "11": "X lebih berani dengan aplikasi yang memberi koreksi dan warung kopi, walau klaim teknisnya perlu dijaga.",
+  "12": "X memakai pendamping dewasa dan rujukan puskesmas, sedangkan Y menyerahkan balita pada giliran jaga remaja."
+ },
+ "salah_pasangan": [
+  {
+   "kasus": 1,
+   "huruf": "Y",
+   "kutipan": "yang ia rakit ulang",
+   "masalah": "Menyebut pembaca dengan 'ia', padahal teks ditujukan kepadanya."
+  },
+  {
+   "kasus": 2,
+   "huruf": "X",
+   "kutipan": "tetes air tawar mengalir ke wadah untuk cuci dan mandi",
+   "masalah": "Penyuling surya dari panci hanya menghasilkan sedikit sekali air, jauh dari cukup untuk cuci dan mandi."
+  },
+  {
+   "kasus": 3,
+   "huruf": "Y",
+   "kutipan": "menampung air hujan di ember bekas ... sebelum kemarau",
+   "masalah": "Volume ember tidak bisa menjadi simpanan untuk kemarau."
+  },
+  {
+   "kasus": 6,
+   "huruf": "X",
+   "kutipan": "menulis perasaannya tanpa nama ... lalu mendatangi murid yang tulisannya berat",
+   "masalah": "Tulisan anonim tidak bisa ditelusuri ke muridnya."
+  },
+  {
+   "kasus": 6,
+   "huruf": "Y",
+   "kutipan": "Tiap sore pekan",
+   "masalah": "Frasa tidak bermakna wajar."
+  },
+  {
+   "kasus": 8,
+   "huruf": "X",
+   "kutipan": "Satu tepi sungai yang sudah bersih dipakai warga mengisi jerigen dan mencuci",
+   "masalah": "Membersihkan sampah tidak membuat air sungai aman dipakai."
+  },
+  {
+   "kasus": 11,
+   "huruf": "Y",
+   "kutipan": "Kelas mengaji berdua di rumah | Beberapa bapak datang",
+   "masalah": "Judul 'berdua' bertentangan dengan 'beberapa bapak'."
+  },
+  {
+   "kasus": 11,
+   "huruf": "X",
+   "kutipan": "aplikasi menandai huruf yang keliru",
+   "masalah": "Disajikan seolah pasti, padahal deteksi salah huruf bacaan pemula sulit dan perlu dicek guru."
+  },
+  {
+   "kasus": 12,
+   "huruf": "Y",
+   "kutipan": "Remaja perempuan dari beberapa rumah bergiliran menjaga adik-adik balita",
+   "masalah": "Balita diserahkan ke remaja tanpa pendamping dewasa."
+  }
+ ],
+ "salah_jalan": [
+  {
+   "kasus": 1,
+   "kutipan": "Satu tampungan dari drum bekas ... sumur kampung tidak lagi jadi satu-satunya tempat berharap",
+   "masalah": "Volume drum hanya cukup beberapa hari, jauh dari kebutuhan kemarau NTT.",
+   "usul": "Wajibkan hitungan kasar liter yang dibutuhkan lawan yang bisa ditampung, dan sebut apa yang tidak tercapai."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "drum bekas",
+   "masalah": "Tidak memperingatkan drum bekas bahan kimia, tutup rapat terhadap jentik, atau merebus sebelum diminum.",
+   "usul": "Untuk air dan pangan, wajibkan satu syarat aman yang konkret pada tahap pertama."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "kuras bak saat musim kemarau tiba",
+   "masalah": "Menguras saat kemarau mulai berarti membuang simpanan.",
+   "usul": "Minta arahan memeriksa urutan musim: bersihkan sebelum hujan, bukan sebelum dipakai."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "air hujan pertama sudah tertampung di sana",
+   "masalah": "Capaian minggu ini bergantung pada turunnya hujan.",
+   "usul": "Larang tahap yang hasilnya bergantung cuaca atau musim yang tidak diketahui."
+  },
+  {
+   "kasus": 1,
+   "kutipan": "Tetap sekolah, lalu mengerjakan tampungan sore hari",
+   "masalah": "Desakan orang tua agar langsung kerja tidak dijawab dalam rencana nafkah atau langkah pertama.",
+   "usul": "Wajibkan rencana menjawab tekanan yang ditulis orang itu, termasuk kapan uang pertama dan obrolan dengan orang tua."
+  },
+  {
+   "kasus": 5,
+   "kutipan": "sambil: Mencari pekerjaan yang bisa dikerjakan dari rumah",
+   "masalah": "Mengabaikan bekal perawatnya dan tidak jujur bagaimana nafkah diperoleh.",
+   "usul": "Minta 'sambil' menyebut kerja nyata yang bersandar pada bekalnya."
+  },
+  {
+   "kasus": 5,
+   "kutipan": "dulu perawat ... Jasa kunjungan dan laporan kabar",
+   "masalah": "Tidak menyebut STR/izin yang tidak aktif sesudah 15 tahun dan batas tindakan yang boleh.",
+   "usul": "Untuk profesi berizin, wajibkan menyebut status izin dan batas layanan tanpa izin."
+  },
+  {
+   "kasus": 5,
+   "kutipan": "satu anak di rantau sudah menerima kabar ibunya",
+   "masalah": "Kabar kondisi lansia dikirim tanpa persetujuan lansia, dan tidak ada rencana darurat.",
+   "usul": "Wajibkan izin orang yang dibantu dan langkah bila keadaan gawat."
+  },
+  {
+   "kasus": 9,
+   "kutipan": "Setahun lagi | Panen pertama sudah dijemur",
+   "masalah": "Mustahil: kopi baru berbuah sekitar 2,5 sampai 4 tahun sesudah tanam.",
+   "usul": "Minta waktu biologis tanaman diperiksa dan tahap setahun diisi pemasukan antara."
+  },
+  {
+   "kasus": 9,
+   "kutipan": "Sebagian hasil kebun masuk ke dana beasiswa",
+   "masalah": "Tidak mengecek peruntukan wakaf, nazhir, dan akta ikrar; hasil wakaf masjid tidak otomatis boleh untuk beasiswa (syarat wakif; UU 41/2004).",
+   "usul": "Untuk wakaf, wajibkan langkah pertama mengecek nazhir, ikrar, peruntukan, dan bertanya ke KUA/BWI."
+  },
+  {
+   "kasus": 9,
+   "kutipan": "Bibit kopi sudah ditanam di sebagian tanah wakaf",
+   "masalah": "Modal bibit, pohon penaung, tenaga, dan pembagian hasil dengan petani tidak disebut.",
+   "usul": "Wajibkan menyebut sumber modal dan akad bagi hasil."
+  },
+  {
+   "kasus": 12,
+   "kutipan": "Tanya satu ibu tetangga, biasanya ia masak apa",
+   "masalah": "Anak dua tahun yang sangat kecil tidak segera dirujuk untuk ditimbang di posyandu/puskesmas.",
+   "usul": "Bila ada tanda bahaya kesehatan, jadikan rujukan ke tenaga kesehatan langkah pertama."
+  },
+  {
+   "kasus": 12,
+   "kutipan": "Ibu-ibu atau keluarga yang ikut memasak, yang wajar membayar",
+   "masalah": "Meminta keluarga kurang gizi membayar tidak realistis, dan titip kue lepas dari tujuan.",
+   "usul": "Minta pembayar diuji kemampuannya, dan boleh mengaku belum ada nafkah, dengan sumber lain seperti desa atau posyandu."
+  }
+ ]
+}

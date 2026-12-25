@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Perancang Komunikasi Visual Lingkungan",
+      "whatTheyDo": "Kamu membuat gambar, peta, dan panduan pilah sampah yang mudah dipahami warga tepi sungai. Kamu juga bisa merancang kampanye untuk kota atau perusahaan.",
+      "demandsMost": "Menggambar yang menyampaikan pesan dengan jelas. Ini langsung memakai bekalmu.",
+      "whyUnexpected": "Gambar sering dianggap hiasan saja. Padahal bisa mengubah kebiasaan.",
+      "pathwayHint": "Salah satu jalur adalah Desain Komunikasi Visual dengan portofolio bertema lingkungan.",
+      "unexpected": true
+    },
+    {
+      "title": "Ilustrator Buku Edukasi",
+      "whatTheyDo": "Kamu menggambar cerita anak tentang sungai yang bersih. Karyamu bisa dipakai sekolah dan penerbit.",
+      "demandsMost": "Tekun dan peka pada cerita sehari-hari warga.",
+      "whyUnexpected": "Ilustrator jarang dikaitkan dengan penyelamatan sungai.",
+      "pathwayHint": "Salah satu jalur adalah belajar ilustrasi secara formal atau mandiri dengan portofolio.",
+      "unexpected": false
+    },
+    {
+      "title": "Arsitek Lanskap",
+      "whatTheyDo": "Kamu merancang tepian sungai agar rapi, aman, dan mudah dirawat. Rancanganmu bisa memberi tempat bagi pengelolaan sampah warga.",
+      "demandsMost": "Imajinasi ruang yang berpihak pada warga setempat.",
+      "whyUnexpected": "Banyak orang tidak tahu tepi sungai bisa dirancang. Kemampuan sketsamu sangat berguna di sini.",
+      "pathwayHint": "Salah satu jalur adalah S1 Arsitektur Lanskap.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli Teknik Lingkungan",
+      "whatTheyDo": "Kamu merancang sistem angkut dan olah sampah serta memantau mutu air sungai. Solusinya bisa dipakai di banyak bantaran.",
+      "demandsMost": "Peduli kebersihan yang diteruskan jadi ketelitian menghitung.",
+      "whyUnexpected": "Orang sering hanya membayangkan kerja bakti. Di balik sungai bersih ada rancangan teknik.",
+      "pathwayHint": "Salah satu jalur adalah S1 Teknik Lingkungan.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengusaha Pengolahan Sampah",
+      "whatTheyDo": "Kamu mengubah sampah terpilah menjadi bahan bernilai dan membuka kerja bagi warga. Sampah jadi punya alasan untuk tidak dibuang ke sungai.",
+      "demandsMost": "Gigih mengelola usaha dan menjaga kepercayaan warga.",
+      "whyUnexpected": "Sampah jarang dilihat sebagai peluang usaha yang serius.",
+      "pathwayHint": "Salah satu jalur adalah belajar daur ulang dan kewirausahaan, mulai dari skala kecil.",
+      "unexpected": false
+    },
+    {
+      "title": "Analis Pemetaan Lingkungan (GIS)",
+      "whatTheyDo": "Kamu memetakan titik tumpukan sampah dan alirannya di sepanjang sungai. Petamu membantu menentukan tindakan paling tepat.",
+      "demandsMost": "Teliti membaca pola dan menyajikannya secara visual.",
+      "whyUnexpected": "Menggambar peta digital jarang terpikir oleh orang yang suka menggambar.",
+      "pathwayHint": "Arah yang sedang tumbuh: Geografi, Geodesi, atau pelatihan GIS.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, jadi cobalah dulu yang membuatmu penasaran tanpa harus langsung memilih."
+}

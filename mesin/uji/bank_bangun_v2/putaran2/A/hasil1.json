@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Perawat",
+      "whatTheyDo": "Kamu merawat warga pulau dan menjadi tempat pertama mereka bertanya. Kamu juga bisa menguatkan layanan supaya beban tidak dipikul satu orang.",
+      "demandsMost": "Sabar dan pandai menenangkan orang, karena pasien sering datang dalam keadaan cemas.",
+      "whyUnexpected": "Perawat juga bisa merancang alur rujukan dan jaga antar pulau, bukan hanya merawat di ruangan.",
+      "pathwayHint": "Salah satu jalur: D3 Keperawatan atau S1 Keperawatan dan profesi Ners, lalu registrasi resmi.",
+      "unexpected": false
+    },
+    {
+      "title": "Bidan",
+      "whatTheyDo": "Kamu mendampingi ibu hamil dan persalinan serta mengenali tanda bahaya sejak dini.",
+      "demandsMost": "Ketenangan saat mendesak. Bakatmu menenangkan orang sangat terpakai di sini.",
+      "whyUnexpected": "Bidan bisa membuka praktik mandiri sesuai izin dan menata kesiapan rujukan laut.",
+      "pathwayHint": "Salah satu jalur: pendidikan kebidanan, lalu uji kompetensi dan izin praktik.",
+      "unexpected": false
+    },
+    {
+      "title": "Perancang Layanan Telemedisin",
+      "whatTheyDo": "Kamu merancang cara petugas di pulau berkonsultasi jarak jauh dengan dokter, termasuk saat sinyal lemah.",
+      "demandsMost": "Mendengarkan dengan sabar apa yang benar-benar menyulitkan petugas lapangan.",
+      "whyUnexpected": "Orang melihat aplikasinya, jarang melihat siapa yang merancang alurnya.",
+      "pathwayHint": "Arah yang sedang tumbuh: informatika kesehatan, sistem informasi, atau kesehatan masyarakat.",
+      "unexpected": true
+    },
+    {
+      "title": "Teknisi Elektromedis",
+      "whatTheyDo": "Kamu memasang, memeriksa, dan memperbaiki alat kesehatan agar petugas yang sendirian tidak bekerja dengan alat rusak.",
+      "demandsMost": "Ketelitian dan kesabaran mencari sumber kerusakan.",
+      "whyUnexpected": "Kerjanya di balik layar, padahal satu alat rusak bisa menghambat pertolongan.",
+      "pathwayHint": "Salah satu jalur: pendidikan teknik elektromedik, lalu registrasi resmi.",
+      "unexpected": true
+    },
+    {
+      "title": "Perencana Sistem Kesehatan Kepulauan",
+      "whatTheyDo": "Kamu meneliti sebaran tenaga, jarak laut, dan cuaca, lalu merancang pembagian layanan antar pulau.",
+      "demandsMost": "Sabar membaca data dan mendengar cerita warga sebelum menyimpulkan.",
+      "whyUnexpected": "Pekerjaan ini jarang tampak karena hasilnya berupa rencana yang dipakai lembaga.",
+      "pathwayHint": "Salah satu jalur: S1 Kesehatan Masyarakat, lalu mendalami kebijakan atau administrasi kesehatan.",
+      "unexpected": true
+    },
+    {
+      "title": "Psikolog Klinis",
+      "whatTheyDo": "Kamu membantu warga dan tenaga kesehatan yang tertekan, termasuk lewat konsultasi jarak jauh.",
+      "demandsMost": "Kemampuan menenangkan yang dilengkapi ilmu dan batas profesi yang jelas.",
+      "whyUnexpected": "Penjaga layanan di pelosok juga butuh dijaga, dan ini sering terlewat.",
+      "pathwayHint": "Salah satu jalur: S1 Psikologi lalu pendidikan profesi psikolog.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini baru titik awal untuk dijelajahi, jadi pelan-pelan saja mencari mana yang paling pas denganmu."
+}

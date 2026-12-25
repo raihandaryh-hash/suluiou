@@ -1,0 +1,53 @@
+{
+ "roles": [
+  {
+   "title": "Ahli Teknologi Pangan",
+   "whatTheyDo": "Kamu mengubah kopi dan kulit buahnya menjadi produk yang tahan lama dan aman, diolah dekat kebunnya.",
+   "demandsMost": "Jujur mencatat hasil uji. Kesukaanmu mencoba resep sangat terpakai.",
+   "whyUnexpected": "Eksperimen dapur bisa menjadi riset produk.",
+   "pathwayHint": "SMK pengolahan hasil pertanian bisa jadi awal, lalu D3/S1 Teknologi Pangan. Beasiswa bisa kamu cari.",
+   "unexpected": true
+  },
+  {
+   "title": "Manajer Pengembangan Produk",
+   "whatTheyDo": "Kamu membawa ide, misalnya minuman dari kulit kopi, sampai siap dijual dengan izin yang benar.",
+   "demandsMost": "Rasa ingin mencoba dan jujur soal klaim produk.",
+   "whyUnexpected": "Bagian panen yang dibuang jarang dilihat sebagai peluang.",
+   "pathwayHint": "Salah satu jalur: S1 Teknologi Pangan, Agribisnis, atau Manajemen, ditambah portofolio produk.",
+   "unexpected": true
+  },
+  {
+   "title": "Penguji Cita Rasa Kopi",
+   "whatTheyDo": "Kamu menilai mutu dan rasa biji kopi, lalu memberi petani masukan agar kopinya dihargai lebih pantas.",
+   "demandsMost": "Kejujuran menilai, karena harga petani ikut bergantung padanya.",
+   "whyUnexpected": "Mencicip kopi ternyata keahlian bersertifikat yang jarang dikenal.",
+   "pathwayHint": "Bisa tanpa sarjana lewat pelatihan uji cita rasa dan sertifikasi, lalu banyak berlatih.",
+   "unexpected": true
+  },
+  {
+   "title": "Pemilik Usaha Penyangraian Kopi",
+   "whatTheyDo": "Kamu menyangrai dan mengemas kopi petani Bengkulu sendiri, sehingga nilai tambahnya tinggal di daerah.",
+   "demandsMost": "Jujur pada petani soal harga, dan telaten mencoba profil sangrai.",
+   "whyUnexpected": "Sudut yang sering terlewat: untung lebih besar bisa ada setelah panen, bukan hanya di kedai.",
+   "pathwayHint": "Bisa dimulai lewat kursus sangrai, magang, dan izin usaha, tanpa harus sarjana.",
+   "unexpected": false
+  },
+  {
+   "title": "Spesialis Pemasaran",
+   "whatTheyDo": "Kamu membangun nama kopi daerahmu di pasar yang lebih luas dengan cerita asal yang benar.",
+   "demandsMost": "Kejujuran, agar pembeli percaya dan kembali.",
+   "whyUnexpected": "Pemasaran bisa mengangkat petani, bukan sekadar menjual.",
+   "pathwayHint": "Salah satu jalur: kursus pemasaran dan portofolio, atau S1 Manajemen atau Agribisnis.",
+   "unexpected": false
+  },
+  {
+   "title": "Manajer Mutu Ekspor",
+   "whatTheyDo": "Kamu memastikan kopi kelompok tani memenuhi syarat negara tujuan, sehingga bisa dijual lebih jauh.",
+   "demandsMost": "Jujur dan teliti pada standar.",
+   "whyUnexpected": "Orang penjaga mutu di balik ekspor jarang terlihat.",
+   "pathwayHint": "Arah yang bisa ditempuh: D4/S1 Teknologi Pangan atau Teknologi Industri Pertanian, lalu pelatihan sistem mutu.",
+   "unexpected": true
+  }
+ ],
+ "note": "Ini permulaan saja, jadi coba satu resep olahan kopi dulu sambil mengenal jalan lain yang menarik bagimu."
+}

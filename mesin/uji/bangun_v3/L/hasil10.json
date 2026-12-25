@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Perencana wilayah dan desa",
+      "whatTheyDo": "Menyusun rencana pembangunan desa dengan data kebutuhan warga dan potensi lokal. Ia membantu musyawarah agar keputusan lebih adil.",
+      "demandsMost": "Keberanian bicara dan keadilan dalam menimbang kepentingan warga. Kemampuanmu memimpin kelas menjadi bekal awal yang kuat.",
+      "whyUnexpected": "Peran ini jarang terlihat karena bekerja di balik layar pembangunan. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "S1 perencanaan wilayah dan kota, lalu pengalaman lapangan di desa. Ini salah satu jalur yang sedang tumbuh.",
+      "unexpected": true
+    },
+    {
+      "title": "Konsultan tata kelola usaha desa",
+      "whatTheyDo": "Membantu desa menyusun usaha milik bersama yang transparan dan bisa dipertanggungjawabkan. Ia juga melatih pencatatan keuangan.",
+      "demandsMost": "Keadilan dalam membagi manfaat dan keberanian menyampaikan catatan yang tidak enak didengar. Kejujuran dalam menilai kondisi menjadi dasar kepercayaan warga.",
+      "whyUnexpected": "Peran ini jarang dikenal, padahal usaha desa membutuhkan tata kelola yang rapi. Sudut ini mungkin belum pernah kamu pikirkan.",
+      "pathwayHint": "S1 manajemen, akuntansi, atau ilmu pemerintahan, lalu pelatihan tata kelola usaha. Ini arah yang sedang tumbuh.",
+      "unexpected": true
+    },
+    {
+      "title": "Advokat pertanahan dan agraria",
+      "whatTheyDo": "Mendampingi warga dalam sengketa tanah dan urusan hak atas lahan, baik di pengadilan maupun di luar pengadilan. Ia menjelaskan hak warga dengan bahasa sederhana.",
+      "demandsMost": "Keadilan dan keberanian membela pihak yang lemah. Sikap adil yang kamu pegang menjadi inti dari kerja ini.",
+      "whyUnexpected": "Bidang agraria sering luput dari bayangan orang desa, padahal banyak persoalan tanah terjadi di sana. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "S1 hukum, lalu pendidikan profesi advokat. Ini salah satu jalur yang panjang tetapi bermakna.",
+      "unexpected": true
+    },
+    {
+      "title": "Peneliti kebijakan publik",
+      "whatTheyDo": "Menelaah dampak kebijakan desa dan daerah dengan data yang bisa diuji. Hasilnya dipakai untuk memperbaiki kebijakan.",
+      "demandsMost": "Ketelitian membaca data dan keberanian menyampaikan temuan yang tidak nyaman. Kejujuran dalam menilai juga menjadi kunci.",
+      "whyUnexpected": "Peneliti kebijakan jarang terlihat dari desa, padahal temuan lapangan sangat berharga. Sudut ini mungkin belum pernah kamu lihat.",
+      "pathwayHint": "S2 kebijakan publik atau ilmu sosial, lalu riset lapangan. Ini arah yang bisa dimulai dari kampung sendiri.",
+      "unexpected": true
+    },
+    {
+      "title": "Jurnalis liputan lokal",
+      "whatTheyDo": "Meliput dan menulis persoalan desa dengan data serta wawancara yang berimbang. Karyanya bisa dimuat media cetak atau daring.",
+      "demandsMost": "Keadilan menimbang dua sisi dan keberanian bertanya. Kemampuan berbicara yang sudah kamu latih di kelas sangat berguna.",
+      "whyUnexpected": "Liputan desa sering luput karena dianggap kurang penting, padahal ia membuat suara warga terdengar. Sudut ini mungkin belum kamu bayangkan.",
+      "pathwayHint": "Pelatihan jurnalistik dan portofolio liputan, dari S1 komunikasi atau kursus. Ini salah satu jalur yang bisa dimulai sambil tetap di desa.",
+      "unexpected": false
+    },
+    {
+      "title": "Pengembang usaha wisata desa mandiri",
+      "whatTheyDo": "Merancang paket wisata desa yang melibatkan warga dan menjaga lingkungan. Usahanya bisa dikelola kelompok atau secara pribadi.",
+      "demandsMost": "Kemampuan memimpin tanpa mendominasi dan keadilan dalam pembagian hasil. Keberanian bicara yang kamu miliki sangat membantu.",
+      "whyUnexpected": "Wisata desa sering dikira hanya soal foto dan jalan-jalan, padahal ia perlu perencanaan yang serius. Sudut ini mungkin belum terpikir olehmu.",
+      "pathwayHint": "Pelatihan manajemen pariwisata dan pemasaran desa. Ini salah satu jalur yang bisa dibuka sambil memanfaatkan potensi kampung.",
+      "unexpected": true
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu kunci."
+}

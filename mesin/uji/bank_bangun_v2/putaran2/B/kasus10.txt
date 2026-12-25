@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Ekonomi Adil & Keuangan
+Sub-tantangan yang ia soroti: Pemuda seusiamu yang tidak sekolah dan tidak bekerja
+Kelompok yang ingin ia bantu: teman-teman putus sekolah
+Provinsi: Bekasi, Jawa Barat
+Skill yang ia kenali pada dirinya: mudah berteman
+Nilai/karakter yang ia sebut: tidak gampang menyerah
+</konteks_siswa>
+<bahan_bank>
+- Pelatihan singkat yang disusun bersama perusahaan yang butuh orang | Spesialis pengembangan tenaga kerja (merancang pelatihan sesuai keterampilan yang dibutuhkan perusahaan); Analis pekerjaan (membaca keterampilan yang sedang dicari)
+- Usaha baru yang mempekerjakan pemuda setempat | Direktur usaha (memimpin usaha yang membuka lapangan kerja); Manajer pengembangan bisnis (menemukan pasar yang belum dilayani)
+- Jalan kembali bagi yang putus sekolah | Konselor anak dan remaja (membantu mengurai hambatan dan menyusun langkah kembali belajar); Guru pendidikan kejuruan menengah atas (mengajarkan keterampilan yang bisa langsung dipakai)
+- Layanan yang mempertemukan pemuda dan pekerjaan di daerahnya | Ahli penempatan kerja (mencocokkan pemuda dengan pekerjaan yang layak); Pengembang aplikasi (membuat papan kerja lokal yang mudah dipakai); Agen pekerjaan (menghubungkan pencari kerja dengan pemberi kerja)
+</bahan_bank>

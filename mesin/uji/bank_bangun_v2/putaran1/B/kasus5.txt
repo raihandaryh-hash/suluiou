@@ -1,0 +1,12 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kepemimpinan & Tata Kelola
+Sub-tantangan yang ia soroti: Suara warga yang tidak sampai ke pengambil keputusan
+Kelompok yang ingin ia bantu: warga kampung
+Provinsi: Papua
+</konteks_siswa>
+<bahan_bank>
+- Saluran aduan warga yang dijawab dan bisa dipantau | Analis bisnis teknologi (merancang alur aduan sampai ada tindak lanjut); Pengembang web (membangun situs yang mudah dipakai siapa saja)
+- Liputan mendalam tentang masalah yang jarang diberitakan | Wartawan media digital (menggali cerita warga dan memeriksa faktanya); Sutradara film dokumenter (membuat film yang membuat orang mau mendengar)
+- Survei dan data warga yang tidak bisa diabaikan | Ahli statistik terapan (merancang survei yang jujur dan mewakili warga); Ahli sosiologi (menjelaskan arti di balik angkanya)
+- Pendampingan hukum dan usulan aturan bersama warga | Advokat (memperjuangkan hak warga lewat jalur hukum); Analis kebijakan (mengubah keluhan menjadi rancangan kebijakan)
+</bahan_bank>

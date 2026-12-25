@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Ilustrator buku cerita anak",
+      "whatTheyDo": "Menggambar buku dan poster edukasi yang menjelaskan cara menjaga air agar anak mudah memahaminya. Karyanya bisa dijual ke penerbit, lembaga, atau dibuat sendiri.",
+      "demandsMost": "Kesabaran mengulang gambar sampai pesannya jelas untuk anak kecil. Bakat menggambar dan sabar yang kamu punya sudah menjadi bekal awal.",
+      "whyUnexpected": "Banyak yang mengira ilustrasi hanya untuk hiburan, padahal ia bisa menjadi alat belajar di kampung. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "SMK desain komunikasi visual atau seni rupa, lalu portofolio buku anak. Ini jalur yang bisa dibangun dari karya sendiri.",
+      "unexpected": false
+    },
+    {
+      "title": "Animator media edukasi",
+      "whatTheyDo": "Membuat animasi pendek tentang air bersih, sanitasi, dan kebiasaan sehat untuk ditonton anak-anak. Ia menyusun cerita yang sederhana namun tetap tepat.",
+      "demandsMost": "Kesabaran menyusun cerita pendek yang mudah dipahami anak kecil. Kebiasaanmu bercerita kepada anak kecil sudah menjadi latihan yang nyata.",
+      "whyUnexpected": "Animasi edukasi sering dianggap hanya hiburan, padahal ia bisa menyampaikan pesan kesehatan. Sudut ini jarang terlihat dari kampung.",
+      "pathwayHint": "Pelatihan animasi dan portofolio karya pendek, dari SMK multimedia atau kursus mandiri. Ini arah yang sedang tumbuh di bidang media belajar.",
+      "unexpected": true
+    },
+    {
+      "title": "Sanitarian (ahli kesehatan lingkungan)",
+      "whatTheyDo": "Memeriksa kualitas air, jamban, dan kebersihan lingkungan di masyarakat. Ia menyampaikan hasilnya dengan bahasa yang bisa dimengerti warga.",
+      "demandsMost": "Kesabaran menjelaskan hal teknis dengan cara sederhana. Sifat sabar yang kamu sebut sangat relevan di sini.",
+      "whyUnexpected": "Peran ini jarang dikenal padahal menyangkut kesehatan keluarga secara langsung. Sudut ini mungkin belum pernah kamu bayangkan.",
+      "pathwayHint": "D3 atau S1 kesehatan lingkungan, lalu pelatihan uji sampel air. Ini salah satu jalur yang bisa dijajaki lewat pendidikan vokasi.",
+      "unexpected": true
+    },
+    {
+      "title": "Penulis buku bacaan anak",
+      "whatTheyDo": "Menulis cerita bergambar dan buku bacaan untuk anak usia dini. Naskahnya bisa diterbitkan atau dijual secara mandiri.",
+      "demandsMost": "Kesabaran mendengar anak dan mengulang cerita sampai dipahami. Kemampuan bercerita yang sudah kamu asah sejak kecil menjadi modal awal.",
+      "whyUnexpected": "Menulis buku anak sering dianggap hobi, padahal ia bisa menjadi pekerjaan utama. Sudut ini belum banyak terlihat di desa.",
+      "pathwayHint": "Kemampuan menulis dan menggambar dikembangkan lewat karya nyata dan pengiriman naskah ke penerbit. Jalur ini bisa dibangun sambil bekerja.",
+      "unexpected": false
+    },
+    {
+      "title": "Psikolog anak dan tumbuh kembang",
+      "whatTheyDo": "Membantu tumbuh kembang anak lewat observasi, permainan, dan konsultasi bersama keluarga. Ia bekerja di klinik atau praktik mandiri.",
+      "demandsMost": "Kesabaran mendengarkan orang tua dan anak sebelum memberi saran. Sifat sabar yang kamu miliki sangat dekat dengan kerja ini.",
+      "whyUnexpected": "Peran ini sering dibayangkan hanya ada di kota besar, padahal kebutuhannya ada di mana-mana. Sudut ini jarang muncul di desa.",
+      "pathwayHint": "S1 psikologi, lalu pendidikan profesi psikolog dan pendalaman tumbuh kembang anak. Ini jalur panjang yang bisa dibuka bertahap.",
+      "unexpected": true
+    },
+    {
+      "title": "Desainer komunikasi visual",
+      "whatTheyDo": "Merancang poster, buku, dan materi kampanye untuk lembaga atau usaha. Ia menyusun pesan visual agar mudah dipahami banyak orang.",
+      "demandsMost": "Ketelitian merancang tata letak dan kesabaran merevisi karya. Kemampuan menyampaikan pesan dengan gambar menjadi kekuatan utamanya.",
+      "whyUnexpected": "Desain sering disangka hanya urusan gaya, padahal ia menentukan pesan sampai atau tidak. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "SMK desain grafis atau S1 desain komunikasi visual, ditambah portofolio. Ini jalur yang terbuka lewat latihan dan karya.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan jalan yang harus segera kamu pilih."
+}

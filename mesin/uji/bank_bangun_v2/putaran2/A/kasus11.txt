@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Pangan, Air & Keberlanjutan
+Sub-tantangan yang ia soroti: Hasil bumi dijual mentah, untungnya mengalir ke tempat lain
+Kelompok yang ingin ia bantu: petani kopi
+Provinsi: Bengkulu
+Skill yang ia kenali pada dirinya: suka mencoba resep
+Nilai/karakter yang ia sebut: jujur
+</konteks_siswa>

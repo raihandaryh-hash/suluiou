@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Teknisi pompa dan perpipaan air",
+      "whatTheyDo": "Memasang, memeriksa, dan memperbaiki pompa serta jaringan pipa agar air sampai ke rumah warga. Pekerjaannya dimulai dari sumber air yang sudah ada.",
+      "demandsMost": "Sifat tekun yang kamu sebut sangat pas di sini. Ia perlu menelusuri satu per satu sambungan sampai aliran kembali lancar.",
+      "whyUnexpected": "Banyak orang mengira teknisi hanya untuk kendaraan, padahal pompa dan jaringan air juga butuh tangan terampil. Di banyak daerah yang kering, peran ini jarang terbayang.",
+      "pathwayHint": "SMK jurusan teknik mesin atau instalasi listrik, lalu pelatihan pompa dan perpipaan. Ini salah satu jalur yang bisa dijajaki sambil tetap dekat keluarga.",
+      "unexpected": true
+    },
+    {
+      "title": "Ahli hidrogeologi",
+      "whatTheyDo": "Membaca kondisi air tanah untuk menentukan titik sumur yang aman dan tahan musim kemarau. Ia bekerja dengan peta, data curah hujan, dan survei lapangan.",
+      "demandsMost": "Kemampuan membaca data dan ketelitian mencatat hasil lapangan. Kesabaran menunggu hasil pengukuran berulang juga penting.",
+      "whyUnexpected": "Profesi ini jarang dibahas di sekolah, padahal ia menentukan apakah sumur bisa bertahan saat kering. Sudut ini mungkin belum pernah kamu lihat.",
+      "pathwayHint": "S1 teknik geologi atau hidrogeologi, lalu keahlian dan sertifikasi sesuai bidang. Ini arah yang sedang tumbuh, meski jalurnya cukup panjang.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengelola usaha depo air minum",
+      "whatTheyDo": "Mengolah air menjadi air minum yang layak dan melayani rumah tangga setiap hari. Usaha ini bisa berdiri sendiri di tingkat kampung.",
+      "demandsMost": "Ketekunan menjaga mutu air setiap hari. Disiplin mencatat stok dan keuangan juga sangat dibutuhkan.",
+      "whyUnexpected": "Usaha ini tampak sederhana, padahal ia menjawab kebutuhan air minum langsung di kampung. Sudut ini mungkin belum terpikir saat kamu melihat galon yang sudah biasa.",
+      "pathwayHint": "Pelatihan higiene pengolahan air, lalu perizinan dan uji mutu air sesuai aturan setempat. Ini salah satu jalur yang bisa dijajaki bertahap.",
+      "unexpected": false
+    },
+    {
+      "title": "Teknisi PLTS untuk pompa air",
+      "whatTheyDo": "Memasang dan merawat panel surya beserta pompa, sehingga air bisa diangkat tanpa bergantung pada listrik jaringan. Ia juga menjaga baterainya tetap awet.",
+      "demandsMost": "Ketelitian merangkai kabel dan menguji sistem sampai aman. Kemampuanmu membetulkan motor memberi bekal awal untuk memahami mesin.",
+      "whyUnexpected": "Banyak yang belum tahu bahwa teknisi energi surya bisa bekerja langsung untuk kebutuhan air di desa. Bidang ini masih jarang terlihat di lingkungan sekolah.",
+      "pathwayHint": "Pelatihan teknisi energi surya dan sertifikasi kompetensi, bisa ditempuh bertahap dari SMK teknik. Ini arah yang sedang tumbuh di daerah yang jauh dari jaringan listrik.",
+      "unexpected": true
+    },
+    {
+      "title": "Perajin tangki air hujan ferosemen",
+      "whatTheyDo": "Membuat tangki penampung air hujan dari anyaman kawat dan semen yang kuat. Tangki ini bisa menjadi cadangan saat sumur mengering.",
+      "demandsMost": "Ketekunan dan kesabaran menjaga mutu adonan serta lapisan agar tidak bocor. Sifat tekun yang kamu sebut pas untuk proses yang berlapis-lapis.",
+      "whyUnexpected": "Keterampilan ini sering dianggap sekadar tukang, padahal ia menjawab masalah air secara langsung. Sudut ini mungkin belum terpikir.",
+      "pathwayHint": "Belajar lewat pelatihan konstruksi sederhana dan praktik langsung bersama perajin berpengalaman. Jalur ini bisa dikerjakan sebagai usaha sendiri.",
+      "unexpected": true
+    },
+    {
+      "title": "Insinyur teknik sipil bidang sumber daya air",
+      "whatTheyDo": "Merancang bendungan kecil, saluran, dan jaringan pipa air minum untuk satu wilayah. Ia juga menghitung kebutuhan air warga dari tahun ke tahun.",
+      "demandsMost": "Kemampuan berpikir sistematis dan ketelitian menghitung beban serta debit air. Kesabaran menguji ulang rancangan juga dibutuhkan.",
+      "whyUnexpected": "Banyak yang mengira teknik sipil hanya soal jalan dan gedung, padahal jaringan air adalah bagian pentingnya. Sudut ini sering luput saat orang memilih jurusan.",
+      "pathwayHint": "S1 teknik sipil, lalu pendalaman sumber daya air dan sertifikasi keahlian. Ini salah satu jalur yang bisa dipilih bagi kamu yang ingin merancang sistem air.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan pilihan yang harus segera kamu kunci."
+}

@@ -1,0 +1,53 @@
+{
+  "roles": [
+    {
+      "title": "Pengajar les belajar mandiri di rumah",
+      "whatTheyDo": "Membuka les di rumah untuk membantu anak membaca, menulis, dan berhitung. Usahanya bisa tumbuh dari kepercayaan tetangga.",
+      "demandsMost": "Kesabaran menemani anak yang lambat memahami sesuatu. Kejujuran menjelaskan batas kemampuan juga sangat dibutuhkan.",
+      "whyUnexpected": "Les di rumah sering dianggap sambilan, padahal bisa menjadi pekerjaan tetap. Sudut ini mungkin belum kamu pikirkan.",
+      "pathwayHint": "Kursus metode belajar anak, dan ujian kesetaraan bila kamu ingin melanjutkan pendidikan formal. Ini salah satu jalur yang bisa dimulai dari rumah.",
+      "unexpected": false
+    },
+    {
+      "title": "Instruktur tata boga",
+      "whatTheyDo": "Melatih orang lain memasak, menyusun menu, dan menjaga kebersihan dapur. Ia bisa mengajar di lembaga pelatihan atau di kelas sendiri.",
+      "demandsMost": "Ketelitian saat menakar dan kesabaran melatih pemula. Kemampuan memasak yang kamu miliki menjadi dasar yang kuat.",
+      "whyUnexpected": "Keterampilan praktik sering kurang dihargai dibanding ijazah, padahal pengajar masak sangat dibutuhkan. Sudut ini belum banyak terpikir.",
+      "pathwayHint": "Sertifikat kompetensi tata boga dan pengalaman memasak, lalu pelatihan mengajar. Ini salah satu jalur yang bisa dimulai dari dapur sendiri.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengusaha katering dan kuliner rumahan",
+      "whatTheyDo": "Mengelola usaha masakan untuk pesanan rumah tangga, acara, atau kantor kecil. Usahanya bisa berkembang dari kepercayaan tetangga.",
+      "demandsMost": "Tanggung jawab menjaga mutu dan ketepatan waktu pesanan. Kejujuran dalam menghitung biaya membuat usaha bertahan.",
+      "whyUnexpected": "Usaha ini tampak biasa, padahal mengelola kuliner perlu hitung-hitungan yang rapi. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "Pelatihan higiene pangan dan pengelolaan usaha kecil. Ini arah yang bisa dibangun bertahap.",
+      "unexpected": false
+    },
+    {
+      "title": "Penyusun bahan ajar berbasis konteks lokal",
+      "whatTheyDo": "Menyusun modul belajar yang memakai contoh dari kebun, pasar, dan dapur setempat. Modul ini membantu anak memahami pelajaran dengan bahasa yang akrab bagi mereka.",
+      "demandsMost": "Kesabaran mengamati kebiasaan anak dan ketelitian menyusun urutan belajar. Kejujuran menilai apa yang benar-benar dipahami anak juga penting.",
+      "whyUnexpected": "Peran ini jarang terlihat karena bekerja di balik layar pendidikan. Sudut ini mungkin belum pernah kamu bayangkan.",
+      "pathwayHint": "Pendidikan keguruan atau pendidikan bahasa, lalu pengalaman menyusun bahan ajar. Ini arah yang sedang tumbuh di daerah dengan tantangan belajar yang khas.",
+      "unexpected": true
+    },
+    {
+      "title": "Konsultan perkembangan anak usia dini",
+      "whatTheyDo": "Memantau tumbuh kembang anak dan menyarankan cara belajar yang sesuai usianya. Ia bekerja di klinik, lembaga, atau praktik sendiri.",
+      "demandsMost": "Kesabaran mengamati anak dalam jangka panjang. Sikap jujur saat menyampaikan temuan juga dibutuhkan.",
+      "whyUnexpected": "Peran ini jarang terlihat dari kampung, padahal tumbuh kembang anak sangat menentukan cara belajarnya. Sudut ini mungkin belum kamu sadari.",
+      "pathwayHint": "S1 psikologi, lalu pendalaman psikologi perkembangan anak. Ini salah satu jalur yang butuh waktu tetapi membuka banyak kemungkinan.",
+      "unexpected": true
+    },
+    {
+      "title": "Pengelola usaha fotokopi dan cetak modul",
+      "whatTheyDo": "Menggandakan dan mencetak bahan ajar untuk sekolah dan lembaga kursus. Usaha kecil ini sering menjadi bagian dari ekosistem belajar setempat.",
+      "demandsMost": "Ketelitian dan kejujuran menjaga mutu cetakan. Tanggung jawab kepada pelanggan membuat usaha ini dipercaya.",
+      "whyUnexpected": "Usaha ini tampak sederhana, padahal ia menopang bahan belajar di banyak tempat. Sudut ini belum banyak dipikirkan.",
+      "pathwayHint": "Keterampilan mengoperasikan mesin cetak dan pengelolaan usaha kecil bisa dipelajari lewat praktik. Ini salah satu jalur yang terbuka tanpa harus menunggu ijazah tinggi.",
+      "unexpected": false
+    }
+  ],
+  "note": "Ini titik awal untuk dijelajahi, bukan keputusan yang harus segera kamu kunci."
+}

@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Bumi & Lingkungan
+Sub-tantangan yang ia soroti: Energi bersih melimpah yang belum tergarap
+Kelompok yang ingin ia bantu: desa tanpa listrik
+Provinsi: Sumba, Nusa Tenggara Timur
+Skill yang ia kenali pada dirinya: bisa memperbaiki alat elektronik
+Nilai/karakter yang ia sebut: tekun
+</konteks_siswa>
+<bahan_bank>
+- Listrik surya untuk desa, sekolah, atau perahu nelayan | Ahli teknik sistem energi surya (menghitung dan merancang sistem yang sesuai kebutuhan); Teknisi listrik (memasang dan merawatnya agar tidak mangkrak)
+- Pembangkit skala kecil dari air, panas bumi, atau limbah tani | Ahli teknik pembangkit listrik (merancang pembangkit yang cocok dengan sumber setempat); Ahli panas bumi (menemukan dan menilai sumber panas bumi)
+- Usaha energi yang sanggup hidup tanpa terus bergantung pada bantuan | Manajer pengembangan bisnis (menyusun cara bayar yang terjangkau bagi warga); Analis ekonomi (menghitung kelayakan dan manfaatnya)
+- Jaringan dan penyimpanan yang menjaga listrik bersih tetap stabil | Ahli teknik jaringan listrik (mengatur aliran listrik dari banyak sumber kecil); Ahli teknik listrik (umum) (merancang penyimpanan listrik)
+</bahan_bank>

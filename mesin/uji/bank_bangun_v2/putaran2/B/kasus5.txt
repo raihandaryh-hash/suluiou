@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Keluarga, Anak & Kelompok Rentan
+Sub-tantangan yang ia soroti: Anak terlantar yang luput dari perhatian
+Kelompok yang ingin ia bantu: anak jalanan
+Provinsi: Sumatera Utara
+Skill yang ia kenali pada dirinya: berani bicara
+Nilai/karakter yang ia sebut: adil
+</konteks_siswa>
+<bahan_bank>
+- Rumah aman dan keluarga pengganti bagi anak yang kehilangan pengasuhan | Pekerja sosial (mencari keluarga yang tepat dan memantau keadaan anak); Manajer pelayanan keluarga (menjalankan layanan keluarga agar anak tidak berpindah-pindah terus)
+- Pemulihan bagi anak yang pernah mengalami luka batin | Psikolog klinis (membantu anak pulih dari pengalaman berat); Terapis seni (membantu anak mengungkapkan yang sulit diucapkan)
+- Bantuan hukum supaya anak punya akta, wali, dan perlindungan | Advokat (mewakili kepentingan anak di pengadilan); Paralegal (mengurus dokumen dan menemani keluarga dalam proses hukum)
+- Sistem yang mencatat anak yang luput dari sekolah dan layanan | Analis basis data (mencocokkan data dari beberapa lembaga untuk menemukan anak yang tidak tercatat); Penasihat kebijakan anak dan paud (merancang aturan pengasuhan yang menutup celah itu)
+</bahan_bank>

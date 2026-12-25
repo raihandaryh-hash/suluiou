@@ -1,0 +1,14 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Kesehatan & Kesejahteraan
+Sub-tantangan yang ia soroti: Remaja yang memendam masalahnya sendirian
+Kelompok yang ingin ia bantu: remaja di asrama
+Provinsi: Nusa Tenggara Timur
+Skill yang ia kenali pada dirinya: pendengar yang baik, suka menulis
+Nilai/karakter yang ia sebut: sabar
+</konteks_siswa>
+<bahan_bank>
+- Layanan curhat yang aman dan mudah dijangkau remaja, tersambung ke tenaga ahli | Konselor anak dan remaja (mendengarkan, memetakan masalah, dan menemani remaja sampai menemukan bantuan); Psikolog klinis (menangani remaja yang bebannya sudah mengganggu keseharian)
+- Program di sekolah yang mengenali murid yang diam-diam kesulitan | Psikolog pendidikan (merancang cara mengenali kesulitan murid tanpa mempermalukannya); Konselor bimbingan kejuruan (membuka ruang bicara tentang arah hidup yang sering menjadi sumber cemas)
+- Kelas untuk orang tua agar rumah menjadi tempat pertama untuk bercerita | Konselor keluarga (melatih keluarga berbicara tanpa saling menyalahkan); Penulis media interaktif (menulis bahan yang terasa dekat bagi orang tua dan anak)
+- Perawatan lanjutan yang tidak putus bagi remaja dengan gangguan berat | Psikiater (memeriksa dan mengobati dari sisi medis); Terapis okupasi (melatih kembali kegiatan harian supaya remaja bisa pulih dalam kesehariannya)
+</bahan_bank>

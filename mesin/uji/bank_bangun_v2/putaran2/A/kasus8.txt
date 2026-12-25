@@ -1,0 +1,8 @@
+<konteks_siswa>
+Medan yang dipilih siswa: Bumi & Lingkungan
+Sub-tantangan yang ia soroti: Desa yang belum siap saat bencana datang
+Kelompok yang ingin ia bantu: keluarga di pesisir
+Provinsi: Sulawesi Tengah
+Skill yang ia kenali pada dirinya: suka peta
+Nilai/karakter yang ia sebut: waspada
+</konteks_siswa>
