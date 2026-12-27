@@ -44,15 +44,16 @@ Deno.test("nama panggilan: kata pertama, paling panjang 30", () => {
   assertEquals(namaPanggilan({ name: "X".repeat(40) }).length, 30);
 });
 
-// Sidik teks pw-3 dikunci. Bila uji ini gagal, teks persetujuan berubah: naikkan TEKS_VERSI, lalu ganti sidik di sini.
+// Sidik teks pw-4 dikunci. Bila uji ini gagal, teks persetujuan berubah: naikkan TEKS_VERSI, lalu ganti sidik di sini.
 // Bukti persetujuan lama tetap menunjuk teks yang dibaca orang tua saat itu.
 // Riwayat: pw-1 d25a411b8d0dbe3e34af50ba2999c463cf56b9eddc46c98c357bad36a9514f12 (tidak pernah tayang).
 // pw-2 05e3ea9e8606fe9378e3a0ad063f60bafb84faa3ebc78b27ceca144291022954.
-const SIDIK_PW3 = "6acc83f28b8210b31ee79ecdefb72c15bfcb43ec63b2630219be899b4aef4c59";
+// pw-3 6acc83f28b8210b31ee79ecdefb72c15bfcb43ec63b2630219be899b4aef4c59.
+const SIDIK_PW4 = "ca45c1570776ee79a8ead15389d74e6c1bee97cc0c6dcfec8ae821e3e75d60e1";
 
-Deno.test("sidik teks pw-3 terkunci; teks berubah wajib menaikkan versi", async () => {
-  assertEquals(TEKS_VERSI, "pw-3");
-  assertEquals(await sha256(teksKanonik()), SIDIK_PW3);
+Deno.test("sidik teks pw-4 terkunci; teks berubah wajib menaikkan versi", async () => {
+  assertEquals(TEKS_VERSI, "pw-4");
+  assertEquals(await sha256(teksKanonik()), SIDIK_PW4);
   assert(teksKanonik().startsWith(TEKS_VERSI + "\n"));
   assert(TEKS_IZIN.butir.some((b) => b.includes("tidak dipakai untuk menghubungi")));
   // K1 syarat 1: persetujuan mencakup pengolahan AI dengan samaran, di butir dan di kotak centang.

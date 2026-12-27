@@ -1,14 +1,10 @@
-// Akses asesmen (Spine A), diputus per pengguna di sisi klien.
-// KEPUTUSAN Raihan: asesmen dikunci untuk siswa (1 Jun, 3 Jul: anti-foreclosure); "asesmen itu untuk mahasiswa yang
-// sudah tak berisiko identity foreclosure" dan "Setelah Spine A aktif, SEMUA harus lewat login, tak ada guest" (6 Jul);
-// "Spine A ya tetap ada tidak dihapus" (25 Jul); build sampai final lalu ditinjau SME (3 Nov).
+// Akses asesmen (Spine A). Satu aturan untuk semua umur dan semua peran.
+// KEPUTUSAN Raihan 27 Des 2026 22.12, atas usul mencabut kunci asesmen SMA: «Ya, silakan kirim penggantian»; 18 Nov: «Kasih kapabilitas full»; 25 Nov: «Kemampuan penuh semuanya». Menggantikan kunci siswa 1 Jun sampai 6 Jul.
 // Aturan:
-//  1. ASESMEN_TERBUKA (semua orang) tetap mati sampai Raihan menyalakannya.
-//  2. Tamu tidak pernah masuk asesmen. Akun Google wajib.
+//  1. ASESMEN_TERBUKA dinyalakan Raihan. Menyala = terbuka untuk semua akun yang masuk, siswa maupun dewasa.
+//  2. Asesmen selalu lewat akun: Google atau kode pribadi dari tim («SEMUA harus lewat login, tak ada guest», 6 Jul).
 //  3. Admin selalu bisa masuk, supaya Raihan dan peninjau SME bisa menjalankan asesmen utuh sebelum dibuka.
-//  4. ASESMEN_DEWASA_TERBUKA (Raihan saja) membuka asesmen untuk akun berstatus dewasa (umur 18+ tercatat server).
-//     Akun siswa di bawah 18 tetap tertutup, juga akun yang mengubah umurnya sendiri dari di bawah 18.
-import { ASESMEN_TERBUKA, ASESMEN_DEWASA_TERBUKA } from '@/data/flags';
+import { ASESMEN_TERBUKA } from '@/data/flags';
 import { getStudentSession } from '@/lib/classSession';
 
 const KUNCI_ADMIN = 'sulu.admin.';
@@ -46,7 +42,6 @@ export function hapusTandaAdmin() {
 }
 
 export function asesmenTerbuka(): boolean {
-  if (ASESMEN_TERBUKA) return true;
   const s = getStudentSession();
   // Sesi tamu tidak pernah masuk, walau tab yang sama masih memegang token admin.
   if (s?.kind === 'guest') return false;
@@ -55,7 +50,7 @@ export function asesmenTerbuka(): boolean {
   if (u?.id && adminTercatat(u.id)) return true;
   if (s?.kind !== 'google') return false;
   if (!u?.id || u.id !== s.userId) return false;
-  return ASESMEN_DEWASA_TERBUKA && u.app_metadata?.dewasa === true && u.app_metadata?.asesmen_perlu_cek !== true;
+  return ASESMEN_TERBUKA;
 }
 
 /** Versi yang menunggu pemeriksaan admin selesai (untuk perutean sesudah login, sebelum useAuth sempat jalan). */

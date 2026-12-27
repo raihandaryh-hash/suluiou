@@ -6,7 +6,8 @@
 // dan pengolahan isian oleh AI dengan identitas disamarkan (UU 27/2022 Pasal 25 ayat 2: persetujuan wali untuk pemrosesan).
 // pw-1 tidak pernah dipakai di produksi (migrasi 0010 belum dijalankan per 30 Nov). Varian kalimat B ada di badan PR.
 // pw-3 (25 Des 2026): tidak ada penghapusan otomatis; penghapusan dikerjakan tim atas permintaan orang tua.
-export const TEKS_VERSI = "pw-3";
+// pw-4 (27 Des 2026): baris "asesmen siswa SMA tidak dibuka" dihapus karena kuncinya dicabut.
+export const TEKS_VERSI = "pw-4";
 export const MASA_TAUTAN_MS = 14 * 24 * 60 * 60 * 1000;
 export const HUBUNGAN = ["ayah", "ibu", "wali"] as const;
 export type Hubungan = typeof HUBUNGAN[number];
@@ -19,7 +20,6 @@ export const TEKS_IZIN: { judul: string; butir: string[]; centang: string } = {
     "Dengan izin ini, isian anak Anda di Sulu (jawaban, catatan, dan rencananya) disimpan di server IOU dan bisa dibuka dari perangkat lain.",
     "Tim IOU membaca data ini untuk memperbaiki layanan Sulu bagi anak Anda dan siswa lain. Data ini tidak dipakai untuk menghubungi Anda atau anak Anda, dan tidak dipakai untuk menawarkan program.",
     "Dengan izin ini, tulisan anak Anda di Sulu juga boleh diolah AI (kecerdasan buatan) untuk memberi umpan balik dan saran yang sesuai dengan dirinya. Sebelum dikirim ke AI, nama, sekolah, dan kontaknya disamarkan.",
-    "Asesmen untuk siswa SMA tetap tidak dibuka.",
     "Anda bisa menarik izin kapan saja lewat tautan kelola yang muncul sesudah Anda menyetujui. Sesudah izin ditarik, isian baru tidak lagi disimpan di server. Bila Anda ingin isian yang sudah ada dihapus, minta kepada tim IOU.",
   ],
   centang: "Saya orang tua atau wali anak ini, sudah membaca keterangan di atas, dan mengizinkan isian Sulu anak saya disimpan di server IOU dan diolah AI dengan identitas disamarkan, untuk memperbaiki layanan.",

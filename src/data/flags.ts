@@ -6,16 +6,11 @@
 // Catatan: flag ini hanya di sisi klien. Penulisan ke tabel asesmen di
 // database tetap terbuka bagi pengguna login (ditutup di gelombang lain).
 
-/** Asesmen psikometrik (Spine A). Mati = semua pintu ke asesmen tertutup. */
-export const ASESMEN_TERBUKA = false;
-
 /**
- * Asesmen untuk semua akun dewasa (umur 18+ tercatat server): mahasiswa, orang tua, guru BK, guru, umum.
- * Sulu untuk siapa pun (KEPUTUSAN 8 Nov 21.45); asesmen tetap tertutup untuk siswa di bawah 18 (KEPUTUSAN 1 Jun, 6 Jul).
- * Siswa di bawah 18 dan tamu tetap tertutup. Admin selalu bisa masuk untuk peninjauan (lihat lib/aksesAsesmen.ts).
- * Hanya dinyalakan Raihan, sesudah tinjauan SME atas paket instrumen.
+ * Asesmen psikometrik (Spine A). Menyala = terbuka untuk semua akun yang masuk, tanpa pembedaan umur
+ * (KEPUTUSAN Raihan 27 Des 2026 22.12, atas usul mencabut kunci asesmen SMA: «Ya, silakan kirim penggantian»; 18 Nov: «Kasih kapabilitas full»; 25 Nov: «Kemampuan penuh semuanya»). Pasangan di server: SULU_ASESMEN_TERBUKA. Aturan lengkap: lib/aksesAsesmen.ts.
  */
-export const ASESMEN_DEWASA_TERBUKA = false;
+export const ASESMEN_TERBUKA = false;
 
 /** Halaman hasil publik /hasil/:resultId. Mati = pemberitahuan saja. */
 export const HASIL_PUBLIK_TERBUKA = false;

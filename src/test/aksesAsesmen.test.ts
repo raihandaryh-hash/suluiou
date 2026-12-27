@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
-vi.mock("@/data/flags", () => ({ ASESMEN_TERBUKA: false, ASESMEN_DEWASA_TERBUKA: true }));
+vi.mock("@/data/flags", () => ({ ASESMEN_TERBUKA: true }));
 vi.mock("@/lib/classSession", () => ({ getStudentSession: () => (globalThis as { __sesi?: unknown }).__sesi ?? null }));
 
 import { asesmenTerbuka, catatAdmin } from "@/lib/aksesAsesmen";
@@ -15,12 +15,12 @@ describe("akses asesmen", () => {
     (globalThis as { __sesi?: unknown }).__sesi = { kind: "guest", guestIdentifier: "tamu_x" };
     expect(asesmenTerbuka()).toBe(false);
   });
-  it("akun di bawah 18 tertutup", () => {
+  it("akun siswa di bawah 18 terbuka, sama dengan dewasa", () => {
     (globalThis as { __sesi?: unknown }).__sesi = { kind: "google", userId: "u1" };
     pasangAuth("u1", false);
-    expect(asesmenTerbuka()).toBe(false);
+    expect(asesmenTerbuka()).toBe(true);
   });
-  it("akun dewasa terbuka bila flag dewasa menyala", () => {
+  it("akun dewasa terbuka bila sakelar menyala", () => {
     (globalThis as { __sesi?: unknown }).__sesi = { kind: "google", userId: "u1" };
     pasangAuth("u1", true);
     expect(asesmenTerbuka()).toBe(true);

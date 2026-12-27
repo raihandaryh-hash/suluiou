@@ -112,7 +112,7 @@ serve(async (req) => {
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "generate-projection", corsHeaders, siap);
     if (gerbang) return gerbang;
-    // Spine A: admin selalu; dewasa bila dibuka Raihan; siswa tertutup (KEPUTUSAN 6 Jul).
+    // Spine A: admin selalu; semua akun bila sakelarnya dinyalakan Raihan.
     const gerbangA = await gerbangAsesmen("generate-projection", corsHeaders, siap);
     if (gerbangA) return gerbangA;
     // Penulisnya dalam bahaya: rujukan. Penulisnya sedang berat: jawaban tetap diberikan, bantuan tampil di sampingnya.
