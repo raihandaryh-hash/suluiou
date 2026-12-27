@@ -6,13 +6,17 @@
 // Catatan: flag ini hanya di sisi klien. Penulisan ke tabel asesmen di
 // database tetap terbuka bagi pengguna login (ditutup di gelombang lain).
 
-/** Asesmen psikometrik (Spine A). Mati = semua pintu ke asesmen tertutup. */
+/**
+ * Tahap 2 asesmen psikometrik (Spine A): semua akun yang masuk, termasuk siswa. Kunci siswa tidak permanen (27 Des 2026).
+ * Sebelum dinyalakan: tinjauan SME atas paket instrumen. Boleh langsung dinyalakan tanpa menunggu tahap 1.
+ * Pintunya ada di akhir Proposal Diri, sesudah orang menjelajah (pages/ProposalDiri.tsx).
+ */
 export const ASESMEN_TERBUKA = false;
 
 /**
- * Asesmen untuk semua akun dewasa (umur 18+ tercatat server): mahasiswa, orang tua, guru BK, guru, umum.
- * Sulu untuk siapa pun (KEPUTUSAN 8 Nov 21.45); asesmen tetap tertutup untuk siswa di bawah 18 (KEPUTUSAN 1 Jun, 6 Jul).
- * Siswa di bawah 18 dan tamu tetap tertutup. Admin selalu bisa masuk untuk peninjauan (lihat lib/aksesAsesmen.ts).
+ * Tahap 1: asesmen untuk semua akun dewasa (umur 18+ tercatat server): mahasiswa, orang tua, guru BK, guru, umum.
+ * Sulu untuk siapa pun (KEPUTUSAN 8 Nov 21.45); mahasiswa dan dewasa dulu (KEPUTUSAN 3 dan 6 Jul), siswa menyusul di tahap 2.
+ * Tamu tetap tertutup. Admin selalu bisa masuk untuk peninjauan (lihat lib/aksesAsesmen.ts).
  * Hanya dinyalakan Raihan, sesudah tinjauan SME atas paket instrumen.
  */
 export const ASESMEN_DEWASA_TERBUKA = false;

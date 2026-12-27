@@ -67,12 +67,12 @@ async function lajuBawaan(_req: Request, aksi: string, userId?: string | null): 
 }
 
 /**
- * Gerbang asesmen di server (Spine A). KEPUTUSAN 1 Jun, 3 Jul, 6 Jul: tertutup untuk siswa; untuk mahasiswa (dewasa) lewat login.
+ * Gerbang asesmen di server (Spine A). Dibuka bertahap: dewasa dulu (KEPUTUSAN 3 dan 6 Jul), lalu semua akun termasuk siswa (27 Des 2026).
  * Urutan:
- *  - SULU_ASESMEN_TERBUKA = "1": semua akun (keputusan Raihan saja, sesudah SME).
+ *  - SULU_ASESMEN_TERBUKA = "1" (tahap 2): semua akun (keputusan Raihan saja, sesudah SME).
  *  - admin: selalu, untuk peninjauan Raihan dan SME.
  *  - akun yang dulu tercatat di bawah 18 lalu mengubah umurnya sendiri: tetap tertutup sampai admin memeriksanya.
- *  - akun dewasa: hanya bila SULU_ASESMEN_DEWASA_TERBUKA = "1" (keputusan Raihan saja, pasangan flag klien ASESMEN_DEWASA_TERBUKA).
+ *  - akun dewasa (tahap 1): bila SULU_ASESMEN_DEWASA_TERBUKA = "1" (keputusan Raihan saja, pasangan flag klien ASESMEN_DEWASA_TERBUKA).
  *  - selain itu: 503 {"error":"asesmen_tertutup"}, kode yang sudah dikenali klien (services/api.ts bacaDitutup).
  */
 export async function gerbangAsesmen(

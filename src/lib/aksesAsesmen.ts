@@ -1,13 +1,15 @@
 // Akses asesmen (Spine A), diputus per pengguna di sisi klien.
-// KEPUTUSAN Raihan: asesmen dikunci untuk siswa (1 Jun, 3 Jul: anti-foreclosure); "asesmen itu untuk mahasiswa yang
-// sudah tak berisiko identity foreclosure" dan "Setelah Spine A aktif, SEMUA harus lewat login, tak ada guest" (6 Jul);
+// KEPUTUSAN Raihan: dibuka bertahap. Mahasiswa dan dewasa dulu (3 Jul: "asesmen justru mereka butuhkan"; 6 Jul), lalu siswa
+// (18 Nov: "Kasih kapabilitas full"; pencabutan kunci permanen 27 Des 2026). Risiko foreclosure (3 Jul) dijaga lewat urutan:
+// orang menjelajah masalah dan bekalnya dulu, asesmen menyusul (lib/authRouter.ts), dan hasilnya bahasa kemungkinan.
+// "Setelah Spine A aktif, SEMUA harus lewat login, tak ada guest" (6 Jul);
 // "Spine A ya tetap ada tidak dihapus" (25 Jul); build sampai final lalu ditinjau SME (3 Nov).
 // Aturan:
-//  1. ASESMEN_TERBUKA (semua orang) tetap mati sampai Raihan menyalakannya.
-//  2. Tamu tidak pernah masuk asesmen. Akun Google wajib.
+//  1. ASESMEN_TERBUKA = tahap 2, semua akun yang masuk termasuk siswa. Mati sampai Raihan menyalakannya.
+//  2. Tamu tidak pernah masuk asesmen. Akun wajib (Google atau kode pribadi dari tim).
 //  3. Admin selalu bisa masuk, supaya Raihan dan peninjau SME bisa menjalankan asesmen utuh sebelum dibuka.
-//  4. ASESMEN_DEWASA_TERBUKA (Raihan saja) membuka asesmen untuk akun berstatus dewasa (umur 18+ tercatat server).
-//     Akun siswa di bawah 18 tetap tertutup, juga akun yang mengubah umurnya sendiri dari di bawah 18.
+//  4. ASESMEN_DEWASA_TERBUKA = tahap 1 (Raihan saja), membuka asesmen untuk akun berstatus dewasa (umur 18+ tercatat server).
+//     Selama tahap 1, akun di bawah 18 menunggu tahap 2, juga akun yang mengubah umurnya sendiri dari di bawah 18.
 import { ASESMEN_TERBUKA, ASESMEN_DEWASA_TERBUKA } from '@/data/flags';
 import { getStudentSession } from '@/lib/classSession';
 
@@ -46,7 +48,6 @@ export function hapusTandaAdmin() {
 }
 
 export function asesmenTerbuka(): boolean {
-  if (ASESMEN_TERBUKA) return true;
   const s = getStudentSession();
   // Sesi tamu tidak pernah masuk, walau tab yang sama masih memegang token admin.
   if (s?.kind === 'guest') return false;
@@ -55,6 +56,7 @@ export function asesmenTerbuka(): boolean {
   if (u?.id && adminTercatat(u.id)) return true;
   if (s?.kind !== 'google') return false;
   if (!u?.id || u.id !== s.userId) return false;
+  if (ASESMEN_TERBUKA) return true;
   return ASESMEN_DEWASA_TERBUKA && u.app_metadata?.dewasa === true && u.app_metadata?.asesmen_perlu_cek !== true;
 }
 
