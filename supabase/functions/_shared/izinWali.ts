@@ -6,7 +6,7 @@
 // dan pengolahan isian oleh AI dengan identitas disamarkan (UU 27/2022 Pasal 25 ayat 2: persetujuan wali untuk pemrosesan).
 // pw-1 tidak pernah dipakai di produksi (migrasi 0010 belum dijalankan per 30 Nov). Varian kalimat B ada di badan PR.
 // pw-3 (25 Des 2026): tidak ada penghapusan otomatis; penghapusan dikerjakan tim atas permintaan orang tua.
-// pw-4 (27 Des 2026): baris "asesmen siswa SMA tidak dibuka" dihapus karena kuncinya dicabut.
+// pw-4 (27 Des 2026): baris "asesmen siswa SMA tidak dibuka" dihapus karena asesmen dibuka bertahap (INTENT_KANON butir 4).
 export const TEKS_VERSI = "pw-4";
 export const MASA_TAUTAN_MS = 14 * 24 * 60 * 60 * 1000;
 export const HUBUNGAN = ["ayah", "ibu", "wali"] as const;

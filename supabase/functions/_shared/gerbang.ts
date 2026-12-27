@@ -67,21 +67,23 @@ async function lajuBawaan(_req: Request, aksi: string, userId?: string | null): 
 }
 
 /**
- * Gerbang asesmen di server (Spine A). Satu aturan untuk semua umur.
- * KEPUTUSAN Raihan 27 Des 2026 22.12, atas usul mencabut kunci asesmen SMA: «Ya, silakan kirim penggantian»; 18 Nov: «Kasih kapabilitas full»; 25 Nov: «Kemampuan penuh semuanya».
+ * Gerbang asesmen di server (Spine A). Dibuka bertahap: dewasa dulu (KEPUTUSAN 3 dan 6 Jul), lalu semua akun termasuk siswa (27 Des 2026).
  * Urutan:
- *  - SULU_ASESMEN_TERBUKA = "1": semua akun (sakelar Raihan, pasangan flag klien ASESMEN_TERBUKA).
+ *  - SULU_ASESMEN_TERBUKA = "1" (tahap 2): semua akun (keputusan Raihan saja, sesudah SME).
  *  - admin: selalu, untuk peninjauan Raihan dan SME.
+ *  - akun yang dulu tercatat di bawah 18 lalu mengubah umurnya sendiri: tetap tertutup sampai admin memeriksanya.
+ *  - akun dewasa (tahap 1): bila SULU_ASESMEN_DEWASA_TERBUKA = "1" (keputusan Raihan saja, pasangan flag klien ASESMEN_DEWASA_TERBUKA).
  *  - selain itu: 503 {"error":"asesmen_tertutup"}, kode yang sudah dikenali klien (services/api.ts bacaDitutup).
  */
 export async function gerbangAsesmen(
   fn: string,
   corsHeaders: Record<string, string>,
-  siap: { userId?: string | null },
+  siap: { usia: string; userId?: string | null; asesmenPerluCek?: boolean },
   get: (k: string) => string | undefined = (k) => Deno.env.get(k),
   cekAdmin: (uid: string) => Promise<boolean> = adminBawaan,
 ): Promise<Response | null> {
   if ((get("SULU_ASESMEN_TERBUKA") || "").trim() === "1") return null;
+  if (siap.usia === "dewasa" && !siap.asesmenPerluCek && (get("SULU_ASESMEN_DEWASA_TERBUKA") || "").trim() === "1") return null;
   if (siap.userId) {
     try { if (await cekAdmin(siap.userId)) return null; } catch { /* gagal tertutup */ }
   }

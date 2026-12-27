@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { asesmenTerbuka } from "@/lib/aksesAsesmen";
 import { track } from "@/lib/track";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
@@ -237,6 +238,15 @@ export default function ProposalDiri() {
                 </Button>
               </div>
             </section>
+            {asesmenTerbuka() && (
+              <section className="mx-auto mt-10 rounded-md border border-[hsl(var(--torch-gold))]/40 bg-white px-5 py-5 text-center print:hidden" data-uji="pintu-asesmen">
+                <h2 className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{T.pintuAsesmen.judul}</h2>
+                <p className="mt-1 text-sm text-[hsl(var(--ink-deep))]/75">{T.pintuAsesmen.isi}</p>
+                <Button asChild variant="outline" className="mt-3">
+                  <Link to="/profile" onClick={() => track("asesmen_buka", { jalur: "proposal_diri" })}>{T.pintuAsesmen.tombol}</Link>
+                </Button>
+              </section>
+            )}
             {proposal.lembar && <div className="mt-10">{isian}</div>}
           </>
         )}

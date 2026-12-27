@@ -9,7 +9,6 @@ import { Label } from '@/components/ui/label';
 import { AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
 import Logo from '@/components/Logo';
 import {SPINE_B_AWAL} from '@/data/flags';
-import { asesmenTerbuka } from '@/lib/aksesAsesmen';
 import { keServer } from '@/lib/progress';
 import { catatKelasPerangkat } from '@/lib/authRouter';
 import {
@@ -100,7 +99,8 @@ const JoinClass = () => {
     }
 
     patchStudentSession({ classId: cls.id, className: cls.name });
-    navigate(asesmenTerbuka() ? '/profile' : SPINE_B_AWAL);
+    // Menjelajah dulu, asesmen menyusul (lihat lib/authRouter.ts).
+    navigate(SPINE_B_AWAL);
   };
 
   if (!hasSession) {

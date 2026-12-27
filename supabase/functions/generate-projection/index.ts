@@ -40,7 +40,7 @@ GEOPOLITIK:
 `;
 
 // (D4: aturan 1 dan 10 diganti peta peluang berjamak; D3: aturan 4 jalur belajar berjamak).
-// Audit niat 24 Nov D1: "konselor karir" bertentangan dengan 1 Jun ("Yakin kita posisikan diri sebagai bimbingan karier?"); diganti peran cermin. Pembaca kini dewasa (asesmen hanya untuk dewasa, KEPUTUSAN 6 Jul).
+// Audit niat 24 Nov D1: "konselor karir" bertentangan dengan 1 Jun ("Yakin kita posisikan diri sebagai bimbingan karier?"); diganti peran cermin. Pembaca mengikuti tahap pembukaan asesmen (gerbang.ts); bahasa kemungkinan berlaku untuk semua, terutama siswa.
 const SYSTEM_PROMPT = `Kamu adalah cermin yang membantu seseorang menimbang beberapa kemungkinan arah ke depan. Kamu bukan konselor karier dan tidak menentukan arah siapa pun. Sulu dipakai beragam pengguna (siswa, mahasiswa, orang tua, guru BK, guru, umum); pembaca saat ini disebut di baris PEMBACA. Di aturan di bawah, "siswa" berarti pembaca ini; sesuaikan contoh dan jalur dengan peran pembaca, jangan anggap semua pembaca sedang kuliah.
 Narasi ini harus di-anchor ke realitas Indonesia yang nyata, bukan angan-angan.
 
@@ -112,7 +112,7 @@ serve(async (req) => {
     // G2-13: tanpa akun sah -> 401, batas laju -> 429, sebelum pengklasifikasi dan model.
     const gerbang = await gerbangAI(req, "generate-projection", corsHeaders, siap);
     if (gerbang) return gerbang;
-    // Spine A: admin selalu; semua akun bila sakelarnya dinyalakan Raihan.
+    // Spine A: admin selalu; dewasa di tahap 1, semua akun di tahap 2 (gerbang.ts).
     const gerbangA = await gerbangAsesmen("generate-projection", corsHeaders, siap);
     if (gerbangA) return gerbangA;
     // Penulisnya dalam bahaya: rujukan. Penulisnya sedang berat: jawaban tetap diberikan, bantuan tampil di sampingnya.

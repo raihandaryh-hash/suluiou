@@ -32,4 +32,4 @@ Aturan: instrumen hanya dipasang di Sulu bila statusnya TERBUKA dan tercatat sum
 ## Belum diputus
 
 - Pratinjau admin internal (Raihan, SME) memakai instrumen terbuka di atas, jadi tidak ada lagi soal lisensi riset untuk pratinjau.
-- Sakelar asesmen (`ASESMEN_TERBUKA`, `SULU_ASESMEN_TERBUKA`; satu untuk semua umur sejak 27 Des 2026) tetap mati sampai Raihan menyalakan.
+- Sakelar asesmen dewasa (`ASESMEN_DEWASA_TERBUKA`, `SULU_ASESMEN_DEWASA_TERBUKA`) tetap mati sampai Raihan menyalakan.

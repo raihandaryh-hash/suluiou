@@ -127,7 +127,7 @@ export async function routeAfterAuth(session: StudentSession): Promise<AuthRoute
       if (!pr.consent_given) return '/consent';
       return '/assessment';
     }
-    return '/profile';
+    return SPINE_B_AWAL;
   }
 
   // 1) Finished assessment?
@@ -173,7 +173,7 @@ export async function routeAfterAuth(session: StudentSession): Promise<AuthRoute
     return '/assessment';
   }
 
-  // 4) Default landing → Step 0 (profile). Class code is now optional and
-  //    collected within Step 0 if the student doesn't have one yet.
-  return '/profile';
+  // 4) Yang belum memulai asesmen mendarat di awal alur utama: masalah di sekitar dan bekalnya dulu
+  //    (KEPUTUSAN Raihan 3 Jul, anti-foreclosure; 25 Des 18.14, satu alur utuh). Asesmen tidak pernah menjadi pintu pertama.
+  return SPINE_B_AWAL;
 }

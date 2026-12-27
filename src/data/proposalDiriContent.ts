@@ -84,6 +84,12 @@ export const proposalDiriContent = {
   pembukaWa: "Ayah, Ibu, ini Proposal Diri yang kususun di Sulu. Aku ingin kita bicarakan bersama, kapan ada waktu?",
   pembukaWaUmum: "Ini Proposal Diri yang kususun di Sulu. Aku ingin minta pendapatmu, kapan ada waktu?",
   dari: "Dari",
+  // Pintu asesmen, hanya tampil bagi yang asesmennya sudah dibuka (INTENT_KANON butir 4: sesudah menjelajah).
+  pintuAsesmen: {
+    judul: "Kenali dirimu lebih jauh",
+    isi: "Jawab beberapa pertanyaan tentang minat dan kebiasaanmu, lalu bandingkan hasilnya dengan proposal yang sudah kamu susun.",
+    tombol: "Mulai menjawab",
+  },
   ctaRingkasan: {
     judul: "Susun Proposal Diri",
     isi: "Rangkum perjalananmu menjadi satu lembar untuk orang tua atau orang yang ingin kamu ajak bicara, lalu kirim atau cetak.",

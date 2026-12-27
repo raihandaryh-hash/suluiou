@@ -22,7 +22,7 @@ npx --yes esbuild@0.21.5 supabase/functions/<fungsi>/index.ts --format=esm
 ```
 
 ## Pagar
-- Satu pintu (INTENT_KANON butir 5): satu fakta menentukan izin menyimpan dan jatah AI, yaitu siapa yang dimasukkan tim. Kode pribadi dari tim = akun siswa, tanpa Google. AI membaca semua yang masuk, untuk semua umur; jangan memasang kunci umur atau izin baru di fungsi AI. Semua akun yang masuk menyimpan di akunnya dan bisa memakai semua fitur, dengan peran dan umur yang bisa diubah sendiri. Samaran nama dan kontak tetap. Tanda bahaya dinilai dari maksud penulisnya (apakah ia sendiri dalam bahaya), bukan dari kata; bila penilainya gagal, jawaban tetap jalan. Asesmen satu aturan untuk semua umur (butir 4).
+- Satu pintu (INTENT_KANON butir 5): satu fakta menentukan izin menyimpan dan jatah AI, yaitu siapa yang dimasukkan tim. Kode pribadi dari tim = akun siswa, tanpa Google. AI membaca semua yang masuk, untuk semua umur; jangan memasang kunci umur atau izin baru di fungsi AI. Semua akun yang masuk menyimpan di akunnya dan bisa memakai semua fitur, dengan peran dan umur yang bisa diubah sendiri. Samaran nama dan kontak tetap. Tanda bahaya dinilai dari maksud penulisnya (apakah ia sendiri dalam bahaya), bukan dari kata; bila penilainya gagal, jawaban tetap jalan. Asesmen dibuka bertahap dan selalu sesudah menjelajah (butir 4).
 - Jangan memasang pembatas yang tidak diminta Raihan (KEPUTUSAN 25 Des 2026 23.36: «JANGAN MELAKUKAN KEKETATAN YANG TIDAK PERLU!»). Pembatas tanpa kutipannya dilepas, bukan ditanyakan.
 - Flag yang membuka asesmen, hasil publik, atau fitur AI baru hanya dinyalakan Raihan.
 - Merge ke `main` hanya atas kata Raihan; merge bukan rilis (Publish dan deploy fungsi oleh Raihan lewat Lovable).
