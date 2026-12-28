@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { BATAS, DASAR, LAIN, TEKS_GURU as T, TEKS_LINGKAR, TEMA } from "@/data/pendampingContent";
 import { alamatSitus } from "@/lib/alamat";
+import { TEKS_OBOR } from "@/data/oborContent";
 import { KAL, hariIni } from "@/lib/penanggalan";
 import { hitungTema, kelasPas, KELAS, laporKegiatan, laporSemester, layanan, lembarSiswa, momenKini, programSetahun, punyaLayanan, rancangan, rancanganProyek, sumberTema, tgl, type Kelas, type Momen } from "@/lib/bahanBK";
 import { bacaBuku, BUKU_KOSONG, gabungBuku, idBaru, kabarBerikut, kemas, tulisBuku, type BukuGuru, type CatatanKelas, type SiswaBerbagi } from "@/lib/lingkar";
@@ -73,6 +74,12 @@ export default function GuruBK() {
           {lain.length > 1 && <details className="rounded-lg border border-border bg-white px-5 py-4"><summary className="cursor-pointer font-medium">{T.lain}</summary>
             <ul className="mt-3 space-y-2">{lain.map((x) => <li key={x.id}><button type="button" className={tautan} aria-current={x.id === m.id} onClick={() => { setPilih(x); document.getElementById("kegiatan")?.scrollIntoView({ behavior: "smooth" }); }}>{layanan(x.id).t}</button><span className="block text-sm text-muted-foreground">{tgl(x.mulai)} sampai {tgl(x.akhir)}</span></li>)}</ul></details>}
         </Bagian>
+
+        <Bagian judul={TEKS_OBOR.guru} ajak={TEKS_OBOR.guruAjak} id="obor">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button asChild size="lg"><Link to="/obor">{TEKS_OBOR.guruMulai}</Link></Button>
+            <Button asChild size="lg" variant="outline"><a target="_blank" rel="noopener noreferrer" href={waBagi(`${TEKS_OBOR.guruPesan}\n${alamatSitus("/obor")}`)}><MessageCircle className="mr-2 h-4 w-4" aria-hidden />{TEKS_OBOR.guruGrup}</a></Button>
+          </div></Bagian>
 
         <Catat key={m.id} m={m} menit={menit} d={d} buku={buku} ubah={ubah} salin={salin} />
         <Siswa buku={buku} ubah={ubah} d={d} tambah={tambah} />

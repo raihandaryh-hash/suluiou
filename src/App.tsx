@@ -76,6 +76,7 @@ const AdminBridge = lazyAman(() => import("./pages/AdminBridge"));
 const LembarDibaca = lazyAman(() => import("./pages/LembarDibaca"));
 const Jawaban = lazyAman(() => import("./pages/Jawaban"));
 const GuruBK = lazyAman(() => import("./pages/GuruBK"));
+const Obor = lazyAman(() => import("./pages/Obor"));
 const OrangTua = lazyAman(() => import("./pages/OrangTua"));
 const Login = lazyAman(() => import("./pages/Login"));
 
@@ -166,6 +167,7 @@ const App = () => {
             <Route path="/lembar" element={<LembarDibaca />} />
             <Route path="/jawaban" element={<Jawaban />} />
             <Route path="/guru-bk" element={<GuruBK />} />
+            <Route path="/obor" element={<Obor />} />
             <Route path="/orang-tua" element={<OrangTua />} />
             <Route element={<AppLayout />}>
               <Route path="/insight" element={<Insight />} />

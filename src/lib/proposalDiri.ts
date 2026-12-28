@@ -10,6 +10,8 @@ import { proposalDiriContent as T } from "@/data/proposalDiriContent";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { tanpaMerendah } from "@/lib/tanpaMerendah";
 import { bacaJawaban, KUNCI_JAWABAN, type Jawaban } from "@/lib/lingkar";
+import { bacaObor, bekalObor, baris, KUNCI_OBOR, selesai, type Kebaikan } from "@/lib/obor";
+import { TEKS_OBOR } from "@/data/oborContent";
 import { lembarBerisi, lembarUsang, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
@@ -44,8 +46,8 @@ function bacaLokal(k: string): Rekam {
 }
 
 export async function muatPerjalanan(userId: string | null): Promise<MentahPerjalanan> {
-  const jawaban = await bacaJawaban(userId);
-  if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: { ...bacaLokal(LS.r), [KUNCI_JAWABAN]: jawaban } };
+  const tambahan = { [KUNCI_JAWABAN]: await bacaJawaban(userId), [KUNCI_OBOR]: await bacaObor(userId) };
+  if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: { ...bacaLokal(LS.r), ...tambahan } };
   const [a, b, j, r] = await Promise.all([
     bacaFase("phase_2a_inventory", userId),
     bacaFase("phase_2b_skills", userId),
@@ -53,7 +55,7 @@ export async function muatPerjalanan(userId: string | null): Promise<MentahPerja
     bacaFase("phase_5_action_plan", userId),
   ]);
   const isi = (x: { data: { data: unknown } | null }) => ((x.data?.data ?? {}) as Rekam);
-  return { a: isi(a), b: isi(b), j: isi(j), r: { ...isi(r), [KUNCI_JAWABAN]: jawaban } };
+  return { a: isi(a), b: isi(b), j: isi(j), r: { ...isi(r), ...tambahan } };
 }
 
 /** Simpan dua isian Proposal Diri dengan baca-gabung-tulis, supaya isian Rencana Aksi tidak tertimpa. */
@@ -115,7 +117,8 @@ export function bekalKenali(m: MentahPerjalanan): string[] {
   // Kelebihan yang disebut orang terdekat ikut menjadi bekal, dengan cerita mereka bila ada.
   const J = (m.r?.[KUNCI_JAWABAN] ?? []) as Jawaban[];
   const kata = J.filter((x) => x.m).map((x) => { const s = (x.a ?? []).join(", ").toLowerCase(), c = x.k ? potong(x.k, 120) : ""; return s || c ? `Menurut ${x.n || "orang terdekat"}: ${[s, c].filter(Boolean).join(". ")}` : ""; });
-  return [...new Set([...cerita.filter(Boolean).slice(0, 4), ...kata.slice(0, 3), ...cerita, ...seringDipraktikkan(m)])].filter(Boolean).slice(0, 8);
+  // Yang sudah terbukti dipakai untuk orang lain didahulukan.
+  return [...new Set([...bekalObor((m.r?.[KUNCI_OBOR] ?? []) as Kebaikan[]), ...cerita.filter(Boolean).slice(0, 4), ...kata.slice(0, 3), ...cerita, ...seringDipraktikkan(m)])].filter(Boolean).slice(0, 8);
 }
 
 const teks = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -149,6 +152,9 @@ const namaMedan = (id: string) => (id === "umum" ? alurBakti.gagasan.peranUmum :
 
 export function susunProposal(m: MentahPerjalanan): ProposalDiri {
   const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: tanpaMerendah(teks(m.a[k])) })).filter((x) => x.isi);
+  // Bukti lebih kuat daripada pengakuan, jadi diletakkan paling atas.
+  const kerja = selesai((m.r[KUNCI_OBOR] ?? []) as Kebaikan[]).slice(0, 3).map(baris).join("\n");
+  if (kerja) diri.unshift({ label: TEKS_OBOR.proposal, isi: kerja });
 
   const kompetensi = daftar(m.b.selected).map((id) => LABELS_2B[id] ?? id);
   const sering = seringDipraktikkan(m);

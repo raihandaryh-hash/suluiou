@@ -30,6 +30,7 @@ import { JEDA_SIMPAN_MS, type StatusSimpan } from "@/hooks/useSimpanOtomatis";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 import { bacaDraf, bacaFase, bolehSimpan, simpanFase, tulisDraf } from "@/lib/perangkat";
 import { bekalKenali, muatPerjalanan, pembacaOrangTua } from "@/lib/proposalDiri";
+import { LS_BIBIT } from "@/lib/obor";
 import { cn } from "@/lib/utils";
 
 const LS_KEY = "jalan_bakti_v1";
@@ -231,6 +232,15 @@ export default function JalanBakti() {
           if (l) data = migrasiData(l);
         }
         if (!aktif) return;
+        // Dibawa dari halaman Obor: yang dilihat saat membantu satu orang menjadi awal jalan ini. Tulisan lama tidak ditimpa.
+        const benih = localStorage.getItem(LS_BIBIT);
+        if (benih) {
+          localStorage.removeItem(LS_BIBIT);
+          if (!data.alur.lihat.includes(benih)) {
+            data = { ...data, alur: { ...data.alur, langkah: 1, lihat: [data.alur.lihat.trim(), benih].filter(Boolean).join("\n\n") } };
+            berubah.current = true;
+          }
+        }
         setD(data);
         const l = data.langkah.trim();
         setTanyaKembali(Boolean(l && data.alur.langkahPada && data.alur.dijawab !== l && Date.now() - data.alur.langkahPada > JEDA_TANYA_MS));

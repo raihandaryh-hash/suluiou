@@ -2,7 +2,7 @@
 // Raihan 6 Jul 2026: «Sulu can be a program that is implemented by Guru BK, that fosters co-agency between the students,
 // and their teachers, and their parents.» Kembali lewat Guru BK disetujui 27 Jul 2026.
 // Tanpa server: isi lembar dan jawaban ikut di dalam tautan (dipadatkan, sesudah tanda #). Penerima tidak butuh akun.
-import { bacaDraf, bacaFase, simpanFase } from "@/lib/perangkat";
+import { bacaLs, daftarAkun } from "@/lib/daftarAkun";
 import type { ProposalDiri } from "@/lib/proposalDiri";
 import { LEMBAR_KOSONG, type Lembar } from "@/lib/alurBakti";
 import type { IdKhawatir } from "@/data/pendampingContent";
@@ -37,25 +37,30 @@ async function alir(b: Uint8Array, s: GenericTransformStream): Promise<Uint8Arra
   return new Uint8Array(await new Response(s.readable).arrayBuffer());
 }
 /** Awalan 1 = dipadatkan; 0 = apa adanya, untuk peramban lama. */
-export async function kemas(x: Isi): Promise<string> {
+export const kemas = (x: Isi): Promise<string> => kemasApa(x);
+export async function kemasApa(x: unknown): Promise<string> {
   const b = new TextEncoder().encode(JSON.stringify(x));
   try {
     if (typeof CompressionStream !== "undefined") return "1" + keTeks(await alir(b, new CompressionStream("deflate-raw")));
   } catch { /* pakai bentuk biasa */ }
   return "0" + keTeks(b);
 }
-export async function buka(s: string): Promise<Isi | null> {
+export async function bukaApa(s: string): Promise<Record<string, unknown> | null> {
   try {
     const t = s.replace(/^#/, "").trim();
     const b = dariTeks(t.slice(1));
     const x = JSON.parse(new TextDecoder().decode(t[0] === "1" ? await alir(b, new DecompressionStream("deflate-raw")) : b));
-    return x?.v === 1 && (x.j === "lembar" || x.j === "jawab") && typeof x.id === "string" ? bersih(x) : null;
+    return x && typeof x === "object" ? x : null;
   } catch {
     return null;
   }
 }
+export async function buka(s: string): Promise<Isi | null> {
+  const x = await bukaApa(s);
+  return x?.v === 1 && (x.j === "lembar" || x.j === "jawab") && typeof x.id === "string" ? bersih(x) : null;
+}
 // Tautan bisa disunting siapa pun, jadi bentuknya diperiksa sebelum ditampilkan.
-const T_ = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
+export const T_ = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
 const D_ = (v: unknown, n: number) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(0, 12).map((x) => x.slice(0, n)) : []);
 const pembaca = (v: unknown): Pembaca => (v === "ortu" || v === "bk" ? v : "lain");
 function bersih(x: Record<string, unknown>): Isi {
@@ -101,36 +106,11 @@ export function susunKiriman(p: ProposalDiri, nama: string, u: Pembaca, tanggal:
 }
 
 // ---------- jawaban yang diterima siswa ----------
-const LS_JAWAB = "sulu_jawaban_v1";
 export const KUNCI_JAWABAN = "proposal_jawaban";
-const bacaLs = <T,>(k: string, kosong: T): T => { try { return (JSON.parse(localStorage.getItem(k) ?? "null") as T) ?? kosong; } catch { return kosong; } };
-const satukan = (a: Jawaban[]): Jawaban[] => [...new Map(a.filter((x) => x?.j === "jawab").map((x) => [x.id, x])).values()].sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 40);
-
-export async function bacaJawaban(userId: string | null): Promise<Jawaban[]> {
-  const lokal = bacaLs<Jawaban[]>(LS_JAWAB, []);
-  if (!userId) return satukan(lokal);
-  const r = await bacaFase("phase_5_action_plan", userId);
-  const akun = ((r.data?.data ?? {}) as Record<string, unknown>)[KUNCI_JAWABAN];
-  return satukan([...lokal, ...(Array.isArray(akun) ? (akun as Jawaban[]) : [])]);
-}
-/** Disimpan di perangkat dulu (tautan sering terbuka di peramban yang belum masuk akun), lalu ikut ke akun bila ada. */
-export async function simpanJawaban(j: Jawaban, userId: string | null): Promise<boolean> {
-  try { localStorage.setItem(LS_JAWAB, JSON.stringify(satukan([j, ...bacaLs<Jawaban[]>(LS_JAWAB, [])]))); } catch { if (!userId) return false; }
-  return userId ? selaraskanJawaban(userId) : true;
-}
-/** Jawaban di perangkat dipindahkan ke akun. Isian lain di Rencana Aksi tidak disentuh; bila akun gagal dibaca, tidak menulis. */
-export async function selaraskanJawaban(userId: string): Promise<boolean> {
-  const lokal = bacaLs<Jawaban[]>(LS_JAWAB, []);
-  if (!lokal.length) return true;
-  const r = await bacaFase("phase_5_action_plan", userId);
-  if (r.error) return false;
-  const kini = (bacaDraf("phase_5_action_plan", userId) ?? r.data?.data ?? {}) as Record<string, unknown>;
-  const lama = Array.isArray(kini[KUNCI_JAWABAN]) ? (kini[KUNCI_JAWABAN] as Jawaban[]) : [];
-  const gabung = satukan([...lokal, ...lama]);
-  if (gabung.length === lama.length && gabung.every((x) => lama.some((y) => y.id === x.id))) return true;
-  const { error } = await simpanFase("phase_5_action_plan", userId, { ...kini, [KUNCI_JAWABAN]: gabung });
-  return !error;
-}
+const jawaban = daftarAkun<Jawaban>("sulu_jawaban_v1", KUNCI_JAWABAN, (a) => a.filter((x) => x.j === "jawab").sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 40));
+export const bacaJawaban = jawaban.baca;
+export const simpanJawaban = jawaban.simpan;
+export const selaraskanJawaban = jawaban.selaraskan;
 
 // ---------- catatan Guru BK, di perangkat guru sendiri ----------
 export interface SiswaBerbagi { k: KirimanLembar; diterima: string; jawab?: Jawaban; kabar: string[]; catatan?: string; selesai?: boolean }
