@@ -6,6 +6,6 @@ import { tulis } from "./simpanan";
 export const kunciTautan = (untuk: string) => `percobaan.tautan.${untuk}`;
 export const alamatSitus = (jalur = "") => `https://suluiou.lovable.app${jalur}`;
 export function alamatBagi(jalur: string, isi: string): string {
-  void buka(isi).then((x) => { if (x) tulis(kunciTautan(x.j === "jawab" ? "jawaban" : x.u), `${jalur}#${isi}`); });
+  void buka(isi).then((x) => { if (x) tulis(kunciTautan(x.j === "jawab" ? "jawaban" : x.m ? "cermin" : x.u), `${jalur}#${isi}`); });
   return `${alamatSitus(jalur)}#${isi}`;
 }

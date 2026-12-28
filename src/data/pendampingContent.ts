@@ -61,6 +61,7 @@ export const TEKS_LINGKAR = {
     lain: "Penulisnya ingin mendengar pendapat Anda. Lembar ini ajakan mengobrol, belum keputusan.",
   },
   tentangku: "Tentang dirinya",
+  kataOrang: "Kelebihannya menurut orang terdekat",
   bicara: "Yang ingin ia bicarakan",
   jawab: (n: string) => (n ? `Jawaban untuk ${n}` : "Jawaban Anda"),
   jawabAjak: "Beberapa ketukan sudah cukup. Jawaban Anda akan dibawanya ke langkah berikutnya.",
@@ -109,6 +110,28 @@ export const TEKS_LINGKAR = {
   mintaBk: "Minta pendapat Guru BK",
   judulTanggapan: "Yang sudah menjawab",
   belumAda: "Sesudah orang tuamu menjawab, jawabannya muncul di sini.",
+};
+
+/** "Apa yang kamu lihat sebagai keunggulanku?" (Raihan 6 Jun 2026: remaja bertanya pada orang terdekat tentang dirinya). */
+export const SIFAT = ["Sabar", "Jujur", "Tekun", "Peduli", "Berani", "Bisa dipercaya", "Cepat belajar", "Suka menolong", "Pendengar yang baik", "Punya banyak ide", "Rapi dan teliti", "Pandai menjelaskan", "Terampil dengan tangan", "Mudah berteman", "Tenang saat sulit", "Pandai memimpin"];
+export const TEKS_CERMIN = {
+  tombol: "Tanyakan lewat WhatsApp",
+  pesan: "Aku sedang belajar mengenali diriku. Menurutmu, apa kelebihanku yang mungkin belum aku sadari? Jawabnya cukup beberapa ketukan, tanpa mendaftar:",
+  judul: (n: string) => (n ? `${n} ingin tahu apa yang Anda lihat pada dirinya` : "Ada yang ingin tahu apa yang Anda lihat pada dirinya"),
+  pengantar: "Orang lain sering melihat kelebihan yang tidak disadari pemiliknya. Jawaban Anda bisa menjadi bekalnya.",
+  pilih: "Pilih yang paling Anda lihat",
+  cerita: "Kapan Anda melihatnya?",
+  ceritaContoh: "Misal: waktu neneknya sakit, ia yang menjaga tiap malam.",
+  perlu: "Pilih satu sifat, atau tulis ceritanya.",
+  jawab: (n: string) => `Ini yang ${n || "aku"} lihat padamu`,
+  simpan: "Buka supaya tersimpan sebagai bekalmu di Sulu:",
+  diterima: (n: string) => (n ? `Ini yang ${n} lihat padamu` : "Ini yang orang lihat padamu"),
+  tersimpan: "Tersimpan sebagai bekalmu. Jalan Bakti akan memakainya.",
+  lanjut: "Pilih satu kelebihan, lalu pakai untuk membantu seseorang minggu ini.",
+  bukaJalan: "Pakai di Jalan Bakti",
+  tanyaLagi: "Tanya orang lain juga",
+  kumpulan: "Yang orang terdekat lihat padamu",
+  oleh: (o: string[]) => `kata ${o.filter(Boolean).join(", ") || "orang terdekat"}`,
 };
 
 export const TEKS_ORTU = {

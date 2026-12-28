@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { KAL } from "@/lib/penanggalan";
 import { PENANGGALAN } from "@/data/penanggalanData";
-import { BUKU_KOSONG, buka, gabungBuku, kabarBerikut, kemas, lembarDari, simpanJawaban, bacaJawaban, susunKiriman, type BukuGuru, type Jawaban, type KirimanLembar } from "@/lib/lingkar";
+import { BUKU_KOSONG, buka, gabungBuku, kataOrang, susunCermin, kabarBerikut, kemas, lembarDari, simpanJawaban, bacaJawaban, susunKiriman, type BukuGuru, type Jawaban, type KirimanLembar } from "@/lib/lingkar";
 import { alurKelas, hitungTema, kelasPas, laporKegiatan, laporSemester, layanan, momenKini, programSetahun, rancangan, rancanganProyek, yangDigali } from "@/lib/bahanBK";
 import { KASUS, KHAWATIR } from "@/data/pendampingContent";
-import type { ProposalDiri } from "@/lib/proposalDiri";
+import { bekalKenali, muatPerjalanan, type ProposalDiri } from "@/lib/proposalDiri";
 
 const P = (x: Partial<ProposalDiri> = {}): ProposalDiri => ({ identitas: "", tanya: "", diri: [], bekal: { kompetensi: [], alasan: "", sering: [] }, arah: { medan: [], peran: [], rumusan: [] }, langkah: [], lembar: null, adaIsi: true, ...x });
 const lembar = { kulihat: "Tiap kemarau sumur di kampungku kering 😢", kupunya: "sabar", kubangun: "Rumah air", menghidupi: "", mingguini: "Bicara dengan Bu Ani", khawatir: "biaya", minta: "" };
@@ -37,6 +37,18 @@ describe("jawaban yang diterima siswa", () => {
   it("tersimpan sekali walau tautannya dibuka berulang", async () => {
     await simpanJawaban(jawab(), null); await simpanJawaban(jawab(), null); await simpanJawaban(jawab({ id: "j2", d: "2027-01-12" }), null);
     expect((await bacaJawaban(null)).map((x) => x.id)).toEqual(["j2", "j1"]);
+  });
+});
+
+describe("apa kelebihanku menurutmu", () => {
+  beforeEach(() => localStorage.clear());
+  it("jawaban orang terdekat terkumpul, menjadi bekal, dan tidak tercampur dengan tanggapan lembar", async () => {
+    const c = (id: string, n: string, a: string[], k = "") => jawab({ id, n, m: 1, a, k, s: "dukung", w: [] });
+    expect(await buka(await kemas(susunCermin("Rani", "2027-01-05")))).toMatchObject({ m: 1, n: "Rani" });
+    for (const x of [c("c1", "Bibi", ["Sabar", "Tekun"], "Ia menjaga neneknya."), c("c2", "Pak Ahmad", ["Sabar"])]) await simpanJawaban((await buka(await kemas(x))) as Jawaban, null);
+    expect(kataOrang(await bacaJawaban(null))[0]).toEqual({ apa: "Sabar", oleh: expect.arrayContaining(["Bibi", "Pak Ahmad"]) });
+    const m = await muatPerjalanan(null);
+    expect(bekalKenali(m).join(" ")).toContain("Menurut Bibi: sabar, tekun. Ia menjaga neneknya.");
   });
 });
 

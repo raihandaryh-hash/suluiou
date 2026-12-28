@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { alurBakti } from "@/data/alurBaktiContent";
-import { BANTUAN, KHAWATIR, TEKS_LINGKAR as T, type IdKhawatir } from "@/data/pendampingContent";
+import { BANTUAN, KHAWATIR, SIFAT, TEKS_CERMIN as C, TEKS_LINGKAR as T, type IdKhawatir } from "@/data/pendampingContent";
 import { alamatBagi } from "@/lib/alamat";
 import { yangDigali } from "@/lib/bahanBK";
 import { hariIni } from "@/lib/penanggalan";
@@ -23,7 +23,42 @@ export default function LembarDibaca() {
   useEffect(() => { let hidup = true; void buka(hash).then((x) => { if (hidup) setK(x?.j === "lembar" ? x : null); }); return () => { hidup = false; }; }, [hash]);
   if (k === undefined) return <Bingkai><p role="status" className="text-muted-foreground">Membuka lembar…</p></Bingkai>;
   if (!k) return <Bingkai><Judul>{T.rusak}</Judul><Button asChild variant="outline"><Link to="/">{T.rusakLembar}</Link></Button></Bingkai>;
-  return <Baca key={k.id} k={k} />;
+  return k.m ? <Cermin key={k.id} k={k} /> : <Baca key={k.id} k={k} />;
+}
+
+/** Orang terdekat menyebut kelebihan yang ia lihat; jawabannya menjadi bekal siswa. */
+function Cermin({ k }: { k: KirimanLembar }) {
+  const [a, setA] = useState<string[]>([]);
+  const [cerita, setCerita] = useState("");
+  const [n, setN] = useState("");
+  const [kabar, setKabar] = useState("");
+  const [id] = useState(idBaru);
+  const salin = useSalin(T.tersalin, T.gagalSalin);
+  const kirim = async (cara: "wa" | "salin") => {
+    if (!a.length && !cerita.trim()) { setKabar(C.perlu); return; }
+    const jendela = cara === "wa" ? window.open("", "_blank") : null;
+    const url = alamatBagi("/jawaban", await kemas({ v: 1, j: "jawab", m: 1, id, ke: k.id, u: "lain", n: n.trim(), s: "dukung", d: hariIni(), a, ...(cerita.trim() ? { k: cerita.trim() } : {}) }));
+    const t = `${C.jawab("aku")}: ${a.join(", ").toLowerCase()}${a.length ? "." : ""}${cerita.trim() ? `\n\n${cerita.trim()}` : ""}\n\n${C.simpan}\n${url}`;
+    track("cermin_dijawab", { method: cara });
+    if (cara === "salin") { await salin(t); return; }
+    if (jendela) { jendela.opener = null; jendela.location.href = waBagi(t); } else window.location.href = waBagi(t);
+    setKabar(T.terkirim);
+  };
+  return (
+    <Bingkai>
+      <Judul sub={C.pengantar}>{C.judul(k.n)}</Judul>
+      <div className="space-y-8">
+        <div className="space-y-3"><h2 className="font-semibold">{C.pilih}</h2><Pilih label={C.pilih} opsi={SIFAT.map((v) => ({ v, label: v }))} nilai={a} onUbah={(v) => { setA((x) => ganti(x, v)); setKabar(""); }} /></div>
+        <div><label htmlFor="cm-cerita" className="font-semibold">{C.cerita}</label><Textarea id="cm-cerita" className="mt-2 bg-white text-base" rows={3} placeholder={C.ceritaContoh} value={cerita} onChange={(e) => setCerita(e.target.value)} /></div>
+        <div><label htmlFor="cm-nama" className="font-semibold">{T.namaOrtu}</label><Input id="cm-nama" className="mt-2 h-11 bg-white text-base" maxLength={60} placeholder="Misal: Bibi, Pak Ahmad" value={n} onChange={(e) => setN(e.target.value)} /></div>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button size="lg" onClick={() => void kirim("wa")}><MessageCircle className="mr-2 h-4 w-4" aria-hidden />{T.kirim}</Button>
+          <Button size="lg" variant="outline" onClick={() => void kirim("salin")}><Copy className="mr-2 h-4 w-4" aria-hidden />{T.salin}</Button>
+        </div>
+        <p role="status" className="min-h-6 text-[15px]">{kabar}</p>
+      </div>
+    </Bingkai>
+  );
 }
 
 function Baca({ k }: { k: KirimanLembar }) {
@@ -79,6 +114,7 @@ function Baca({ k }: { k: KirimanLembar }) {
       <article className="space-y-6 rounded-lg border border-border bg-white px-5 py-7 md:px-9">
         {k.i && <Isi label={T.tentangku}>{k.i}</Isi>}
         {isi.map(([x, judul]) => <Isi key={x} label={judul}>{k.l[x]}</Isi>)}
+        {Boolean(k.o?.length) && <Isi label={T.kataOrang}>{k.o!.join(", ")}</Isi>}
         {k.t && <Isi label={T.bicara}>{k.t}</Isi>}
       </article>
       <p className="mt-3 text-sm text-muted-foreground">{T.catatanAman}</p>

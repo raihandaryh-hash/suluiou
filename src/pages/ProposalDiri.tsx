@@ -13,9 +13,9 @@ import { alurBakti } from "@/data/alurBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
 import { JEDA_SIMPAN_MS } from "@/hooks/useSimpanOtomatis";
 import { alamatBagi } from "@/lib/alamat";
-import { bacaJawaban, kemas, selaraskanJawaban, susunKiriman, type Jawaban, type Pembaca } from "@/lib/lingkar";
+import { bacaJawaban, kataOrang, kemas, selaraskanJawaban, susunKiriman, type Jawaban, type Pembaca } from "@/lib/lingkar";
 import { hariIni } from "@/lib/penanggalan";
-import { TEKS_LINGKAR as TL } from "@/data/pendampingContent";
+import { TEKS_CERMIN, TEKS_LINGKAR as TL } from "@/data/pendampingContent";
 import IsiJawaban from "@/components/pendamping/IsiJawaban";
 import { muatPerjalanan, pembacaOrangTua, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
 
@@ -72,22 +72,24 @@ export default function ProposalDiri() {
 
   const teks = useMemo(() => (proposal ? teksProposal(proposal, namaDepan, untukOrangTua) : ""), [proposal, namaDepan, untukOrangTua]);
   const teksWa = useMemo(() => (proposal ? teksProposalWa(proposal, namaDepan, untukOrangTua) : ""), [proposal, namaDepan, untukOrangTua]);
+  const [jawaban, setJawaban] = useState<Jawaban[]>([]);
+  const kata = useMemo(() => kataOrang(jawaban).slice(0, 6), [jawaban]);
+  const balasan = jawaban.filter((j) => !j.m);
   // Tautan untuk menjawab ikut di pesan. Disiapkan lebih dulu supaya tombolnya tetap tautan biasa.
   const [tautan, setTautan] = useState<Record<Pembaca, string>>({ ortu: "", bk: "", lain: "" });
   useEffect(() => {
     if (!proposal) return;
     let hidup = true;
     const t = window.setTimeout(async () => {
-      const buat = async (u: Pembaca) => alamatBagi("/lembar", await kemas(susunKiriman(proposal, namaDepan, u, hariIni())));
+      const buat = async (u: Pembaca) => alamatBagi("/lembar", await kemas(susunKiriman(proposal, namaDepan, u, hariIni(), kata.map((x) => x.apa))));
       const [ortu, bk, lain] = await Promise.all([buat("ortu"), buat("bk"), buat("lain")]);
       if (hidup) setTautan({ ortu, bk, lain });
     }, 200);
     return () => { hidup = false; window.clearTimeout(t); };
-  }, [proposal, namaDepan]);
+  }, [proposal, namaDepan, kata]);
   const pembaca: Pembaca = untukOrangTua ? "ortu" : "lain";
   const waUrl = `https://wa.me/?text=${encodeURIComponent(tautan[pembaca] ? `${teksWa}\n\n${TL.pesanAjakJawab[pembaca]}\n${tautan[pembaca]}` : teksWa)}`;
   const waBk = `https://wa.me/?text=${encodeURIComponent(`${TL.pesanBk(namaDepan)}\n\n${TL.pesanAjakJawab.bk}\n${tautan.bk}`)}`;
-  const [jawaban, setJawaban] = useState<Jawaban[]>([]);
   useEffect(() => {
     if (loading) return;
     let hidup = true;
@@ -203,6 +205,8 @@ export default function ProposalDiri() {
                 <Bagian key={k} judul={judul}><p>{proposal.lembar[k]}</p></Bagian>
               ))}
 
+              {kata.length > 0 && <Bagian judul={TEKS_CERMIN.kumpulan.replace("padamu", "padaku")}><p>{kata.map((k) => `${k.apa} (${TEKS_CERMIN.oleh(k.oleh)})`).join(", ")}</p></Bagian>}
+
               {(proposal.identitas || proposal.diri.length > 0) && (
                 <Bagian judul={T.bagian.diri}>
                   {proposal.identitas && <p className="italic">{proposal.identitas}</p>}
@@ -273,8 +277,8 @@ export default function ProposalDiri() {
             </section>
             <section className="mt-10 border-t border-border pt-8 print:hidden" data-uji="jawaban">
               <h2 className="font-[Outfit] text-lg font-semibold text-[hsl(var(--ink-deep))]">{TL.judulTanggapan}</h2>
-              {jawaban.length === 0 && <p className="mt-2 text-[15px] text-muted-foreground">{TL.belumAda}</p>}
-              {jawaban.map((j) => (
+              {balasan.length === 0 && <p className="mt-2 text-[15px] text-muted-foreground">{TL.belumAda}</p>}
+              {balasan.map((j) => (
                 <div key={j.id} className="mt-4 rounded-md border border-border/60 bg-white px-5 py-6">
                   <h3 className="mb-4 font-semibold">{TL.jawabanDari(j.n)}. {TL.sikapSiswa[j.s]}</h3>
                   <IsiJawaban j={j} />
