@@ -1,3 +1,4 @@
+import { TEKS_OBOR } from "@/data/oborContent";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -80,6 +81,10 @@ const Hero = () => {
               </Link>
             </Button>
 
+            <p className="text-base text-foreground/85">
+              {TEKS_OBOR.berandaIsi}{' '}
+              <Link to="/obor" className="font-medium text-primary underline underline-offset-4">{TEKS_OBOR.beranda}</Link>
+            </p>
             <p className="text-sm text-muted-foreground">
               Mendampingi siswa?{' '}
               <Link to="/guru-bk" className="font-medium text-primary underline underline-offset-4">Guru BK</Link>
