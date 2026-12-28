@@ -79,8 +79,6 @@ export const TEKS_OBOR = {
   sedih: "Kalau ia bicara ingin menyakiti diri atau sedang dalam bahaya, jangan sendirian. Ajak orang dewasa yang kamu percaya.",
   sedihTombol: "Lihat siapa yang bisa membantu",
   // di halaman lain
-  beranda: "Mulai dari satu orang.",
-  berandaIsi: "Belum tahu mau ke mana?",
   proposal: "Yang sudah kukerjakan",
   guru: "Untuk siswa yang belum tahu mau apa",
   guruAjak: "Ajak ia meringankan satu hal untuk satu orang. Sesudahnya Anda bisa bertanya dari yang sudah ia kerjakan. Kalau Anda mencobanya lebih dulu, siswa membaca pesan Anda saat menerimanya.",
