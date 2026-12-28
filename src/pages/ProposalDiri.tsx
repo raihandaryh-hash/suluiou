@@ -12,6 +12,11 @@ import { track } from "@/lib/track";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
 import { JEDA_SIMPAN_MS } from "@/hooks/useSimpanOtomatis";
+import { alamatBagi } from "@/lib/alamat";
+import { bacaJawaban, kemas, selaraskanJawaban, susunKiriman, type Jawaban, type Pembaca } from "@/lib/lingkar";
+import { hariIni } from "@/lib/penanggalan";
+import { TEKS_LINGKAR as TL } from "@/data/pendampingContent";
+import IsiJawaban from "@/components/pendamping/IsiJawaban";
 import { muatPerjalanan, pembacaOrangTua, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
 
 function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
@@ -67,7 +72,28 @@ export default function ProposalDiri() {
 
   const teks = useMemo(() => (proposal ? teksProposal(proposal, namaDepan, untukOrangTua) : ""), [proposal, namaDepan, untukOrangTua]);
   const teksWa = useMemo(() => (proposal ? teksProposalWa(proposal, namaDepan, untukOrangTua) : ""), [proposal, namaDepan, untukOrangTua]);
-  const waUrl = `https://wa.me/?text=${encodeURIComponent(teksWa)}`;
+  // Tautan untuk menjawab ikut di pesan. Disiapkan lebih dulu supaya tombolnya tetap tautan biasa.
+  const [tautan, setTautan] = useState<Record<Pembaca, string>>({ ortu: "", bk: "", lain: "" });
+  useEffect(() => {
+    if (!proposal) return;
+    let hidup = true;
+    const t = window.setTimeout(async () => {
+      const buat = async (u: Pembaca) => alamatBagi("/lembar", await kemas(susunKiriman(proposal, namaDepan, u, hariIni())));
+      const [ortu, bk, lain] = await Promise.all([buat("ortu"), buat("bk"), buat("lain")]);
+      if (hidup) setTautan({ ortu, bk, lain });
+    }, 200);
+    return () => { hidup = false; window.clearTimeout(t); };
+  }, [proposal, namaDepan]);
+  const pembaca: Pembaca = untukOrangTua ? "ortu" : "lain";
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(tautan[pembaca] ? `${teksWa}\n\n${TL.pesanAjakJawab[pembaca]}\n${tautan[pembaca]}` : teksWa)}`;
+  const waBk = `https://wa.me/?text=${encodeURIComponent(`${TL.pesanBk(namaDepan)}\n\n${TL.pesanAjakJawab.bk}\n${tautan.bk}`)}`;
+  const [jawaban, setJawaban] = useState<Jawaban[]>([]);
+  useEffect(() => {
+    if (loading) return;
+    let hidup = true;
+    void (async () => { if (uid) await selaraskanJawaban(uid); const j = await bacaJawaban(uid); if (hidup) setJawaban(j); })();
+    return () => { hidup = false; };
+  }, [uid, loading]);
 
   const simpan = async () => {
     setMenyimpan(true);
@@ -229,6 +255,13 @@ export default function ProposalDiri() {
                   <MessageCircle className="mr-2 h-4 w-4" /> {T.tombol.wa}
                 </a>
               </Button>
+              {tautan.bk && untukOrangTua && (
+                <Button asChild variant="outline" className="w-full sm:w-auto sm:self-center">
+                  <a href={waBk} target="_blank" rel="noopener noreferrer" onClick={() => track("proposal_diri_bagikan", { method: "wa", persona: "bk" })}>
+                    <MessageCircle className="mr-2 h-4 w-4" /> {TL.mintaBk}
+                  </a>
+                </Button>
+              )}
               <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
                 <Button variant="outline" onClick={salin}>
                   <Copy className="mr-2 h-4 w-4" /> {T.tombol.salin}
@@ -237,6 +270,16 @@ export default function ProposalDiri() {
                   <Printer className="mr-2 h-4 w-4" /> {T.tombol.cetak}
                 </Button>
               </div>
+            </section>
+            <section className="mt-10 border-t border-border pt-8 print:hidden" data-uji="jawaban">
+              <h2 className="font-[Outfit] text-lg font-semibold text-[hsl(var(--ink-deep))]">{TL.judulTanggapan}</h2>
+              {jawaban.length === 0 && <p className="mt-2 text-[15px] text-muted-foreground">{TL.belumAda}</p>}
+              {jawaban.map((j) => (
+                <div key={j.id} className="mt-4 rounded-md border border-border/60 bg-white px-5 py-6">
+                  <h3 className="mb-4 font-semibold">{TL.jawabanDari(j.n)}. {TL.sikapSiswa[j.s]}</h3>
+                  <IsiJawaban j={j} />
+                </div>
+              ))}
             </section>
             {asesmenTerbuka() && (
               <section className="mx-auto mt-10 rounded-md border border-[hsl(var(--torch-gold))]/40 bg-white px-5 py-5 text-center print:hidden" data-uji="pintu-asesmen">

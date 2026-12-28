@@ -7,7 +7,7 @@
 // Halaman mengajak berdialog, bukan memberi stempel (Buku 11.3 butir 3). Urutan: Tonggak 2 sesudah Tonggak 1
 // (Buku 11.7, PUTUSAN ATAS DELEGASI). Dibangun 29 Nov 2026 atas KEPUTUSAN Raihan 29 Nov 11.12 («yang penting itu
 // kan fiturnya»). Versi ini tanpa server baru: dibaca dari isian yang sudah ada, dibagikan oleh siswa sendiri.
-// Tanggapan tertulis orang tua di Sulu menyusul bersama rilis fungsi server.
+// Orang tua dan Guru BK menjawab lewat tautan (src/lib/lingkar.ts, 28 Des 2026); jawabannya tampil di halaman ini.
 
 export const proposalDiriContent = {
   kicker: "Proposal Diri",

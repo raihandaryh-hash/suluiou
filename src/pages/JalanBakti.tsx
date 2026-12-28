@@ -4,7 +4,7 @@
 // dibuka, simpan otomatis, dan jalan manual bila AI gagal (GOV.UK Design System, NN/g Wizards, Google PAIR).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import BroadenRoles from "@/components/BroadenRoles";
 import Cite from "@/components/Cite";
@@ -165,6 +165,7 @@ export default function JalanBakti() {
   const { user, loading: authLoading } = useAuth();
   const provinsiAkun = useProvince();
   const navigate = useNavigate();
+  const { search: cari } = useLocation();
   const [d, setD] = useState<JBData>(EMPTY);
   const [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang");
   const [ulangMuat, setUlangMuat] = useState(0);
@@ -406,6 +407,16 @@ export default function JalanBakti() {
     ubah({ langkah: s, terjauh: Math.max(a.terjauh, s) as LangkahAlur });
     window.scrollTo({ top: 0 });
   }
+
+  // Tautan dari jawaban orang tua atau Guru BK membuka langkah yang dimaksud, sejauh yang sudah dicapai.
+  const dituju = useRef(false);
+  useEffect(() => {
+    const n = Number(new URLSearchParams(cari).get("langkah"));
+    if (muat !== "siap" || dituju.current || !LANGKAH.includes(n as LangkahAlur)) return;
+    dituju.current = true;
+    const s = Math.min(n, a.terjauh) as LangkahAlur;
+    if (s !== a.langkah) ubah({ langkah: s });
+  }, [muat, cari, a.terjauh, a.langkah, ubah]);
 
   function lanjut() {
     const s = a.langkah;
