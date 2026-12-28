@@ -12,6 +12,7 @@ import { tanpaMerendah } from "@/lib/tanpaMerendah";
 import { bacaJawaban, KUNCI_JAWABAN, type Jawaban } from "@/lib/lingkar";
 import { bacaObor, bekalObor, baris, KUNCI_OBOR, selesai, type Kebaikan } from "@/lib/obor";
 import { TEKS_OBOR } from "@/data/oborContent";
+import { bacaKisah, bekalKisah, KUNCI_KISAH, type Catatan } from "@/lib/kisah";
 import { lembarBerisi, lembarUsang, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
@@ -46,7 +47,7 @@ function bacaLokal(k: string): Rekam {
 }
 
 export async function muatPerjalanan(userId: string | null): Promise<MentahPerjalanan> {
-  const tambahan = { [KUNCI_JAWABAN]: await bacaJawaban(userId), [KUNCI_OBOR]: await bacaObor(userId) };
+  const tambahan = { [KUNCI_JAWABAN]: await bacaJawaban(userId), [KUNCI_OBOR]: await bacaObor(userId), [KUNCI_KISAH]: await bacaKisah(userId) };
   if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: { ...bacaLokal(LS.r), ...tambahan } };
   const [a, b, j, r] = await Promise.all([
     bacaFase("phase_2a_inventory", userId),
@@ -118,7 +119,7 @@ export function bekalKenali(m: MentahPerjalanan): string[] {
   const J = (m.r?.[KUNCI_JAWABAN] ?? []) as Jawaban[];
   const kata = J.filter((x) => x.m).map((x) => { const s = (x.a ?? []).join(", ").toLowerCase(), c = x.k ? potong(x.k, 120) : ""; return s || c ? `Menurut ${x.n || "orang terdekat"}: ${[s, c].filter(Boolean).join(". ")}` : ""; });
   // Yang sudah terbukti dipakai untuk orang lain didahulukan.
-  return [...new Set([...bekalObor((m.r?.[KUNCI_OBOR] ?? []) as Kebaikan[]), ...cerita.filter(Boolean).slice(0, 4), ...kata.slice(0, 3), ...cerita, ...seringDipraktikkan(m)])].filter(Boolean).slice(0, 8);
+  return [...new Set([...bekalObor((m.r?.[KUNCI_OBOR] ?? []) as Kebaikan[]), ...bekalKisah((m.r?.[KUNCI_KISAH] ?? []) as Catatan[]), ...cerita.filter(Boolean).slice(0, 4), ...kata.slice(0, 3), ...cerita, ...seringDipraktikkan(m)])].filter(Boolean).slice(0, 8);
 }
 
 const teks = (v: unknown) => (typeof v === "string" ? v.trim() : "");

@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { TEKS_GURU, TEKS_ORTU as T } from "@/data/pendampingContent";
 import { alamatSitus } from "@/lib/alamat";
+import { TEKS_PANGGIL as TP } from "@/data/kisahContent";
+import { Button } from "@/components/ui/button";
 import { KAL, hariIni } from "@/lib/penanggalan";
 import { KELAS, momenKini, tgl, type Kelas, type Momen } from "@/lib/bahanBK";
 import { track } from "@/lib/track";
@@ -37,6 +39,7 @@ export default function OrangTua() {
         </div>
       )}
       <Bagian judul={T.bicara} ajak={T.bicaraAjak} id="bicara"><PanduanBicara untuk="ortu" /></Bagian>
+      <Bagian judul={TP.guruJudul} ajak={TP.guruAjak} id="panggil"><Button asChild size="lg"><Link to="/panggil">{TP.guruTombol}</Link></Button></Bagian>
       <Bagian judul={T.lembar} id="lembar"><p className="leading-relaxed">{T.lembarIsi}</p>
         <a className="inline-block py-1 font-medium text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer" href={waBagi(`${T.ajakPesan}\n${alamatSitus("/jalan-bakti")}`)}>{T.ajak}</a></Bagian>
       <Bagian judul={T.berat}><p className="leading-relaxed">{T.beratIsi}</p><Link className="inline-block py-1 font-medium text-primary underline underline-offset-4" to="/bila-tidak-baik-baik-saja">{T.beratTombol}</Link></Bagian>

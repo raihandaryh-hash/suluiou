@@ -1,4 +1,4 @@
-import { TEKS_OBOR } from "@/data/oborContent";
+import { TEKS_KISAH } from "@/data/kisahContent";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -82,8 +82,8 @@ const Hero = () => {
             </Button>
 
             <p className="text-base text-foreground/85">
-              {TEKS_OBOR.berandaIsi}{' '}
-              <Link to="/obor" className="font-medium text-primary underline underline-offset-4">{TEKS_OBOR.beranda}</Link>
+              {TEKS_KISAH.beranda}{' '}
+              <Link to="/kisah" className="font-medium text-primary underline underline-offset-4">{TEKS_KISAH.berandaAjak}</Link>
             </p>
             <p className="text-sm text-muted-foreground">
               Mendampingi siswa?{' '}

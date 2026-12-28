@@ -38,6 +38,7 @@ function Bilah() {
       <button type="button" className={tombol} onClick={() => sebagai("cermin", "/kenali-dirimu#cermin")}>Jadi orang terdekat</button>
       <button type="button" className={tombol} onClick={() => sebagai("jawaban", "/proposal-diri")}>Jadi siswa yang dijawab</button>
       <button type="button" className={tombol} onClick={() => sebagai("obor", "/obor")}>Jadi penerima obor</button>
+      <button type="button" className={tombol} onClick={() => sebagai("panggil", "/kisah")}>Jadi siswa yang dipanggil</button>
       <button type="button" className={tombol} onClick={() => { localStorage.clear(); sessionStorage.clear(); db.tabel = {}; db.akun = []; db.token = {}; void siapkanContoh().then(() => window.location.reload()); }}>Mulai dari awal</button>
     </div>
   );

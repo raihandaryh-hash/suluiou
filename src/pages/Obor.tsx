@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import Logo from "@/components/Logo";
 import RujukanDistress from "@/components/RujukanDistress";
 import { useAuth } from "@/hooks/useAuth";
 import { ALAT, BERAT, SIAPA, TEKS_OBOR as T, type IdBerat } from "@/data/oborContent";
+import { TEKS_KISAH } from "@/data/kisahContent";
 import { alamatBagi } from "@/lib/alamat";
 import { periksaDistress } from "@/lib/distress";
 import { hariIni } from "@/lib/penanggalan";
@@ -18,11 +18,8 @@ import { idBaru } from "@/lib/lingkar";
 import { bacaObor, benang, bibit, bukaRantai, kemasRantai, LS_BIBIT, pesanWa, sambung, selaraskanObor, selesai, simpanObor, type Hasil, type Kebaikan, type Rantai } from "@/lib/obor";
 import { track } from "@/lib/track";
 import { waBagi } from "@/components/pendamping/bagian";
+import { emas, H1, H2, kotak, Pilihan, Ruang } from "@/components/pendamping/gelap";
 
-/** Pilihan di atas latar gelap. */
-function Pilihan<V extends string>({ opsi, nilai, onUbah, label }: { opsi: Array<{ v: V; label: string }>; nilai: V[]; onUbah: (v: V) => void; label: string }) {
-  return <div role="group" aria-label={label} className="flex flex-wrap gap-2">{opsi.map((o) => { const on = nilai.includes(o.v); return <button key={o.v} type="button" aria-pressed={on} onClick={() => onUbah(o.v)} className={cn("min-h-12 rounded-md border px-4 py-2 text-left text-base transition-colors", on ? "border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))] font-medium text-[hsl(var(--ink-deep))]" : "border-white/25 text-white hover:border-white/60")}>{o.label}</button>; })}</div>;
-}
 /** Rantai orang yang sudah dilewati; titik terakhir milik pembaca, menyala sesudah ia mengerjakannya. */
 function Barisan({ r, menyala }: { r: Rantai | undefined; menyala: boolean }) {
   const diam = useReducedMotion(), R = r?.r.slice(-5) ?? [];
@@ -57,22 +54,14 @@ export default function Obor() {
   const sudahDari = masuk && K?.some((k) => k.dari?.id === masuk.id && k.dari.t === masuk.t);
 
   return (
-    <div className="min-h-screen bg-[hsl(var(--brand-navy))] text-white">
-      <header className="mx-auto max-w-[640px] px-5 py-5"><span className="inline-block rounded-md bg-white px-3 py-2"><Logo size="sm" linkTo="/" /></span></header>
-      <main className="mx-auto max-w-[640px] px-5 pb-24">
+    <Ruang>
         {K === null ? <p role="status">Memuat…</p>
           : tuntas?.hasil ? <Menyala key={tuntas.id} k={tuntas} K={K} simpan={simpan} uid={uid} onLagi={() => { setAktif(null); setBaru(true); }} onJalan={(k) => { try { localStorage.setItem(LS_BIBIT, bibit(k)); } catch { /* tetap dibuka */ } track("obor_ke_jalan", { value: k.berat }); navigate("/jalan-bakti"); }} />
           : jalan && !baru ? <Berjalan key={jalan.id} k={jalan} onGanti={() => setBaru(true)} onSelesai={(k) => { simpan(k); setAktif(k.id); }} />
           : <Memilih masuk={sudahDari ? undefined : masuk} ganti={jalan} K={K} onMulai={(k) => { simpan(k); setBaru(false); track("obor_mulai", { value: k.berat }); window.scrollTo(0, 0); }} onBuka={(id) => setAktif(id)} />}
-      </main>
-    </div>
+    </Ruang>
   );
 }
-const H1 = ({ children }: { children: React.ReactNode }) => <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{children}</h1>;
-const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="font-heading text-xl font-semibold">{children}</h2>;
-const emas = "bg-[hsl(var(--torch-gold))] text-[hsl(var(--ink-deep))] hover:bg-[hsl(var(--torch-gold))]/90";
-const kotak = "border-white/25 bg-white/10 text-base text-white placeholder:text-white/60";
-
 function Memilih({ masuk, ganti, K, onMulai, onBuka }: { masuk?: Rantai; ganti?: Kebaikan; K: Kebaikan[]; onMulai: (k: Kebaikan) => void; onBuka: (id: string) => void }) {
   const [mau, setMau] = useState(false), buka = mau || !masuk; // tautan terbaca sesudah layar pertama
   const [siapa, setSiapa] = useState(""), [lain, setLain] = useState("");
@@ -165,6 +154,7 @@ function Menyala({ k, K, simpan, uid, onLagi, onJalan }: { k: Kebaikan; K: Kebai
         <div className="flex flex-col gap-3 sm:flex-row">
           {k.banyak && k.banyak !== "satu" && <Button size="lg" className={emas} onClick={() => onJalan(k)}>{T.jalan}</Button>}
           <Button size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={onLagi}>{T.lagi}</Button>
+          <Button asChild size="lg" variant="ghost" className="text-white hover:bg-white/10 hover:text-white"><Link to="/kisah">{TEKS_KISAH.dariObor}</Link></Button>
         </div>
         {!uid && <p className="text-white/80">{T.masukIsi} <Link to="/login" className="underline underline-offset-4">{T.masuk}</Link></p>}
       </section>
