@@ -188,9 +188,9 @@ export const kenaliDirimuContent = {
 
   zaid: {
     body:
-      "Zaid bin Tsabit pun awalnya tidak tahu ke mana bakatnya, sampai keluarganya yang mengarahkannya, hingga ia menjadi sekretaris wahyu Rasulullah \uFDFA. Sekarang, coba tunjukkan jawaban-jawabanmu kepada orang tua, guru, atau sahabat dekatmu. Tanyakan:",
+      "Zaid bin Tsabit pun awalnya tidak tahu ke mana bakatnya, sampai keluarganya yang mengarahkannya, hingga ia menjadi sekretaris wahyu Rasulullah \uFDFA. Sekarang, coba tanyakan kepada orang tua, guru, atau sahabat dekatmu:",
     ask: "\"Apa yang kamu lihat sebagai keunggulanku yang mungkin belum aku sadari?\"",
-    shareLabel: "Bagikan ke Orang Tua / Guru",
+    shareLabel: "Tunjukkan juga jawaban-jawabanku",
   },
 
   abu: {

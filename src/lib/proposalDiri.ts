@@ -9,6 +9,7 @@ import { jalanBaktiContent } from "@/data/jalanBaktiContent";
 import { proposalDiriContent as T } from "@/data/proposalDiriContent";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { tanpaMerendah } from "@/lib/tanpaMerendah";
+import { bacaJawaban, KUNCI_JAWABAN, type Jawaban } from "@/lib/lingkar";
 import { lembarBerisi, lembarUsang, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
@@ -43,7 +44,8 @@ function bacaLokal(k: string): Rekam {
 }
 
 export async function muatPerjalanan(userId: string | null): Promise<MentahPerjalanan> {
-  if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: bacaLokal(LS.r) };
+  const jawaban = await bacaJawaban(userId);
+  if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: { ...bacaLokal(LS.r), [KUNCI_JAWABAN]: jawaban } };
   const [a, b, j, r] = await Promise.all([
     bacaFase("phase_2a_inventory", userId),
     bacaFase("phase_2b_skills", userId),
@@ -51,7 +53,7 @@ export async function muatPerjalanan(userId: string | null): Promise<MentahPerja
     bacaFase("phase_5_action_plan", userId),
   ]);
   const isi = (x: { data: { data: unknown } | null }) => ((x.data?.data ?? {}) as Rekam);
-  return { a: isi(a), b: isi(b), j: isi(j), r: isi(r) };
+  return { a: isi(a), b: isi(b), j: isi(j), r: { ...isi(r), [KUNCI_JAWABAN]: jawaban } };
 }
 
 /** Simpan dua isian Proposal Diri dengan baca-gabung-tulis, supaya isian Rencana Aksi tidak tertimpa. */
@@ -110,7 +112,10 @@ export function bekalKenali(m: MentahPerjalanan): string[] {
     const bekal = tanpaMerendah(isi);
     return bekal.length >= 4 ? potong(bekal, 140) : "";
   });
-  return [...new Set([...cerita, ...seringDipraktikkan(m)])].filter(Boolean).slice(0, 8);
+  // Kelebihan yang disebut orang terdekat ikut menjadi bekal, dengan cerita mereka bila ada.
+  const J = (m.r?.[KUNCI_JAWABAN] ?? []) as Jawaban[];
+  const kata = J.filter((x) => x.m).map((x) => { const s = (x.a ?? []).join(", ").toLowerCase(), c = x.k ? potong(x.k, 120) : ""; return s || c ? `Menurut ${x.n || "orang terdekat"}: ${[s, c].filter(Boolean).join(". ")}` : ""; });
+  return [...new Set([...cerita.filter(Boolean).slice(0, 4), ...kata.slice(0, 3), ...cerita, ...seringDipraktikkan(m)])].filter(Boolean).slice(0, 8);
 }
 
 const teks = (v: unknown) => (typeof v === "string" ? v.trim() : "");

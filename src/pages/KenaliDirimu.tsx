@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { kenaliDirimuContent as C, type Prompt } from "@/data/kenaliDirimuContent";
 import { bacaFase } from "@/lib/perangkat";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
+import MintaCermin from "@/components/pendamping/MintaCermin";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 
 const LS_KEY = "sulu_phase2a";
@@ -262,6 +263,7 @@ export default function KenaliDirimu() {
         <p className="text-base leading-relaxed text-foreground/90">
           {C.zaid.body} <em>{C.zaid.ask}</em>
         </p>
+        <MintaCermin />
         <Button variant="outline" className="mt-4" onClick={handleShareWA}>
           <Share2 className="mr-2 h-4 w-4" />
           {C.zaid.shareLabel}

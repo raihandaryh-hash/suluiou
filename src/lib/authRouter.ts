@@ -42,7 +42,7 @@ async function findEnrolledClass(
   }
 }
 
-export type AuthRoute = '/results' | '/assessment' | '/consent' | '/profile' | typeof SPINE_B_AWAL;
+export type AuthRoute = '/results' | '/assessment' | '/consent' | '/profile' | '/guru-bk' | '/orang-tua' | typeof SPINE_B_AWAL;
 
 /** Try to auto-enroll a Google user using a pending `?kode=` code captured earlier. */
 async function tryEnrollFromPendingCode(
@@ -98,7 +98,14 @@ function profileHasAllRequired(p: Record<string, unknown> | null | undefined): b
 /** Determine where the authenticated student should go next. */
 export async function routeAfterAuth(session: StudentSession): Promise<AuthRoute> {
   // Isian yang dulu tertahan di perangkat ikut tersimpan di akun.
-  if (session.kind === 'google') await unggahPerangkatKeAkun(session.userId);
+  if (session.kind === 'google') {
+    await unggahPerangkatKeAkun(session.userId);
+    // Pendamping masuk ke ruangnya sendiri; perjalanan untuk dirinya tetap terbuka dari sana.
+    const { data } = await supabase.auth.getUser();
+    const peran = data.user?.app_metadata?.peran;
+    if (peran === 'guru_bk') return '/guru-bk';
+    if (peran === 'orang_tua') return '/orang-tua';
+  }
   // Always try to ensure session has classId populated from DB.
   if (!session.classId) {
     const enr = await findEnrolledClass(session);

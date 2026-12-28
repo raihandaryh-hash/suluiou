@@ -73,6 +73,10 @@ const AdminClassSession = lazyAman(() => import("./pages/AdminClassSession"));
 const AdminSuar = lazyAman(() => import("./pages/AdminSuar"));
 const AdminInsight = lazyAman(() => import("./pages/AdminInsight"));
 const AdminBridge = lazyAman(() => import("./pages/AdminBridge"));
+const LembarDibaca = lazyAman(() => import("./pages/LembarDibaca"));
+const Jawaban = lazyAman(() => import("./pages/Jawaban"));
+const GuruBK = lazyAman(() => import("./pages/GuruBK"));
+const OrangTua = lazyAman(() => import("./pages/OrangTua"));
 const Login = lazyAman(() => import("./pages/Login"));
 
 const MemuatHalaman = () => (
@@ -158,6 +162,11 @@ const App = () => {
             {/* Tonggak PW: laman orang tua/wali tanpa akun */}
             <Route path="/izin-orang-tua/kelola/:kode" element={<IzinOrangTua />} />
             <Route path="/izin-orang-tua/:token" element={<IzinOrangTua />} />
+            {/* Lingkar pendamping: siswa, orang tua, dan Guru BK. Penerima lembar tidak butuh akun. */}
+            <Route path="/lembar" element={<LembarDibaca />} />
+            <Route path="/jawaban" element={<Jawaban />} />
+            <Route path="/guru-bk" element={<GuruBK />} />
+            <Route path="/orang-tua" element={<OrangTua />} />
             <Route element={<AppLayout />}>
               <Route path="/insight" element={<Insight />} />
               <Route path="/skill-map" element={<SkillMap />} />

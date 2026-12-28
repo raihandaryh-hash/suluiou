@@ -80,6 +80,13 @@ const Hero = () => {
               </Link>
             </Button>
 
+            <p className="text-sm text-muted-foreground">
+              Mendampingi siswa?{' '}
+              <Link to="/guru-bk" className="font-medium text-primary underline underline-offset-4">Guru BK</Link>
+              {' '}atau{' '}
+              <Link to="/orang-tua" className="font-medium text-primary underline underline-offset-4">orang tua</Link>
+            </p>
+
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
                 <button

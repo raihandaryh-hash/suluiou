@@ -4,6 +4,8 @@ import { db, siapkanContoh, simpanDb } from "./server";
 import App from "@/App";
 import "@/index.css";
 import { muatUlangKe } from "./ruter";
+import { kunciTautan } from "./alamat";
+import { baca } from "./simpanan";
 
 const SEMINGGU = 7 * 24 * 60 * 60 * 1000;
 
@@ -22,12 +24,19 @@ function seminggu() {
   muatUlangKe("/jalan-bakti");
 }
 
+/** Membuka tautan terakhir seperti penerimanya; sebelum ada, membuka ruang penerima itu. */
+const sebagai = (untuk: string, cadangan: string) => muatUlangKe(baca<string>(kunciTautan(untuk)) ?? cadangan);
+
 function Bilah() {
   const tombol = "underline underline-offset-4";
   return (
     <div style={{ background: "#14283c", color: "#fff", padding: "8px 16px", fontSize: 13, display: "flex", flexWrap: "wrap", gap: "4px 16px" }}>
       <span>Percobaan. Isian hanya tersimpan di peramban ini. Kode siswa: <b>SULU 2345</b></span>
       <button type="button" className={tombol} onClick={seminggu}>Seminggu kemudian</button>
+      <button type="button" className={tombol} onClick={() => sebagai("ortu", "/orang-tua")}>Jadi orang tua</button>
+      <button type="button" className={tombol} onClick={() => sebagai("bk", "/guru-bk")}>Jadi Guru BK</button>
+      <button type="button" className={tombol} onClick={() => sebagai("cermin", "/kenali-dirimu#cermin")}>Jadi orang terdekat</button>
+      <button type="button" className={tombol} onClick={() => sebagai("jawaban", "/proposal-diri")}>Jadi siswa yang dijawab</button>
       <button type="button" className={tombol} onClick={() => { localStorage.clear(); sessionStorage.clear(); db.tabel = {}; db.akun = []; db.token = {}; void siapkanContoh().then(() => window.location.reload()); }}>Mulai dari awal</button>
     </div>
   );

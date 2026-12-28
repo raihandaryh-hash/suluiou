@@ -45,6 +45,7 @@ export default defineConfig({
       { find: /^@\/integrations\/supabase\/client$/, replacement: sini("klien.ts") },
       { find: /^\.\.\/supabase\/client$/, replacement: sini("klien.ts") },
       { find: /^@\/integrations\/lovable(\/index)?$/, replacement: sini("google.ts") },
+      { find: "@/lib/alamat", replacement: sini("alamat.ts") },
       { find: "@", replacement: path.resolve(akar, "src") },
     ],
   },
