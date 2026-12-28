@@ -29,7 +29,7 @@ export const CARA: Record<IdCara, { label: string; kuat: string; laku: string }>
   belajar: { label: "Belajar sendiri", kuat: "Bisa belajar sendiri", laku: "belajar sendiri" },
   usaha: { label: "Mencari uang sendiri", kuat: "Kemandirian", laku: "berusaha mencari uang sendiri" },
 };
-export type IdHadang = "takut" | "biaya" | "restu" | "nilai" | "tunda" | "bicara" | "arah" | "pantas";
+export type IdHadang = "takut" | "biaya" | "restu" | "nilai" | "tunda" | "bicara" | "arah" | "pantas" | "keluar";
 /** Empat langkah, makin ke bawah makin berat. Langkah kedua selalu bertemu orang yang pernah melewatinya. */
 export const HADANG: Record<IdHadang, { label: string; t: [string, string, string, string] }> = {
   takut: { label: "Takut gagal", t: ["Kerjakan selama sepuluh menit satu hal yang selama ini kamu hindari", "Tanya satu orang yang kamu kagumi: kapan ia pernah gagal, dan apa yang ia lakukan sesudahnya", "Coba satu hal yang mungkin gagal, lalu catat apa yang terjadi", "Ikuti satu seleksi, lomba, atau pendaftaran yang menurutmu terlalu tinggi"] },
@@ -39,6 +39,9 @@ export const HADANG: Record<IdHadang, { label: string; t: [string, string, strin
   tunda: { label: "Sering menunda", t: ["Kerjakan lima menit pertama dari hal yang kamu tunda. Sekarang", "Tanya satu orang yang tekun: apa yang ia lakukan saat sedang malas", "Taruh HP di ruangan lain dan selesaikan satu tugas", "Selesaikan satu hal yang sudah kamu tunda lebih dari sebulan"] },
   bicara: { label: "Malu bicara", t: ["Ajukan satu pertanyaan kepada seseorang yang jarang kamu ajak bicara", "Tanya satu orang yang pandai bicara: bagaimana ia dulu melawan malunya", "Sampaikan satu pendapat di kelas", "Pimpin satu kegiatan kecil dari awal sampai selesai"] },
   arah: { label: "Tidak tahu mau ke mana", t: ["Tulis tiga hal di sekitarmu yang menurutmu seharusnya lebih baik", "Datangi satu orang yang pekerjaannya membuatmu penasaran, dan tanyakan harinya", "Coba satu hari mengerjakan salah satunya", "Rancang satu jalan untuk masalah yang paling mengusikmu"] },
+  // Dari kejadian yang Raihan ceritakan 29 Des 2026: pekerjaan, kendaraan, dan tempat tinggal sudah disediakan, tetapi hari pertamanya tidak dijalani.
+  // Yang berat adalah pertama kali masuk ke tempat asing, jadi tangganya melatih itu, dan boleh ditemani.
+  keluar: { label: "Berat keluar dari lingkunganku", t: ["Pergi sendiri ke satu tempat yang belum pernah kamu datangi, sepuluh menit dari rumah", "Tanya satu orang yang bekerja atau belajar jauh: seperti apa minggu pertamanya", "Datangi satu tempat kerja atau kampus. Lihat dari dekat, ajak bicara satu orang di sana, lalu pulang", "Jalani satu hari penuh di tempat itu, dari pagi sampai selesai"] },
   pantas: { label: "Merasa tidak pantas", t: ["Tulis satu hal sulit yang dulu tidak kamu kira bisa kamu lewati", "Tanya satu orang yang mengenalmu: “Apa yang bisa kuandalkan dari diriku?”", "Tawarkan bantuanmu untuk satu hal yang kamu bisa", "Ambil satu tanggung jawab yang biasanya kamu serahkan ke orang lain"] },
 };
 export const UNTUK = ["Ayah dan Ibu", "Adik-adikku", "Orang di kampungku", "Mereka yang mengalami hal yang sama", "Diriku sendiri"];
@@ -97,9 +100,17 @@ export const TEKS_KISAH = {
   terima: "Kuterima", pikir: "Aku pilih langkah lain",
   permintaan: (n: string) => `Yang ${n} minta darimu`,
   janji: "Ini tidak mudah. Saya memintanya karena saya yakin kamu bisa belajar melakukannya. Kalau berat, datang ke saya.",
+  janjiTemani: "Ini tidak mudah. Saya memintanya karena saya yakin kamu bisa belajar melakukannya. Pertama kalinya, saya temani.",
+  mulai: "Mulai", jelajah: "Jelajahi",
   // beranda dan obor
   beranda: "Ceritamu sudah dimulai.", berandaAjak: "Tulis bab berikutnya", dariObor: "Lihat kisahku",
 };
+export const JELAJAH = [
+  { ke: "/mukadimah", t: "Dunia yang menunggumu", b: "Keadaan anak muda hari ini, dan mengapa giliranmu penting" },
+  { ke: "/insight", t: "Peluang dan datanya", b: "Pekerjaan yang tumbuh, yang menyusut, dan yang kosong" },
+  { ke: "/kenali-dirimu", t: "Yang ada padamu", b: "Sifat, kebisaan, dan orang-orang di sekitarmu" },
+  { ke: "/skill-map", t: "Peta keterampilan", b: "Yang perlu dipelajari untuk sampai ke sana" },
+];
 export const LIHAT = ["Tetap datang walau keadaannya berat", "Jujur saat tidak enak", "Memikirkan orang lain", "Cepat belajar", "Tidak gampang menyerah", "Dipercaya teman-teman"];
 export const TEKS_PANGGIL = {
   judul: "Panggil satu anak",
@@ -111,6 +122,7 @@ export const TEKS_PANGGIL = {
   hadang: "Apa yang menghadangnya?",
   minta: "Apa yang Anda minta darinya?",
   mintaIsi: "Cukup berat untuk membuatnya bertumbuh, cukup kecil untuk dimulai pekan ini.",
+  temani: "Pertama kalinya, saya temani", temaniIsi: "Sering kali yang paling berat adalah hari pertama di tempat asing. Ditemani sekali bisa mengubahnya.",
   dari: "Nama Anda", dariContoh: "Misal: Bu Rina",
   baca: "Yang akan ia baca",
   kirim: "Kirim lewat WhatsApp",

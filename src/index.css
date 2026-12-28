@@ -57,6 +57,11 @@
     --gradient-end: 42 68% 54%;
 
     --torch-glow: 42 68% 54%;
+
+    /* Buku tulis: garis, garis tepi, dan tinta pena siswa */
+    --garis: 208 44% 86%;
+    --tepi: 4 62% 66%;
+    --pena: 221 68% 38%;
   }
 }
 

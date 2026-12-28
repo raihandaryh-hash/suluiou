@@ -21,6 +21,9 @@ export default {
       fontFamily: {
         heading: ['"Outfit"', "sans-serif"],
         body: ['"Inter"', "sans-serif"],
+        // Pernyataan besar, dan tulisan tangan yang hanya dipakai untuk kata-kata siswa sendiri.
+        tegas: ['"Archivo"', "sans-serif"],
+        tulis: ['"Kalam"', "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",

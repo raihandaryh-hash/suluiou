@@ -18,7 +18,7 @@ import { idBaru } from "@/lib/lingkar";
 import { bacaObor, benang, bibit, bukaRantai, kemasRantai, LS_BIBIT, pesanWa, sambung, selaraskanObor, selesai, simpanObor, type Hasil, type Kebaikan, type Rantai } from "@/lib/obor";
 import { track } from "@/lib/track";
 import { waBagi } from "@/components/pendamping/bagian";
-import { emas, H1, H2, kotak, Pilihan, Ruang } from "@/components/pendamping/gelap";
+import { H1, H2, kedua, kotak, Pilihan, Ruang, senyap, utama } from "@/components/pendamping/buku";
 
 /** Rantai orang yang sudah dilewati; titik terakhir milik pembaca, menyala sesudah ia mengerjakannya. */
 function Barisan({ r, menyala }: { r: Rantai | undefined; menyala: boolean }) {
@@ -28,10 +28,10 @@ function Barisan({ r, menyala }: { r: Rantai | undefined; menyala: boolean }) {
     <ol className="flex items-start gap-0" aria-label="Orang-orang yang dilewati obor ini">
       {[...R.map((x) => ({ n: x.n || T.tanpaNama, on: true, aku: false })), { n: T.aku, on: menyala, aku: true }].map((x, i, A) => (
         <li key={i} className="relative flex min-w-0 flex-1 flex-col items-center">
-          {i > 0 && <span aria-hidden className={cn("absolute right-1/2 top-[13px] h-px w-full", x.on ? "bg-[hsl(var(--torch-gold))]" : "bg-white/25")} />}
-          <motion.span aria-hidden className={cn("relative z-10 h-7 w-7 rounded-full border-2", x.on ? "border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))]" : "border-white/40 bg-[hsl(var(--brand-navy))]")}
-            initial={false} animate={x.aku && menyala && !diam ? { scale: [1, 1.5, 1], boxShadow: ["0 0 0px 0px hsl(var(--torch-gold) / 0)", "0 0 60px 24px hsl(var(--torch-gold) / .75)", "0 0 26px 8px hsl(var(--torch-gold) / .5)"] } : { boxShadow: x.on ? "0 0 18px 4px hsl(var(--torch-gold) / .35)" : "none" }} transition={{ duration: 1.4 }} />
-          <span className={cn("mt-2 w-full truncate px-1 text-center text-sm", x.on ? "text-white" : "text-white/70")}>{i === 0 && lebih > 0 ? `+${lebih}, ${x.n}` : x.n}</span>
+          {i > 0 && <span aria-hidden className={cn("absolute right-1/2 top-[13px] h-[3px] w-full", x.on ? "bg-[hsl(var(--brand-navy))]" : "bg-[hsl(var(--garis))]")} />}
+          <motion.span aria-hidden className={cn("relative z-10 h-7 w-7 rounded-full border-[3px]", x.on ? "border-[hsl(var(--brand-navy))] bg-[hsl(var(--torch-gold))]" : "border-dashed border-[hsl(var(--brand-navy))]/50 bg-white")}
+            initial={false} animate={x.aku && menyala && !diam ? { scale: [0.6, 1.35, 1] } : {}} transition={{ duration: 0.7 }} />
+          <span className={cn("mt-2 w-full truncate px-1 text-center text-sm", x.on ? "font-semibold" : "text-[hsl(var(--ink-deep))]/80")}>{i === 0 && lebih > 0 ? `+${lebih}, ${x.n}` : x.n}</span>
           <span className="sr-only">{A[i].on ? "menyala" : "belum menyala"}</span>
         </li>
       ))}
@@ -73,12 +73,12 @@ function Memilih({ masuk, ganti, K, onMulai, onBuka }: { masuk?: Rantai; ganti?:
         <section className="space-y-7">
           <H1>{T.diterima(masuk.t)}</H1>
           <Barisan r={masuk} menyala={false} />
-          {akhir && (akhir.a || akhir.p) && <div className="space-y-3">{akhir.a && <p className="text-lg leading-relaxed text-white/85">{akhir.n || T.tanpaNama}: {akhir.a[0].toLowerCase() + akhir.a.slice(1)}.</p>}
-            {akhir.p && <blockquote><p className="font-heading text-2xl font-medium leading-snug">“{akhir.p}”</p><footer className="mt-2 text-white/75">{T.pesanDari(akhir.n)}</footer></blockquote>}</div>}
+          {akhir && (akhir.a || akhir.p) && <div className="space-y-3">{akhir.a && <p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80">{akhir.n || T.tanpaNama}: {akhir.a[0].toLowerCase() + akhir.a.slice(1)}.</p>}
+            {akhir.p && <blockquote><p className="font-tegas text-2xl font-medium leading-snug"><span className="font-tulis text-3xl leading-snug text-[hsl(var(--pena))]">{akhir.p}</span></p><footer className="mt-2 text-[hsl(var(--ink-deep))]/80">{T.pesanDari(akhir.n)}</footer></blockquote>}</div>}
           <p className="text-lg">{T.giliran}</p>
-          {!buka && <Button size="lg" className={emas} onClick={() => setMau(true)}>{T.mulai}</Button>}
+          {!buka && <Button size="lg" className={utama} onClick={() => setMau(true)}>{T.mulai}</Button>}
         </section>
-      ) : <section className="space-y-4"><H1>{T.judul}</H1><p className="text-lg leading-relaxed text-white/85">{T.pengantar}</p></section>}
+      ) : <section className="space-y-4"><H1>{T.judul}</H1><p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80">{T.pengantar}</p></section>}
       {buka && (
         <>
           <section className="space-y-4"><H2>{T.siapa}</H2>
@@ -86,14 +86,14 @@ function Memilih({ masuk, ganti, K, onMulai, onBuka }: { masuk?: Rantai; ganti?:
             <Input aria-label={T.siapaLain} placeholder={T.siapaLain} maxLength={40} className={cn("h-12", kotak)} value={lain} onChange={(e) => setLain(e.target.value)} /></section>
           {s && <section className="space-y-4"><H2>{T.berat(s)}</H2>
             <Pilihan label={T.berat(s)} opsi={(Object.keys(BERAT) as IdBerat[]).map((v) => ({ v, label: BERAT[v].label }))} nilai={berat ? [berat] : []} onUbah={(v) => { setBerat(v); setAksi(""); }} />
-            {berat === "sedih" && <p className="leading-relaxed text-white/85">{T.sedih} <Link to="/bila-tidak-baik-baik-saja" className="underline underline-offset-4">{T.sedihTombol}</Link></p>}</section>}
+            {berat === "sedih" && <p className="leading-relaxed text-[hsl(var(--ink-deep))]/80">{T.sedih} <Link to="/bila-tidak-baik-baik-saja" className="underline underline-offset-4">{T.sedihTombol}</Link></p>}</section>}
           {s && berat && <section className="space-y-4"><H2>{T.aksi}</H2>
             <Pilihan label={T.aksi} opsi={BERAT[berat].aksi.map((v) => ({ v, label: v }))} nilai={sendiri.trim() ? [] : [aksi]} onUbah={(v) => { setAksi(v); setSendiri(""); }} />
             <Input aria-label={T.aksiSendiri} placeholder={T.aksiSendiri} maxLength={140} className={cn("h-12", kotak)} value={sendiri} onChange={(e) => setSendiri(e.target.value)} />
-            <Button size="lg" className={emas} disabled={!a} onClick={() => onMulai({ id: ganti?.id ?? idBaru(), d: hariIni(), siapa: s, berat, aksi: a, ...(masuk ? { dari: masuk } : ganti?.dari ? { dari: ganti.dari } : {}) })}>{T.berangkat}</Button></section>}
+            <Button size="lg" className={utama} disabled={!a} onClick={() => onMulai({ id: ganti?.id ?? idBaru(), d: hariIni(), siapa: s, berat, aksi: a, ...(masuk ? { dari: masuk } : ganti?.dari ? { dari: ganti.dari } : {}) })}>{T.berangkat}</Button></section>}
         </>
       )}
-      {S.length > 0 && <section className="border-t border-white/20 pt-8"><H2>{T.riwayat}</H2><ul className="mt-4 divide-y divide-white/15">{S.slice(0, 20).map((k) => <li key={k.id}><button type="button" className="w-full py-3 text-left leading-relaxed underline-offset-4 hover:underline" onClick={() => onBuka(k.id)}>{T.untuk(k.siapa)}: {k.aksi[0].toLowerCase() + k.aksi.slice(1)}</button></li>)}</ul></section>}
+      {S.length > 0 && <section className="border-t border-[hsl(var(--garis))] pt-8"><H2>{T.riwayat}</H2><ul className="mt-4 divide-y divide-white/15">{S.slice(0, 20).map((k) => <li key={k.id}><button type="button" className="w-full py-3 text-left leading-relaxed underline-offset-4 hover:underline" onClick={() => onBuka(k.id)}>{T.untuk(k.siapa)}: {k.aksi[0].toLowerCase() + k.aksi.slice(1)}</button></li>)}</ul></section>}
     </div>
   );
 }
@@ -103,19 +103,19 @@ function Berjalan({ k, onSelesai, onGanti }: { k: Kebaikan; onSelesai: (k: Kebai
   const [cerita, setCerita] = useState(""), [alat, setAlat] = useState<string[]>([]);
   if (!buka) return (
     <div className="space-y-8">
-      <p className="text-lg text-white/85">{T.sedang}</p>
-      <div><p className="text-lg text-[hsl(var(--torch-gold))]">{T.untuk(k.siapa)}</p><H1>{k.aksi}</H1></div>
-      <p className="text-lg leading-relaxed text-white/85">{T.tinggalkan}</p>
-      <div className="flex flex-col gap-3 sm:flex-row"><Button size="lg" className={emas} onClick={() => setBuka(true)}>{T.sudah}</Button><Button size="lg" variant="ghost" className="text-white hover:bg-white/10 hover:text-white" onClick={onGanti}>{T.ganti}</Button></div>
+      <p className="text-lg text-[hsl(var(--ink-deep))]/80">{T.sedang}</p>
+      <div><p className="text-lg text-[hsl(var(--brand-navy))]">{T.untuk(k.siapa)}</p><H1>{k.aksi}</H1></div>
+      <p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80">{T.tinggalkan}</p>
+      <div className="flex flex-col gap-3 sm:flex-row"><Button size="lg" className={utama} onClick={() => setBuka(true)}>{T.sudah}</Button><Button size="lg" variant="ghost" className={senyap} onClick={onGanti}>{T.ganti}</Button></div>
     </div>
   );
   return (
     <div className="space-y-9">
       <div className="space-y-5"><H1>{T.bagaimana}</H1><Pilihan label={T.bagaimana} opsi={(Object.keys(T.hasil) as Hasil[]).map((v) => ({ v, label: T.hasil[v] }))} nilai={h ? [h] : []} onUbah={(v: Hasil) => setH(v)} /></div>
       {h && <>
-        <div><label htmlFor="ob-cerita" className="font-heading text-xl font-semibold">{T.cerita[h]}</label><Textarea id="ob-cerita" rows={3} maxLength={400} className={cn("mt-3", kotak)} placeholder={T.ceritaContoh[h]} value={cerita} onChange={(e) => setCerita(e.target.value)} /></div>
+        <div><label htmlFor="ob-cerita" className="font-tegas text-xl font-semibold">{T.cerita[h]}</label><Textarea id="ob-cerita" rows={3} maxLength={400} className={cn("mt-3", kotak)} placeholder={T.ceritaContoh[h]} value={cerita} onChange={(e) => setCerita(e.target.value)} /></div>
         <div className="space-y-4"><H2>{T.pakai}</H2><Pilihan label={T.pakai} opsi={ALAT.map((v) => ({ v, label: v }))} nilai={alat} onUbah={(v) => setAlat((x) => (x.includes(v) ? x.filter((y) => y !== v) : [...x, v]))} /></div>
-        <Button size="lg" className={emas} onClick={() => { track("obor_selesai", { value: h }); onSelesai({ ...k, hasil: h, selesai: hariIni(), ...(cerita.trim() ? { cerita: cerita.trim() } : {}), ...(alat.length ? { alat } : {}) }); window.scrollTo(0, 0); }}>{T.simpan}</Button>
+        <Button size="lg" className={utama} onClick={() => { track("obor_selesai", { value: h }); onSelesai({ ...k, hasil: h, selesai: hariIni(), ...(cerita.trim() ? { cerita: cerita.trim() } : {}), ...(alat.length ? { alat } : {}) }); window.scrollTo(0, 0); }}>{T.simpan}</Button>
       </>}
     </div>
   );
@@ -139,24 +139,24 @@ function Menyala({ k, K, simpan, uid, onLagi, onJalan }: { k: Kebaikan; K: Kebai
   };
   return (
     <div className="space-y-12">
-      <section className="space-y-8 pt-2"><Barisan r={k.dari} menyala /><div className="space-y-4"><H1>{T.nyala[k.hasil!]}</H1>{Boolean(k.alat?.length) && <p className="text-xl leading-relaxed">{T.punya(k.alat!.join(", ").toLowerCase())}</p>}{k.cerita && <p className="text-lg leading-relaxed text-white/85">“{k.cerita}”</p>}</div></section>
+      <section className="space-y-8 pt-2"><Barisan r={k.dari} menyala /><div className="space-y-4"><H1>{T.nyala[k.hasil!]}</H1>{Boolean(k.alat?.length) && <p className="text-xl leading-relaxed">{T.punya(k.alat!.join(", ").toLowerCase())}</p>}{k.cerita && <p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80"><span className="font-tulis text-xl text-[hsl(var(--pena))]">{k.cerita}</span></p>}</div></section>
       {tertekan.cocok && <RujukanDistress tingkat={tertekan.tingkat ?? "tanda_berat"} />}
-      <section className="space-y-5 border-t border-white/20 pt-8"><H2>{T.teruskan}</H2><p className="leading-relaxed text-white/85">{T.teruskanAjak}</p>
+      <section className="space-y-5 border-t border-[hsl(var(--garis))] pt-8"><H2>{T.teruskan}</H2><p className="leading-relaxed text-[hsl(var(--ink-deep))]/80">{T.teruskanAjak}</p>
         <Textarea id="ob-pesan" aria-label={T.teruskanAjak} rows={2} maxLength={240} className={kotak} placeholder={T.teruskanContoh} value={pesan} onChange={(e) => { setPesan(e.target.value); setKabar(""); }} />
         <Input aria-label={T.nama} placeholder={T.nama} maxLength={30} className={cn("h-12", kotak)} value={nama} onChange={(e) => setNama(e.target.value)} />
-        <label className="flex min-h-11 items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[hsl(var(--torch-gold))]" checked={sebut} onChange={(e) => setSebut(e.target.checked)} /><span>{T.sebut}: “{k.aksi}”</span></label>
-        <p className="text-sm text-white/75">{T.sebutCatatan}</p>
-        <Button size="lg" className={emas} onClick={kirim}><MessageCircle className="mr-2 h-4 w-4" aria-hidden />{T.kirim}</Button><p role="status" className="min-h-6">{kabar}</p></section>
-      <section className="space-y-5 border-t border-white/20 pt-8">
+        <label className="flex min-h-11 items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[hsl(var(--brand-navy))]" checked={sebut} onChange={(e) => setSebut(e.target.checked)} /><span>{T.sebut}: “{k.aksi}”</span></label>
+        <p className="text-sm text-[hsl(var(--ink-deep))]/80">{T.sebutCatatan}</p>
+        <Button size="lg" className={utama} onClick={kirim}><MessageCircle className="mr-2 h-4 w-4" aria-hidden />{T.kirim}</Button><p role="status" className="min-h-6">{kabar}</p></section>
+      <section className="space-y-5 border-t border-[hsl(var(--garis))] pt-8">
         {B.length > 0 && <div className="space-y-2 pb-3"><H2>{T.benang}</H2>{B.map((x) => <p key={x} className="text-lg leading-relaxed">{x}</p>)}</div>}
         {k.berat !== "tanya" && <><H2>{T.orangLain}</H2><Pilihan label={T.orangLain} opsi={(Object.keys(T.banyak) as Array<keyof typeof T.banyak>).map((v) => ({ v, label: T.banyak[v] }))} nilai={k.banyak ? [k.banyak] : []} onUbah={(v) => simpan({ ...k, banyak: v })} />
-          {k.banyak && <p className="text-lg leading-relaxed text-white/85">{k.banyak === "satu" ? T.jalanSatu : T.jalanAjak}</p>}</>}
+          {k.banyak && <p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80">{k.banyak === "satu" ? T.jalanSatu : T.jalanAjak}</p>}</>}
         <div className="flex flex-col gap-3 sm:flex-row">
-          {k.banyak && k.banyak !== "satu" && <Button size="lg" className={emas} onClick={() => onJalan(k)}>{T.jalan}</Button>}
-          <Button size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={onLagi}>{T.lagi}</Button>
-          <Button asChild size="lg" variant="ghost" className="text-white hover:bg-white/10 hover:text-white"><Link to="/kisah">{TEKS_KISAH.dariObor}</Link></Button>
+          {k.banyak && k.banyak !== "satu" && <Button size="lg" className={utama} onClick={() => onJalan(k)}>{T.jalan}</Button>}
+          <Button size="lg" variant="outline" className={kedua} onClick={onLagi}>{T.lagi}</Button>
+          <Button asChild size="lg" variant="ghost" className={senyap}><Link to="/kisah">{TEKS_KISAH.dariObor}</Link></Button>
         </div>
-        {!uid && <p className="text-white/80">{T.masukIsi} <Link to="/login" className="underline underline-offset-4">{T.masuk}</Link></p>}
+        {!uid && <p className="text-[hsl(var(--ink-deep))]/80">{T.masukIsi} <Link to="/login" className="underline underline-offset-4">{T.masuk}</Link></p>}
       </section>
     </div>
   );

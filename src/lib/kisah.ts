@@ -4,7 +4,9 @@ import { T_, bukaApa, kemasApa, type Jawaban } from "@/lib/lingkar";
 import { baris, selesai, type Kebaikan } from "@/lib/obor";
 import { CARA, HADANG, LALU, TEKS_KISAH as T, type IdCara, type IdHadang, type IdLalu } from "@/data/kisahContent";
 
-export interface Panggilan { v: 1; j: "panggil"; id: string; s: string; n: string; l: string; c: string; t: string; r: IdHadang }
+export interface Panggilan { v: 1; j: "panggil"; id: string; s: string; n: string; l: string; c: string; t: string; r: IdHadang;
+  /** Pemanggil ikut menemani pertama kalinya. */
+  m?: 1 }
 export type HasilHadang = "tembus" | "sebagian" | "belum" | "besar";
 export type Lalu = { id: string; d: string; j: "lalu"; r: IdLalu; c: IdCara[] };
 export type Untuk = { id: "untuk"; d: string; j: "untuk"; t: string };
@@ -41,10 +43,11 @@ const t_ = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 export function susunBab(m: Mentah, K: Catatan[]): Bab[] {
   const a = (m.j.alur ?? {}) as Record<string, unknown>, J = (m.r.proposal_jawaban ?? []) as Jawaban[], O = (m.r.obor ?? []) as Kebaikan[];
   const inti = (a.jalan as { inti?: { judul?: string } } | null)?.inti?.judul, coba = (Array.isArray(a.riwayat) ? a.riwayat : []) as Array<{ langkah?: string; cerita?: string }>;
+  // Sebelum tanda baris baru: kalimat Sulu. Sesudahnya: kata siswa sendiri.
   const B: Record<IdBab, string[]> = {
     lalu: lalu(K).map((x) => T.bekal(LALU[x.r].saat, "aku", x.c.filter((c) => c in CARA).map((c) => CARA[c].laku))),
     untuk: [untuk(K)],
-    hadang: hadang(K).filter((x) => x.hasil).map((x) => `${x.t}. ${T.hasil[x.hasil!]}.${x.cerita ? ` ${x.cerita}` : ""}`),
+    hadang: hadang(K).filter((x) => x.hasil).map((x) => `${x.t}.\n${T.hasil[x.hasil!]}.${x.cerita ? ` ${x.cerita}` : ""}`),
     obor: selesai(O).map(baris),
     kata: [...hadang(K).filter((x) => x.dari).map((x) => `${x.dari!.n}: ${[x.dari!.l, x.dari!.c].filter(Boolean).join(". ")}`), ...J.filter((x) => t_(x.k) || x.a?.length).map((x) => `${x.n || "Orang terdekat"}: ${[(x.a ?? []).join(", "), t_(x.k)].filter(Boolean).join(". ")}`)],
     jalan: [t_(a.rumusan) || t_(inti), ...coba.map((x) => [t_(x.langkah), t_(x.cerita)].filter(Boolean).join(". "))],
@@ -66,6 +69,6 @@ export const kemasPanggilan = (p: Panggilan) => kemasApa(p);
 export async function bukaPanggilan(s: string): Promise<Panggilan | null> {
   const x = await bukaApa(s);
   if (x?.v !== 1 || x.j !== "panggil") return null;
-  const p: Panggilan = { v: 1, j: "panggil", id: T_(x.id, 24), s: T_(x.s, 40), n: T_(x.n, 40), l: T_(x.l, 160), c: T_(x.c, 300), t: T_(x.t, 200), r: typeof x.r === "string" && x.r in HADANG ? (x.r as IdHadang) : "arah" };
+  const p: Panggilan = { v: 1, j: "panggil", id: T_(x.id, 24), s: T_(x.s, 40), n: T_(x.n, 40), l: T_(x.l, 160), c: T_(x.c, 300), t: T_(x.t, 200), r: typeof x.r === "string" && x.r in HADANG ? (x.r as IdHadang) : "arah", ...(x.m === 1 ? { m: 1 as const } : {}) };
   return p.id && p.n && p.t ? p : null;
 }

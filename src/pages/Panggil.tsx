@@ -12,14 +12,14 @@ import { idBaru } from "@/lib/lingkar";
 import { track } from "@/lib/track";
 
 export default function Panggil() {
-  const [s, setS] = useState(""), [l, setL] = useState(""), [c, setC] = useState(""), [r, setR] = useState<IdHadang | "">(""), [t, setT] = useState("");
+  const [s, setS] = useState(""), [l, setL] = useState(""), [c, setC] = useState(""), [r, setR] = useState<IdHadang | "">(""), [t, setT] = useState(""), [temani, setTemani] = useState(false);
   const [n, setN] = useState(() => { try { return localStorage.getItem("sulu_panggil_nama") ?? ""; } catch { return ""; } }), [kabar, setKabar] = useState("");
   const lengkap = Boolean(s.trim() && l && t.trim() && n.trim());
   const kirim = () => {
     if (!lengkap) return setKabar(T.kurang);
     const j = window.open("", "_blank");
     try { localStorage.setItem("sulu_panggil_nama", n.trim()); } catch { /* abaikan */ }
-    void kemasPanggilan({ v: 1, j: "panggil", id: idBaru(), s: s.trim(), n: n.trim(), l, c: c.trim(), t: t.trim(), r: r || "arah" }).then((x) => {
+    void kemasPanggilan({ v: 1, j: "panggil", id: idBaru(), s: s.trim(), n: n.trim(), l, c: c.trim(), t: t.trim(), r: r || "arah", ...(temani ? { m: 1 as const } : {}) }).then((x) => {
       const u = waBagi(`${T.wa(s.trim(), n.trim())}\n${alamatBagi("/kisah", x)}`);
       if (j) { j.opener = null; j.location.href = u; } else window.location.href = u;
       setKabar(T.terkirim); track("panggilan_dikirim", { value: r || "arah" });
@@ -34,9 +34,10 @@ export default function Panggil() {
       <Bagian judul={T.hadang}><Pilih label={T.hadang} opsi={(Object.keys(HADANG) as IdHadang[]).map((v) => ({ v, label: HADANG[v].label }))} nilai={r ? [r] : []} onUbah={(v) => { setR(v); setT(""); }} /></Bagian>
       <Bagian judul={T.minta} ajak={T.mintaIsi}>
         {r && <Pilih label={T.minta} opsi={HADANG[r].t.map((v) => ({ v, label: v }))} nilai={[t]} onUbah={(v) => setT(String(v))} />}
-        <Textarea aria-label={T.minta} rows={2} maxLength={200} className="bg-white text-base" value={t} onChange={(e) => setT(e.target.value)} /></Bagian>
+        <Textarea aria-label={T.minta} rows={2} maxLength={200} className="bg-white text-base" value={t} onChange={(e) => setT(e.target.value)} />
+        <label className="flex min-h-11 items-start gap-3"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[hsl(var(--brand-navy))]" checked={temani} onChange={(e) => setTemani(e.target.checked)} /><span><b className="font-semibold">{T.temani}</b><span className="block text-[15px] text-muted-foreground">{T.temaniIsi}</span></span></label></Bagian>
       <Bagian judul={T.dari}><Input aria-label={T.dari} className="h-12 bg-white text-base" placeholder={T.dariContoh} maxLength={40} value={n} onChange={(e) => setN(e.target.value)} /></Bagian>
-      {lengkap && <Bagian judul={T.baca}><div className="space-y-3 rounded-lg bg-[hsl(var(--brand-navy))] px-5 py-6 leading-relaxed text-white"><p>{s.trim()}, kamu {l[0].toLowerCase() + l.slice(1)}.{c.trim() ? ` ${c.trim()}` : ""}</p><p className="font-semibold">{t.trim()}.</p><p>{K.janji}</p><p>{n.trim()}</p></div></Bagian>}
+      {lengkap && <Bagian judul={T.baca}><div className="space-y-3 rounded-lg bg-[hsl(var(--brand-navy))] px-5 py-6 leading-relaxed text-white"><p>{s.trim()}, kamu {l[0].toLowerCase() + l.slice(1)}.{c.trim() ? ` ${c.trim()}` : ""}</p><p className="font-semibold">{t.trim()}.</p><p>{temani ? K.janjiTemani : K.janji}</p><p>{n.trim()}</p></div></Bagian>}
       <Button size="lg" className="mt-8" onClick={kirim}><MessageCircle className="mr-2 h-4 w-4" aria-hidden />{T.kirim}</Button><p role="status" className="mt-3 min-h-6">{kabar}</p>
     </Bingkai>
   );
