@@ -4,7 +4,7 @@
 import type { IdSuka, IdWajah } from "@/data/seratusContent";
 
 export const UCAP: Record<IdWajah, string> = {
-  uang: "Hari ini belum laku", lansia: "Mampir, Nak", berhenti: "Gabut banget", gizi: "Lapar, Bu", air: "Jauh ambil airnya", difabel: "Ini naiknya gimana?", nikah: "Dulu aku juga sekolah", kerja: "Kerupuk, Kak!", bencana: "Hujan lagi…",
+  uang: "Hari ini belum laku", judol: "Sekali lagi…", pinjol: "Nomor siapa lagi ini", lansia: "Mampir, Nak", berhenti: "Gabut banget", gizi: "Lapar, Bu", air: "Jauh ambil airnya", difabel: "Ini naiknya gimana?", nikah: "Dulu aku juga sekolah", kerja: "Kerupuk, Kak!", bencana: "Hujan lagi…",
 };
 /** Yang terjadi sesudah setahun, menurut kesukaan. Dibaca sebagai bayangan, tanpa janji. */
 export const SETAHUN: Record<IdSuka, string> = {
@@ -84,7 +84,7 @@ export const TEMPAT: Record<"masjid" | "sekolah" | "ronda" | "posyandu" | "penun
   penunjuk: { nama: "Papan penunjuk jalan", isi: "Dari orang yang kamu pedulikan sampai jadi pekerjaan dan penghidupanmu.", ke: [["/jalan-bakti", "Rancang jalanku"], ["/rencana-aksi", "Tulis rencanaku"], ["/proposal-diri", "Tunjukkan ke orang tua"]] },
   sekolah: { nama: "Sekolah", isi: "Pekerjaan apa yang lagi tumbuh, dan apa yang dicari orang yang sudah puluhan tahun memilih karyawan?", ke: [["/insight", "Dunia lagi berubah ke mana"], ["/compass", "Dengar empat orang ahli"]] },
   masjid: { nama: "Masjid", isi: "Duduk sebentar. Kamu ada di kampung ini untuk apa?", ke: [["/mukadimah", "Buka Mukadimah"]] },
-  ronda: { nama: "Pos ronda", isi: "Di sini kebaikan diteruskan dari satu orang ke orang berikutnya.", ke: [["/obor", "Teruskan obor"], ["/cahaya", "Lihat Indonesia menyala"]] },
+  ronda: { nama: "Pos ronda", isi: "Di sini kebaikan diteruskan dari satu orang ke orang berikutnya.", ke: [["/obor", "Teruskan obor"], ["/cahaya", "Lihat Indonesia menyala"], ["/kakak", "Ajak satu kelas ke sini"]] },
   posyandu: { nama: "Posyandu", isi: "Kalau lagi berat, kamu boleh minta ditemani. Ada orang yang siap mendengarkan.", ke: [["/bila-tidak-baik-baik-saja", "Lihat siapa yang bisa dihubungi"]] },
 };
 export const HIDUP2 = {
@@ -92,6 +92,7 @@ export const HIDUP2 = {
   kisah: "Buka Kisahku", putar: "Putar kisah kampungku", awal: "Awalnya kampung ini begini.", akhir: (n: number) => `Sekarang begini. ${n} kali kamu bergerak.`, ulang: "Putar lagi", foto: "Kirim gambarnya", fotoJudul: "Kampungku hari ini", fotoIsi: "Gambar ini hanya memuat nama desa dan jumlahnya. Ceritamu nggak ikut.", bagi: "Kirim", simpan: "Simpan gambar", tahan: "Kalau tombolnya nggak jalan, tekan lama gambarnya.",
   gambar: (n: number) => (n ? `${n} kali aku bergerak buat orang di sini.` : "Aku mulai dari sini."),
   bersama: "Tampilkan ke teman sedesa", bersamaIsi: "Yang mereka lihat hanya bangunannya. Namamu dan ceritamu nggak ikut.", sudah: "Sudah berdiri di kampung bersama.", gagal: "Belum bisa sekarang. Di kampungmu sendiri bangunannya tetap ada.",
+  sekelas: (n: number) => `Kelasmu sudah ${n} kali bergerak.`, bersamaKelas: "Tampilkan ke kampung kelas",
   sedesa: (n: number) => `Orang di sini sudah ${n} kali bergerak.`, untukDia: (n: number) => `${n} kali orang sini sudah bergerak buat dia. Kamu bisa ikut.`,
   pulang: "Kampungku", petunjuk: "Ketuk orang atau bangunannya.",
 };

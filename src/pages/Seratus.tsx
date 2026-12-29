@@ -19,6 +19,7 @@ import { angka, idePeduli, muatData, muatDesa, namaTempat, pendek, simpanTempat,
 import { useReducedMotion } from "framer-motion";
 import { Nusantara } from "@/components/pendamping/Nusantara";
 import { PilihTempat, isian, tombolCahaya as tombol } from "@/components/pendamping/PilihTempat";
+import { kodeSah, simpanKelas } from "@/lib/kampungBersama";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +30,8 @@ type Tahap = "tempat" | "turun" | "kampung" | "hitung" | "pilih" | "rasa" | "suk
 const besar = "font-tegas text-[2.2rem] font-extrabold leading-[1.04] tracking-[-0.01em] [font-stretch:82%] [text-wrap:balance] md:text-5xl";
 
 export default function Seratus() {
+  // Tautan dari pendamping membawa kode kelasnya.
+  useState(() => { const k = kodeSah(new URLSearchParams(window.location.search).get("kelas")); if (k) simpanKelas(k); return k; });
   const diam = useReducedMotion(), [q] = useSearchParams(), { user } = useAuth(), pindah = useNavigate();
   const dariLuar = q.get("w") as IdWajah | null, sLuar = q.get("s") as IdSuka | null;
   const [D, setD] = useState<Data | null>(null), [gagal, setGagal] = useState(false);

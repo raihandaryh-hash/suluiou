@@ -7,7 +7,7 @@
 // tindakannya (Van der Graaff dkk. 2018). Karena itu tidak ada tokoh karangan; siswa diminta mengingat orang yang ia kenal.
 import type { IdBerat } from "@/data/oborContent";
 
-export type IdWajah = "uang" | "gizi" | "berhenti" | "lansia" | "air" | "difabel" | "nikah" | "kerja" | "bencana";
+export type IdWajah = "uang" | "gizi" | "berhenti" | "lansia" | "air" | "difabel" | "nikah" | "kerja" | "bencana" | "judol" | "pinjol";
 export type IdSuka = "ngobrol" | "gambar" | "ngoprek" | "jualan" | "hitung" | "ajar" | "alam" | "kumpul";
 /** `peta` = simpul Peta Keterampilan yang terlatih dengan sendirinya. */
 export const SUKA: Record<IdSuka, { label: string; peta: string[] }> = {
@@ -161,6 +161,38 @@ export const WAJAH: Record<IdWajah, Wajah> = {
       kumpul: ["Ajak teman-teman gantian bantu kerjaannya satu sore.", "Jalankan gerakan kampung: tiap anak balik ke sekolah."],
     },
   },
+  judol: {
+    label: "Orang yang nggak bisa lepas dari judi online", pendek: "orang yang terjebak judi online",
+    rasa: ["Awalnya menang lima puluh ribu.", "Sekarang kamu hafal jam berapa anak-anakmu tidur, supaya nggak ada yang lihat.", "Kamu sudah janji berhenti. Tiga kali."],
+    kenal: "Ada orang rumah atau temanmu yang uangnya habis terus, dan marah kalau ditanya?",
+    sdg: { no: 3, nama: "Hidup sehat dan sejahtera" }, sub: ["k5b"], peduli: [], tag: ["sdg3"], berat: "sedih",
+    ide: {
+      ngobrol: ["Ajak dia ngobrol soal hal lain dulu: bola, kerjaan, anaknya. Bikin dia merasa nggak sendirian.", "Jadi konselor yang menemani orang lepas dari kecanduan, satu per satu."],
+      gambar: ["Bikin satu video pendek: kenapa bandar selalu menang.", "Bikin film dan kampanye yang membuat satu kota berhenti percaya bisa menang."],
+      ngoprek: ["Pasang pemblokir situs judi di HP orang rumah yang mau dibantu.", "Bikin sistem yang mengenali dan menutup iklan judi sebelum sampai ke anak-anak."],
+      jualan: ["Ajak satu teman yang suka taruhan jualan kecil bareng kamu. Untungnya nyata.", "Bangun usaha yang menerima orang yang sedang berusaha pulih."],
+      hitung: ["Hitung: kalau main 100 kali dan tiap kali bandar ambil 5 persen, sisa uangnya berapa? Tunjukkan ke satu teman.", "Jadi ahli data yang melacak aliran uang judi dan membantu menghentikannya."],
+      ajar: ["Ajarkan satu hal ke adikmu: gim yang minta uang untuk tebak-tebakan itu judi.", "Jadi pendidik atau dai yang membimbing keluarga keluar dari judi tanpa mempermalukannya."],
+      alam: ["Ajak dia mancing atau berkebun di jam dia biasanya main.", "Bangun tempat pemulihan di desa yang harinya penuh kerja nyata."],
+      kumpul: ["Isi satu malam yang biasanya kosong: futsal, masak, atau ngaji bareng.", "Jalankan kelompok warga yang saling jaga supaya nggak kembali main."],
+    },
+  },
+  pinjol: {
+    label: "Anak muda yang terlilit pinjaman online", pendek: "anak muda yang terlilit pinjaman online",
+    rasa: ["Butuhnya cuma sejuta, buat bayar kontrakan.", "Sekarang HP-mu bunyi terus. Teman-temanmu ikut ditelepon.", "Gajian tanggal satu. Tanggal dua sudah habis."],
+    kenal: "Ada kakak atau temanmu yang tiba-tiba nggak mau angkat telepon?",
+    sdg: { no: 1, nama: "Tanpa kemiskinan" }, sub: ["k5b"], peduli: ["gharimin"], tag: ["sdg8"], berat: "usaha",
+    ide: {
+      ngobrol: ["Tanya kabarnya tanpa menyinggung utang. Kalau dia cerita, dengarkan dulu sampai habis.", "Jadi pendamping yang membantu keluarga keluar dari utang."],
+      gambar: ["Bikin satu gambar: pinjam sejuta, yang dibayar jadi berapa.", "Bikin media yang membuat anak muda paham uang tanpa merasa dihakimi."],
+      ngoprek: ["Bantu dia cek pinjamannya terdaftar atau nggak. Tanya ke OJK, telepon 157.", "Bikin aplikasi yang memperingatkan sebelum orang menekan tombol pinjam."],
+      jualan: ["Bantu dia jual barang yang nggak dipakai minggu ini.", "Bangun usaha pinjaman tanpa riba yang cepat dan tetap manusiawi."],
+      hitung: ["Bantu dia tulis semua utangnya di satu kertas: ke siapa, berapa, kapan.", "Jadi perencana keuangan syariah yang harganya terjangkau orang kecil."],
+      ajar: ["Ajari satu teman membaca bunga dan denda sebelum menekan setuju.", "Jadi guru yang memasukkan pelajaran uang ke sekolah-sekolah."],
+      alam: ["Masak bareng dia seminggu ini, biar uang makannya bisa disimpan.", "Bangun lumbung kampung supaya orang nggak perlu pinjam buat makan."],
+      kumpul: ["Mulai kas kecil bareng empat teman, buat yang tiba-tiba butuh.", "Jalankan dana darurat warga yang bisa dipakai tanpa bunga."],
+    },
+  },
   bencana: {
     label: "Kampung yang belum siap kalau ada bencana", pendek: "kampung yang belum siap kalau ada bencana",
     rasa: ["Hujannya sudah tiga hari. Air mulai masuk teras.", "Kamu nggak tahu harus lari ke mana. Nenek nggak bisa jalan jauh.", "Semua orang teriak, dan nggak ada yang memimpin."],
@@ -178,7 +210,7 @@ export const WAJAH: Record<IdWajah, Wajah> = {
     },
   },
 };
-export const URUTAN: IdWajah[] = ["uang", "lansia", "berhenti", "gizi", "air", "bencana", "kerja", "nikah", "difabel"];
+export const URUTAN: IdWajah[] = ["uang", "judol", "lansia", "berhenti", "pinjol", "gizi", "air", "bencana", "kerja", "nikah", "difabel"];
 
 export const TEKS_SERATUS = {
   judul: "Seratus cahaya", ajak: "Kalau daerahmu cuma berisi 100 orang",

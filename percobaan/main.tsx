@@ -27,7 +27,7 @@ function seminggu() {
 
 /** Contoh perbuatan teman sedesa, supaya kampung bersama bisa dilihat terisi. */
 function isiKampung() {
-  const C: Array<[string, string, number]> = [["uang", "lapak", 5], ["berhenti", "bengkel", 2], ["air", "sumur", 3], ["gizi", "dapur", 1], ["bencana", "pohon", 2]];
+  const C: Array<[string, string, number]> = [["uang", "lapak", 5], ["berhenti", "bengkel", 2], ["air", "sumur", 3], ["gizi", "dapur", 1], ["bencana", "pohon", 2], ["judol", "lapangan", 3]];
   tulis("percobaan.kampung", C.flatMap(([orang, rupa, n]) => Array.from({ length: n }, (_, i) => ({ orang, rupa, hari: `2026-12-${10 + i}`, contoh: "ya" })))); muatUlangKe("/seratus");
 }
 function masukSiswa() {
@@ -46,6 +46,7 @@ function Bilah() {
       <span>Isian hanya tersimpan di peramban ini. Kode siswa: <b>SULU 2345</b></span>
       <button type="button" className={tombol} onClick={() => window.dispatchEvent(new CustomEvent("percobaan:layar", { detail: "/seratus" }))}>Buka kampung</button>
       <button type="button" className={tombol} onClick={masukSiswa}>Masuk sebagai siswa (menyalakan AI)</button>
+      <button type="button" className={tombol} onClick={() => muatUlangKe("/kakak")}>Bawa satu kelas</button>
       <button type="button" className={tombol} onClick={isiKampung}>Isi contoh teman sedesa</button>
       <button type="button" className={tombol} onClick={seminggu}>Seminggu kemudian</button>
       <button type="button" className={tombol} onClick={() => sebagai("ortu", "/orang-tua")}>Jadi orang tua</button>

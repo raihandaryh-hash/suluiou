@@ -51,6 +51,13 @@ export function susunLayar(D: Data, t: Tempat | null): Layar[] {
   L.push({ ...T.kamu, n: 1, kamu: true });
   return L;
 }
+/** Pemain judi online yang teridentifikasi PPATK, diumumkan OJK Jawa Barat 17 Des 2026 dan PPATK 14 Nov 2025 (data per November 2025). Daerah lain memakai angka provinsi atau nasional. */
+const JUDOL: Record<string, number> = { "3201": 321589, "3202": 171429, "3204": 182450, "3215": 176508, "3216": 168316, "3273": 151365, "3275": 125243 }, JUDOL_JABAR = 2638849, JUDOL_NASIONAL = 12.3e6;
+export function judolDari(D: Data, t: Tempat | null): { n: number; di: string } {
+  const j = t && JUDOL[t.kode]; if (t && j) return { n: (100 * j) / D.kab[t.kode][1], di: D.kab[t.kode][0] };
+  if (t?.kode.startsWith("32")) return { n: (100 * JUDOL_JABAR) / Object.entries(D.kab).reduce((a, [k, v]) => a + (k.startsWith("32") ? v[1] : 0), 0), di: "Jawa Barat" };
+  return { n: (100 * JUDOL_NASIONAL) / D.nas[1], di: "Indonesia" };
+}
 /** Satu kalimat angka per orang, dengan cakupan wilayahnya. Kosong bila angkanya tidak ada di daerah itu. */
 export function angka(D: Data, t: Tempat | null, w: IdWajah): string {
   const k = kabDari(D, t), p = provDari(D, t), d = t?.desa, x = (a: number | null, u: string, s: string) => (a === null || a === undefined ? "" : a < 0.5 ? `Kurang dari 1 dari 100 ${u} ${s}` : `${cahaya(a)} dari 100 ${u} ${s}`);
@@ -63,6 +70,8 @@ export function angka(D: Data, t: Tempat | null, w: IdWajah): string {
     case "bencana": return `${Math.round(100 - (100 * p[6]) / p[7])} dari 100 desa di ${p[0]} belum punya peringatan dini bencana`;
     case "kerja": return x(p[4], "anak umur 5 sampai 17 tahun", `di ${p[0]} sudah jadi pekerja`);
     case "nikah": return x(p[3], "perempuan muda", `di ${p[0]} menikah sebelum 18 tahun`);
+    case "judol": { const j = judolDari(D, t); return `Sekitar ${cahaya(j.n)} dari 100 orang di ${j.di} teridentifikasi bermain judi online`; }
+    case "pinjol": return "Lebih dari separuh pinjaman online perorangan yang macet di Indonesia ditanggung orang umur 19 sampai 34 tahun";
     case "difabel": return "2 dari 100 orang di Indonesia punya kesulitan berat, misalnya saat berjalan, melihat, atau mendengar";
   }
 }
@@ -108,7 +117,7 @@ export const simpanTempat = (t: Tempat | null) => { try { localStorage.setItem(L
 /** Berapa dari seratus warga yang mengalami tiap hal. Yang angkanya per anak, per rumah, atau per anak muda dikalikan dulu dengan bagian mereka di kampung itu. */
 export function hitungWarga(D: Data, t: Tempat | null): { warga: Record<IdWajah, number>; anak: number } {
   const k = kabDari(D, t), p = provDari(D, t), d = t?.desa, n = (x: number | null) => Math.max(1, Math.round(x ?? 1)), balita = d ? (100 * d[3]) / d[2] : k[2], lansia = d ? (100 * d[4]) / d[2] : k[4];
-  return { anak: Math.round(balita + 14), warga: { uang: n(k[5]), lansia: n(lansia), gizi: n(((k[9] ?? 20) * balita) / 100), berhenti: n(p[1] * 0.16), air: n(Math.max(k[7] ?? 0, k[8] ?? 0)), kerja: n((p[4] ?? 5) * 0.18), nikah: 1, difabel: 2, bencana: 2 } };
+  return { anak: Math.round(balita + 14), warga: { uang: n(k[5]), lansia: n(lansia), gizi: n(((k[9] ?? 20) * balita) / 100), berhenti: n(p[1] * 0.16), air: n(Math.max(k[7] ?? 0, k[8] ?? 0)), kerja: n((p[4] ?? 5) * 0.18), nikah: 1, difabel: 2, bencana: 2, judol: n(judolDari(D, t).n), pinjol: 2 } };
 }
 /** Pesisir, kota padat, dan mayoritas warganya tidak muslim, dari batas desa (BIG) dan penduduknya (Dukcapil). */
 export function bentangDari(D: Data, t: Tempat | null) { const m = t?.desa?.[7] ?? (t && D.medan?.[t.kode]) ?? 0; return { pesisir: Boolean(m & 1), kota: Boolean(m & 2), balai: Boolean(m & 4) }; }
