@@ -13,10 +13,13 @@ import {
 } from '@/components/ui/dialog';
 import { mukadimahContent as M } from '@/data/mukadimahContent';
 import { useAuth } from '@/hooks/useAuth';
+import { bacaTempat } from '@/lib/seratus';
+import { KAMPUNG } from '@/data/kampungContent';
 
 const Hero = () => {
   const [open, setOpen] = useState(false);
   const { user } = useAuth();
+  const [tempat] = useState(bacaTempat);
   const tautan = 'inline-flex min-h-11 items-center text-base text-white/85 underline underline-offset-4 hover:text-white';
 
   return (
@@ -34,7 +37,7 @@ const Hero = () => {
           <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/85">{B.langit} {B.rumah}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link to={M.ctaTo} className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] bg-[hsl(var(--torch-gold))] px-6 text-lg font-semibold text-[hsl(var(--ink-deep))] hover:bg-[#f3c65e]">{M.ctaLabel}<ArrowRight aria-hidden /></Link>
-            <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{B.cari}<ArrowRight aria-hidden /></Link>
+            <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{tempat ? KAMPUNG.pulang(tempat.desa?.[0]) : B.cari}<ArrowRight aria-hidden /></Link>
           </div>
           <p className="mt-3 flex flex-wrap gap-x-6"><Link to="/cahaya" className={tautan}>{B.peta}</Link>{!user && <Link to="/kisah" className={tautan}>{TEKS_KISAH.berandaAjak}</Link>}</p>
         </div>

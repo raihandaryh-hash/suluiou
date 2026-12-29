@@ -18,6 +18,8 @@ export default {
       },
     },
     extend: {
+      // Lembar di samping: layar lebar, atau HP yang dimiringkan.
+      screens: { sisi: { raw: "(min-width: 900px), (orientation: landscape) and (max-height: 520px)" } },
       fontFamily: {
         heading: ['"Outfit"', "sans-serif"],
         body: ['"Inter"', "sans-serif"],

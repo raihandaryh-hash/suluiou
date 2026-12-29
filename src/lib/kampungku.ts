@@ -13,10 +13,12 @@ export const rupaPeduli = (p: Peduli): Rupa => ((RUPA as readonly string[]).incl
 /** Perbuatan yang lahir dari satu janji: yang ditandai dari kampung, atau kebaikan sejenis di Obor sesudah janjinya. */
 export const buah = (p: Peduli, O: Kebaikan[]) => selesai(O).filter((k) => k.hasil !== "belum" && (k.id.startsWith("janji-") ? k.id.startsWith(`janji-${p.w}-`) : p.w !== "lain" && k.berat === WAJAH[p.w].berat && k.d >= p.d));
 export const tahapDari = (n: number) => (n === 0 ? 0 : n < 4 ? 1 : 2);
-export interface Nyata { w: IdWajah; rupa: Rupa; tahap: number }
-export const nyata = (K: Catatan[], O: Kebaikan[]): Nyata[] => peduli(K).filter((p): p is Peduli & { w: IdWajah } => p.w !== "lain").map((p) => ({ w: p.w, rupa: rupaPeduli(p), tahap: tahapDari(buah(p, O).length) }));
-/** Janji yang belum pernah dikerjakan; yang terbaru lebih dulu. */
-export const janji = (K: Catatan[], O: Kebaikan[]) => peduli(K).filter((p) => !buah(p, O).length).at(-1) ?? null;
+export interface Nyata { w: IdWajah | "lain"; rupa: Rupa; tahap: number }
+export const nyata = (K: Catatan[], O: Kebaikan[]): Nyata[] => peduli(K).map((p) => ({ w: p.w, rupa: rupaPeduli(p), tahap: tahapDari(buah(p, O).length) }));
+/** Janji yang belum dikerjakan; yang terbaru lebih dulu. Janji baru untuk orang yang sama tetap janji baru. */
+export const janji = (K: Catatan[], O: Kebaikan[]) => peduli(K).filter((p) => !buah(p, O).some((k) => !k.id.startsWith("janji-") || k.aksi === p.k)).at(-1) ?? null;
+/** Yang sudah dikerjakan menurut urutan waktunya, untuk diputar sebagai kisah. */
+export const riwayat = (K: Catatan[], O: Kebaikan[]) => peduli(K).flatMap((p) => buah(p, O).map((k) => ({ d: k.selesai ?? k.d, id: k.id, w: p.w, aksi: k.aksi, cerita: k.cerita ?? "" }))).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).sort((a, b) => a.d.localeCompare(b.d) || a.id.localeCompare(b.id));
 
 /** Berapa kali tiap skill sungguh dipakai. Hanya dihitung dari yang dikerjakan, tanpa penilaian diri. */
 export function hitungSkill(K: Catatan[], O: Kebaikan[]): Record<string, number> {

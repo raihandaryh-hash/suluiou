@@ -3,7 +3,8 @@ import { RUPA } from "@/kampung/rupa";
 import { IDE_LAIN, SKILL_KATA, TANYA_RUMAH } from "@/data/kampungContent";
 import { kenaliDirimuContent } from "@/data/kenaliDirimuContent";
 import { SUKA } from "@/data/seratusContent";
-import { hitungSkill, janji, nyata, rupaPeduli, SKILL, tebakSuka } from "@/lib/kampungku";
+import { rapikanBangunan, ringkasBangunan } from "@/lib/kampungBersama";
+import { hitungSkill, janji, nyata, riwayat, rupaPeduli, SKILL, tebakSuka } from "@/lib/kampungku";
 import type { Catatan } from "@/lib/kisah";
 import type { Kebaikan } from "@/lib/obor";
 import { bacaMasukan, barisJSON, kurangIsi, rapikanJawaban, RUPA_KAMPUNG, susunPesan } from "../../supabase/functions/_shared/susunJalan";
@@ -16,7 +17,7 @@ describe("kampungku", () => {
     const K = [p("uang", "alam")];
     expect(nyata(K, [])).toEqual([{ w: "uang", rupa: "kebun", tahap: 0 }]); expect(janji(K, [])?.w).toBe("uang"); expect(hitungSkill(K, [])).toEqual({});
     const O = [o("janji-uang-1", "ringan")];
-    expect(nyata(K, O)[0].tahap).toBe(1); expect(janji(K, O)).toBeNull(); expect(hitungSkill(K, O)).toMatchObject({ "kepedulian-lingkungan": 1, "rasa-ingin-tahu": 1, empati: 1 });
+    expect(nyata(K, O)[0].tahap).toBe(1); expect(janji(K, [o("abc", "ringan")])).toBeNull(); expect(hitungSkill(K, O)).toMatchObject({ "kepedulian-lingkungan": 1, "rasa-ingin-tahu": 1, empati: 1 });
     expect(nyata(K, ["1", "2", "3", "4"].map((x) => o(`janji-uang-${x}`, "ringan")))[0].tahap).toBe(2);
   });
   it("yang belum berhasil tidak membangun, tapi menumbuhkan daya bangkit", () => { const K = [p("uang", "alam")], O = [o("janji-uang-1", "belum")]; expect(nyata(K, O)[0].tahap).toBe(0); expect(hitungSkill(K, O)).toEqual({ empati: 1, resiliensi: 1 }); });
@@ -35,4 +36,10 @@ describe("susun-jalan: kampung", () => {
     expect(rapikanJawaban("kampung", barisJSON('{"t":"kampung","minggu":"Main catur.","tahun":"Rutin.","sepuluh":"Jadi.","rupa":"roket"}'))).toEqual({ minggu: "Main catur.", tahun: "Rutin.", sepuluh: "Jadi.", rupa: "" });
     expect(rapikanJawaban("kampung", [{ t: "kampung" }])).toBeNull();
   });
+});
+describe("kampung bersama dan kisah", () => {
+  it("janji kedua untuk orang yang sama tetap muncul sesudah yang pertama selesai", () => { const O = [{ ...o("janji-uang-1", "ringan"), aksi: "Tanam cabai." }]; expect(janji([p("uang", "alam")], O)).toBeNull(); expect(janji([p("uang", "jualan", { k: "Jualkan satu produk." })], O)?.k).toBe("Jualkan satu produk."); });
+  it("kisah diputar menurut tanggal, satu perbuatan satu kali, yang belum berhasil tidak ikut", () => { const K = [p("uang", "alam"), p("air", "ngoprek")]; expect(riwayat(K, [o("janji-air-1", "ringan", "rusak", "2027-01-05"), o("janji-uang-1", "ringan"), o("janji-uang-2", "belum")]).map((x) => x.id)).toEqual(["janji-uang-1", "janji-air-1"]); });
+  it("orang yang diceritakan sendiri juga mendapat bangunan", () => expect(nyata([p("lain", "kumpul", { o: "tukang parkir" })], [o("janji-lain-1", "ringan", "tanya")])).toEqual([{ w: "lain", rupa: "panggung", tahap: 1 }]));
+  it("isi dari server disaring dan digabung per orang", () => { const B = rapikanBangunan([{ orang: "uang", rupa: "lapak", n: "3" }, { orang: "uang", rupa: "kebun", n: 1 }, { orang: "Budi", rupa: "lapak", n: 1 }, { orang: "air", rupa: "roket", n: 1 }]); expect(B).toHaveLength(2); expect(ringkasBangunan(B)).toEqual([{ w: "uang", rupa: "lapak", n: 4 }]); expect(rapikanBangunan(null)).toEqual([]); });
 });

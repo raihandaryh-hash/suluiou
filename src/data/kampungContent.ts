@@ -23,6 +23,7 @@ export const KAMPUNG = {
   lansia: (a: string) => ({ besar: `${a} sudah 60 tahun ke atas`, isi: "Dulu mereka yang menjaga orang tuamu." }),
   uang: (a: string) => ({ besar: `${a} uangnya nggak cukup`, isi: "Buat makan dan kebutuhan paling dasar. Yang hidupnya pas-pasan belum ikut dihitung." }),
   kamu: { besar: "Yang kuning ini kamu", isi: "Kamu warga sini juga. Jalan-jalan dulu, dengarkan mereka." },
+  pulang: (n?: string) => (n ? `Pulang ke ${n}` : "Pulang ke kampungku"),
   lanjut: "Lanjut", keliling: "Keliling kampung", lewati: "Lewati",
   petunjuk: "Geser untuk keliling, ketuk siapa saja.",
   lihat: "Siapa yang perlu ditolong? Lihat dari sisi:", kembali: "Kembali", tutup: "Tutup", suara: "Suara", tulisan: "Versi tulisan",
@@ -77,4 +78,20 @@ export const IDE_LAIN: Record<IdSuka, [string, string]> = {
   ajar: ["Ajari satu hal yang dia ingin bisa. Dua puluh menit cukup.", "Kamu membuka tempat belajar yang jamnya mengikuti jam kerja mereka."],
   alam: ["Masak satu porsi lebih, makan bareng dia.", "Dapur dan kebunmu memberi makan sekaligus memberi kerja."],
   kumpul: ["Ajak tiga teman, tanya dia lagi butuh apa, lalu kerjakan bareng.", "Kamu memimpin gerakan yang sudah punya cabang di banyak kota."],
+};
+/** Bagian Sulu yang lain sebagai tempat di kampung. */
+export const TEMPAT: Record<"masjid" | "sekolah" | "ronda" | "posyandu" | "penunjuk", { nama: string; isi: string; ke: Array<[string, string]> }> = {
+  penunjuk: { nama: "Papan penunjuk jalan", isi: "Dari orang yang kamu pedulikan sampai jadi pekerjaan dan penghidupanmu.", ke: [["/jalan-bakti", "Rancang jalanku"], ["/rencana-aksi", "Tulis rencanaku"], ["/proposal-diri", "Tunjukkan ke orang tua"]] },
+  sekolah: { nama: "Sekolah", isi: "Pekerjaan apa yang lagi tumbuh, dan apa yang dicari orang yang sudah puluhan tahun memilih karyawan?", ke: [["/insight", "Dunia lagi berubah ke mana"], ["/compass", "Dengar empat orang ahli"]] },
+  masjid: { nama: "Masjid", isi: "Duduk sebentar. Kamu ada di kampung ini untuk apa?", ke: [["/mukadimah", "Buka Mukadimah"]] },
+  ronda: { nama: "Pos ronda", isi: "Di sini kebaikan diteruskan dari satu orang ke orang berikutnya.", ke: [["/obor", "Teruskan obor"], ["/cahaya", "Lihat Indonesia menyala"]] },
+  posyandu: { nama: "Posyandu", isi: "Kalau lagi berat, kamu boleh minta ditemani. Ada orang yang siap mendengarkan.", ke: [["/bila-tidak-baik-baik-saja", "Lihat siapa yang bisa dihubungi"]] },
+};
+export const HIDUP2 = {
+  semuaTempat: "Semua tempat", semuaIsi: "Ketuk bangunannya di kampung, atau pilih dari sini.", rumah: "Rumahku", rumahIsi: "Tempat kamu ditanya dan menjawab pelan-pelan.", kebunIsi: "Skill yang tumbuh dari perbuatanmu.", balai: "Balai Desa",
+  kisah: "Buka Kisahku", putar: "Putar kisah kampungku", awal: "Awalnya kampung ini begini.", akhir: (n: number) => `Sekarang begini. ${n} kali kamu bergerak.`, ulang: "Putar lagi", foto: "Kirim gambarnya", fotoJudul: "Kampungku hari ini", fotoIsi: "Gambar ini hanya memuat nama desa dan jumlahnya. Ceritamu nggak ikut.", bagi: "Kirim", simpan: "Simpan gambar", tahan: "Kalau tombolnya nggak jalan, tekan lama gambarnya.",
+  gambar: (n: number) => (n ? `${n} kali aku bergerak buat orang di sini.` : "Aku mulai dari sini."),
+  bersama: "Tampilkan ke teman sedesa", bersamaIsi: "Yang mereka lihat hanya bangunannya. Namamu dan ceritamu nggak ikut.", sudah: "Sudah berdiri di kampung bersama.", gagal: "Belum bisa sekarang. Di kampungmu sendiri bangunannya tetap ada.",
+  sedesa: (n: number) => `Orang di sini sudah ${n} kali bergerak.`, untukDia: (n: number) => `${n} kali orang sini sudah bergerak buat dia. Kamu bisa ikut.`,
+  pulang: "Kampungku", petunjuk: "Ketuk orang atau bangunannya.",
 };
