@@ -1,4 +1,6 @@
 // Rencana Bakti: satu langkah tiga puluh hari lebih dulu, renungan dan pertanyaan yang lebih panjang menyusul. Isian lamanya tetap di kunci yang sama.
+import { TEKS_UJUNG } from "@/data/ujungContent";
+import { bacaHal } from "@/lib/hal";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
@@ -82,7 +84,7 @@ export default function RencanaAksi() {
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 text-[#22304a] md:pt-14">
       <header><h1 className={cn(tegas, "text-[2.7rem] leading-[0.98] md:text-6xl")}>{T.judul}</h1><p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{T.isi}</p></header>
-      <Rantai30 f={isi} onUbah={setForm} saran={[[T.dari, langkahJB], [TEKS_TANGGA.dariRencana, langkahTangga]]} />
+      <Rantai30 f={isi} onUbah={setForm} saran={[[T.dari, langkahJB], [TEKS_TANGGA.dariRencana, langkahTangga], [TEKS_UJUNG.saran, bacaHal()?.h ?? ""]]} />
       <TandaSimpan status={status} onUlangi={() => void simpan()} />
 
       <details className={lipat} open={!form.r30_mulai || undefined}><summary className={kepala}>{T.renungan}<Panah /></summary>

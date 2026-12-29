@@ -1,3 +1,4 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { SKILL_KATA } from "@/data/kampungContent";
 import { TEKS_SERATUS, WAJAH } from "@/data/seratusContent";
 import { sampaiKe } from "@/lib/seratus";
@@ -1260,6 +1261,7 @@ export default function SkillMap() {
           <details className="rounded-2xl border border-border bg-white px-5 py-2"><summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold">{TEKS_SKILL_HIDUP.tumbuhkan}</summary><SetelahPeta tanpaJembatan /></details>
         </section>
         <FaqSkillMap />
+        <Ujung di="skill" className="my-10" />
         <Link to="/kenali-dirimu/skill" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2">
           Kenali kompetensimu sendiri <ArrowRight className="w-4 h-4" />
         </Link>

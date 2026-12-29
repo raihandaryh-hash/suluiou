@@ -12,3 +12,9 @@ Asal: butir Sulu dari INTENT_KANON_IOU-OS (SINTESIS Neon 25 Nov 2026, dimodifika
 6. **Anti-amnesia dan anti-klaim-kosong.** Pengingat Raihan atas niat lama dilarang dicatat sebagai keputusan baru. Klaim negatif ("belum ada", "kosong") wajib disertai kueri pembanding yang pasti mengembalikan baris.
 7. **Privasi.** Nol PII dan nol rahasia di Git.
 8. **Sulu untuk siapa pun, dengan pilihan peran di awal** (8 Nov 21.45: "Sulu juga kan bukan hanya untuk anak SMA ya, tapi untuk siapa pun, itulah mengapa nanti ada pilihan saat di awal"; menegaskan 30 Jul). Peran: siswa, mahasiswa, orang tua, guru BK, guru, umum. Tiap prompt AI dan teks layar ditulis untuk semua peran atau bercabang per peran; dijaga uji `supabase/functions/_uji/pembaca_semua_fungsi_test.ts`.
+9. **Arah untuk satu generasi: walī dan mursyid di setiap halaman** (Raihan 30 Des 2026 02.50 dan 03.04: «what they need is a direction, is information, someone that sees through them, in a safe space»; «he looks at the state of someone»; «they just hoard good things, but they don't really do anything»; «it's not really about just for youth that are "in need for help" … the reality of how things are generally now for youth»; «as a philosophy or guiding principle in everything»). Berlaku untuk semua anak muda dan semua fitur; tidak ada pojok khusus kelompok rentan. Turunannya saat membangun (SINTESIS):
+   - Mulai dari keadaan orangnya. Dua orang dengan keadaan berbeda pantas mendapat jalan yang berbeda.
+   - Beri arah yang jelas: apa sesudah ini, dan kenapa. Informasi tanpa arah hanya menambah tumpukan.
+   - Tiap halaman bacaan berakhir di satu perbuatan (`Ujung`) sebelum menawarkan bacaan lain, dan berani menyuruh menutup layar. Dijaga `src/test/ujung.test.ts`.
+   - Tanpa penonton: tidak ada jumlah suka, peringkat, atau teguran karena absen.
+   - Antar ke manusia. Sulu mengisi celah Guru BK, orang tua, dan guru, lalu mengembalikan anak itu kepada mereka.

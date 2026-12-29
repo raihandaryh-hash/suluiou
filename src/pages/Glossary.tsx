@@ -1,3 +1,4 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Search, ChevronDown } from "lucide-react";
@@ -280,6 +281,7 @@ export default function Glossary() {
       {tab === 'data' && <DataTab query={query} setQuery={setQuery} />}
       {tab === 'eraai' && <EraAITab />}
       {tab === 'dapurpeta' && <DapurPetaTab />}
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-10"><Ujung di="kamus" /></div>
     </div>
   );
 }

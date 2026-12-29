@@ -1,3 +1,4 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useState } from "react";
 import { kecil, tegas, tinta } from "@/components/pendamping/gayaKampung";
 import { Link } from "react-router-dom";
@@ -330,6 +331,7 @@ export default function Compass() {
             {compassCTA.subtext}
           </p>
         </motion.div>
+        <Ujung di="compass" className="mb-10" />
         {/* L23 (audit niat 24 Nov): daftar tunggu asesmen diganti ajakan ke perjalanan yang sudah terbuka. */}
         <div className="flex justify-center">
           <Link

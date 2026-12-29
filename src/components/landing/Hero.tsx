@@ -1,3 +1,4 @@
+import { HalKemarin } from "@/components/pendamping/Ujung";
 import { TEKS_KISAH } from "@/data/kisahContent";
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -36,6 +37,7 @@ const Hero = () => {
         <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 pb-10">
           <h1 className="max-w-[17ch] font-tegas text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.015em] [font-stretch:80%] [text-wrap:balance] md:text-7xl">{M.hook}</h1>
           <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/85">{B.langit} {B.rumah}</p>
+          <div className="mt-6 max-w-xl empty:hidden"><HalKemarin /></div>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link to={M.ctaTo} className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] bg-[hsl(var(--torch-gold))] px-6 text-lg font-semibold text-[hsl(var(--ink-deep))] hover:bg-[#f3c65e]">{M.ctaLabel}<ArrowRight aria-hidden /></Link>
             <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{tempat ? KAMPUNG.pulang(tempat.desa?.[0]) : B.cari}<ArrowRight aria-hidden /></Link>

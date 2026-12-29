@@ -1,4 +1,5 @@
 // Satu berkas: satu orang di kampung, dibaca sampai dalam.
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -40,6 +41,7 @@ export default function Berkas() {
       <section><h2 className={h2}>{B.peran}</h2><p className="mt-2 text-lg">{B.peranIsi}</p><ul className="mt-4 divide-y-2 divide-[#22304a]/15">{(Object.keys(SUKA) as IdSuka[]).map((s) => <li key={s}><Link to={`/seratus?w=${w}&s=${s}`} className="block py-3 hover:bg-[#fff3cf]"><span className="block text-base">{SUKA[s].label}</span><span className="block text-lg font-semibold leading-snug">{x.ide[s][1]}</span></Link></li>)}</ul></section>
       <section className={cn(tinta, "rounded-[24px] bg-white p-5 md:p-7")}><h2 className={cn(tegas, "text-2xl leading-none md:text-3xl")}>{B.kelas}</h2><p className="mt-2 text-base">{B.kelasIsi}</p><ol className="mt-4 list-decimal space-y-3 pl-5 font-tulis text-2xl font-bold leading-tight">{b.kelas.map((k) => <li key={k}>{k}</li>)}</ol><button type="button" className={cn(kecil, "mt-5")} onClick={() => void salin(kelas)}>{B.salin}</button><p role="status" className="mt-2 whitespace-pre-wrap break-words text-base">{kabar}</p></section>
       {b.istilah.length > 0 && <section><h2 className={cn(tegas, "text-2xl leading-none")}>{B.istilah}</h2><ul className="mt-3 flex flex-wrap gap-2">{b.istilah.map((id) => { const e = istilah(id); return e && <li key={id}><Link to={`/glossary#${id}`} className={cn(tinta, "inline-flex min-h-11 items-center rounded-full border-2 bg-white px-4 text-base font-semibold hover:bg-[#fff3cf]")}>{e.term}</Link></li>; })}</ul></section>}
+      <Ujung di="berkas" />
       <Link to={`/baca/${lanjut}`} className={cn(tinta, "block rounded-[24px] bg-[#74cfc4] p-5 md:p-7")}><span className="text-base">{WAJAH[lanjut].label}</span><span className={cn(tegas, "mt-1 block text-2xl leading-tight md:text-3xl")}>{BERKAS[lanjut].tanya}</span></Link>
     </div></main>;
 }

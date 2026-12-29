@@ -1,3 +1,4 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import SumberTeks from "@/components/SumberTeks";
 import { Link } from 'react-router-dom';
@@ -1118,6 +1119,7 @@ const Insight = () => {
           <p className="text-sm md:text-base text-muted-foreground mt-4 max-w-xl mx-auto">
             Langkah berikutnya: kenali apa yang sudah Allah titipkan dalam dirimu: nilai, minat, dan kemampuan.
           </p>
+          <Ujung di="insight" className="mt-8" />
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button asChild size="lg" className="group">
               <Link to="/kenali-dirimu">

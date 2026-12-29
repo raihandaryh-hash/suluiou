@@ -86,7 +86,7 @@ export const TEMPAT: Record<"masjid" | "sekolah" | "ronda" | "posyandu" | "penun
   menara: { nama: "Suar di bukit", isi: "Dulu menyala tiap malam. Ceritamu dimulai dari sini.", ke: [] },
   baca: { nama: "Rumah baca", isi: "Mau tahu lebih dalam? Semua angka, penelitian, dan istilahnya ada di sini.", ke: [["/baca", "Masuk ke rumah baca"], ["/baca#daerah", "Bandingkan daerahku"], ["/glossary", "Buka kamus"]] },
   angkot: { nama: "Angkot yang lagi ngetem", isi: "Sopirnya menunduk ke HP. Kamu lihat gambarnya berputar. Kamu tahu itu apa, dan nggak ada yang bilang apa-apa.", ke: [["/tirai/judol", "Buka tirainya"], ["/tirai", "Lihat tirai yang lain"]] },
-  masjid: { nama: "Masjid", isi: "Duduk sebentar. Kamu ada di kampung ini untuk apa?", ke: [["/mukadimah", "Buka Mukadimah"]] },
+  masjid: { nama: "Masjid", isi: "Duduk sebentar. Kamu ada di kampung ini untuk apa?", ke: [["/teduh", "Mulai dari keadaanku sekarang"], ["/mukadimah", "Buka Mukadimah"]] },
   ronda: { nama: "Pos ronda", isi: "Di sini kebaikan diteruskan dari satu orang ke orang berikutnya.", ke: [["/obor", "Teruskan obor"], ["/cahaya", "Lihat Indonesia menyala"], ["/kakak", "Ajak satu kelas ke sini"]] },
   posyandu: { nama: "Posyandu", isi: "Kalau lagi berat, kamu boleh minta ditemani. Ada orang yang siap mendengarkan.", ke: [["/teduh", "Masuk ke tempat teduh"], ["/bila-tidak-baik-baik-saja", "Lihat siapa yang bisa dihubungi"]] },
 };

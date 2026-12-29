@@ -1,4 +1,5 @@
 // Di balik tirai: hal yang dilihat siswa tiap hari dan jarang dijelaskan. Satu halaman daftar, satu halaman untuk tiap tirai.
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Phone, Scissors } from "lucide-react";
@@ -44,6 +45,7 @@ function Satu({ id }: { id: IdTirai }) {
         <section className={cn(tinta, "rounded-[28px] bg-[#ffc22e] p-6 md:p-8")}><h2 className={h2}>{T.suar}</h2><p className="mt-3 text-lg">{T.suarIsi}</p><Link to={`/seratus?w=${x.w}`} className={cn(utama, "mt-5 inline-flex items-center bg-white hover:bg-[#fff3cf]")}>{T.suarTombol}</Link><p className="mt-3"><Link to={`/baca/${x.w}`} className={cn("inline-flex min-h-11 items-center text-base", garis)}>{T.dalam}</Link></p></section>
         <BukuTrik trik={trik} />
         <section><h2 className={h2}>{T.dewasa}</h2><p className="mt-2 text-lg">{T.dewasaIsi}</p><h3 className="mt-6 font-body text-xl font-bold">{T.ortu}</h3><p className="mt-2 font-tulis text-[1.5rem] font-bold leading-[1.22]">{kutip}”</p>{saran && <p className="mt-2 text-lg leading-snug">{saran}</p>}<h3 className="mt-7 font-body text-xl font-bold">{T.kelas}</h3><p className="mt-1 text-base">{T.kelasAturan}</p><ol className="mt-3 list-decimal space-y-2 pl-5 text-lg leading-snug">{x.kelas.map((k) => <li key={k}>{k}</li>)}</ol><button type="button" className={cn(kecil, "mt-4")} onClick={() => void salin()}>{T.salin}</button><p role="status" className="mt-2 whitespace-pre-wrap break-words text-base">{kabar}</p></section></>}
+      <Ujung di="tirai" />
       <Link to={`/tirai/${lanjut}`} className={cn(tinta, "kain-baris block rounded-[24px] p-6 text-white")}><span className="text-base">{T.lain}</span><span className={cn(tegas, "mt-1 block text-3xl leading-tight md:text-4xl")}>{TIRAI[lanjut].nama}</span></Link>
     </div>}</main>;
 }
