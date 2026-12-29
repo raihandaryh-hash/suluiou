@@ -2,6 +2,8 @@
 import { daftarAkun } from "@/lib/daftarAkun";
 import { T_, bukaApa, kemasApa, type Jawaban } from "@/lib/lingkar";
 import { baris, selesai, type Kebaikan } from "@/lib/obor";
+import { idePeduli, pendek, type Peduli } from "@/lib/seratus";
+import { SUKA, WAJAH } from "@/data/seratusContent";
 import { CARA, HADANG, LALU, TEKS_KISAH as T, type IdCara, type IdHadang, type IdLalu } from "@/data/kisahContent";
 
 export interface Panggilan { v: 1; j: "panggil"; id: string; s: string; n: string; l: string; c: string; t: string; r: IdHadang;
@@ -15,15 +17,17 @@ export type Lalu = { id: string; d: string; j: "lalu"; r: IdLalu; c: IdCara[];
   t?: string };
 export type Untuk = { id: "untuk"; d: string; j: "untuk"; t: string };
 export type Hadang = { id: string; d: string; j: "hadang"; r: IdHadang; g: number; t: string; hasil?: HasilHadang; cerita?: string; selesai?: string; dari?: Panggilan };
-export type Catatan = Lalu | Untuk | Hadang;
+export type Catatan = Lalu | Untuk | Hadang | Peduli;
 
 export const KUNCI_KISAH = "kisah";
-const sah = (x: Catatan) => (x.j === "lalu" ? x.r in LALU && Array.isArray(x.c) : x.j === "untuk" ? Boolean(x.t) : x.j === "hadang" && x.r in HADANG && Boolean(x.t));
+const sah = (x: Catatan) => (x.j === "lalu" ? x.r in LALU && Array.isArray(x.c) : x.j === "untuk" ? Boolean(x.t) : x.j === "peduli" ? (x.w === "lain" ? Boolean(x.o) : x.w in WAJAH) && x.s in SUKA : x.j === "hadang" && x.r in HADANG && Boolean(x.t));
 const daftar = daftarAkun<Catatan>("sulu_kisah_v1", KUNCI_KISAH, (a) => a.filter(sah).sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0)).slice(-200));
 export const bacaKisah = daftar.baca, simpanKisah = daftar.simpan, hapusKisah = daftar.hapus, selaraskanKisah = daftar.selaraskan;
 
 export const lalu = (K: Catatan[]) => K.filter((x): x is Lalu => x.j === "lalu");
 export const hadang = (K: Catatan[]) => K.filter((x): x is Hadang => x.j === "hadang");
+export const peduli = (K: Catatan[]) => K.filter((x): x is Peduli => x.j === "peduli");
+const huruf = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 export const aktif = (K: Catatan[]) => hadang(K).filter((x) => !x.hasil).at(-1);
 export const untuk = (K: Catatan[]) => K.find((x): x is Untuk => x.j === "untuk")?.t ?? "";
 
@@ -41,7 +45,7 @@ export const bekalKisah = (K: Catatan[]) => kekuatan(K).slice(0, 3).map((k) => `
 type Mentah = { j: Record<string, unknown>; r: Record<string, unknown> };
 export type IdBab = keyof typeof T.bab;
 export interface Bab { id: IdBab; baris: string[] }
-export const TUJUAN: Partial<Record<IdBab, string>> = { obor: "/obor", kata: "/kenali-dirimu#cermin", jalan: "/jalan-bakti" };
+export const TUJUAN: Partial<Record<IdBab, string>> = { obor: "/obor", kata: "/kenali-dirimu#cermin", jalan: "/jalan-bakti", usik: "/seratus" };
 const t_ = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 /** Bab-bab dari yang sungguh terjadi, menurut urutan cerita. Bab yang belum berisi tidak disebut. */
 export function susunBab(m: Mentah, K: Catatan[]): Bab[] {
@@ -51,6 +55,7 @@ export function susunBab(m: Mentah, K: Catatan[]): Bab[] {
   const B: Record<IdBab, string[]> = {
     lalu: lalu(K).map((x) => t_(x.t) || T.bekal(LALU[x.r].saat, x.c.filter((c) => c in CARA).map((c) => CARA[c].laku))),
     untuk: [untuk(K)],
+    usik: peduli(K).map((x) => `${huruf(pendek(x))}${x.t ? ` di ${x.t}` : ""}.\n${x.k || idePeduli(x.w, x.s)[0]}`),
     hadang: hadang(K).filter((x) => x.hasil).map((x) => `${x.t}.\n${T.hasil[x.hasil!]}.${x.cerita ? ` ${x.cerita}` : ""}`),
     obor: selesai(O).map(baris),
     kata: [...hadang(K).filter((x) => x.dari).map((x) => `${x.dari!.n}: ${[x.dari!.l, x.dari!.c].filter(Boolean).join(". ")}`), ...J.filter((x) => t_(x.k) || x.a?.length).map((x) => `${x.n || "Orang terdekat"}: ${[(x.a ?? []).join(", "), t_(x.k)].filter(Boolean).join(". ")}`)],
@@ -60,8 +65,8 @@ export function susunBab(m: Mentah, K: Catatan[]): Bab[] {
 }
 /** Yang belum ada babnya, menurut urutan cerita. Sesudah semuanya terisi, selalu ada yang berikutnya untuk dihadapi. */
 export function berikut(B: Bab[], K: Catatan[]): IdBab[] {
-  const ada = new Set(B.map((x) => x.id)), kurang = (["lalu", "untuk", "hadang", "obor", "kata", "jalan"] as IdBab[]).filter((x) => !ada.has(x));
-  return [...kurang, ...(["hadang", "obor", "jalan", "kata", "lalu", "untuk"] as IdBab[]).filter((x) => ada.has(x))];
+  const ada = new Set(B.map((x) => x.id)), kurang = (["lalu", "untuk", "usik", "hadang", "obor", "kata", "jalan"] as IdBab[]).filter((x) => !ada.has(x));
+  return [...kurang, ...(["hadang", "obor", "usik", "jalan", "kata", "lalu", "untuk"] as IdBab[]).filter((x) => ada.has(x))];
 }
 /** Banyaknya hal yang sungguh dikerjakan: halangan yang dihadapi, orang yang dibantu, dan langkah Jalan Bakti yang dicoba. */
 export function hitungKerja(m: Mentah, K: Catatan[]): number {

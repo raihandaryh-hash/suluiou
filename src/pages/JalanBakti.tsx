@@ -2,6 +2,7 @@
 // langkah minggu ini → lembar orang tua. Halaman dan baris datanya sama dengan sebelumnya; bahan lama dilipat di langkah
 // yang membutuhkannya (src/components/alur/BahanJalanBakti.tsx). Pola: langkah berlabel, bisa kembali ke langkah yang sudah
 // dibuka, simpan otomatis, dan jalan manual bila AI gagal (GOV.UK Design System, NN/g Wizards, Google PAIR).
+import { LS_TANDA_JB } from "@/lib/seratus";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -240,6 +241,14 @@ export default function JalanBakti() {
             data = { ...data, alur: { ...data.alur, langkah: 1, lihat: [data.alur.lihat.trim(), benih].filter(Boolean).join("\n\n") } };
             berubah.current = true;
           }
+        }
+        // Dibawa dari Seratus cahaya: orang yang dipilih menandai tantangan, kepedulian, dan SDG yang sesuai.
+        const tanda = JSON.parse(localStorage.getItem(LS_TANDA_JB) ?? "null") as { sub: string[]; peduli: string[]; tag: string[] } | null;
+        if (tanda) {
+          localStorage.removeItem(LS_TANDA_JB);
+          const satukan = (a: string[], b: string[]) => [...new Set([...(a ?? []), ...(b ?? [])])];
+          data = { ...data, subPicks: satukan(data.subPicks, tanda.sub), peduliPicks: satukan(data.peduliPicks, tanda.peduli), sdgTags: satukan(data.sdgTags, tanda.tag) };
+          berubah.current = true;
         }
         setD(data);
         const l = data.langkah.trim();

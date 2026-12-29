@@ -31,9 +31,10 @@ function Bilah() {
   const tombol = "underline underline-offset-4";
   return (
     <details style={{ background: "#14283c", color: "#fff", padding: "6px 16px", fontSize: 13 }}>
-      <summary style={{ cursor: "pointer" }}>Percobaan: ganti peran</summary>
+      <summary style={{ cursor: "pointer" }}>Percobaan: buka Seratus cahaya atau ganti peran</summary>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", padding: "8px 0" }}>
       <span>Isian hanya tersimpan di peramban ini. Kode siswa: <b>SULU 2345</b></span>
+      <button type="button" className={tombol} onClick={() => window.dispatchEvent(new CustomEvent("percobaan:layar", { detail: "/seratus" }))}>Buka Seratus cahaya</button>
       <button type="button" className={tombol} onClick={seminggu}>Seminggu kemudian</button>
       <button type="button" className={tombol} onClick={() => sebagai("ortu", "/orang-tua")}>Jadi orang tua</button>
       <button type="button" className={tombol} onClick={() => sebagai("bk", "/guru-bk")}>Jadi Guru BK</button>

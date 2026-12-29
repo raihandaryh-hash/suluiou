@@ -78,6 +78,8 @@ const Jawaban = lazyAman(() => import("./pages/Jawaban"));
 const GuruBK = lazyAman(() => import("./pages/GuruBK"));
 const Obor = lazyAman(() => import("./pages/Obor"));
 const Kisah = lazyAman(() => import("./pages/Kisah"));
+const Seratus = lazyAman(() => import("./pages/Seratus"));
+const PetaCahaya = lazyAman(() => import("./pages/PetaCahaya"));
 const Bangun = lazyAman(() => import("./pages/Bangun"));
 const Panggil = lazyAman(() => import("./pages/Panggil"));
 const OrangTua = lazyAman(() => import("./pages/OrangTua"));
@@ -172,6 +174,8 @@ const App = () => {
             <Route path="/guru-bk" element={<GuruBK />} />
             <Route path="/obor" element={<Obor />} />
             <Route path="/bangun" element={<Bangun />} />
+            <Route path="/seratus" element={<Seratus />} />
+            <Route path="/cahaya" element={<PetaCahaya />} />
             <Route path="/kisah" element={<Kisah />} />
             <Route path="/panggil" element={<Panggil />} />
             <Route path="/orang-tua" element={<OrangTua />} />

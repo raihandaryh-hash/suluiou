@@ -1,10 +1,9 @@
 import { TEKS_KISAH } from "@/data/kisahContent";
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import Logo from '@/components/Logo';
+import { Nusantara } from '@/components/pendamping/Nusantara';
+import { TEKS_BERANDA as B } from '@/data/cahayaContent';
 import {
   Dialog,
   DialogContent,
@@ -18,85 +17,38 @@ import { useAuth } from '@/hooks/useAuth';
 const Hero = () => {
   const [open, setOpen] = useState(false);
   const { user } = useAuth();
+  const tautan = 'inline-flex min-h-11 items-center text-base text-white/85 underline underline-offset-4 hover:text-white';
 
   return (
-    <section className="relative min-h-screen flex flex-col bg-background">
-      {/* Top nav */}
-      <header className="py-5">
-        <div className="container mx-auto flex items-center justify-between px-6">
-          <Logo size="md" linkTo="/" />
-          <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-              <Link to="/insight">Lihat Data</Link>
-            </Button>
-            {/* Temuan 24 Nov: pintu masuk tidak terlihat di beranda ("Saya juga gak tahu login itu di page mana"). */}
-            <Button asChild variant="outline" size="sm">
-              {user ? <Link to="/jalan-bakti">Lanjutkan perjalananku</Link> : <Link to="/login">Masuk</Link>}
-            </Button>
+    <div className="bg-[#0b1a2c] text-white">
+      {/* Layar pertama: Indonesia dari langit malam. Kalimat pembukanya tetap kalimat Mukadimah. */}
+      <section className="relative flex min-h-[94svh] flex-col overflow-hidden">
+        <header className="relative z-10 mx-auto flex w-full max-w-[1100px] items-center justify-between px-6 pt-5">
+          <Link to="/" className="font-tegas text-2xl font-extrabold">Sulu<span className="ml-2 align-middle font-body text-sm font-normal text-white/75">IOU Indonesia</span></Link>
+          {/* Temuan 24 Nov: pintu masuk tidak terlihat di beranda ("Saya juga gak tahu login itu di page mana"). */}
+          <Link to={user ? '/kisah' : '/login'} className={tautan}>{user ? TEKS_KISAH.berandaAjak : 'Masuk'}</Link>
+        </header>
+        <Nusantara layang label={B.labelPeta} className="relative min-h-[34svh] flex-1" />
+        <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 pb-10">
+          <h1 className="max-w-[17ch] font-tegas text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.015em] [font-stretch:80%] [text-wrap:balance] md:text-7xl">{M.hook}</h1>
+          <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/85">{B.langit} {B.rumah}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link to={M.ctaTo} className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] bg-[hsl(var(--torch-gold))] px-6 text-lg font-semibold text-[hsl(var(--ink-deep))] hover:bg-[#f3c65e]">{M.ctaLabel}<ArrowRight aria-hidden /></Link>
+            <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{B.cari}<ArrowRight aria-hidden /></Link>
           </div>
+          <p className="mt-3 flex flex-wrap gap-x-6"><Link to="/cahaya" className={tautan}>{B.peta}</Link>{!user && <Link to="/kisah" className={tautan}>{TEKS_KISAH.berandaAjak}</Link>}</p>
         </div>
-      </header>
-
-      <div className="flex-1 flex items-center">
-        <div className="container mx-auto px-6 py-16 md:py-24 max-w-2xl text-center">
-          <motion.h1
-            className="font-heading font-semibold tracking-tight text-3xl md:text-5xl leading-[1.15] text-foreground mb-5"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-          >
-            {M.hook}
-          </motion.h1>
-
-          <motion.p
-            className="measure mx-auto text-base md:text-lg text-muted-foreground leading-relaxed mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            {M.sub}
-          </motion.p>
-
-          <motion.div
-            className="measure mx-auto space-y-5 text-left text-foreground/85 text-base md:text-[17px] leading-[1.75] mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            {M.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </motion.div>
-
-          <motion.div
-            className="flex flex-col items-center gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-          >
-            <Button asChild size="lg" className="group">
-              <Link to={M.ctaTo}>
-                {M.ctaLabel}
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Button>
-
-            <p className="text-base text-foreground/85">
-              {TEKS_KISAH.beranda}{' '}
-              <Link to="/kisah" className="font-medium text-primary underline underline-offset-4">{TEKS_KISAH.berandaAjak}</Link>
-            </p>
-            <p className="text-sm text-muted-foreground">
-              Mendampingi siswa?{' '}
-              <Link to="/guru-bk" className="font-medium text-primary underline underline-offset-4">Guru BK</Link>
-              {' '}atau{' '}
-              <Link to="/orang-tua" className="font-medium text-primary underline underline-offset-4">orang tua</Link>
-            </p>
-
+      </section>
+      <section className="mx-auto max-w-[680px] px-6 pb-20 pt-10">
+        <h2 className="font-tegas text-3xl font-bold [font-stretch:86%]">{B.bawah}</h2>
+        <p className="mt-6 text-xl leading-relaxed text-white">{M.sub}</p>
+        <div className="mt-6 space-y-5 text-lg leading-[1.75] text-white/85">{M.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+        <div className="mt-6">
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1.5 text-sm text-primary underline underline-offset-4 hover:opacity-80 transition-opacity"
+                  className="inline-flex items-center gap-1.5 min-h-11 text-base text-white/85 underline underline-offset-4 hover:opacity-80 transition-opacity"
                 >
                   <BookOpen className="w-4 h-4" />
                   {M.depthLabel}
@@ -132,10 +84,10 @@ const Hero = () => {
                 </div>
               </DialogContent>
             </Dialog>
-          </motion.div>
         </div>
-      </div>
-    </section>
+        <p className="mt-6 border-t border-white/20 pt-6 text-base text-white/85">Mendampingi siswa? <Link to="/guru-bk" className="underline underline-offset-4">Guru BK</Link> atau <Link to="/orang-tua" className="underline underline-offset-4">orang tua</Link>. Mau lihat datanya? <Link to="/insight" className="underline underline-offset-4">Dunia kerja sekarang</Link>.</p>
+      </section>
+    </div>
   );
 };
 

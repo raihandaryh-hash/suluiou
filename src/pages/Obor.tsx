@@ -16,6 +16,8 @@ import { periksaDistress } from "@/lib/distress";
 import { hariIni } from "@/lib/penanggalan";
 import { idBaru } from "@/lib/lingkar";
 import { bacaObor, benang, bibit, bukaRantai, kemasRantai, LS_BIBIT, pesanWa, sambung, selaraskanObor, selesai, simpanObor, hapusObor, sudahDikerjakan, type Hasil, type Kebaikan, type Rantai } from "@/lib/obor";
+import { TEKS_CAHAYA } from "@/data/cahayaContent";
+import { LS_AWAL_OBOR } from "@/lib/seratus";
 import { track } from "@/lib/track";
 import { waBagi } from "@/components/pendamping/bagian";
 import { H1, H2, kedua, kotak, Pilihan, Ruang, senyap, utama } from "@/components/pendamping/buku";
@@ -63,9 +65,10 @@ export default function Obor() {
   );
 }
 function Memilih({ masuk, ganti, K, onMulai, onBuka }: { masuk?: Rantai; ganti?: Kebaikan; K: Kebaikan[]; onMulai: (k: Kebaikan) => void; onBuka: (id: string) => void }) {
+  const [awal] = useState(() => { try { const x = JSON.parse(localStorage.getItem(LS_AWAL_OBOR) ?? "null") as { berat: IdBerat; aksi: string } | null; return x && x.berat in BERAT ? x : null; } catch { return null; } });
   const [mau, setMau] = useState(false), buka = mau || !masuk; // tautan terbaca sesudah layar pertama
   const [siapa, setSiapa] = useState(""), [lain, setLain] = useState("");
-  const [berat, setBerat] = useState<IdBerat | "">(""), [aksi, setAksi] = useState(""), [sendiri, setSendiri] = useState("");
+  const [berat, setBerat] = useState<IdBerat | "">(awal?.berat ?? ""), [aksi, setAksi] = useState(""), [sendiri, setSendiri] = useState(awal?.aksi ?? "");
   const s = lain.trim() || siapa, a = sendiri.trim() || aksi, akhir = masuk?.r.at(-1), S = selesai(K);
   return (
     <div className="space-y-10">
@@ -89,11 +92,11 @@ function Memilih({ masuk, ganti, K, onMulai, onBuka }: { masuk?: Rantai; ganti?:
             {berat === "sedih" && <p className="leading-relaxed text-[hsl(var(--ink-deep))]/80">{T.sedih} <Link to="/bila-tidak-baik-baik-saja" className="underline underline-offset-4">{T.sedihTombol}</Link></p>}</section>}
           {s && berat && <section className="space-y-4"><H2>{T.aksi}</H2>
             <Pilihan label={T.aksi} opsi={BERAT[berat].aksi.map((v) => ({ v, label: v }))} nilai={sendiri.trim() ? [] : [aksi]} onUbah={(v) => { setAksi(v); setSendiri(""); }} />
-            <Input aria-label={T.aksiSendiri} placeholder={T.aksiSendiri} maxLength={140} className={cn("h-12", kotak)} value={sendiri} onChange={(e) => setSendiri(e.target.value)} />
-            <Button size="lg" className={utama} disabled={!a} onClick={() => onMulai({ id: ganti?.id ?? idBaru(), d: hariIni(), siapa: s, berat, aksi: a, ...(masuk ? { dari: masuk } : ganti?.dari ? { dari: ganti.dari } : {}) })}>{T.berangkat}</Button></section>}
+            <Input aria-label={T.aksiSendiri} placeholder={T.aksiSendiri} maxLength={200} className={cn("h-12", kotak)} value={sendiri} onChange={(e) => setSendiri(e.target.value)} />
+            <Button size="lg" className={utama} disabled={!a} onClick={() => { try { localStorage.removeItem(LS_AWAL_OBOR); } catch { /* abaikan */ } onMulai({ id: ganti?.id ?? idBaru(), d: hariIni(), siapa: s, berat, aksi: a, ...(masuk ? { dari: masuk } : ganti?.dari ? { dari: ganti.dari } : {}) }); }}>{T.berangkat}</Button></section>}
         </>
       )}
-      {S.length > 0 && <section className="border-t border-[hsl(var(--garis))] pt-8"><H2>{T.riwayat}</H2><ul className="mt-4 divide-y divide-white/15">{S.slice(0, 20).map((k) => <li key={k.id}><button type="button" className="w-full py-3 text-left leading-relaxed underline-offset-4 hover:underline" onClick={() => onBuka(k.id)}>{T.untuk(k.siapa)}: {sudahDikerjakan(k.aksi).replace(/^./, (h) => h.toLowerCase())}</button></li>)}</ul></section>}
+      {S.length > 0 && <section className="border-t border-[hsl(var(--garis))] pt-8"><H2>{T.riwayat}</H2><ul className="mt-4 divide-y divide-[hsl(var(--garis))]">{S.slice(0, 20).map((k) => <li key={k.id}><button type="button" className="w-full py-3 text-left leading-relaxed underline-offset-4 hover:underline" onClick={() => onBuka(k.id)}>{T.untuk(k.siapa)}: {sudahDikerjakan(k.aksi).replace(/^./, (h) => h.toLowerCase())}</button></li>)}</ul></section>}
     </div>
   );
 }
@@ -153,6 +156,7 @@ function Menyala({ k, K, simpan, onHapus, uid, onLagi, onJalan }: { k: Kebaikan;
         <div className="flex flex-col gap-3 sm:flex-row">
           {k.banyak && k.banyak !== "satu" && <Button size="lg" className={utama} onClick={() => onJalan(k)}>{T.jalan}</Button>}
           <Button size="lg" variant="outline" className={kedua} onClick={onLagi}>{T.lagi}</Button>
+          {k.hasil !== "belum" && !tertekan.cocok && <Button asChild size="lg" variant="outline" className={kedua}><Link to={`/cahaya?j=obor&a=${k.berat}`}>{TEKS_CAHAYA.tombol}</Link></Button>}
           <Button asChild size="lg" variant="ghost" className={senyap}><Link to="/kisah">{TEKS_KISAH.dariObor}</Link></Button>
         </div>
         <Button variant="ghost" className={senyap} onClick={() => onHapus(k.id)}>{T.hapus}</Button>
