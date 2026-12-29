@@ -14,6 +14,8 @@ import { bacaFase } from "@/lib/perangkat";
 import { hariIni } from "@/lib/penanggalan";
 import { bekalKenali, muatPerjalanan, susunProposal } from "@/lib/proposalDiri";
 import { keadaan30 } from "@/lib/rencana30";
+import { susunTangga } from "@/lib/tangga";
+import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { cn } from "@/lib/utils";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
@@ -76,11 +78,11 @@ export default function RencanaAksi() {
 
   if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
 
-  const H = R.rumus.hilman, saran: Record<string, string[]> = { kesesuaian: bekal, kembangkan: skill }, kali = keadaan30(form, hariIni())?.jumlah ?? 0;
+  const H = R.rumus.hilman, saran: Record<string, string[]> = { kesesuaian: bekal, kembangkan: skill }, kali = keadaan30(form, hariIni())?.jumlah ?? 0, ulangT = susunTangga(form, hariIni())?.kini?.ulang ?? "", langkahTangga = ulangT && ulangT[0].toUpperCase() + ulangT.slice(1);
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 text-[#22304a] md:pt-14">
       <header><h1 className={cn(tegas, "text-[2.7rem] leading-[0.98] md:text-6xl")}>{T.judul}</h1><p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{T.isi}</p></header>
-      <Rantai30 f={isi} onUbah={setForm} saran={langkahJB} />
+      <Rantai30 f={isi} onUbah={setForm} saran={[[T.dari, langkahJB], [TEKS_TANGGA.dariRencana, langkahTangga]]} />
       <TandaSimpan status={status} onUlangi={() => void simpan()} />
 
       <details className={lipat} open={!form.r30_mulai || undefined}><summary className={kepala}>{T.renungan}<Panah /></summary>
@@ -99,7 +101,7 @@ export default function RencanaAksi() {
       <section className="rounded-[28px] bg-[#dff3ea] p-5 md:p-8"><h2 className={cn(tegas, "text-3xl leading-none")}>{T.doa}</h2><p className="mt-4 text-lg leading-relaxed">{R.doa.pengantar}</p><div className="mt-5"><Ayat arab={R.doa.ayatArab} terjemah={R.doa.ayatTerjemah} rujukan={R.doa.ayatRujukan} /></div><p className="mt-5 text-lg leading-relaxed">{R.doa.setelah}</p>
         <details className="group mt-3"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-lg font-semibold underline underline-offset-4 [&::-webkit-details-marker]:hidden">{T.baca}</summary><p className="mt-2 text-lg leading-relaxed">{R.doa.istianah}</p><p className="mt-3 text-lg leading-relaxed">{track === "mahasiswa_iou" ? R.doa.khidmahNudgeDewasa : R.doa.khidmahNudge}</p></details></section>
 
-      <div className="flex flex-wrap items-center gap-4"><Link to="/proposal-diri" className={cn(utama, "inline-flex items-center")}>{T.lanjut}{kali > 0 ? ` (${kali} kali)` : ""}</Link><Link to="/ringkasan" className={cn(kecil, "inline-flex items-center")}>{T.surat}</Link></div>
+      <div className="flex flex-wrap items-center gap-4"><Link to="/proposal-diri" className={cn(utama, "inline-flex items-center")}>{T.lanjut}{kali > 0 ? ` (${kali} kali)` : ""}</Link><Link to="/ringkasan" className={cn(kecil, "inline-flex items-center")}>{T.surat}</Link><Link to="/tangga" className={cn(kecil, "inline-flex items-center")}>{TEKS_TANGGA.dariJalan}</Link></div>
       <section className="border-t-2 border-[#22304a]/15 pt-5"><h2 className="text-lg font-semibold">{T.dasar}</h2><ul className="mt-2 space-y-2 text-base leading-snug">{T.dasarIsi.map((x) => <li key={x.u}>{x.t} <a href={x.u} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{x.s}</a></li>)}</ul></section>
     </main>
   );

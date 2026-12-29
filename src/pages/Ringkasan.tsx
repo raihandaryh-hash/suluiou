@@ -157,15 +157,15 @@ export default function Ringkasan() {
     return (
       <main className="mx-auto max-w-2xl px-4 py-16 text-center">
         <h1 className="font-[Outfit] text-2xl font-bold text-[hsl(var(--ink-deep))]">
-          Refleksimu belum tersimpan
+          Suratnya masih kosong
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Mulai dulu refleksimu di Kenali Dirimu untuk bisa membuat surat ini.
+          Surat ini disusun dari yang kamu tulis sendiri. Isi satu saja dari tiga tempat ini, lalu kembali ke sini.
         </p>
-        <div className="mt-6">
-          <Button asChild>
-            <Link to="/kenali-dirimu">Mulai Refleksi →</Link>
-          </Button>
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <Button asChild><Link to="/jalan-bakti">Rancang jalanku</Link></Button>
+          <Button asChild variant="outline"><Link to="/kenali-dirimu">Kenali diriku</Link></Button>
+          <Button asChild variant="outline"><Link to="/rencana-aksi">Tulis rencana tiga puluh hari</Link></Button>
         </div>
       </main>
     );

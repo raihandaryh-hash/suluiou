@@ -6,7 +6,7 @@ import { alurKelas, hitungTema, kelasPas, laporKegiatan, laporSemester, layanan,
 import { KASUS, KHAWATIR } from "@/data/pendampingContent";
 import { bekalKenali, muatPerjalanan, type ProposalDiri } from "@/lib/proposalDiri";
 
-const P = (x: Partial<ProposalDiri> = {}): ProposalDiri => ({ identitas: "", tanya: "", diri: [], bekal: { kompetensi: [], alasan: "", sering: [] }, arah: { medan: [], peran: [], rumusan: [] }, langkah: [], lembar: null, adaIsi: true, ...x });
+const P = (x: Partial<ProposalDiri> = {}): ProposalDiri => ({ identitas: "", tanya: "", diri: [], bekal: { kompetensi: [], alasan: "", sering: [] }, arah: { medan: [], peran: [], rumusan: [] }, langkah: [], tangga: [], tanggaInti: [], lembar: null, adaIsi: true, ...x });
 const lembar = { kulihat: "Tiap kemarau sumur di kampungku kering 😢", kupunya: "sabar", kubangun: "Rumah air", menghidupi: "", mingguini: "Bicara dengan Bu Ani", khawatir: "biaya", minta: "" };
 const jawab = (x: Partial<Jawaban> = {}): Jawaban => ({ v: 1, j: "jawab", id: "j1", ke: "s1", u: "ortu", n: "Ibu", s: "khawatir", w: ["biaya"], d: "2027-01-10", ...x });
 

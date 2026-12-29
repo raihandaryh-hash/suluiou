@@ -14,7 +14,9 @@ export interface KirimanLembar { v: 1; j: "lembar"; id: string; u: Pembaca; n: s
   /** Kelebihan yang sudah disebut orang terdekatnya. */
   o?: string[];
   /** Yang sudah ia kerjakan, dari Obor dan rantai tiga puluh hari. */
-  y?: string[] }
+  y?: string[];
+  /** Jalan panjangnya: puncak, yang sedang dibangun, yang sedang dipelajari. */
+  p?: string[] }
 export type Sikap = "dukung" | "tanya" | "khawatir";
 export interface Jawaban {
   v: 1; j: "jawab"; id: string; ke: string; u: Pembaca;
@@ -69,7 +71,7 @@ function bersih(x: Record<string, unknown>): Isi {
   const dasar = { v: 1 as const, id: T_(x.id, 24), u: pembaca(x.u), n: T_(x.n, 60), d: T_(x.d, 10) };
   if (x.j === "lembar") {
     const l = (x.l ?? {}) as Record<string, unknown>;
-    return { ...dasar, j: "lembar", l: Object.fromEntries(Object.keys(LEMBAR_KOSONG).map((k) => [k, T_(l[k], 4000)])) as Partial<Lembar>, i: T_(x.i, 1000), t: T_(x.t, 2000), o: D_(x.o, 200), y: D_(x.y, 300), ...(x.m === 1 ? { m: 1 as const } : {}) };
+    return { ...dasar, j: "lembar", l: Object.fromEntries(Object.keys(LEMBAR_KOSONG).map((k) => [k, T_(l[k], 4000)])) as Partial<Lembar>, i: T_(x.i, 1000), t: T_(x.t, 2000), o: D_(x.o, 200), y: D_(x.y, 300), p: D_(x.p, 300), ...(x.m === 1 ? { m: 1 as const } : {}) };
   }
   const s = x.s === "dukung" || x.s === "khawatir" ? x.s : "tanya";
   return { ...dasar, j: "jawab", ke: T_(x.ke, 24), s, k: T_(x.k, 1500), w: D_(x.w, 20) as IdKhawatir[], q: D_(x.q, 300), b: D_(x.b, 200), c: T_(x.c, 2000), kp: T_(x.kp, 80), a: D_(x.a, 60), ...(x.m === 1 ? { m: 1 as const } : {}) };
@@ -104,7 +106,7 @@ export function kataOrang(J: Jawaban[]): Array<{ apa: string; oleh: string[] }> 
 }
 export function susunKiriman(p: ProposalDiri, nama: string, u: Pembaca, tanggal: string, o: string[] = [], y: string[] = []): KirimanLembar {
   const l = lembarDari(p);
-  return { v: 1, j: "lembar", id: sidik(nama + JSON.stringify(l) + p.identitas + p.tanya), u, n: nama, l, ...(p.identitas ? { i: p.identitas } : {}), ...(p.tanya ? { t: p.tanya } : {}), ...(o.length ? { o } : {}), ...(y.length ? { y: y.slice(0, 5) } : {}), d: tanggal };
+  return { v: 1, j: "lembar", id: sidik(nama + JSON.stringify(l) + p.identitas + p.tanya), u, n: nama, l, ...(p.identitas ? { i: p.identitas } : {}), ...(p.tanya ? { t: p.tanya } : {}), ...(o.length ? { o } : {}), ...(y.length ? { y: y.slice(0, 5) } : {}), ...(p.tanggaInti?.length ? { p: p.tanggaInti } : {}), d: tanggal };
 }
 
 // ---------- jawaban yang diterima siswa ----------

@@ -15,6 +15,8 @@ import { TEKS_OBOR } from "@/data/oborContent";
 import { bacaKisah, bekalKisah, KUNCI_KISAH, type Catatan } from "@/lib/kisah";
 import { hariIni } from "@/lib/penanggalan";
 import { buktiRantai, type Isian } from "@/lib/rencana30";
+import { barisTangga, intiTangga } from "@/lib/tangga";
+import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { lembarBerisi, lembarUsang, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
@@ -136,6 +138,8 @@ export interface ProposalDiri {
   bekal: { kompetensi: string[]; alasan: string; sering: string[] };
   arah: { medan: string[]; peran: string[]; rumusan: Butir[] };
   langkah: Butir[];
+  /** Jalan panjang yang dihitung mundur dari puncaknya (src/lib/tangga.ts). */
+  tangga: string[]; tanggaInti: string[];
   /** Lembar dari alur Jalan Bakti; tampil paling atas dan menjadi isi pesan WhatsApp. */
   lembar: Lembar | null;
   /** Rencana di Jalan Bakti sudah berubah sejak lembar ini ditulis. */
@@ -187,13 +191,14 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
     langkah.unshift({ label: RA_LABELS.aksi30 ?? "Rencana Aksi 30 Hari", isi: langkahJB });
   }
 
+  const tangga = barisTangga(m.r as Isian, hariIni()), tanggaInti = intiTangga(m.r as Isian, hariIni());
   const identitas = teks(m.r[KUNCI_IDENTITAS]);
   const tanya = teks(m.r[KUNCI_TANYA]);
   const adaIsi =
     Boolean(lembar) ||
-    diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length > 0 ||
+    diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length + tangga.length > 0 ||
     Boolean(identitas || tanya || bekal.alasan);
-  return { identitas, tanya, diri, bekal, arah, langkah, lembar, usang: lembarUsang(m.j.alur, m.j.langkah), adaIsi };
+  return { identitas, tanya, diri, bekal, arah, langkah, lembar, tangga, tanggaInti, usang: lembarUsang(m.j.alur, m.j.langkah), adaIsi };
 }
 
 /**
@@ -279,6 +284,7 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
     if (p.identitas) baris.push("", p.identitas);
     tambah(TEKS_OBOR.proposal, buktiKerja(p).slice(0, 4).map((x) => `- ${x}`));
     alurBakti.lembar.bagian.forEach(([k, judul]) => tambah(judul, [(l[k] ?? "").trim()]));
+    tambah(TEKS_TANGGA.proposalJudul, p.tanggaInti ?? []);
     tambah(B.bicara, [p.tanya]);
     return [...baris, ...penutup].join("\n");
   }
@@ -295,6 +301,7 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
     p.arah.medan.length || p.arah.peran.length ? B.arahCatatan : "",
   ]);
   tambah(B.langkah, p.langkah.map((l) => `${l.label}: ${l.isi}`));
+  tambah(TEKS_TANGGA.proposalJudul, p.tanggaInti ?? []);
   tambah(B.bicara, [p.tanya]);
   return [...baris, ...penutup].join("\n");
 }

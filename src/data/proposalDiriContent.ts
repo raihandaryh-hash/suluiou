@@ -18,7 +18,8 @@ export const proposalDiriContent = {
     kata: ["Tanya satu orang tentang kelebihanmu", "Jawabannya muncul di lembar ini, dengan namanya.", "/kenali-dirimu#cermin"],
     lembar: ["Tulis rencananya di Jalan Bakti", "Termasuk bagian yang paling sering ditanya: dari mana hidupnya.", "/jalan-bakti"],
     rantai: ["Mulai tiga puluh hari", "Tiap hari yang kamu kerjakan ikut tercatat di sini.", "/rencana-aksi"],
-  } as Record<"bukti" | "kata" | "lembar" | "rantai", [string, string, string]> },
+    tangga: ["Tunjukkan sejauh apa jalanmu bisa sampai", "Puncaknya, dan apa yang kamu bangun semester ini untuk ke sana.", "/tangga"],
+  } as Record<"bukti" | "kata" | "lembar" | "rantai" | "tangga", [string, string, string]> },
   judul: "Proposal untuk Ayah dan Ibu",
   // Peran selain siswa (INTENT_KANON butir 8): pembaca = siapa pun yang ingin diajak bicara.
   judulUmum: "Proposal Diri untuk orang yang ingin kuajak bicara",

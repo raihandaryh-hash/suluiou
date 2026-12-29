@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { BANTUAN, KHAWATIR, SIFAT, TEKS_CERMIN as C, TEKS_LINGKAR as T, type IdKhawatir } from "@/data/pendampingContent";
-import { BagianLembar, Bukti, Tulisan } from "@/components/pendamping/Lembar";
+import { TEKS_TANGGA } from "@/data/tanggaContent";
+import { BagianLembar, Bukti, Jalan, Tulisan } from "@/components/pendamping/Lembar";
 import { alamatBagi } from "@/lib/alamat";
 import { yangDigali } from "@/lib/bahanBK";
 import { hariIni } from "@/lib/penanggalan";
@@ -117,6 +118,7 @@ function Baca({ k }: { k: KirimanLembar }) {
         <div className="space-y-6 px-5 py-7 md:px-10">
           {Boolean(k.y?.length) && <Bukti judul={T.sudahDikerjakan} isi={k.y!} />}
           {isi.map(([x, judul]) => <BagianLembar key={x} judul={judul}><Tulisan isi={k.l[x]!} /></BagianLembar>)}
+          {Boolean(k.p?.length) && <BagianLembar judul={TEKS_TANGGA.lembarJudul}><Jalan isi={k.p!.filter((x) => x.includes(": "))} /></BagianLembar>}
           {Boolean(k.o?.length) && <BagianLembar judul={T.kataOrang}><Tulisan isi={k.o!.join(", ")} /></BagianLembar>}
           {k.t && <BagianLembar judul={T.bicara}><Tulisan isi={k.t} /></BagianLembar>}
         </div>

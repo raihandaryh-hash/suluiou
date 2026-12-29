@@ -1,5 +1,6 @@
 // Ruang Guru BK: kegiatan yang pas untuk saat ini, layar kelas, laporan otomatis, siswa yang membagikan lembarnya,
 // tema yang mereka lihat, dan panduan bicara. Catatannya tinggal di perangkat guru (src/lib/lingkar.ts).
+import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Copy, MessageCircle, Presentation, Printer } from "lucide-react";
@@ -105,6 +106,7 @@ export default function GuruBK() {
           {DASAR.map((x) => <p key={x.url} className="leading-relaxed">{x.isi} <a className="text-primary underline underline-offset-4" href={x.url} target="_blank" rel="noopener noreferrer">{x.sumber}</a></p>)}
           <p className="leading-relaxed text-muted-foreground">{BATAS}</p>
           <Link className={tautan + " inline-block"} to="/insight">Data kondisi BK dan dunia kerja</Link>
+          <Link className={tautan + " block"} to="/tangga">{TEKS_TANGGA.judul}</Link><p className="leading-relaxed">{TEKS_TANGGA.dewasa}</p>
           <Link className={tautan + " block"} to="/jalan-bakti">{T.sendiri}</Link>
         </Bagian>
 

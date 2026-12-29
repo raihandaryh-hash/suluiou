@@ -16,10 +16,11 @@ import { alamatBagi } from "@/lib/alamat";
 import { bacaJawaban, kataOrang, kemas, selaraskanJawaban, susunKiriman, type Jawaban, type Pembaca } from "@/lib/lingkar";
 import { hariIni } from "@/lib/penanggalan";
 import { TEKS_CERMIN, TEKS_LINGKAR as TL } from "@/data/pendampingContent";
+import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { TEKS_OBOR } from "@/data/oborContent";
 import { cn } from "@/lib/utils";
 import { kecil, tegas, utama } from "@/components/pendamping/gayaKampung";
-import { BagianLembar as Bagian, Bukti, Tulisan } from "@/components/pendamping/Lembar";
+import { BagianLembar as Bagian, Bukti, Jalan, Tulisan } from "@/components/pendamping/Lembar";
 import LatihanBicara from "@/components/pendamping/LatihanBicara";
 import { buktiRantai, type Isian } from "@/lib/rencana30";
 import IsiJawaban from "@/components/pendamping/IsiJawaban";
@@ -151,7 +152,7 @@ export default function ProposalDiri() {
   );
   const bukti = buktiKerja(proposal), diri = proposal.diri.filter((x) => x.label !== TEKS_OBOR.proposal);
   // Yang membuat lembarnya lebih meyakinkan, satu per satu. Tidak ada yang wajib.
-  const kurang = ([[!proposal.lembar, "lembar"], [!bukti.length, "bukti"], [!kata.length, "kata"], [bukti.length > 0 && !rantai30, "rantai"]] as Array<[boolean, keyof typeof T.kuat.butir]>).filter(([x]) => x).map(([, k]) => k);
+  const kurang = ([[!proposal.lembar, "lembar"], [!bukti.length, "bukti"], [!kata.length, "kata"], [bukti.length > 0 && !rantai30, "rantai"], [!proposal.tangga.length, "tangga"]] as Array<[boolean, keyof typeof T.kuat.butir]>).filter(([x]) => x).map(([, k]) => k);
 
   return (
     <div className="py-8 text-[#22304a] md:py-14 print:bg-white print:py-0">
@@ -201,6 +202,8 @@ export default function ProposalDiri() {
               )}
 
               {proposal.langkah.length > 0 && <Bagian judul={T.bagian.langkah}>{proposal.langkah.map((l) => <Baris key={l.label} label={l.label} isi={l.isi} />)}</Bagian>}
+
+              {proposal.tangga.length > 0 && <Bagian judul={TEKS_TANGGA.proposalJudul}><Jalan isi={proposal.tangga} /></Bagian>}
 
               {proposal.tanya && <Bagian judul={T.bagian.bicara}><Tulisan isi={proposal.tanya} /></Bagian>}
 
