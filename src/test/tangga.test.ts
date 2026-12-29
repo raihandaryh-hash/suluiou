@@ -28,3 +28,10 @@ describe("tangga", () => {
     for (const x of BEKAL_DUNIA) expect(x.u).toMatch(/^(https:\/\/|\/)/);
   });
 });
+import { anakku, puncakUntukAI, simpanAnakku } from "@/lib/tangga";
+describe("tangga khas", () => {
+  const f = { t_puncak: "kampus", t_kelas: "10", t_sejak: "2026-12-30", t_bidang: "jual" }, A = [1, 2, 3, 4, 5].map((n) => ({ bangun: `Karya ${n}`, belajar: ["a", "b", "c"], ulang: "latih" })), g = { ...f, t_ai: simpanAnakku(f, A) };
+  it("dipakai untuk puncak dan bidang yang sama, lalu kembali ke tangga umum bila diganti", () => { expect(susunTangga(g, "2026-12-30")!.kini!.bangun).toBe("Karya 1"); expect(anakku({ ...g, t_bidang: "kode" })).toBeNull(); expect(susunTangga({ ...g, t_bidang: "kode" }, "2026-12-30")!.kini!.bangun).not.toBe("Karya 1"); });
+  it("simpanan rusak tidak merusak tangga", () => { for (const x of ["{", "null", '{"s":"kampus|jual","a":[{}]}']) expect(susunTangga({ ...f, t_ai: x }, "2026-12-30")!.pijak.length).toBe(5); });
+  it("Jalan Bakti menerima puncak dan anak tangga sekarang; kosong bila belum memilih", () => { expect(puncakUntukAI(f, "2026-12-30")).toMatch(/kampus terbaik dunia.*kelas 10/i); expect(puncakUntukAI({}, "2026-12-30")).toBe(""); });
+});

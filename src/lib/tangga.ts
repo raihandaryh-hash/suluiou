@@ -14,13 +14,26 @@ export function semester(kelas: number, kini: string): Semester[] {
   for (let i = 0; i < n; i++) { o.push({ kelas: k, sem: s, mulai: s === 1 ? `Juli ${y}` : `Januari ${y + 1}`, nama: namaSem(k, s, k > 12 ? lulus++ : 0) }); if (s === 1) s = 2; else { s = 1; y++; if (k <= 12) k++; } }
   return o;
 }
+/** Lima anak tangga yang ditulis ulang dari cerita siswa. Hanya berlaku untuk puncak dan bidang yang sama saat ditulis. */
+export interface Anakku { bangun: string; belajar: string[]; ulang: string }
+const sidikTangga = (f: Isian) => [(f.t_lain ?? "").trim() || f.t_puncak || "", f.t_bidang ?? ""].join("|");
+export const simpanAnakku = (f: Isian, a: Anakku[]): string => JSON.stringify({ s: sidikTangga(f), a });
+export function anakku(f: Isian): Anakku[] | null {
+  try { const x = JSON.parse(f.t_ai || "null") as { s: string; a: Anakku[] } | null; return x && x.s === sidikTangga(f) && x.a?.length === 5 && x.a.every((y) => y.bangun && y.ulang && y.belajar?.length === 3) ? x.a : null; } catch { return null; }
+}
+/** Satu baris untuk AI di Jalan Bakti: ke mana ia menuju dan ia sedang di mana. */
+export function puncakUntukAI(f: Isian, kini: string): string {
+  const t = susunTangga(f, kini), k = kelasKini(f, kini); if (!t) return "";
+  return `${t.puncak}. Ia ${k <= 12 ? `kelas ${k}` : "sudah lulus sekolah"} dan paling suka ${BIDANG[t.bidang].label.toLowerCase()}.${t.kini ? ` Yang sedang ia bangun: ${t.kini.bangun}` : ""}`;
+}
 export interface Pijak { ke: number; judul: string; bangun: string; belajar: string[]; ulang: string; kapan: Semester; keadaan: "sudah" | "kini" | "nanti"; bukti: string }
 export interface Tangga { puncak: string; id: IdPuncak | null; bidang: IdBidang; pijak: Pijak[]; kini: Pijak | null }
 export function susunTangga(f: Isian, kini: string): Tangga | null {
   const id = (f.t_puncak in PUNCAK ? f.t_puncak : null) as IdPuncak | null, puncak = (f.t_lain ?? "").trim() || (id ? PUNCAK[id].judul : ""), b = f.t_bidang as IdBidang, k = kelasKini(f, kini);
   if (!puncak || !BIDANG[b] || !k) return null;
   const t = Math.max(0, Math.min(5, Math.floor(Number(f.t_tahap)) || 0)), S = semester(k, kini), sisa = 5 - t;
-  const pijak = BIDANG[b].anak.map(([bangun, belajar, ulang], i): Pijak => ({ ke: i, judul: ANAK_TANGGA[i].judul, bangun, belajar, ulang, kapan: S[i < t ? 0 : Math.floor(((i - t) * S.length) / sisa)], keadaan: i < t ? "sudah" : i === t ? "kini" : "nanti", bukti: (f[`t_bukti${i}`] ?? "").trim() }));
+  const punyaku = anakku(f)?.map((x): [string, string[], string] => [x.bangun, x.belajar, x.ulang]);
+  const pijak = (punyaku ?? BIDANG[b].anak).map(([bangun, belajar, ulang], i): Pijak => ({ ke: i, judul: ANAK_TANGGA[i].judul, bangun, belajar, ulang, kapan: S[i < t ? 0 : Math.floor(((i - t) * S.length) / sisa)], keadaan: i < t ? "sudah" : i === t ? "kini" : "nanti", bukti: (f[`t_bukti${i}`] ?? "").trim() }));
   return { puncak, id, bidang: b, pijak, kini: pijak[t] ?? null };
 }
 /** Baris untuk Proposal Diri dan lembar yang dibaca orang tua. */
@@ -30,7 +43,7 @@ export function barisTangga(f: Isian, kini: string): string[] {
 }
 /** Versi pendek untuk tautan orang tua. */
 export const intiTangga = (f: Isian, kini: string): string[] => barisTangga(f, kini).filter((x) => /^(Puncaknya|Sekarang|Yang sedang)/.test(x));
-const CIRI: Array<[IdBidang, RegExp]> = [["benda", /memperbaiki|servis|bengkel|merakit|mesin/i], ["tanam", /bertani|beternak|kebun(?!,)|ternak/i], ["rawat", /merawat/i], ["ajar", /mengajar/i], ["jual", /jualan|masak|menjahit|dagang/i], ["cerita", /menulis|menggambar|video|desain/i], ["hitung", /berhitung|matematika/i], ["ilmu", /mengaji/i], ["kode", /komputer|aplikasi|coding|ngoprek|koding/i]];
+const CIRI: Array<[IdBidang, RegExp]> = [["coba", /percobaan|eksperimen|meneliti|penasaran|suka tanya|sains/i], ["benda", /memperbaiki|servis|bengkel|merakit|mesin/i], ["tanam", /bertani|beternak|kebun(?!,)|ternak/i], ["rawat", /merawat/i], ["ajar", /mengajar/i], ["jual", /jualan|masak|menjahit|dagang/i], ["cerita", /menulis|menggambar|video|desain/i], ["hitung", /berhitung|matematika/i], ["ilmu", /mengaji/i], ["kode", /komputer|aplikasi|coding|ngoprek|koding/i]];
 /** Usul bidang dari yang sudah ditandai di Jalan Bakti. Siswa tetap yang memilih. */
 export const usulBidang = (bekal: string[]): IdBidang[] => CIRI.filter(([, r]) => bekal.some((b) => b !== "Halaman, kebun, atau sawah" && r.test(b))).map(([k]) => k).slice(0, 3);
 /** Keadaan yang ditunjuk siswa, tersimpan sebagai teks "hp,waktu". Tidak ikut ke Proposal Diri atau lembar orang tua. */

@@ -3,7 +3,7 @@
 // «harus ada something that is sustainable for the future … like AI»; contohnya portofolio sejak kelas 1 SMA, aplikasi untuk UMKM yang awalnya gratis lalu berbayar, kemudian beasiswa.
 // Tiap anak tangga berguna sendiri: kalau pintu puncaknya tidak terbuka, yang sudah dibangun tetap milik siswa. Menambah bidang atau puncak cukup di berkas ini.
 export type IdPuncak = "kampus" | "dunia" | "usaha" | "temu" | "pimpin";
-export type IdBidang = "kode" | "benda" | "jual" | "ajar" | "rawat" | "tanam" | "cerita" | "hitung" | "ilmu";
+export type IdBidang = "kode" | "benda" | "jual" | "ajar" | "rawat" | "tanam" | "cerita" | "hitung" | "ilmu" | "coba";
 export interface Fakta { t: string; s: string; u: string }
 export interface Puncak { judul: string; arti: string; dicari: string; tertutup: string; fakta: Fakta[] }
 /** [yang dibangun, yang dipelajari, latihan sepuluh menit yang bisa diulang] */
@@ -101,6 +101,12 @@ export const BIDANG: Record<IdBidang, Bidang> = {
     ["Tiga usaha yang kamu bantu membaca catatan jualannya.", ["pembukuan", "menjelaskan angka", "menentukan harga jasa"], "buat satu grafik kecil"],
     ["Analisis data terbuka BPS dengan Python, terbit berbahasa Inggris, dan satu lomba data.", ["Python", "machine learning", "matematika lanjut"], "pelajari satu bagian Python"],
     ["Tim data desa: tiap keputusan punya angkanya.", ["memimpin tim", "menjaga data orang", "kebijakan publik"], "ajari satu orang membaca grafik"] ] },
+  coba: { label: "Mencoba dan meneliti", arah: "AI bisa menebak jawabannya. Yang membuktikan tetap orang yang mau turun, mengukur, dan mengulang.", anak: [
+    ["Satu pertanyaan di sekitarmu yang kamu jawab dengan percobaan sendiri.", ["menulis pertanyaan yang bisa diuji", "mengukur dengan benda di rumah", "mencatat percobaan"], "ukur satu hal yang sama di jam yang sama"],
+    ["Hasil percobaanmu dipakai satu orang untuk mengubah caranya.", ["membandingkan dua cara dengan adil", "rata-rata dan grafik", "menjelaskan hasil ke orang awam"], "jelaskan satu hasil ukuranmu ke orang rumah"],
+    ["Satu alat atau jasa ukur yang dibayar sekolah, warung, atau kelompok tani.", ["merakit sensor sederhana", "menghitung biaya alat", "menguji ketelitian alat ukur"], "rapikan satu catatan ukuran"],
+    ["Satu penelitian kecil yang ikut lomba, dengan data berbulan-bulan dan ringkasan berbahasa Inggris.", ["membaca jurnal ilmiah", "statistik dasar", "memakai AI lalu memeriksa sumbernya"], "baca satu ringkasan penelitian"],
+    ["Kelompok peneliti muda di kampungmu yang meneruskan pertanyaannya.", ["membimbing adik kelas", "etika penelitian", "mencari dana penelitian"], "bantu satu adik kelas merancang percobaan"] ] },
   ilmu: { label: "Mengaji dan ilmu agama", arah: "Orang makin sering bertanya soal agama ke AI. Dibutuhkan orang yang bisa membuka kitabnya, lalu berkata mana yang benar dan mana yang keliru.", anak: [
     ["Satu surah yang kamu hafal, pahami, dan bisa jelaskan.", ["tajwid", "bahasa Arab dasar", "adab belajar"], "murajaah satu halaman"],
     ["Satu orang yang tadinya malu belajar mengaji, sekarang bisa.", ["mengajar pelan", "ilmu tajwid", "mendengarkan"], "dengarkan satu orang membaca"],
@@ -118,6 +124,8 @@ export const BEKAL_DUNIA: Array<{ judul: string; kenapa: string; di: string; u: 
 ];
 export const KELAS_TANGGA: Array<{ v: number; label: string }> = [{ v: 6, label: "Kelas 6" }, { v: 7, label: "Kelas 7" }, { v: 8, label: "Kelas 8" }, { v: 9, label: "Kelas 9" }, { v: 10, label: "Kelas 10" }, { v: 11, label: "Kelas 11" }, { v: 12, label: "Kelas 12" }, { v: 13, label: "Sudah lulus" }];
 export const TEKS_TANGGA = {
+  khas: { judul: "Bikin tangganya khas kamu", isi: "Yang di atas berlaku buat siapa saja. Ceritakan satu hal di sekitarmu, lalu Sulu menulis ulang kelima anak tangganya dari situ.", sudah: "Tangga ini dari ceritamu", sudahIsi: "Kalau ceritanya berubah, tulis ulang. Tangga umum masih ada.", tanya: "Apa yang mengusikmu, dan siapa yang kena?", contoh: "Misalnya: tomat bapakku sering dibuang karena harganya jatuh", tombol: "Tulis ulang tanggaku", ulang: "Tulis ulang lagi", tunggu: "Sebentar, dibaca dulu", umum: "Pakai tangga umum", catatan: "Ditulis AI dari ceritamu. Ubah atau tanyakan ke orang yang paham bidangnya.", masuk: "Masuk dulu, supaya Sulu bisa menulisnya.", masukTombol: "Masuk" },
+  cariBelajar: "Cari cara belajarnya",
   judul: "Sejauh apa kamu mau sampai?", isi: "Menolong satu orang di kampungmu dan sampai ke ujung dunia itu satu jalan yang sama. Pilih puncaknya dulu. Kita hitung mundur sampai hari ini.",
   puncak: "Puncakku", puncakLain: "Atau tulis puncakmu sendiri", contohLain: "Misalnya: masuk MIT, lalu bikin pabrik sensor di Garut", kelas: "Kamu sekarang di", bidang: "Kamu paling suka", tangga: "Tanggamu", kini: "Kamu di sini", sekarang: "Yang kamu bangun sekarang", pelajari: "Yang perlu kamu pelajari", bukti: "Bukti yang harus ada",
   buktiIsi: "Tulis, atau tempel tautan", sampai: "Sudah. Naik satu anak tangga", turun: "Kembali ke anak tangga sebelumnya", penuh: "Kamu sudah di puncak tanggamu. Dari sini orang lain mulai mendaki.", hari: "Jadikan tiga puluh hari", hariIsi: (u: string) => `Latihan kecilnya: ${u}.`,

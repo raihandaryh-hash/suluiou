@@ -9,8 +9,8 @@ import { bersihkanKonteks } from "./pesan.ts";
 /** Teks tetap yang dikirim ke model; dikecualikan dari samaran supaya contohnya tidak berubah. */
 export const ARAHAN_TETAP = [INTI, ...Object.values(TUGAS), SESUDAH_MENCOBA, PEMBACA_LAIN, PENGANTAR_BAHAN, UPAH_RESMI];
 
-export type Langkah = "gagasan" | "jalan" | "hidup" | "lembar" | "kampung";
-export const LANGKAH: Langkah[] = ["gagasan", "jalan", "hidup", "lembar", "kampung"];
+export type Langkah = "gagasan" | "jalan" | "hidup" | "lembar" | "kampung" | "tangga";
+export const LANGKAH: Langkah[] = ["gagasan", "jalan", "hidup", "lembar", "kampung", "tangga"];
 /** Benda yang bisa digambar di kampung; salinan src/kampung/rupa.ts, disamakan oleh uji. */
 export const RUPA_KAMPUNG = ["saung", "mural", "bengkel", "lapak", "papan", "kelas", "kebun", "panggung", "sumur", "perahu", "pohon", "lampu", "bacaan", "dapur", "lapangan", "klinik"];
 
@@ -30,6 +30,10 @@ export type Masukan = {
   angka: string[];
   subPicks: string[];
   rumusan: string;
+  /** Puncak yang dipilih siswa di Tangga, beserta kelas dan anak tangganya sekarang. */
+  puncak: string;
+  /** Lima anak tangga umum bidangnya, untuk ditulis ulang. */
+  tangga: string[];
   jalan: Rekam | null;
 };
 
@@ -49,16 +53,19 @@ export function bacaMasukan(body: unknown): Masukan {
     angka: daftar(b.angka, 5, 260),
     subPicks: larik(b.subPicks).filter((x): x is string => typeof x === "string" && x in BANK_BANGUN).slice(0, 3),
     rumusan: bersihkanKonteks(b.rumusan, 400),
+    puncak: bersihkanKonteks(b.puncak, 400, true),
+    tangga: daftar(b.tangga, 5, 400),
     jalan: b.jalan && typeof b.jalan === "object" ? rekam(b.jalan) : null,
   };
 }
 
 /** Yang ditulis pengguna sendiri; inilah yang diperiksa pagar keselamatan. */
-export const tulisanPengguna = (m: Masukan): string[] => [m.lihat, m.bantu, m.punya, m.keadaan, m.dicoba, m.rumusan, m.tempat];
+export const tulisanPengguna = (m: Masukan): string[] => [m.lihat, m.bantu, m.punya, m.keadaan, m.dicoba, m.rumusan, m.tempat, m.puncak];
 
 /** Kurang bahan untuk langkah ini → klien diminta melengkapi, model tidak dipanggil. */
 export function kurangIsi(langkah: Langkah, m: Masukan): boolean {
   if (langkah === "kampung") return !m.lihat || !m.punya;
+  if (langkah === "tangga") return !m.puncak || m.tangga.length !== 5;
   if (!m.lihat && !m.tantangan.length && !m.rumusan) return true;
   return langkah !== "gagasan" && !m.rumusan;
 }
@@ -73,6 +80,7 @@ function blokData(m: Masukan): string {
     `Yang ia lihat di sekitarnya: ${lihat || kosong}${m.bantu ? ` Yang ingin ia bantu: ${m.bantu}.` : ""}`,
     `Yang sudah ada padanya: ${m.punya || kosong}`,
     `Keadaannya sekarang: ${m.keadaan || kosong}`,
+    ...(m.puncak ? [`Jalan panjang yang ia pilih sendiri: ${m.puncak}`] : []),
     ...(m.dicoba ? [`Yang terjadi waktu ia mencoba: ${m.dicoba}`] : []),
     m.angka.length
       ? `ANGKA RESMI (BPS, tingkat kabupaten atau kota): ${m.angka.join(" ")} Pakai hanya bila menolong ceritanya.`
@@ -98,7 +106,8 @@ export function susunPesan(langkah: Langkah, m: Masukan, untukOrangTua: boolean)
     TUGAS[langkah] + (langkah === "lembar" && !untukOrangTua ? `\n${PEMBACA_LAIN}` : "")
       + (langkah === "jalan" && m.dicoba ? `\n${SESUDAH_MENCOBA}` : ""),
     bahan.length ? `<BAHAN>\n${PENGANTAR_BAHAN}\n${bahan.map((x) => `- ${x}`).join("\n")}\n</BAHAN>` : "",
-    langkah === "gagasan" || langkah === "kampung" ? "" : `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`,
+    langkah === "gagasan" || langkah === "kampung" || langkah === "tangga" ? "" : `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`,
+    langkah === "tangga" ? `<TANGGA UMUM>\n${m.tangga.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n</TANGGA UMUM>` : "",
     langkah === "hidup" || langkah === "lembar" ? blokJalan(m.jalan) || "JALAN belum disusun; pakai RUMUSAN dan DATA saja." : "",
     langkah === "hidup" || langkah === "lembar" ? UPAH_RESMI : "",
     blokData(m),
@@ -152,6 +161,7 @@ const WAJIB: Record<Langkah, Array<[string, number]>> = {
   hidup: [["nafkah", 1], ["belajar", 2], ["orang", 2], ["kuliah", 1], ["niat", 1]],
   lembar: [["lembar", 1]],
   kampung: [["kampung", 1]],
+  tangga: [["anak", 5]],
 };
 
 /** Jenis baris yang belum ada, untuk satu kali permintaan ulang yang menyebut kekurangannya. */
@@ -190,6 +200,11 @@ export function rapikanJawaban(langkah: Langkah, baris: Rekam[]): Rekam | null {
   if (langkah === "kampung") {
     const x = satu("kampung"), hasil = { minggu: teks(x.minggu, 260), tahun: teks(x.tahun, 260), sepuluh: teks(x.sepuluh, 260), rupa: RUPA_KAMPUNG.includes(String(x.rupa)) ? String(x.rupa) : "" };
     return hasil.minggu && hasil.sepuluh ? hasil : null;
+  }
+  if (langkah === "tangga") {
+    const anak = [1, 2, 3, 4, 5].map((n) => rekam(semua("anak").find((x) => Number(x.ke) === n)))
+      .map((x) => ({ bangun: teks(x.bangun, 260), belajar: daftarTeks(x.belajar, 3), ulang: teks(x.ulang, 200).replace(/\.$/, "") }));
+    return anak.every((x) => x.bangun && x.belajar.length === 3 && x.ulang) ? { anak } : null;
   }
   if (langkah === "gagasan") {
     const gagasan = semua("gagasan")
