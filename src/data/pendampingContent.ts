@@ -60,7 +60,7 @@ export const TEKS_LINGKAR = {
     bk: "Siswa ini membagikan rancangannya dan ingin mendengar pendapat Anda.",
     lain: "Penulisnya ingin mendengar pendapat Anda. Lembar ini ajakan mengobrol, belum keputusan.",
   },
-  tentangku: "Tentang dirinya",
+  tentangku: "Tentang dirinya", sudahDikerjakan: "Yang sudah ia kerjakan",
   kataOrang: "Kelebihannya menurut orang terdekat",
   bicara: "Yang ingin ia bicarakan",
   jawab: (n: string) => (n ? `Jawaban untuk ${n}` : "Jawaban Anda"),

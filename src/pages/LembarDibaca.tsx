@@ -8,12 +8,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { BANTUAN, KHAWATIR, SIFAT, TEKS_CERMIN as C, TEKS_LINGKAR as T, type IdKhawatir } from "@/data/pendampingContent";
+import { BagianLembar, Bukti, Tulisan } from "@/components/pendamping/Lembar";
 import { alamatBagi } from "@/lib/alamat";
 import { yangDigali } from "@/lib/bahanBK";
 import { hariIni } from "@/lib/penanggalan";
 import { bacaBuku, buka, idBaru, kemas, tulisBuku, type Jawaban, type KirimanLembar, type Sikap } from "@/lib/lingkar";
 import { track } from "@/lib/track";
-import { Bingkai, Isi, Judul, Pilih, useSalin, waBagi } from "@/components/pendamping/bagian";
+import { Bingkai, Judul, Pilih, useSalin, waBagi } from "@/components/pendamping/bagian";
 
 const ganti = <V,>(a: V[], v: V) => (a.includes(v) ? a.filter((x) => x !== v) : [...a, v]);
 
@@ -111,11 +112,14 @@ function Baca({ k }: { k: KirimanLembar }) {
   return (
     <Bingkai>
       <Judul sub={T.pengantar[k.u]}>{ortu ? T.dari(k.n) : T.dariUmum(k.n)}</Judul>
-      <article className="space-y-6 rounded-lg border border-border bg-white px-5 py-7 md:px-9">
-        {k.i && <Isi label={T.tentangku}>{k.i}</Isi>}
-        {isi.map(([x, judul]) => <Isi key={x} label={judul}>{k.l[x]}</Isi>)}
-        {Boolean(k.o?.length) && <Isi label={T.kataOrang}>{k.o!.join(", ")}</Isi>}
-        {k.t && <Isi label={T.bicara}>{k.t}</Isi>}
+      <article className="overflow-hidden rounded-[28px] border-[2.5px] border-[#22304a] bg-white text-[#22304a]">
+        {k.i && <header className="bg-[#ffc22e] px-5 py-7 md:px-10 md:py-9"><p className="text-lg font-semibold">{T.tentangku}</p><h2 className="mt-2 font-tulis !text-[1.9rem] !font-bold !leading-[1.15] md:!text-[2.6rem]">{k.i}</h2></header>}
+        <div className="space-y-6 px-5 py-7 md:px-10">
+          {Boolean(k.y?.length) && <Bukti judul={T.sudahDikerjakan} isi={k.y!} />}
+          {isi.map(([x, judul]) => <BagianLembar key={x} judul={judul}><Tulisan isi={k.l[x]!} /></BagianLembar>)}
+          {Boolean(k.o?.length) && <BagianLembar judul={T.kataOrang}><Tulisan isi={k.o!.join(", ")} /></BagianLembar>}
+          {k.t && <BagianLembar judul={T.bicara}><Tulisan isi={k.t} /></BagianLembar>}
+        </div>
       </article>
       <p className="mt-3 text-sm text-muted-foreground">{T.catatanAman}</p>
 

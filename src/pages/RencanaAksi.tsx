@@ -1,16 +1,20 @@
+// Rencana Bakti: satu langkah tiga puluh hari lebih dulu, renungan dan pertanyaan yang lebih panjang menyusul. Isian lamanya tetap di kunci yang sama.
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ChevronDown } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserTrack } from "@/hooks/useUserTrack";
 import { rencanaAksiContent as R } from "@/data/rencanaAksiContent";
 import { DALIL_ANFAL_60_TERBUKA } from "@/data/flags";
+import Rantai30 from "@/components/pendamping/Rantai30";
+import { kecil, tegas, utama } from "@/components/pendamping/gayaKampung";
+import { TEKS_30 as T } from "@/data/rencana30Content";
 import { bacaFase } from "@/lib/perangkat";
+import { hariIni } from "@/lib/penanggalan";
+import { bekalKenali, muatPerjalanan, susunProposal } from "@/lib/proposalDiri";
+import { keadaan30 } from "@/lib/rencana30";
+import { cn } from "@/lib/utils";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 
@@ -24,40 +28,11 @@ function buildEmptyForm(): FormState {
   return f;
 }
 
-function SectionHeader({ title }: { title: string }) {
-  return (
-    <div className="mb-5">
-      <h2 className="font-heading text-xl font-semibold text-foreground">{title}</h2>
-    </div>
-  );
-}
-
-function AyatBlock({
-  arab,
-  terjemah,
-  rujukan,
-  tone = "primary",
-}: {
-  arab: string;
-  terjemah: string;
-  rujukan: string;
-  tone?: "primary" | "soft";
-}) {
-  return (
-    <div
-      className={
-        tone === "primary"
-          ? "rounded-xl border border-border bg-secondary/40 px-5 py-5 space-y-3"
-          : "rounded-xl border border-border bg-secondary/30 px-5 py-5 space-y-3"
-      }
-    >
-      <p dir="rtl" lang="ar" className="text-2xl leading-loose text-foreground text-right">
-        {arab}
-      </p>
-      <p className="text-base italic text-foreground/90 leading-relaxed">{terjemah}</p>
-      <p className="text-xs text-muted-foreground">{rujukan}</p>
-    </div>
-  );
+const lipat = "group rounded-[22px] border-2 border-[#22304a] bg-white px-5 py-2 md:px-7", kepala = "flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold leading-snug [&::-webkit-details-marker]:hidden", isian = "mt-2 w-full rounded-2xl border-2 border-[#22304a] bg-white px-4 py-3 text-lg";
+const Panah = () => <ChevronDown aria-hidden className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />;
+const Alinea = ({ t }: { t: string }) => <>{t.split("\n\n").map((p) => <p key={p} className="text-lg leading-relaxed">{p}</p>)}</>;
+function Ayat({ arab, terjemah, rujukan }: { arab: string; terjemah: string; rujukan: string }) {
+  return <figure><p dir="rtl" lang="ar" className="text-right text-[1.75rem] leading-[2.1] [font-family:Amiri,serif] md:text-[2.2rem]">{arab}</p><blockquote className="mt-3 text-xl leading-snug">{terjemah}</blockquote><figcaption className="mt-2 text-base">{rujukan}</figcaption></figure>;
 }
 
 export default function RencanaAksi() {
@@ -69,9 +44,9 @@ export default function RencanaAksi() {
   const [ulang, setUlang] = useState(0);
   const { status, simpan } = useSimpanOtomatis({ tabel: "phase_5_action_plan", kunciLokal: LS_KEY, uid, data: form, siap: muat === "siap" });
 
-  // Echo flags (do not prefill)
-  const [hasInventory, setHasInventory] = useState(false);
-  const [hasSkills, setHasSkills] = useState(false);
+  // Yang pernah ditulis siswa atau dibilang orang tentangnya, untuk dipakai lagi dengan satu ketukan.
+  const [bekal, setBekal] = useState<string[]>([]), [langkahJB, setLangkahJB] = useState(""), [skill, setSkill] = useState<string[]>([]);
+  useEffect(() => { if (authLoading) return; let hidup = true; void muatPerjalanan(uid).then((m) => { if (!hidup) return; const p = susunProposal(m); setBekal(bekalKenali(m).slice(0, 5)); setSkill(p.bekal.kompetensi.slice(0, 8)); setLangkahJB((p.lembar?.mingguini ?? "").trim() || (typeof m.j.langkah === "string" ? m.j.langkah.trim() : "")); }).catch(() => undefined); return () => { hidup = false; }; }, [uid, authLoading]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -79,35 +54,13 @@ export default function RencanaAksi() {
     (async () => {
       try {
         if (uid) {
-          const [p2a, p2b, p5] = await Promise.all([
-            bacaFase("phase_2a_inventory", uid),
-            bacaFase("phase_2b_skills", uid),
-            bacaFase("phase_5_action_plan", uid),
-          ]);
+          const p5 = await bacaFase("phase_5_action_plan", uid);
           if (p5.error) throw p5.error;
-          const a = (p2a.data?.data ?? {}) as Record<string, string>;
-          const b = (p2b.data?.data ?? {}) as { selected?: string[] };
-          setHasInventory(Object.values(a).some((v) => (v ?? "").trim().length > 0));
-          setHasSkills((b.selected ?? []).length > 0);
           const saved = (p5.data?.data ?? {}) as FormState;
           setForm({ ...buildEmptyForm(), ...saved });
         } else {
           const raw = localStorage.getItem(LS_KEY);
           if (raw) setForm({ ...buildEmptyForm(), ...JSON.parse(raw) });
-        }
-        // Seed aksi30 dari langkah Jalan Bakti (Gerakan 3) bila masih kosong
-        try {
-          const jbRaw = localStorage.getItem("jalan_bakti_v1");
-          if (jbRaw) {
-            const langkah = (JSON.parse(jbRaw) as { langkah?: string })?.langkah;
-            if (typeof langkah === "string" && langkah.trim()) {
-              setForm((prev) =>
-                (prev.aksi30 ?? "").trim() ? prev : { ...prev, aksi30: langkah.trim() },
-              );
-            }
-          }
-        } catch {
-          /* abaikan */
         }
         setMuat("siap");
       } catch (e) {
@@ -117,207 +70,37 @@ export default function RencanaAksi() {
     })();
   }, [uid, authLoading, ulang]);
 
-  const aksi30Required = useMemo(
-    () =>
-      R.form.gerak
-        .flatMap((g) => g.fields)
-        .find((f) => (f as { key: string }).key === "aksi30"),
-    [],
-  );
-
-  function update(key: string, value: string) {
-    setForm((p) => ({ ...p, [key]: value }));
-  }
-
-  async function handleSave() {
-    if (!(form.aksi30 ?? "").trim()) {
-      toast.error("Lengkapi dulu Rencana Aksi 30 Harimu");
-      return;
-    }
-    if (await simpan()) toast.success(R.ui.savedToast);
-    else toast.error(R.ui.errorToast);
-  }
+  const update = (key: string, value: string) => setForm((p) => ({ ...p, [key]: value }));
+  // Rencana lama yang ditulis sebelum ada rantai menjadi langkah pertamanya, tanpa mengetik ulang.
+  const isi = useMemo<FormState>(() => (form.aksi30?.trim() && !form.r30_apa?.trim() && !form.r30_kapan ? { ...form, r30_apa: form.aksi30.trim() } : form), [form]);
 
   if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
 
-  const H = R.rumus.hilman;
-
+  const H = R.rumus.hilman, saran: Record<string, string[]> = { kesesuaian: bekal, kembangkan: skill }, kali = keadaan30(form, hariIni())?.jumlah ?? 0;
   return (
-    <main className="container mx-auto px-6 py-12 max-w-2xl">
-      <h1 className="font-heading text-2xl font-bold text-foreground">{R.ui.pageTitle}</h1>
+    <main className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 text-[#22304a] md:pt-14">
+      <header><h1 className={cn(tegas, "text-[2.7rem] leading-[0.98] md:text-6xl")}>{T.judul}</h1><p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{T.isi}</p></header>
+      <Rantai30 f={isi} onUbah={setForm} saran={langkahJB} />
+      <TandaSimpan status={status} onUlangi={() => void simpan()} />
 
-      <Separator className="my-8" />
+      <details className={lipat} open={!form.r30_mulai || undefined}><summary className={kepala}>{T.renungan}<Panah /></summary>
+        <div className="space-y-5 pb-6 pt-2"><Alinea t={R.pembuka.teks} /><Ayat arab={R.pembuka.ayatArab} terjemah={R.pembuka.ayatTerjemah} rujukan={R.pembuka.ayatRujukan} /><Alinea t={R.pembuka.penutupTeks} /></div></details>
+      <details className={lipat}><summary className={kepala}>{T.rumus}<Panah /></summary>
+        <div className="space-y-5 pb-6 pt-2"><Alinea t={R.rumus.pengantar} /><Ayat arab={R.rumus.ayatArab} terjemah={R.rumus.ayatTerjemah} rujukan={R.rumus.ayatRujukan} /><p className="text-lg leading-relaxed">{R.rumus.tafsir}</p>{R.rumus.portfolioFraming.map((p) => <p key={p} className="text-lg leading-relaxed">{p}</p>)}
+          {DALIL_ANFAL_60_TERBUKA && <div className="space-y-3"><p className="text-lg leading-relaxed">{H.teks}</p><Ayat arab={H.dalil2Arab} terjemah={H.dalil2Terjemah} rujukan="" /><p className="text-lg leading-relaxed">{H.jembatan}</p></div>}
+          <label className="block text-lg font-semibold">{R.rumus.refleksiPrompt}<span className="block text-base font-normal">{R.rumus.refleksiHint}</span><Textarea rows={3} className={isian} value={form.portfolioMoment} onChange={(e) => update("portfolioMoment", e.target.value)} /></label></div></details>
 
-      {/* ── PEMBUKA ── */}
-      <section className="space-y-4">
-        <SectionHeader title={R.ui.pembukaSectionTitle} />
-        {R.pembuka.teks.split("\n\n").map((p, i) => (
-          <p key={i} className="text-base leading-relaxed text-foreground/90">
-            {p}
-          </p>
-        ))}
-        <AyatBlock
-          arab={R.pembuka.ayatArab}
-          terjemah={R.pembuka.ayatTerjemah}
-          rujukan={R.pembuka.ayatRujukan}
-        />
-        {R.pembuka.penutupTeks.split("\n\n").map((p, i) => (
-          <p key={i} className="text-base leading-relaxed text-foreground/90">
-            {p}
-          </p>
-        ))}
-      </section>
+      <section><h2 className={cn(tegas, "text-3xl leading-none")}>{T.susul}</h2><p className="mt-2 text-lg leading-snug">{T.susulIsi}</p>
+        <div className="mt-4 space-y-3">{R.form.gerak.map((g) => { const F = (g.fields as Array<{ key: string; label: string; prompt: string; framing?: string }>).filter((x) => x.key !== "aksi30" && x.key !== "pendamping"), n = F.filter((x) => form[x.key]?.trim()).length; return <details key={g.title} className={lipat}><summary className={kepala}><span>{g.title === "Komitmen" ? "Niat dan doa" : g.title}<span className="ml-2 text-base font-normal">{n} dari {F.length}</span></span><Panah /></summary>
+          <div className="space-y-7 pb-6 pt-2">{F.map((x) => <div key={x.key}><label className="block text-lg font-semibold" htmlFor={`ra-${x.key}`}>{x.prompt}</label>{x.framing && <p className="mt-1 text-base leading-snug">{x.framing}</p>}
+            {(saran[x.key] ?? []).length > 0 && <div className="mt-2"><p className="text-base">{T.punyamu}</p><ul className="mt-1.5 flex flex-wrap gap-2">{saran[x.key].filter((b) => !(form[x.key] ?? "").includes(b)).map((b) => <li key={b}><button type="button" onClick={() => update(x.key, [form[x.key]?.trim(), b].filter(Boolean).join(". "))} className="min-h-11 rounded-2xl border-2 border-dashed border-[#22304a] px-3.5 py-1.5 text-left text-base leading-snug hover:bg-[#fff3cf]">{b}</button></li>)}</ul></div>}
+            <Textarea id={`ra-${x.key}`} rows={2} className={isian} value={form[x.key] ?? ""} onChange={(e) => update(x.key, e.target.value)} /></div>)}</div></details>; })}</div></section>
 
-      <Separator className="my-10" />
+      <section className="rounded-[28px] bg-[#dff3ea] p-5 md:p-8"><h2 className={cn(tegas, "text-3xl leading-none")}>{T.doa}</h2><p className="mt-4 text-lg leading-relaxed">{R.doa.pengantar}</p><div className="mt-5"><Ayat arab={R.doa.ayatArab} terjemah={R.doa.ayatTerjemah} rujukan={R.doa.ayatRujukan} /></div><p className="mt-5 text-lg leading-relaxed">{R.doa.setelah}</p>
+        <details className="group mt-3"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-lg font-semibold underline underline-offset-4 [&::-webkit-details-marker]:hidden">{T.baca}</summary><p className="mt-2 text-lg leading-relaxed">{R.doa.istianah}</p><p className="mt-3 text-lg leading-relaxed">{track === "mahasiswa_iou" ? R.doa.khidmahNudgeDewasa : R.doa.khidmahNudge}</p></details></section>
 
-      {/* ── RUMUS ── */}
-      <section className="space-y-4">
-        <SectionHeader title={R.ui.rumusSectionTitle} />
-        {R.rumus.pengantar.split("\n\n").map((p, i) => (
-          <p key={i} className="text-base leading-relaxed text-foreground/90">
-            {p}
-          </p>
-        ))}
-        <AyatBlock
-          arab={R.rumus.ayatArab}
-          terjemah={R.rumus.ayatTerjemah}
-          rujukan={R.rumus.ayatRujukan}
-        />
-        <div className="rounded-xl border border-border bg-secondary/40 px-5 py-4">
-          <p className="text-base italic text-foreground/90 leading-relaxed">{R.rumus.tafsir}</p>
-        </div>
-        {R.rumus.portfolioFraming.map((p, i) => (
-          <p key={i} className="text-base leading-relaxed text-foreground/90">
-            {p}
-          </p>
-        ))}
-
-        {/* Aside: kekuatan (QS Al-Anfal: 60) */}
-        {DALIL_ANFAL_60_TERBUKA && (
-        <div className="rounded-xl border border-border bg-secondary/30 px-5 py-5 space-y-3 text-sm">
-          <p className="text-foreground/90 leading-relaxed">{H.teks}</p>
-          <p dir="rtl" lang="ar" className="text-xl leading-loose text-foreground text-right">
-            {H.dalil2Arab}
-          </p>
-          <p className="italic text-foreground/90 leading-relaxed">{H.dalil2Terjemah}</p>
-          <p className="text-foreground/90 leading-relaxed">{H.jembatan}</p>
-        </div>
-        )}
-
-        {/* Refleksi */}
-        <div className="space-y-2 pt-2">
-          <p className="text-base text-foreground/90 leading-relaxed">{R.rumus.refleksiPrompt}</p>
-          <p className="text-sm text-muted-foreground">{R.rumus.refleksiHint}</p>
-          <Textarea
-            value={form.portfolioMoment}
-            onChange={(e) => update("portfolioMoment", e.target.value)}
-            placeholder="Tulis sebebasnya..."
-            className="min-h-[120px]"
-          />
-        </div>
-      </section>
-
-      <Separator className="my-10" />
-
-      {/* ── FORM ── */}
-      <section className="space-y-6">
-        <SectionHeader title={R.ui.formSectionTitle} />
-        <p className="text-base leading-relaxed text-foreground/90">{R.form.pengantar}</p>
-
-        {R.form.gerak.map((g, gi) => (
-          <div key={gi} className="space-y-5 pt-2">
-            <h3 className="font-heading text-base font-semibold text-foreground">{g.title}</h3>
-            {g.fields.map((f) => {
-              const fd = f as {
-                key: string;
-                label: string;
-                prompt: string;
-                hint?: string;
-                framing?: string;
-                keystone?: boolean;
-                required?: boolean;
-              };
-              const showCue =
-                (fd.key === "kesesuaian" || fd.key === "kembangkan") &&
-                ((fd.key === "kesesuaian" && hasInventory) ||
-                  (fd.key === "kembangkan" && hasSkills));
-              return (
-                <div
-                  key={fd.key}
-                  className={
-                    fd.keystone
-                      ? "space-y-2 rounded-xl border-2 border-[hsl(var(--torch-gold))] bg-secondary/40 p-4"
-                      : "space-y-2"
-                  }
-                >
-                  <label className="block">
-                    <span className="font-medium text-foreground">
-                      {fd.label}
-                      {fd.required && (
-                        <span className="ml-1 text-[hsl(var(--torch-gold))]">*</span>
-                      )}
-                    </span>
-                    {fd.hint && (
-                      <span className="block text-xs text-muted-foreground mt-0.5">{fd.hint}</span>
-                    )}
-                  </label>
-                  <p className="text-sm text-muted-foreground">{fd.prompt}</p>
-                  {showCue && (
-                    <p className="text-xs italic text-muted-foreground">
-                      Kamu sudah mengenali bekal & keterampilanmu di tahap sebelumnya.
-                    </p>
-                  )}
-                  {fd.framing && (
-                    <p className="text-sm italic text-muted-foreground">{fd.framing}</p>
-                  )}
-                  <Textarea
-                    value={form[fd.key] ?? ""}
-                    onChange={(e) => update(fd.key, e.target.value)}
-                    placeholder="Tulis sebebasnya..."
-                    className="min-h-[100px]"
-                  />
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </section>
-
-      <Separator className="my-10" />
-
-      {/* ── DOA ── */}
-      <section className="space-y-4">
-        <SectionHeader title={R.ui.doaSectionTitle} />
-        <p className="text-base leading-relaxed text-foreground/90">{R.doa.pengantar}</p>
-        <AyatBlock
-          arab={R.doa.ayatArab}
-          terjemah={R.doa.ayatTerjemah}
-          rujukan={R.doa.ayatRujukan}
-        />
-        <p className="text-base leading-relaxed text-foreground/90">{R.doa.setelah}</p>
-        <div className="rounded-xl border border-border bg-secondary/40 px-5 py-4">
-          <p className="text-base text-foreground/90 leading-relaxed">{R.doa.istianah}</p>
-        </div>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          💡 {track === 'mahasiswa_iou' ? R.doa.khidmahNudgeDewasa : R.doa.khidmahNudge}
-        </p>
-      </section>
-
-      {/* ── SAVE ── */}
-      <div className="flex flex-col items-center gap-3 pt-8 pb-4">
-        <Button onClick={handleSave} disabled={status === "sedang"} size="lg">
-          {status === "sedang" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          {R.ui.saveLabel}
-        </Button>
-        <TandaSimpan status={status} onUlangi={() => void simpan()} />
-      </div>
-
-      {/* ── CTA MAJU → Ringkasan Perjalanan ── */}
-      <div className="flex flex-col items-center gap-2 pb-12">
-        <Button asChild variant="outline" size="lg">
-          <Link to="/ringkasan">{R.ui.nextCtaLabel}</Link>
-        </Button>
-      </div>
+      <div className="flex flex-wrap items-center gap-4"><Link to="/proposal-diri" className={cn(utama, "inline-flex items-center")}>{T.lanjut}{kali > 0 ? ` (${kali} kali)` : ""}</Link><Link to="/ringkasan" className={cn(kecil, "inline-flex items-center")}>{T.surat}</Link></div>
+      <section className="border-t-2 border-[#22304a]/15 pt-5"><h2 className="text-lg font-semibold">{T.dasar}</h2><ul className="mt-2 space-y-2 text-base leading-snug">{T.dasarIsi.map((x) => <li key={x.u}>{x.t} <a href={x.u} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{x.s}</a></li>)}</ul></section>
     </main>
   );
 }

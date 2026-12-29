@@ -13,6 +13,8 @@ import { bacaJawaban, KUNCI_JAWABAN, type Jawaban } from "@/lib/lingkar";
 import { bacaObor, bekalObor, baris, KUNCI_OBOR, selesai, type Kebaikan } from "@/lib/obor";
 import { TEKS_OBOR } from "@/data/oborContent";
 import { bacaKisah, bekalKisah, KUNCI_KISAH, type Catatan } from "@/lib/kisah";
+import { hariIni } from "@/lib/penanggalan";
+import { buktiRantai, type Isian } from "@/lib/rencana30";
 import { lembarBerisi, lembarUsang, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
@@ -156,7 +158,8 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
   const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: tanpaMerendah(teks(m.a[k])) })).filter((x) => x.isi);
   // Bukti lebih kuat daripada pengakuan, jadi diletakkan paling atas.
   const kerja = selesai((m.r[KUNCI_OBOR] ?? []) as Kebaikan[]).slice(0, 3).map(baris).join("\n");
-  if (kerja) diri.unshift({ label: TEKS_OBOR.proposal, isi: kerja });
+  const rantai30 = buktiRantai(m.r as Isian, hariIni()), bukti = [...(kerja ? kerja.split("\n") : []), ...(rantai30 ? [rantai30] : [])];
+  if (bukti.length) diri.unshift({ label: TEKS_OBOR.proposal, isi: bukti.join("\n") });
 
   const kompetensi = daftar(m.b.selected).map((id) => LABELS_2B[id] ?? id);
   const sering = seringDipraktikkan(m);
@@ -274,6 +277,7 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
     // Lembar sudah merangkum bekal, arah, dan langkah; rincian lamanya tetap ada di halaman dan versi cetak.
     const l = p.lembar;
     if (p.identitas) baris.push("", p.identitas);
+    tambah(TEKS_OBOR.proposal, buktiKerja(p).slice(0, 4).map((x) => `- ${x}`));
     alurBakti.lembar.bagian.forEach(([k, judul]) => tambah(judul, [(l[k] ?? "").trim()]));
     tambah(B.bicara, [p.tanya]);
     return [...baris, ...penutup].join("\n");
@@ -294,3 +298,6 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
   tambah(B.bicara, [p.tanya]);
   return [...baris, ...penutup].join("\n");
 }
+
+/** Yang sudah dikerjakan, dipisah dari cerita tentang diri: bukti dibaca lebih dulu. */
+export const buktiKerja = (p: ProposalDiri): string[] => (p.diri.find((x) => x.label === TEKS_OBOR.proposal)?.isi ?? "").split("\n").filter(Boolean);
