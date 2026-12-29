@@ -72,7 +72,7 @@ export default function JourneyBar() {
             const itemClass = cn(
               'group flex items-center gap-2 rounded-md px-1.5 py-2 sm:px-2 sm:py-1 font-heading text-sm transition-colors shrink-0',
               s.disabled
-                ? 'text-muted-foreground/70 opacity-50 pointer-events-none cursor-not-allowed'
+                ? 'text-muted-foreground opacity-50 pointer-events-none cursor-not-allowed'
                 : active
                   ? 'text-[hsl(var(--torch-gold))] font-semibold'
                   : 'text-muted-foreground hover:text-foreground',

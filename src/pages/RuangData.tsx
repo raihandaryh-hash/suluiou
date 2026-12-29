@@ -100,7 +100,7 @@ export default function RuangData() {
           ))}
         </div>
 
-        <p className="text-xs text-muted-foreground/80 mt-10 italic">
+        <p className="text-xs text-muted-foreground mt-10 italic">
           Daftar ini akan terus bertambah seiring konten Sulu berkembang.
         </p>
       </div>

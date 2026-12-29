@@ -1,7 +1,7 @@
 // Indonesia dari langit malam: satu titik satu desa atau kelurahan. Kamera bisa melayang, lalu turun ke satu kabupaten dan satu desa.
 // WebGL tanpa pustaka tambahan; di peramban tanpa WebGL dipakai kanvas biasa yang hanya digambar ulang saat kamera bergerak.
 import { useEffect, useRef, useState } from "react";
-import { muatTitik, type Titik } from "@/lib/seratus";
+import { muatTitik, type Titik } from "@/lib/tempat";
 
 export interface Sorot { kab?: string; desa?: number }
 export interface Nyala { kab: string; n: number; aku?: boolean }
@@ -27,7 +27,8 @@ export const tengah = (T: Titik, kab: string) => {
 export function Nusantara({ sorot, nyala, layang, dingin, redup = 1, label, className, onSiap }: { sorot?: Sorot; nyala?: Nyala[]; layang?: boolean; dingin?: boolean; redup?: number; label: string; className?: string; onSiap?: () => void }) {
   const el = useRef<HTMLCanvasElement>(null), atas = useRef<HTMLCanvasElement>(null), mau = useRef({ sorot, nyala, layang, redup, dingin }), [T, setT] = useState<Titik | null>(null), siap = useRef(onSiap);
   mau.current = { sorot, nyala, layang, redup, dingin }; siap.current = onSiap;
-  useEffect(() => { let h = true; muatTitik().then((x) => { if (h) setT(x); }, () => { /* langitnya kosong, isinya tetap terbaca */ }); return () => { h = false; }; }, []);
+  // Hiasan beranda dilewati bila siswa menyalakan hemat data atau jaringannya 2G; di kampung petanya tetap dimuat karena dipakai memilih desa.
+  useEffect(() => { const j = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection; if (mau.current.layang && (j?.saveData || /2g/.test(j?.effectiveType ?? ""))) return; let h = true; muatTitik().then((x) => { if (h) setT(x); }, () => { /* langitnya kosong, isinya tetap terbaca */ }); return () => { h = false; }; }, []);
   useEffect(() => {
     const c = el.current, c2 = atas.current; if (!T || !c || !c2) return;
     const diam = window.matchMedia("(prefers-reduced-motion: reduce)").matches, g2 = c2.getContext("2d")!, gl = c.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });

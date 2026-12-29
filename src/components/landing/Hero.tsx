@@ -1,14 +1,9 @@
 import { TEKS_TUMBUH } from "@/data/tumbuhContent";
-import { LangkahKu } from "@/components/pendamping/LangkahKu";
 import { TEKS_LANGKAHKU as TL } from "@/data/langkahkuContent";
-import { bacaHal } from "@/lib/hal";
-import { bacaKakak } from "@/lib/kakak";
-import { bacaLangkah, pernahDiSini, type Bacaan } from "@/lib/langkahku";
-import { bacaBuku } from "@/lib/lingkar";
-import { hariIni } from "@/lib/penanggalan";
-import { muatPerjalanan } from "@/lib/proposalDiri";
+import { pernahDiSini } from "@/lib/jejak";
+import type { Bacaan } from "@/lib/langkahku";
 import { TEKS_KISAH } from "@/data/kisahContent";
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TEKS_TEDUH } from "@/data/teduhContent";
 import { ArrowRight, BookOpen } from 'lucide-react';
@@ -23,8 +18,11 @@ import {
 } from '@/components/ui/dialog';
 import { mukadimahContent as M } from '@/data/mukadimahContent';
 import { useAuth } from '@/hooks/useAuth';
-import { bacaTempat } from '@/lib/seratus';
+import { bacaTempat } from '@/lib/tempat';
 import { KAMPUNG } from '@/data/kampungContent';
+
+// Orang baru tidak perlu mengunduh pembaca catatan.
+const LangkahKu = lazy(() => import('@/components/pendamping/LangkahKu').then((m) => ({ default: m.LangkahKu })));
 
 const Hero = () => {
   const [open, setOpen] = useState(false);
@@ -35,7 +33,7 @@ const Hero = () => {
   useEffect(() => {
     if (loading) return; let hidup = true;
     if (!uid && !pernahDiSini()) { setX(null); setBaca(false); return; }
-    void muatPerjalanan(uid).then((m) => { if (hidup) setX(bacaLangkah({ m, kini: hariIni(), hal: bacaHal(), desa: Boolean(bacaTempat()), guru: bacaBuku(), kakak: bacaKakak() })); }).catch(() => undefined).finally(() => { if (hidup) setBaca(false); });
+void import('@/lib/bacaanKu').then(({ bacaanKu }) => bacaanKu(uid)).then((b) => { if (hidup) setX(b); }).catch(() => undefined).finally(() => { if (hidup) setBaca(false); });
     return () => { hidup = false; };
   }, [uid, loading]);
   const tautan = 'inline-flex min-h-11 items-center text-base text-white/85 underline underline-offset-4 hover:text-white';
@@ -53,7 +51,7 @@ const Hero = () => {
         <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 pb-10">
           <div className={baca ? 'invisible' : 'duration-300 animate-in fade-in motion-reduce:animate-none'}>
           <h1 className={`max-w-[17ch] font-tegas font-extrabold leading-[1.02] tracking-[-0.015em] [font-stretch:80%] [text-wrap:balance] ${x ? 'text-[2.2rem] md:text-6xl' : 'text-[2.6rem] md:text-7xl'}`}>{x ? (x.anda ? TL.haloAnda : x.lama ? TL.lama : TL.halo) : M.hook}</h1>
-          {x ? <div className="mt-6"><LangkahKu x={x} /></div> : <><p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/85">{B.langit} {B.rumah}</p>
+          {x ? <div className="mt-6"><Suspense fallback={<div className="min-h-[15rem]" />}><LangkahKu x={x} /></Suspense></div> : <><p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/85">{B.langit} {B.rumah}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link to={M.ctaTo} className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] bg-[hsl(var(--torch-gold))] px-6 text-lg font-semibold text-[hsl(var(--ink-deep))] hover:bg-[#f3c65e]">{M.ctaLabel}<ArrowRight aria-hidden /></Link>
             <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{tempat ? KAMPUNG.pulang(tempat.desa?.[0]) : B.cari}<ArrowRight aria-hidden /></Link>

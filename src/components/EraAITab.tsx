@@ -39,7 +39,7 @@ export default function EraAITab() {
             className="w-full rounded-xl border border-border"
             loading="lazy"
           />
-          <figcaption className="text-xs text-muted-foreground/80 mt-2 italic">
+          <figcaption className="text-xs text-muted-foreground mt-2 italic">
             Sumber grafik: Anthropic Economic Index, "The Anthropic Economic Index" (Februari 2025).
             Persentase merujuk pada bagian percakapan dengan Claude yang terkait tiap kategori pekerjaan.
           </figcaption>
@@ -68,7 +68,7 @@ export default function EraAITab() {
         </p>
       </section>
 
-      <p className="text-xs text-muted-foreground/80 italic pb-6">
+      <p className="text-xs text-muted-foreground italic pb-6">
         Catatan: data augmentasi vs otomasi bergeser dari waktu ke waktu seiring perubahan cara orang
         memakai AI. Yang relatif stabil adalah polanya, bahwa pekerjaan kognitif paling bersinggungan
         dengan AI, dan bahwa augmentasi tetap menjadi pola pemakaian yang dominan.

@@ -50,7 +50,7 @@ function EntryCard({ entry, open, onToggle }: { entry: GlossaryEntry; open: bool
             );
           })}
           {entry.sumber && (
-            <p className="text-xs text-muted-foreground/80 pt-1 border-t border-border/40 mt-2">
+            <p className="text-xs text-muted-foreground pt-1 border-t border-border/40 mt-2">
               <span className="font-semibold">Sumber:</span> {entry.sumber}
             </p>
           )}
@@ -149,7 +149,7 @@ function DataTab({ query, setQuery }: { query: string; setQuery: (v: string) => 
             </ol>
           </section>
         ))}
-        <p className="text-xs text-muted-foreground/80 italic pb-6">
+        <p className="text-xs text-muted-foreground italic pb-6">
           Daftar ini akan terus bertambah seiring konten Sulu berkembang.
         </p>
       </div>
@@ -271,7 +271,7 @@ export default function Glossary() {
               ))}
             </div>
             <p className="mt-10 text-base"><Link to="/baca" className="font-semibold underline underline-offset-4">Cari istilah, angka, dan orangnya sekaligus di Rumah Baca</Link></p>
-            <p className="text-xs text-muted-foreground/80 mt-3">{glossaryIntro.note}</p>
+            <p className="text-xs text-muted-foreground mt-3">{glossaryIntro.note}</p>
           </>
         )}
       </div>

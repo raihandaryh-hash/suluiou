@@ -87,7 +87,7 @@ const CaasStep = () => {
         <p className="text-center text-xs text-muted-foreground mt-6">
           {terjawab} dari {total} terjawab
         </p>
-        <p className="text-center text-[11px] text-muted-foreground/80 mt-2">{instrumenAdaptasi.atribusi}</p>
+        <p className="text-center text-[11px] text-muted-foreground mt-2">{instrumenAdaptasi.atribusi}</p>
       </div>
 
       <footer className="bg-card border-t border-border sticky bottom-0">

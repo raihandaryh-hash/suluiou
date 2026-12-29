@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Shield, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -20,10 +19,8 @@ const AdminQuickAccess = ({ variant = 'floating' }: Props) => {
 
   if (variant === 'inline') {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border border-primary/30 bg-primary/5 p-4 mb-4"
+      <div
+        className="animate-in fade-in motion-reduce:animate-none rounded-xl border border-primary/30 bg-primary/5 p-4 mb-4"
       >
         <div className="flex items-start gap-3">
           <div className="rounded-lg bg-primary/15 p-2">
@@ -45,16 +42,13 @@ const AdminQuickAccess = ({ variant = 'floating' }: Props) => {
             </Link>
           </div>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.3 }}
-      className="fixed bottom-6 right-6 z-40"
+    <div
+      className="animate-in fade-in motion-reduce:animate-none fixed bottom-6 right-6 z-40"
     >
       <Link
         to="/admin"
@@ -64,7 +58,7 @@ const AdminQuickAccess = ({ variant = 'floating' }: Props) => {
         Buka Dashboard Fasilitator
         <ArrowRight className="w-4 h-4" />
       </Link>
-    </motion.div>
+    </div>
   );
 };
 

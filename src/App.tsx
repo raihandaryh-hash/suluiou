@@ -11,9 +11,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { AssessmentProvider } from "@/context/AssessmentContext";
 import { captureClassCodeFromUrl } from "@/lib/pendingClassCode";
 import Index from "./pages/Index";
-import Mukadimah from "./pages/Mukadimah";
 import BilaTidakBaikBaikSaja from "./pages/BilaTidakBaikBaikSaja";
-import IzinOrangTua from "./pages/IzinOrangTua";
 import AppLayout from "./components/AppLayout";
 // /join route is legacy and now redirects to /profile — JoinClass page is no longer rendered.
 import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
@@ -77,6 +75,8 @@ const AdminBridge = lazyAman(() => import("./pages/AdminBridge"));
 const LembarDibaca = lazyAman(() => import("./pages/LembarDibaca"));
 const Jawaban = lazyAman(() => import("./pages/Jawaban"));
 const GuruBK = lazyAman(() => import("./pages/GuruBK"));
+const Mukadimah = lazyAman(() => import("./pages/Mukadimah"));
+const IzinOrangTua = lazyAman(() => import("./pages/IzinOrangTua"));
 const Obor = lazyAman(() => import("./pages/Obor"));
 const Kisah = lazyAman(() => import("./pages/Kisah"));
 const Seratus = lazyAman(() => import("./pages/Seratus"));

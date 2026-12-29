@@ -148,7 +148,7 @@ function Penunjuk({ kini, terjauh, onPilih }: { kini: LangkahAlur; terjauh: Lang
                     ? "border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))] font-semibold text-[hsl(var(--ink-deep))]"
                     : s <= terjauh
                       ? "border-[hsl(var(--torch-gold))]/60 text-foreground"
-                      : "border-border text-muted-foreground/60",
+                      : "border-border text-muted-foreground",
                 )}
               >
                 {s < terjauh && s !== kini ? <Check className="h-3.5 w-3.5" aria-hidden /> : s}

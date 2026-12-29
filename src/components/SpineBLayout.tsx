@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import JourneyBar from '@/components/JourneyBar';
 import RequireAuth from '@/components/RequireAuth';
@@ -5,9 +6,10 @@ import { useAuth } from '@/hooks/useAuth';
 import { ASESMEN_DEWASA_TERBUKA, ASESMEN_TERBUKA } from '@/data/flags';
 import { ScratchpadPanel, ScratchpadFab } from '@/components/Scratchpad';
 import { cn } from '@/lib/utils';
-import PintuAkun from '@/components/PintuAkun';
 import { Lipat } from '@/components/alur/bagian';
 import { TEKS_PINTU } from '@/data/pintuMasukContent';
+
+const PintuAkun = lazy(() => import('@/components/PintuAkun'));
 
 type Phase = { num: number; label: string; href: string };
 
@@ -94,7 +96,7 @@ export default function SpineBLayout() {
             {!user && !loading && <p className="mx-auto mt-6 max-w-2xl px-6 text-[15px] text-foreground/80">{TEKS_PINTU.tamu}{' '}<Link to="/login" onClick={() => { try { sessionStorage.setItem('sulu.returnTo', pathname); } catch { /* abaikan */ } }} className="font-medium text-primary underline underline-offset-4">{TEKS_PINTU.tamuMasuk}</Link></p>}
             <Outlet />
             <div className="mx-auto mt-6 max-w-2xl px-6">
-              {user && <Lipat judul={TEKS_PINTU.judulAkun} nama="akun"><PintuAkun /></Lipat>}
+              {user && <Lipat judul={TEKS_PINTU.judulAkun} nama="akun"><Suspense fallback={null}><PintuAkun /></Suspense></Lipat>}
             </div>
           </div>
         </div>

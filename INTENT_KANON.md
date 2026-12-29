@@ -17,5 +17,6 @@ Asal: butir Sulu dari INTENT_KANON_IOU-OS (SINTESIS Neon 25 Nov 2026, dimodifika
    - Mulai dari keadaan orangnya. Dua orang dengan keadaan berbeda pantas mendapat jalan yang berbeda.
    - Beri arah yang jelas: apa sesudah ini, dan kenapa. Informasi tanpa arah hanya menambah tumpukan.
    - Tiap halaman bacaan berakhir di satu perbuatan (`Ujung`) sebelum menawarkan bacaan lain, dan berani menyuruh menutup layar. Dijaga `src/test/ujung.test.ts`.
+   - Yang kembali disambut dengan satu langkah yang dibaca dari catatannya sendiri (`src/lib/langkahku.ts`); janji ke orang lain didahulukan. Halaman isian bertanya menurut keadaan siswa dan menunjuk satu bagian yang masih kosong.
    - Tanpa penonton: tidak ada jumlah suka, peringkat, atau teguran karena absen.
    - Antar ke manusia. Sulu mengisi celah Guru BK, orang tua, dan guru, lalu mengembalikan anak itu kepada mereka.

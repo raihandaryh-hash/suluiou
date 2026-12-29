@@ -183,7 +183,7 @@ function EvanInsights() {
             <div className="bg-secondary/60 border border-border rounded-2xl p-5">
               <p className="font-heading font-bold text-3xl text-[hsl(var(--torch-gold))] leading-tight">{d.kondisi.highlight}</p>
               <p className="text-sm text-muted-foreground mt-1">{d.kondisi.highlightSub}</p>
-              <p className="text-xs text-muted-foreground/60 mt-2">{d.kondisi.highlightSource}</p>
+              <p className="text-xs text-muted-foreground mt-2">{d.kondisi.highlightSource}</p>
             </div>
             <TebakBatang tanya="Umur berapa yang paling banyak menganggur?" B={d.kondisi.ageChart.map((r) => ({ nama: r.age === '45+' ? '45 ke atas' : r.age, n: r.juta }))} satuan=" juta" catatan={d.kondisi.ageChartNote} />
             <div>
@@ -193,14 +193,14 @@ function EvanInsights() {
                   <div key={i} className="border-l-2 border-[hsl(var(--torch-gold))] pl-4 py-1">
                     <p className="text-sm font-semibold text-foreground">{k.label}</p>
                     <p className="text-sm text-muted-foreground leading-relaxed mt-0.5">{k.story}</p>
-                    <p className="text-[10px] text-muted-foreground/60 mt-1 italic"><SumberTeks teks={k.source} /></p>
+                    <p className="text-[10px] text-muted-foreground mt-1 italic"><SumberTeks teks={k.source} /></p>
                   </div>
                 ))}
               </div>
             </div>
             <div className="bg-secondary/40 border border-border rounded-xl p-4">
               <p className="text-sm text-foreground/80 leading-relaxed">{d.kondisi.neetNote}</p>
-              <p className="text-xs text-muted-foreground/70 mt-1">Sumber: {d.kondisi.neetSource}</p>
+              <p className="text-xs text-muted-foreground mt-1">Sumber: {d.kondisi.neetSource}</p>
             </div>
           </div>
 
@@ -311,7 +311,7 @@ function EvanInsights() {
               <div className="mt-3 text-center">
                 <p className="text-base text-foreground/90 leading-relaxed" dir="rtl">{d.survive.ayatAliImran.arabic}</p>
                 <p className="text-xs text-muted-foreground italic mt-1">{d.survive.ayatAliImran.translation}</p>
-                <p className="text-[10px] text-muted-foreground/60">{d.survive.ayatAliImran.ref}</p>
+                <p className="text-[10px] text-muted-foreground">{d.survive.ayatAliImran.ref}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -363,7 +363,7 @@ function EvanInsights() {
                 ))}
               </div>
             </div>
-            <p className="text-xs text-muted-foreground/70 italic">{d.ekosistem.projection}</p>
+            <p className="text-xs text-muted-foreground italic">{d.ekosistem.projection}</p>
           </div>
 
           {/* Footer dalil */}
@@ -507,7 +507,7 @@ export function StatCard({ card, persona }: { card: StatCardData; persona: Perso
 export function SectionHeader({ tag, headline, intro }: { tag?: string; headline?: string; intro?: string }) {
   return (
     <div className="mb-8">
-      {tag && <p className="text-xs font-medium tracking-wide text-muted-foreground/80 mb-2">{tag}</p>}
+      {tag && <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">{tag}</p>}
       {headline && <h2 className="font-heading font-semibold text-2xl md:text-3xl text-foreground tracking-tight leading-tight mb-3 max-w-2xl">{headline}</h2>}
       {intro && <p className="text-base md:text-lg text-foreground/80 max-w-2xl leading-relaxed">{intro}</p>}
     </div>
@@ -540,7 +540,7 @@ export function UsefulFeedback({ section, persona }: { section: string; persona:
   }
   return (
     <div className="container mx-auto px-6 max-w-4xl">
-      <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground/70 pb-2">
+      <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground pb-2">
         {vote ? (
           <span>Terima kasih!</span>
         ) : (
@@ -824,7 +824,7 @@ function StepProgress({ step }: { step: StepId }) {
                   ? 'border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))] text-[hsl(var(--ink-deep))] font-semibold'
                   : s < step
                     ? 'border-[hsl(var(--torch-gold))]/50 bg-[hsl(var(--torch-gold))]/10 text-foreground/70'
-                    : 'border-border text-muted-foreground/60',
+                    : 'border-border text-muted-foreground',
               )}
             >
               {s}

@@ -86,7 +86,7 @@ function NeetTable() {
       </div>
       <div className="mt-6 space-y-1 border-t border-border pt-4">
         <p className="text-xs text-muted-foreground">{M.neet.note}</p>
-        <p className="text-xs text-muted-foreground/70">
+        <p className="text-xs text-muted-foreground">
           Sumber<Cite id="mukadimah-neet-jumlah" />
         </p>
       </div>
@@ -113,7 +113,7 @@ function StepProgress({ step }: { step: StepId }) {
                   ? 'border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))] text-[hsl(var(--ink-deep))] font-semibold'
                   : s < step
                     ? 'border-[hsl(var(--torch-gold))]/50 bg-[hsl(var(--torch-gold))]/10 text-foreground/70'
-                    : 'border-border text-muted-foreground/60',
+                    : 'border-border text-muted-foreground',
               )}
             >
               {s}

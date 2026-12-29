@@ -954,8 +954,8 @@ function SkillMapViewIsi({ embedded = false, sorotLuar }: { embedded?: boolean; 
         </div>
 
         {/* Deklarasi V5 (provisional) — kejujuran soal batas peta ini */}
-        <p className="text-xs text-muted-foreground/80 leading-relaxed mt-4 italic">{skillMapDeklarasi.text}</p>
-        {skillMapDeklarasi.addendum && <p className="text-xs text-muted-foreground/80 leading-relaxed mt-2 italic">{skillMapDeklarasi.addendum}</p>}
+        <p className="text-xs text-muted-foreground leading-relaxed mt-4 italic">{skillMapDeklarasi.text}</p>
+        {skillMapDeklarasi.addendum && <p className="text-xs text-muted-foreground leading-relaxed mt-2 italic">{skillMapDeklarasi.addendum}</p>}
             </div>
           </div>
 

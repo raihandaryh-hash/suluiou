@@ -145,7 +145,7 @@ const SdsStep = () => {
         <div className="text-center text-xs text-muted-foreground mb-4">
           Total dipilih: {answeredAll} dari {totalAll}
         </div>
-        <p className="text-center text-[11px] text-muted-foreground/80 mb-4">{instrumenMinat.atribusi}</p>
+        <p className="text-center text-[11px] text-muted-foreground mb-4">{instrumenMinat.atribusi}</p>
       </div>
 
       <footer className="bg-card border-t border-border sticky bottom-0">
