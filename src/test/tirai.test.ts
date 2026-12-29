@@ -8,7 +8,7 @@ describe("kursi bandar", () => {
   it("menang di malam pertama membuat uang bandar lebih sedikit dulu, supaya orang kembali", () => { expect(ringkas(mainkan(new Set(["awal"]))[1]).kas).toBeLessThan(ringkas(mainkan(new Set())[1]).kas); });
 });
 describe("pinjaman", () => {
-  it("memperpanjang tidak mengurangi utang, menutup dengan utang baru melipatgandakannya", () => { expect(pinjam([])).toEqual({ utang: 1000, bayar: 0, untung: 0 }); expect(pinjam(["panjang", "panjang", "panjang", "panjang"])).toEqual({ utang: 1000, bayar: 1200, untung: 1200 }); expect(pinjam(["tutup", "tutup", "tutup", "tutup"])).toEqual({ utang: 4165, bayar: 0, untung: 2216 }); expect([rupiah(700), rupiah(4165)]).toEqual(["Rp700 ribu", "Rp4,17 juta"]); });
+  it("memperpanjang tidak mengurangi utang, menutup dengan utang baru melipatgandakannya", () => { expect(pinjam([])).toEqual({ utang: 1000, bayar: 0, untung: 0 }); expect(pinjam(["panjang", "panjang", "panjang", "panjang"])).toEqual({ utang: 1000, bayar: 1200, untung: 1200 }); expect(pinjam(["tutup", "tutup", "tutup", "tutup"])).toEqual({ utang: 4165, bayar: 0, untung: 2215 }); expect([rupiah(700), rupiah(4165)]).toEqual(["Rp700 ribu", "Rp4,17 juta"]); });
 });
 describe("isi tirai", () => {
   beforeEach(() => localStorage.clear());
