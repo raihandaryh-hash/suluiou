@@ -18,6 +18,7 @@ import { hitungTema, kelasPas, KELAS, laporKegiatan, laporSemester, layanan, lem
 import { bacaBuku, BUKU_KOSONG, gabungBuku, idBaru, kabarBerikut, kemas, tulisBuku, type BukuGuru, type CatatanKelas, type SiswaBerbagi } from "@/lib/lingkar";
 import { track } from "@/lib/track";
 import { Bagian, Bingkai, Isi, Judul, Pilih, useSalin, waBagi } from "@/components/pendamping/bagian";
+import TahunGuru from "@/components/pendamping/TahunGuru";
 import ModeKelas from "@/components/pendamping/ModeKelas";
 import PanduanBicara from "@/components/pendamping/PanduanBicara";
 
@@ -54,6 +55,8 @@ export default function GuruBK() {
           <button type="button" className="mt-3 min-h-11 text-left font-medium underline underline-offset-4" onClick={() => void salin(programSetahun(d, buku))}>{T.salinProgram}</button>
         </div>
         {jatuh.length > 0 && <a href="#siswa" className="mt-4 block rounded-lg border border-[hsl(var(--torch-gold))] bg-white px-5 py-4 font-medium">{T.jatuh}: {jatuh.map((s) => s.k.n || "Siswa").slice(0, 4).join(", ")}{jatuh.length > 4 ? ` dan ${jatuh.length - 4} lainnya` : ""}</a>}
+
+        <div className="mt-10"><TahunGuru d={d} /></div>
 
         <Bagian judul={T.kegiatan} ajak={T.kegiatanAjak} id="kegiatan">
           <Pilih label={T.kegiatan} opsi={KELAS.map((k) => ({ v: k, label: T.pilihan[k] }))} nilai={[K]} onUbah={(k) => { setK(k); setPilih(null); }} />

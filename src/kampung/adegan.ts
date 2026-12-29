@@ -147,7 +147,9 @@ export class Kampung {
   keMenara() { this.kini = null; const [x, z] = MENARA, d = this.lebar < this.tinggi ? 2.05 : 1.3; this.tujuan = { t: new THREE.Vector3(x, 4.7, z), p: new THREE.Vector3(x + 2.6 * d, 4.7 + 5 * d, z + 12.5 * d) }; }
   /** Benang antarwarga; kosong menyembunyikannya. */
   benang(L: Untai[], tebal = 1) { if (!this.jaring.g.parent) this.s.add(this.jaring.g); this.jaring.pasang(L, (w) => [TOKOH[w].x, 1.72 * TOKOH[w].s, TOKOH[w].z], tebal); }
-  suar(n: number) { this.api.atur(n); }
+  suar(n: number, langsung = false) { this.api.atur(n, langsung); }
+  /** Kayu baru masuk ke api: baranya naik, dan orang sekampung menoleh kegirangan. */
+  letup() { this.api.letup(); if (!this.p.diam) for (const w of this.W) if (Math.random() < 0.7) { w.lompat = 0.001; (w as Warga & { v?: number }).v = 0.06 + Math.random() * 0.05; } }
   keLokasi(l: IdLokasi) { if (l === "menara") { this.keMenara(); return; } this.kini = null; const [x, z] = LOKASI[l]; if (l === "angkot") { const d = this.lebar < this.tinggi ? 1.35 : 1.05; this.tujuan = { t: new THREE.Vector3(x + 0.05, 0.7, z + 0.6), p: new THREE.Vector3(x + 0.9 * d, 5.6 * d, z + 5.4 * d) }; return; } this.sudut(x, z + (l === "penunjuk" ? 0 : 2), l === "sekolah" ? -0.1 : 0.1, 1, l === "penunjuk" ? 15 : 20); }
   /** Berputar pelan mengelilingi kampung, untuk kisah yang diputar. */
   kelilingi(ya: boolean) { this.o.autoRotate = ya && !this.p.diam; this.o.autoRotateSpeed = 0.9; }
