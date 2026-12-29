@@ -8,6 +8,7 @@ import { kecil, tegas, tinta, utama } from "@/components/pendamping/gayaKampung"
 import { TEKS_CERITA } from "@/data/ceritaContent";
 import { ANAK_TANGGA, BEKAL_DUNIA, BIDANG, KELAS_TANGGA, PUNCAK, TEKS_TANGGA as T, type IdBidang, type IdPuncak } from "@/data/tanggaContent";
 import { SULIT, type IdSulit } from "@/data/teduhContent";
+import { TEKS_TUMBUH, TUMBUH, type KelasTumbuh } from "@/data/tumbuhContent";
 import { useAuth } from "@/hooks/useAuth";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import { bacaFase } from "@/lib/perangkat";
@@ -77,6 +78,7 @@ export default function Tangga() {
       <div className="mx-auto max-w-3xl space-y-10 px-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2"><p className="text-base">{T.simpan}</p><TandaSimpan status={status} onUlangi={() => void simpan()} /><Link to="/proposal-diri" className={garis}>{T.proposal}</Link></div>
         {M && <CeritaKu f={f} m={M} kini={d} atur={atur} />}
+        {kelas >= 6 && kelas <= 9 && <section className={cn(tinta, "rounded-[28px] bg-white p-5 md:p-8")}><h2 className={soal}>{TEKS_TUMBUH.siswa}</h2><p className="mt-3 font-tulis text-2xl font-bold leading-snug">{TUMBUH[kelas as KelasTumbuh].ajak}</p></section>}
         <Tokoh id={t.id} />
         {tahap < 2 && <section><h2 className={soal}>{T.dekat}</h2><p className="mt-3 text-lg leading-snug">{T.dekatIsi}</p><Link to="/seratus" className={cn(utama, "mt-4 inline-flex items-center")}>{T.cari}</Link></section>}
         {P && <section><h2 className={soal}>{T.fakta}</h2><ul className="mt-4 divide-y-2 divide-[#22304a]/15 border-y-2 border-[#22304a]/15">{P.fakta.map((x) => <li key={x.t} className="py-4"><p className="text-lg leading-snug">{x.t}</p>{x.u && <a href={x.u} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-base underline underline-offset-4">{x.s}</a>}</li>)}</ul><p className="mt-3 text-base leading-snug">{T.dicek}</p></section>}

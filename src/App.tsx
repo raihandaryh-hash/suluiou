@@ -87,6 +87,7 @@ const Baca = lazyAman(() => import("./pages/Baca"));
 const Berkas = lazyAman(() => import("./pages/Berkas"));
 const Teduh = lazyAman(() => import("./pages/Teduh"));
 const Tangga = lazyAman(() => import("./pages/Tangga"));
+const Tumbuh = lazyAman(() => import("./pages/Tumbuh"));
 const Kakak = lazyAman(() => import("./pages/Kakak"));
 const Tirai = lazyAman(() => import("./pages/Tirai"));
 const OrangTua = lazyAman(() => import("./pages/OrangTua"));
@@ -191,6 +192,7 @@ const App = () => {
             <Route path="/tirai/:id" element={<Tirai />} />
             <Route path="/teduh" element={<Teduh />} />
             <Route path="/tangga" element={<Tangga />} />
+            <Route path="/tumbuh" element={<Tumbuh />} />
             <Route path="/kakak" element={<Kakak />} />
             <Route path="/panggil" element={<Panggil />} />
             <Route path="/orang-tua" element={<OrangTua />} />

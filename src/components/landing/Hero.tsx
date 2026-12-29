@@ -1,3 +1,4 @@
+import { TEKS_TUMBUH } from "@/data/tumbuhContent";
 import { LangkahKu } from "@/components/pendamping/LangkahKu";
 import { TEKS_LANGKAHKU as TL } from "@/data/langkahkuContent";
 import { bacaHal } from "@/lib/hal";
@@ -107,7 +108,7 @@ const Hero = () => {
               </DialogContent>
             </Dialog>
         </div>
-        <p className="mt-6 border-t border-white/20 pt-6 text-base text-white/85">Mendampingi siswa? <Link to="/guru-bk" className="underline underline-offset-4">Guru BK</Link>, <Link to="/kakak" className="underline underline-offset-4">pendamping satu kelas</Link>, atau <Link to="/orang-tua" className="underline underline-offset-4">orang tua</Link>. Mau lihat data dan penelitiannya? <Link to="/baca" className="underline underline-offset-4">Rumah baca</Link>.</p>
+        <p className="mt-6 border-t border-white/20 pt-6 text-base text-white/85">Mendampingi siswa? <Link to="/guru-bk" className="underline underline-offset-4">Guru BK</Link>, <Link to="/kakak" className="underline underline-offset-4">pendamping satu kelas</Link>, <Link to="/tumbuh" className="underline underline-offset-4">{TEKS_TUMBUH.beranda}</Link>, atau <Link to="/orang-tua" className="underline underline-offset-4">orang tua</Link>. Mau lihat data dan penelitiannya? <Link to="/baca" className="underline underline-offset-4">Rumah baca</Link>.</p>
       </section>
     </div>
   );
