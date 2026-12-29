@@ -35,5 +35,16 @@ export function daftarAkun<T extends { id: string }>(ls: string, kunci: string, 
     const ok = tulisLs(ls, satukan(bacaLs<T[]>(ls, []), [x]));
     return userId ? selaraskan(userId) : ok;
   }
-  return { baca, selaraskan, simpan };
+  /** Menghapus di perangkat dan di akun. Isian yang ditulis pemiliknya selalu boleh ia buang. */
+  async function hapus(id: string, userId: string | null): Promise<boolean> {
+    const sisa = (a: T[]) => a.filter((x) => x.id !== id);
+    const ok = tulisLs(ls, sisa(bacaLs<T[]>(ls, [])));
+    if (!userId) return ok;
+    const r = await bacaFase("phase_5_action_plan", userId);
+    if (r.error) return false;
+    const kini = (bacaDraf("phase_5_action_plan", userId) ?? r.data?.data ?? {}) as Record<string, unknown>;
+    const { error } = await simpanFase("phase_5_action_plan", userId, { ...kini, [kunci]: sisa(dariAkun(kini)) });
+    return !error;
+  }
+  return { baca, selaraskan, simpan, hapus };
 }

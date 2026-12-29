@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { bacaObor, bekalObor, benang, bibit, bukaRantai, kemasRantai, sambung, simpanObor, type Kebaikan } from "@/lib/obor";
+import { bacaObor, bekalObor, benang, bibit, bukaRantai, kemasRantai, sambung, simpanObor, type Kebaikan, sudahDikerjakan } from "@/lib/obor";
 import { buka, kemasApa } from "@/lib/lingkar";
 import { BERAT } from "@/data/oborContent";
 import { bekalKenali, muatPerjalanan, susunProposal } from "@/lib/proposalDiri";
@@ -38,12 +38,19 @@ describe("obor", () => {
     await simpanObor(k("a"), null); await simpanObor(k("b", { hasil: undefined, d: "2026-12-30" }), null);
     expect(await bacaObor(null)).toHaveLength(2);
     const m = await muatPerjalanan(null), p = susunProposal(m);
-    expect(bekalKenali(m)[0]).toContain("Kesabaran: sudah kupakai");
+    expect(bekalKenali(m)[0]).toContain("Kesabaran: sudah aku pakai");
     expect(p.adaIsi).toBe(true); expect(p.diri).toHaveLength(1); expect(p.diri[0].isi).toContain("menelepon sendiri"); expect(p.diri[0].isi).not.toContain("Nenek");
-    expect(bibit(k("a", { banyak: "banyak" }))).toMatch(/^Banyak orang di sekitarku kesulitan mengurus/);
+    expect(bibit(k("a", { banyak: "banyak" }))).toMatch(/^Banyak orang di sekitarku bingung mengurus/);
     expect(bekalObor([k("a", { alat: [] })])).toEqual([]);
   });
   it("tiap keadaan punya tindakan dan terbaca utuh sebagai kalimat", () => {
     for (const x of Object.values(BERAT)) { expect(x.aksi.length).toBeGreaterThan(0); expect(`Banyak orang ${x.masalah}.`).not.toMatch(/undefined| {2}/); }
+  });
+});
+
+describe("cerita sesudah dikerjakan", () => {
+  it("tiap ajakan berubah menjadi cerita", () => {
+    for (const a of Object.values(BERAT).flatMap((x) => x.aksi)) if (!/^(Minta|Latihan)/.test(a)) expect(sudahDikerjakan(a), a).not.toBe(a);
+    expect(sudahDikerjakan("Ajari satu hal sampai dia bisa sendiri")).toBe("Mengajari satu hal sampai dia bisa sendiri");
   });
 });

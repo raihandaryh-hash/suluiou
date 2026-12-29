@@ -3,6 +3,7 @@
 export type PeranPilihan = 'siswa' | 'mahasiswa' | 'orang_tua' | 'guru_bk' | 'guru' | 'umum';
 
 interface TeksPintu {
+  tamu: string; tamuMasuk: string;
   judulPeran: string;
   pengantarPeran: string;
   peran: Record<PeranPilihan, { label: string; ket: string }>;
@@ -40,6 +41,7 @@ interface TeksPintu {
 }
 
 export const TEKS_PINTU: TeksPintu = {
+  tamu: 'Langsung isi saja, nggak harus punya akun.', tamuMasuk: 'Masuk biar isianmu nggak hilang',
   judulPeran: 'Kamu datang sebagai siapa?',
   pengantarPeran: 'Pilih satu. Sulu menyesuaikan isinya dengan pilihanmu.',
   peran: {

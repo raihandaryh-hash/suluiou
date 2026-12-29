@@ -28,7 +28,7 @@ import { ambilAdopsiJalanBakti } from "@/lib/claimGuestResult";
 import type { TingkatDistress } from "@/lib/distress";
 import { JEDA_SIMPAN_MS, type StatusSimpan } from "@/hooks/useSimpanOtomatis";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
-import { bacaDraf, bacaFase, bolehSimpan, simpanFase, tulisDraf } from "@/lib/perangkat";
+import { bacaDraf, bacaFase, bolehSimpan, simpanFase, tandaiTamu, tulisDraf } from "@/lib/perangkat";
 import { bekalKenali, muatPerjalanan, pembacaOrangTua } from "@/lib/proposalDiri";
 import { LS_BIBIT } from "@/lib/obor";
 import { cn } from "@/lib/utils";
@@ -285,7 +285,7 @@ export default function JalanBakti() {
     if (muat !== "siap" || !berubah.current) return;
     // Langsung ditulis di perangkat, supaya detik terakhir sebelum halaman tertutup tidak hilang.
     if (uid) tulisDraf("phase_3_jalan_bakti", uid, d);
-    else { try { localStorage.setItem(LS_KEY, JSON.stringify(d)); } catch { /* penuh */ } }
+    else { tandaiTamu("phase_3_jalan_bakti"); try { localStorage.setItem(LS_KEY, JSON.stringify(d)); } catch { /* penuh */ } }
     const t = window.setTimeout(simpan, JEDA_SIMPAN_MS);
     return () => window.clearTimeout(t);
   }, [d, muat, simpan, uid]);
@@ -616,7 +616,7 @@ export default function JalanBakti() {
         <TandaSimpan status={simpanan} onUlangi={() => void simpan()} />
       </div>
 
-      <SuluCompanion />
+      {user && <SuluCompanion />}
     </main>
   );
 }

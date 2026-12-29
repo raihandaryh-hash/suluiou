@@ -1,6 +1,6 @@
 // Proposal Diri · menyusun isi dari isian fase yang sudah ada (tanpa server baru).
 // Pengguna masuk: bacaFase (server bila berizin, perangkat bila tidak). Tamu: kunci localStorage tiap halaman.
-import { bacaDraf, bacaFase, bacaPerangkat, bolehSimpan, simpanFase } from "@/lib/perangkat";
+import { bacaDraf, bacaFase, bacaPerangkat, bolehSimpan, simpanFase, tandaiTamu } from "@/lib/perangkat";
 import { supabase } from "@/integrations/supabase/client";
 import { LABELS_2A, LABELS_2B, RA_LABELS, labelJB } from "@/lib/suratPerjalanan";
 import { PILIHAN_PENGALAMAN } from "@/data/kenaliSkillContent";
@@ -65,6 +65,7 @@ export async function simpanIsianProposal(userId: string | null, identitas: stri
   if (!userId) {
     try {
       localStorage.setItem(LS.r, JSON.stringify({ ...bacaLokal(LS.r), ...tambahan }));
+      tandaiTamu("phase_5_action_plan");
       return true;
     } catch {
       return false;

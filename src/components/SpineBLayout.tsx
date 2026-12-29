@@ -1,6 +1,8 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import JourneyBar from '@/components/JourneyBar';
 import RequireAuth from '@/components/RequireAuth';
+import { useAuth } from '@/hooks/useAuth';
+import { ASESMEN_DEWASA_TERBUKA, ASESMEN_TERBUKA } from '@/data/flags';
 import { ScratchpadPanel, ScratchpadFab } from '@/components/Scratchpad';
 import { cn } from '@/lib/utils';
 import PintuAkun from '@/components/PintuAkun';
@@ -67,9 +69,14 @@ function JourneyMap() {
   );
 }
 
+/** Refleksi terbuka tanpa akun; yang berakun wajib hanya asesmen (AsesmenGuard) dan saran AI (Raihan 13 Jun 2026).
+ *  Begitu asesmen dibuka, semua lewat login (Raihan 6 Jul 2026: "Setelah Spine A aktif, SEMUA harus lewat login, tak ada guest"). */
+const WAJIB_AKUN: boolean = ASESMEN_TERBUKA || ASESMEN_DEWASA_TERBUKA;
 export default function SpineBLayout() {
-  return (
-    <RequireAuth>
+  const { user, loading } = useAuth();
+  const { pathname } = useLocation();
+  const isi = (
+    <>
       {/* Satu Outlet untuk semua lebar layar: halaman yang menyimpan sendiri tidak boleh terpasang dua kali.
           Mobile/tablet: JourneyBar atas + Coretan (tombol mengambang). Desktop: tiga zona baca. */}
       <div className="lg:mx-auto lg:grid lg:w-full lg:max-w-[1280px] lg:grid-cols-[220px_minmax(0,1fr)_220px] lg:gap-10 lg:px-8 lg:py-10">
@@ -83,9 +90,10 @@ export default function SpineBLayout() {
         {/* Ruang bawah di HP agar tombol mengambang (Coretan, Tanya Sulu) tidak menutupi teks terakhir. */}
         <div className="min-w-0 pb-28 lg:pb-0">
           <div className="lg:mx-auto lg:max-w-[68ch]">
+            {!user && !loading && <p className="mx-auto mt-6 max-w-2xl px-6 text-[15px] text-foreground/80">{TEKS_PINTU.tamu}{' '}<Link to="/login" onClick={() => { try { sessionStorage.setItem('sulu.returnTo', pathname); } catch { /* abaikan */ } }} className="font-medium text-primary underline underline-offset-4">{TEKS_PINTU.tamuMasuk}</Link></p>}
             <Outlet />
             <div className="mx-auto mt-6 max-w-2xl px-6">
-              <Lipat judul={TEKS_PINTU.judulAkun} nama="akun"><PintuAkun /></Lipat>
+              {user && <Lipat judul={TEKS_PINTU.judulAkun} nama="akun"><PintuAkun /></Lipat>}
             </div>
           </div>
         </div>
@@ -100,6 +108,7 @@ export default function SpineBLayout() {
           <ScratchpadFab />
         </div>
       </div>
-    </RequireAuth>
+    </>
   );
+  return WAJIB_AKUN ? <RequireAuth>{isi}</RequireAuth> : isi;
 }

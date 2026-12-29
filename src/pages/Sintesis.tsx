@@ -405,7 +405,7 @@ export default function Sintesis() {
           <Link to="/rencana-aksi">Lanjut: Susun Langkahmu →</Link>
         </Button>
       </div>
-      <SuluCompanion />
+      {user && <SuluCompanion />}
     </main>
   );
 }
