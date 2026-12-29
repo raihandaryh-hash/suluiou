@@ -18,11 +18,13 @@ import { idBaru } from "@/lib/lingkar";
 import { selaraskanObor } from "@/lib/obor";
 import { hariIni } from "@/lib/penanggalan";
 import { muatPerjalanan, type MentahPerjalanan } from "@/lib/proposalDiri";
+import { pendek } from "@/lib/seratus";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 const lewatPembuka = () => { try { return Boolean(sessionStorage.getItem(LS_BANGUN)); } catch { return false; } };
 const tahan = (): IdHadang | undefined => { try { const x = sessionStorage.getItem(LS_BANGUN) ?? ""; return x in HADANG ? (x as IdHadang) : undefined; } catch { return undefined; } };
+const sebutan = (x: Catatan) => (x.j === "lalu" ? x.t || LALU[x.r].label : x.j === "peduli" ? pendek(x) : x.t);
 type Layar = "" | "lalu" | "untuk" | "hadang";
 export default function Kisah() {
   const { hash } = useLocation(), { user, loading } = useAuth(), uid = user?.id ?? null;
@@ -130,7 +132,7 @@ function Buku({ B, n, lanjut, jeda, onBuka, uid, K, ubah, onUbah, onHapus }: { K
       {pilihan.length > 0 && <div className="mt-10 border-t border-[hsl(var(--garis))] pt-6"><p className="text-[hsl(var(--ink-deep))]/80">{T.atau}</p><ul className="mt-2">{pilihan.map((id) => <li key={id}>{buka(id, T.ajak[id].l, "min-h-11 py-2 text-left underline underline-offset-4 inline-block")}</li>)}</ul></div>}
       <div className="mt-10 border-t border-[hsl(var(--garis))] pt-6"><H2>{T.jelajah}</H2><ul className="mt-3 grid gap-x-8 sm:grid-cols-2">{JELAJAH.map((x) => <li key={x.ke} className="border-b border-[hsl(var(--garis))]"><Link to={x.ke} className="block min-h-[52px] py-3 text-[17px] font-medium hover:bg-[hsl(var(--garis))]/30">{x.t}<span className="block text-[15px] font-normal text-[hsl(var(--ink-deep))]/75">{x.b}</span></Link></li>)}</ul></div>
       {K.length > 0 && <div className="mt-8"><Button variant="ghost" className={senyap} aria-expanded={ubah} onClick={onUbah}>{ubah ? T.ubahSelesai : T.ubah}</Button>
-        {ubah && <ul className="mt-2 border-t border-[hsl(var(--garis))]">{K.map((x) => <li key={x.id} className="flex items-center justify-between gap-4 border-b border-[hsl(var(--garis))] py-2"><span className="leading-snug">{x.j === "lalu" ? x.t || LALU[x.r].label : x.t}</span><Button variant="ghost" className={senyap} aria-label={`${T.hapus}: ${x.j === "lalu" ? LALU[x.r].label : x.t}`} onClick={() => onHapus(x.id)}>{T.hapus}</Button></li>)}</ul>}</div>}
+        {ubah && <ul className="mt-2 border-t border-[hsl(var(--garis))]">{K.map((x) => <li key={x.id} className="flex items-center justify-between gap-4 border-b border-[hsl(var(--garis))] py-2"><span className="leading-snug">{sebutan(x)}</span><Button variant="ghost" className={senyap} aria-label={`${T.hapus}: ${sebutan(x)}`} onClick={() => onHapus(x.id)}>{T.hapus}</Button></li>)}</ul>}</div>}
       <div className="mt-8 space-y-3">{n > 0 && <p><Link to="/proposal-diri" className="underline underline-offset-4">{T.proposal}</Link></p>}{!uid && B.length > 0 && <p className="text-[hsl(var(--ink-deep))]/80">{T.masukIsi} <Link to="/login" className="underline underline-offset-4">{T.masuk}</Link></p>}</div>
     </div>
   );

@@ -1,3 +1,5 @@
+import { TEKS_SERATUS, WAJAH } from "@/data/seratusContent";
+import { sampaiKe } from "@/lib/seratus";
 import { useState, useMemo, useEffect, useRef, createContext, useContext, type ReactNode } from "react";
 import SumberTeks from "@/components/SumberTeks";
 import { useLocation, Link } from "react-router-dom";
@@ -374,6 +376,17 @@ function NodeDetail({ node, onClose, onNavigate, chrome = true }: { node: NodeTy
               ))}
             </dl>
             <p className="text-xs text-muted-foreground mt-2">{wujudCatatan}</p>
+          </div>
+        )}
+        {sampaiKe(node.id).length > 0 && (
+          <div className="rounded-xl border border-border p-4">
+            <p className="text-sm font-semibold text-foreground">{TEKS_SERATUS.dariPeta}</p>
+            <p className="text-sm text-foreground/80">{TEKS_SERATUS.dariPetaIsi}</p>
+            <ul className="mt-2 divide-y divide-border">
+              {sampaiKe(node.id).map((x) => (
+                <li key={x.w}><Link to={`/seratus?w=${x.w}&s=${x.s}`} className="block py-3 hover:underline underline-offset-4"><span className="block text-sm font-semibold">{WAJAH[x.w].label}</span><span className="block text-sm leading-relaxed text-foreground/80">{x.k}</span></Link></li>
+              ))}
+            </ul>
           </div>
         )}
         {node.aiNote && <DataBox colorKey="amber" label="Posisi terhadap AI">{node.aiNote}</DataBox>}

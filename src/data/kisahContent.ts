@@ -89,10 +89,11 @@ export const TEKS_KISAH = {
   puncak: "Yang paling berat pun sudah kamu lewati. Sekarang giliran kamu bantu orang yang lagi di posisi kamu dulu.",
   buku: "Kisahku",
   bukti: (n: number) => (n ? `Sudah ${n} hal yang beneran kamu kerjakan.` : "Baru mulai, dan itu nggak apa-apa."),
-  bab: { lalu: "Yang pernah aku lewati", untuk: "Yang ingin aku bahagiakan", hadang: "Tantangan yang aku coba", obor: "Orang yang aku bantu", kata: "Kata orang tentang aku", jalan: "Jalan yang mau aku bangun" },
+  bab: { lalu: "Yang pernah aku lewati", untuk: "Yang ingin aku bahagiakan", usik: "Yang mengusik hatiku", hadang: "Tantangan yang aku coba", obor: "Orang yang aku bantu", kata: "Kata orang tentang aku", jalan: "Jalan yang mau aku bangun" },
   ajak: {
     lalu: { t: "Ceritakan hal berat yang pernah kamu lewati", b: "Biasanya kekuatan kita kelihatannya di situ.", l: "Tambah cerita yang pernah aku lewati" },
     untuk: { t: "Siapa yang ingin kamu bahagiakan?", b: "Kalau lagi capek, ingat orangnya.", l: "Ganti siapa yang ingin aku bahagiakan" },
+    usik: { t: "Lihat 100 orang di sekitarmu", b: "Dari desamu sendiri. Siapa yang paling mengusik hatimu?", l: "Lihat 100 orang di sekitarku" },
     hadang: { t: "Ambil satu tantangan", b: "Pilih yang bikin kamu berat melangkah, lalu coba satu langkah kecil.", l: "Ambil tantangan lain" },
     obor: { t: "Bantu satu orang", b: "Kamu bakal kaget sendiri, ternyata kamu bisa berguna.", l: "Bantu satu orang" },
     kata: { t: "Tanya orang terdekat: apa kelebihanku?", b: "Mereka sering melihat yang nggak kamu sadari.", l: "Tanya kelebihanku ke orang terdekat" },
@@ -113,6 +114,7 @@ export const TEKS_KISAH = {
   beranda: "Sudah pernah mulai?", berandaAjak: "Lanjutkan kisahmu", dariObor: "Lihat kisahku",
 };
 export const JELAJAH = [
+  { ke: "/seratus", t: "Seratus cahaya", b: "Kalau daerahmu cuma berisi 100 orang" },
   { ke: "/mukadimah", t: "Kenapa kamu dibutuhkan", b: "Keadaan anak muda Indonesia sekarang" },
   { ke: "/insight", t: "Dunia kerja sekarang", b: "Pekerjaan yang lagi naik, yang mulai hilang, dan yang kurang orang" },
   { ke: "/kenali-dirimu", t: "Kenali dirimu", b: "Sifat, kebisaan, dan orang-orang di sekitarmu" },

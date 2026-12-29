@@ -1,6 +1,8 @@
 // Bahan Jalan Bakti yang sudah ada sebelum satu alur (25 Des 2026), dipindah apa adanya dari halaman lama dan dilipat di
 // langkah pertama. Teksnya tetap di src/data/jalanBaktiContent.ts.
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { TEKS_KISAH as KISAH } from "@/data/kisahContent";
 import Cite from "@/components/Cite";
 import JalanBaktiOpening from "@/components/JalanBaktiOpening";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -291,6 +293,7 @@ export function LensaKepedulian({ peduli, onPeduli }: { peduli: string[]; onPedu
 
                 <Touchpoint ayat={L.hadith.teks} rujukan={L.hadith.rujukan} framing={L.hadith.framing} />
 
+                <Link to="/seratus" className="inline-block min-h-11 text-base font-medium text-primary underline underline-offset-4">{KISAH.ajak.usik.l}</Link>
                 <p className="text-base font-medium text-foreground/90 pt-2">{L.elicitation}</p>
 
                 {/* Tier 1: Ashnaf */}
