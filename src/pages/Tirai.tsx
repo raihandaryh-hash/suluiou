@@ -4,7 +4,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Phone, Scissors } from "lucide-react";
 import { AplikasiPinjol, BacaPesan, KursiBandar, LewatiMain } from "@/components/pendamping/Jebakan";
 import { kecil, tegas, tinta, utama } from "@/components/pendamping/gayaKampung";
-import { LINGKAR, TEKS_TIRAI as T, TIRAI, TRIK, URUTAN_TIRAI, type IdTirai, type IdTrik } from "@/data/tiraiContent";
+import { HADIS_TIRAI as H, LINGKAR, TEKS_TIRAI as T, TIRAI, TRIK, URUTAN_TIRAI, type IdTirai, type IdTrik } from "@/data/tiraiContent";
 import { alamatSitus } from "@/lib/alamat";
 import { catatTanda } from "@/lib/menara";
 import { bacaTrik, catatTrik } from "@/lib/tirai";
@@ -56,6 +56,7 @@ function Daftar() {
   return <main className="min-h-screen bg-[#f3f8f7] pb-24 text-[#22304a]">
     <header className="kain-kepala relative border-b-[3px] border-[#22304a] text-white"><div className="mx-auto max-w-5xl px-5 pb-12 pt-4"><Link to="/seratus" aria-label="Ke kampung" className={cn(kecil, "inline-grid w-11 place-items-center px-0")}><ArrowLeft aria-hidden className="h-5 w-5" /></Link><h1 className={cn(tegas, "mt-8 text-[3.4rem] leading-[0.92] md:text-8xl")}>{T.judul}</h1><p className="mt-5 max-w-[30ch] font-tulis text-[1.7rem] font-bold leading-[1.18] md:text-[2.2rem]">{T.buka}</p></div></header>
     <div className="mx-auto max-w-5xl space-y-16 px-5 pt-9">
+      <figure className="max-w-3xl"><p dir="rtl" lang="ar" className="text-right text-[1.75rem] leading-[2.1] [font-family:Amiri,serif] md:text-[2.2rem]">{H.arab}</p><blockquote className="mt-4 text-xl leading-snug md:text-2xl">“{H.arti}”</blockquote><figcaption className="mt-2 text-base">{H.siapa}. <a href={H.u} target="_blank" rel="noopener noreferrer" className={garis}>{H.rujuk}</a></figcaption></figure>
       <section><p className="max-w-[60ch] text-lg leading-relaxed md:text-xl">{T.isi}</p><p className="mt-3 text-base">{T.aman}</p>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">{URUTAN_TIRAI.map((k, i) => <li key={k} className={cn(!i && "md:col-span-2")}><Link to={`/tirai/${k}`} className={cn(tinta, "kain-baris flex h-full min-h-44 flex-col justify-between gap-5 rounded-[26px] p-5 text-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none md:p-7")}><span className="max-w-[34ch] font-tulis text-[1.45rem] font-bold leading-[1.2] md:text-[1.7rem]">{TIRAI[k].adegan[0]}</span><span className={cn(tegas, "text-[1.9rem] leading-none md:text-4xl")}>{TIRAI[k].nama}</span></Link></li>)}</ul></section>
       <Lingkaran /><BukuTrik trik={trik} />

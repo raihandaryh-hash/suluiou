@@ -4,7 +4,7 @@
 import type { IdSuka, IdWajah } from "@/data/seratusContent";
 
 export const UCAP: Record<IdWajah, string> = {
-  uang: "Hari ini belum laku", judol: "Sekali lagi…", pinjol: "Nomor siapa lagi ini", lansia: "Mampir, Nak", berhenti: "Gabut banget", gizi: "Lapar, Bu", air: "Jauh ambil airnya", difabel: "Ini naiknya gimana?", nikah: "Dulu aku juga sekolah", kerja: "Kerupuk, Kak!", bencana: "Hujan lagi…",
+  uang: "Hari ini belum laku", judol: "Sekali lagi…", pinjol: "Nomor siapa lagi ini", lansia: "Mampir, Nak", berhenti: "Gabut banget", gizi: "Lapar, Bu", air: "Jauh ambil airnya", difabel: "Ini naiknya gimana?", nikah: "Dulu aku juga sekolah", kerja: "Kerupuk, Kak!", bencana: "Hujan lagi…", jalanan: "Permisi, Dek", korban: "Kepeleset, kok", pulang: "Aku sudah bebas",
 };
 /** Yang terjadi sesudah setahun, menurut kesukaan. Dibaca sebagai bayangan, tanpa janji. */
 export const SETAHUN: Record<IdSuka, string> = {

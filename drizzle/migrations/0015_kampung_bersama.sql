@@ -5,7 +5,7 @@ create table if not exists public.sulu_kampung (
   id bigint generated always as identity primary key,
   kab text not null check (kab ~ '^[1-9][0-9]{3}$'),
   desa smallint not null check (desa between 0 and 2000),
-  orang text not null check (orang in ('uang','gizi','berhenti','lansia','air','difabel','nikah','kerja','bencana','judol','pinjol')),
+  orang text not null check (orang in ('uang','gizi','berhenti','lansia','air','difabel','nikah','kerja','bencana','judol','pinjol','jalanan','korban','pulang')),
   rupa text not null check (rupa in ('saung','mural','bengkel','lapak','papan','kelas','kebun','panggung','sumur','perahu','pohon','lampu','bacaan','dapur','lapangan','klinik')),
   -- Kode kelas dibuat di perangkat pendamping; siapa pun yang memegangnya hanya melihat jumlah, tanpa nama.
   kelas text check (kelas ~ '^[A-HJ-NP-Z2-9]{6}$'),

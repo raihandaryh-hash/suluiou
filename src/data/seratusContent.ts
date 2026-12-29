@@ -7,7 +7,7 @@
 // tindakannya (Van der Graaff dkk. 2018). Karena itu tidak ada tokoh karangan; siswa diminta mengingat orang yang ia kenal.
 import type { IdBerat } from "@/data/oborContent";
 
-export type IdWajah = "uang" | "gizi" | "berhenti" | "lansia" | "air" | "difabel" | "nikah" | "kerja" | "bencana" | "judol" | "pinjol";
+export type IdWajah = "uang" | "gizi" | "berhenti" | "lansia" | "air" | "difabel" | "nikah" | "kerja" | "bencana" | "judol" | "pinjol" | "jalanan" | "korban" | "pulang";
 export type IdSuka = "ngobrol" | "gambar" | "ngoprek" | "jualan" | "hitung" | "ajar" | "alam" | "kumpul";
 /** `peta` = simpul Peta Keterampilan yang terlatih dengan sendirinya. */
 export const SUKA: Record<IdSuka, { label: string; peta: string[] }> = {
@@ -193,6 +193,54 @@ export const WAJAH: Record<IdWajah, Wajah> = {
       kumpul: ["Mulai kas kecil bareng empat teman, buat yang tiba-tiba butuh.", "Jalankan dana darurat warga yang bisa dipakai tanpa bunga."],
     },
   },
+  jalanan: {
+    label: "Orang yang hidup di jalan", pendek: "orang yang hidup di jalan",
+    rasa: ["Jam tiga pagi. Kamu tidur di gerobak, anakmu di sebelahmu.", "Orang lewat sambil menutup hidung. Kamu pura-pura tidur.", "Tadi siang kamu menyelamatkan dua karung plastik dari selokan. Nggak ada yang melihat itu."],
+    kenal: "Siapa yang tiap hari kamu lewati di trotoar, tapi namanya nggak pernah kamu tahu?",
+    sdg: { no: 11, nama: "Kota yang layak untuk semua" }, sub: ["k3a"], peduli: ["miskin"], tag: ["sdg8"], berat: "lelah",
+    ide: {
+      ngobrol: ["Bareng orang dewasa, sapa dia di tempat ramai. Tanya namanya, lalu besok sapa pakai nama itu.", "Jadi pekerja sosial yang menemani orang dari jalan sampai punya kunci rumah sendiri."],
+      gambar: ["Tulis ceritanya kalau dia mengizinkan. Tanpa foto wajah, tanpa nama asli.", "Bikin film yang membuat satu kota berhenti memalingkan muka."],
+      ngoprek: ["Betulkan roda atau rem satu gerobak yang rusak.", "Rancang gerobak yang ringan, terang waktu malam, dan aman buat tidur."],
+      jualan: ["Kumpulkan botol dan kardus bersih dari rumahmu, kasih langsung ke satu pemulung.", "Bangun usaha daur ulang yang menggaji pemulung dan mengurus BPJS-nya."],
+      hitung: ["Hitung berapa kilo sampah yang diangkut satu pemulung sehari. Tunjukkan angkanya ke Pak RT.", "Jadi ahli kebijakan kota yang membuktikan rumah lebih murah daripada razia berulang."],
+      ajar: ["Bantu seorang relawan mengajar anak-anak jalanan membaca, sekali saja dulu.", "Bangun sekolah yang jamnya mengikuti anak yang bekerja di jalan."],
+      alam: ["Masak lebih satu porsi hari Jumat. Antar bareng orang tuamu.", "Buka kebun kota yang hasil dan kerjanya untuk orang yang belum punya rumah."],
+      kumpul: ["Ajak empat teman patungan satu paket mandi: sabun, handuk, sandal. Titipkan lewat relawan.", "Jalankan rumah singgah yang membantu orang sampai punya tempat tinggal tetap."],
+    },
+  },
+  korban: {
+    label: "Orang yang dipukul di rumahnya sendiri", pendek: "orang yang dipukul di rumahnya sendiri",
+    rasa: ["Kamu hafal bunyi motornya. Dari situ kamu tahu malam ini bakal seperti apa.", "Tetangga pasti dengar. Paginya mereka tanya, “Kepeleset, Bu?”", "Kamu jawab iya. Kamu capek menjelaskan kenapa belum pergi."],
+    kenal: "Pernah dengar suara dari rumah sebelah, lalu semua orang pura-pura nggak dengar?",
+    sdg: { no: 16, nama: "Damai dan adil" }, sub: ["k1b"], peduli: ["ppks_korban"], tag: ["sdg3"], berat: "sedih",
+    ide: {
+      ngobrol: ["Kalau dia cerita, jawab dengan tiga kata ini: “Aku percaya kamu.” Jangan suruh dia pulang atau pergi.", "Jadi psikolog yang memulihkan korban kekerasan."],
+      gambar: ["Bikin poster kecil nomor 129, tempel di toilet perempuan sekolah atau masjid.", "Bikin film yang membuat tetangga berani mengetuk pintu."],
+      ngoprek: ["Simpan nomor 129 di HP ibumu, kakakmu, dan temanmu dengan nama yang nggak mencolok.", "Bikin alat minta tolong yang bisa dipakai diam-diam."],
+      jualan: ["Titipkan pesanan kue atau jahitan ke satu ibu yang sedang belajar mandiri.", "Bangun usaha yang pegawainya perempuan yang sedang memulai lagi."],
+      hitung: ["Cari tahu: kalau kejadiannya di desamu malam ini, kantor UPTD PPA terdekat berapa kilometer?", "Jadi ahli hukum yang mendampingi korban sampai putusan."],
+      ajar: ["Ajari adikmu satu hal: badanmu punyamu, dan rahasia yang bikin takut harus diceritakan.", "Jadi dai yang bicara soal memuliakan istri dan anak dari mimbar."],
+      alam: ["Antar makanan ke rumahnya. Dia jadi tahu ada yang memperhatikan.", "Bangun rumah aman yang punya kebun, tempat anak-anaknya bisa main lagi."],
+      kumpul: ["Bareng ibumu, tanya ke PKK: kalau ada yang dipukul, di sini siapa yang dihubungi?", "Jalankan kelompok bapak-bapak yang saling menjaga tangannya."],
+    },
+  },
+  pulang: {
+    label: "Orang yang baru keluar dari penjara", pendek: "orang yang baru keluar dari penjara",
+    rasa: ["Empat tahun kamu menghitung hari ini. Kamu bebas.", "Di warung, obrolan berhenti waktu kamu masuk.", "Teman lamamu yang pertama menelepon. Katanya, ada kerjaan. Kamu tahu kerjaan apa."],
+    kenal: "Ada orang di lingkunganmu yang masa lalunya selalu disebut lebih dulu daripada namanya?",
+    sdg: { no: 10, nama: "Berkurangnya kesenjangan" }, sub: ["k5d"], peduli: [], tag: ["sdg8", "sdg4"], berat: "usaha",
+    ide: {
+      ngobrol: ["Bareng ayahmu, ajak dia ikut kerja bakti. Panggil namanya di depan orang.", "Jadi pembimbing kemasyarakatan yang menemani orang sejak hari pertama bebas."],
+      gambar: ["Bantu bikinkan daftar riwayat hidup yang jujur dan rapi.", "Bikin seri cerita tentang orang yang berhasil memulai lagi."],
+      ngoprek: ["Ajak dia ikut satu pekerjaan servis bareng orang dewasa yang kamu percaya.", "Bangun bengkel yang sengaja menerima mantan narapidana."],
+      jualan: ["Beli buatannya sekali, dan bilang jujur apa yang bagus.", "Bikin merek untuk barang buatan warga binaan, dengan upah yang layak."],
+      hitung: ["Cari tahu surat apa saja yang harus dia urus lagi: KTP, KK, BPJS. Tulis urutannya.", "Jadi peneliti yang mencari tahu apa yang membuat orang nggak kembali ke penjara."],
+      ajar: ["Tanya apa yang ingin dia sampaikan ke anak seumurmu. Dengarkan sampai habis.", "Mengajar di lapas, supaya orang keluar membawa ijazah."],
+      alam: ["Ajak dia menggarap satu petak bareng warga. Kerja bareng lebih gampang daripada ngobrol.", "Bangun kebun atau tambak yang memberi kerja di bulan pertama bebas."],
+      kumpul: ["Usulkan ke pengurus masjid: ada yang menjemput waktu dia bebas.", "Jalankan jaringan orang yang siap menjemput, memberi kerja, dan menemani setahun pertama."],
+    },
+  },
   bencana: {
     label: "Kampung yang belum siap kalau ada bencana", pendek: "kampung yang belum siap kalau ada bencana",
     rasa: ["Hujannya sudah tiga hari. Air mulai masuk teras.", "Kamu nggak tahu harus lari ke mana. Nenek nggak bisa jalan jauh.", "Semua orang teriak, dan nggak ada yang memimpin."],
@@ -210,7 +258,20 @@ export const WAJAH: Record<IdWajah, Wajah> = {
     },
   },
 };
-export const URUTAN: IdWajah[] = ["uang", "judol", "lansia", "berhenti", "pinjol", "gizi", "air", "bencana", "kerja", "nikah", "difabel"];
+export const URUTAN: IdWajah[] = ["uang", "judol", "lansia", "berhenti", "jalanan", "pinjol", "gizi", "korban", "air", "bencana", "kerja", "pulang", "nikah", "difabel"];
+/** 26 kelompok yang dicatat negara (PPKS, Kemensos), dikumpulkan menurut orang yang mewakilinya di kampung. Yang belum ada orangnya diceritakan siswa sendiri. */
+export const PPKS: Array<{ id: string; nama: string; w: IdWajah[]; isi: string[] }> = [
+  { id: "anak", nama: "Anak yang belum terjaga", w: ["gizi", "kerja", "berhenti", "nikah"], isi: ["Anak Balita Terlantar", "Anak Terlantar", "Anak yang Memerlukan Perlindungan Khusus", "Anak yang Berhadapan dengan Hukum"] },
+  { id: "jalan", nama: "Yang hidup di jalan", w: ["jalanan", "kerja"], isi: ["Gelandangan", "Pemulung", "Pengemis", "Anak Jalanan"] },
+  { id: "lansia", nama: "Lansia tanpa keluarga", w: ["lansia"], isi: ["Lanjut Usia Terlantar"] },
+  { id: "difabel", nama: "Penyandang disabilitas", w: ["difabel"], isi: ["Penyandang Disabilitas", "Anak dengan Kedisabilitasan"] },
+  { id: "korban", nama: "Korban kekerasan", w: ["korban"], isi: ["Korban Tindak Kekerasan", "Anak yang Menjadi Korban Tindak Kekerasan atau Diperlakukan Salah", "Korban Trafficking", "Pekerja Migran Bermasalah Sosial"] },
+  { id: "miskin", nama: "Miskin dan tanpa pegangan", w: ["uang", "judol", "nikah"], isi: ["Fakir Miskin", "Perempuan Rawan Sosial Ekonomi", "Keluarga Bermasalah Sosial Psikologis"] },
+  { id: "pulang", nama: "Yang sedang memulai lagi", w: ["pulang"], isi: ["Bekas Warga Binaan Lembaga Pemasyarakatan", "Korban Penyalahgunaan NAPZA"] },
+  { id: "bencana", nama: "Korban bencana", w: ["bencana"], isi: ["Korban Bencana Alam", "Korban Bencana Sosial"] },
+  { id: "sepi", nama: "Yang paling jarang disebut", w: [], isi: ["Kelompok Minoritas", "Komunitas Adat Terpencil", "Orang dengan HIV/AIDS (ODHA)", "Tuna Susila"] },
+];
+
 
 export const TEKS_SERATUS = {
   judul: "Seratus cahaya", ajak: "Kalau daerahmu cuma berisi 100 orang",
@@ -258,6 +319,9 @@ export const TEKS_SERATUS = {
     { t: "Air minum dan sanitasi layak, anak muda di luar sekolah dan kerja, anak yang bekerja, menikah sebelum 18 tahun: BPS, 2025.", u: "https://www.bps.go.id/id" },
     { t: "Balita pendek (stunting): Kementerian Kesehatan, Survei Status Gizi Indonesia 2024.", u: "https://www.badankebijakan.kemkes.go.id" },
     { t: "Desa dengan peringatan dini bencana: BPS, Pendataan Potensi Desa 2025.", u: "https://www.bps.go.id/id" },
+    { t: "Orang yang menggelandang: Dinas Sosial Kota Bandung, 2024 dan 2025.", u: "https://www.radarbandung.id/2026/01/18/pemkot-bandung-intensifkan-penertiban-tunawisma/" },
+    { t: "Kekerasan terhadap perempuan: KemenPPPA, Survei Pengalaman Hidup Perempuan Nasional 2024.", u: "https://indonesia.unfpa.org/sites/default/files/pub-pdf/2024-10/SPHPN%202024_KemenPPPA_UNFPA%20Indonesia.pdf" },
+    { t: "Penghuni lapas dan rutan: Ditjen Pemasyarakatan, Juni 2026.", u: "https://kumparan.com/kumparannews/dirjen-pas-ungkap-lapas-rutan-overcrowding-kapasitas-146-ribu-diisi-272-ribu-27YYHopx2Zd" },
     { t: "Disabilitas: BPS, SUPAS 2025, umur 5 tahun ke atas, kesulitan yang berat.", u: "https://www.bps.go.id/id" },
   ],
   catatan: "Tiap angka dihitung sendiri-sendiri, jadi satu orang bisa masuk lebih dari satu kelompok. Angka survei dibulatkan dan bisa meleset sedikit.",

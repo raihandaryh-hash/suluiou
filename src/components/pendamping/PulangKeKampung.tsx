@@ -6,7 +6,7 @@ import { HIDUP2 } from "@/data/kampungContent";
 import { cn } from "@/lib/utils";
 import { kecil } from "./gayaKampung";
 
-const TANPA = /^\/($|seratus|kakak|baca|tirai|login|admin|izin-orang-tua|lembar|jawaban|assessment|consent|profile|suar)/;
+const TANPA = /^\/($|seratus|kakak|baca|tirai|login|admin|izin-orang-tua|lembar|jawaban|assessment|consent|profile|suar|kenali-dirimu$)/;
 // Halaman yang memakai rupa kampung. Beranda, kampung, dan halaman pengelola punya rupanya sendiri.
 const RUPA = /^\/(insight|compass|skill-map|glossary|programs|kenali-dirimu|jalan-bakti|sintesis|rencana-aksi|ringkasan|proposal-diri|mukadimah|guru-bk|orang-tua|panggil|lembar|jawaban|bila-tidak-baik-baik-saja|login)/;
 export function PulangKeKampung() {

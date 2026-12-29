@@ -128,6 +128,8 @@ export const LINGKAR: Array<{ k: string; potong: string; ke?: string; angka?: { 
   { k: "Anaknya lebih suka di luar", potong: "Satu tempat yang menerima dia: teras, bengkel, masjid, lapangan.", ke: "/tirai/geng" },
   { k: "Mulai bolos, lalu berhenti sekolah", potong: "Satu teman sekelas yang datang ke rumahnya di minggu pertama.", ke: "/seratus?w=berhenti" },
 ];
+/** Pembuka: disetujui Raihan 30 Des 2026 00.14 («Huzaifas Hadis, silakan»). Teks Arab dari sunnah.com/bukhari:3606. */
+export const HADIS_TIRAI = { arab: "كَانَ النَّاسُ يَسْأَلُونَ رَسُولَ اللَّهِ صلى الله عليه وسلم عَنِ الْخَيْرِ، وَكُنْتُ أَسْأَلُهُ عَنِ الشَّرِّ مَخَافَةَ أَنْ يُدْرِكَنِي", arti: "Orang-orang bertanya kepada Rasulullah ﷺ tentang kebaikan, sedangkan aku bertanya kepada beliau tentang keburukan, karena khawatir keburukan itu menimpaku.", siapa: "Ḥudzaifah bin al-Yamān", rujuk: "HR. al-Bukhari 3606 dan Muslim 1847", u: "https://sunnah.com/bukhari:3606" };
 export const TEKS_TIRAI = {
   judul: "Di balik tirai", buka: "Kamu sudah melihatnya. Di angkot, di warung, di HP orang rumah.", isi: "Orang dewasa sering diam karena malu, atau karena mengira kamu belum tahu. Di sini tirainya dibuka: siapa yang untung, bagaimana jebakannya dibuat, dan apa yang bisa kamu lakukan.",
   aman: "Kamu nggak akan ditanya pernah atau tidak. Sulu nggak mencatat tirai mana yang kamu buka.", tarik: "Buka tirainya", sekolah: "Yang kamu dengar", kosong: "Yang belum dijelaskan",

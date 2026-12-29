@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { PencilLine } from "lucide-react";
 import { useSudahGulir } from '@/hooks/useSudahGulir';
 import {
@@ -69,7 +70,8 @@ export function ScratchpadPanel() {
 // Mobile: tombol di kiri-bawah (jauh dari "Tanya Sulu" di kanan-bawah) → bottom-sheet.
 export function ScratchpadFab() {
   const { text, update } = useScratchpad();
-  const kecil = useSudahGulir();
+  // Di Kenali Dirimu ada tombol maju-mundur di sebelahnya, jadi tombol ini cukup ikonnya.
+  const gulir = useSudahGulir(), kecil = useLocation().pathname === "/kenali-dirimu" || gulir;
   return (
     <Drawer>
       <DrawerTrigger asChild>

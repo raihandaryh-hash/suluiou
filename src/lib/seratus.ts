@@ -72,6 +72,9 @@ export function angka(D: Data, t: Tempat | null, w: IdWajah): string {
     case "nikah": return x(p[3], "perempuan muda", `di ${p[0]} menikah sebelum 18 tahun`);
     case "judol": { const j = judolDari(D, t); return `Sekitar ${cahaya(j.n)} dari 100 orang di ${j.di} teridentifikasi bermain judi online`; }
     case "pinjol": return "Lebih dari separuh pinjaman online perorangan yang macet di Indonesia ditanggung orang umur 19 sampai 34 tahun";
+    case "jalanan": return `${t?.kode === "3273" ? "Di kotamu" : "Di Kota Bandung saja"}, 156 orang tercatat menggelandang pada 2025. Setahun sebelumnya 113`;
+    case "korban": return "1 dari 4 perempuan Indonesia umur 15 sampai 64 tahun pernah mengalami kekerasan fisik atau seksual";
+    case "pulang": return "272 ribu orang mengisi lapas dan rutan di Indonesia, padahal tempatnya untuk 146 ribu orang";
     case "difabel": return "2 dari 100 orang di Indonesia punya kesulitan berat, misalnya saat berjalan, melihat, atau mendengar";
   }
 }
@@ -117,7 +120,7 @@ export const simpanTempat = (t: Tempat | null) => { try { localStorage.setItem(L
 /** Berapa dari seratus warga yang mengalami tiap hal. Yang angkanya per anak, per rumah, atau per anak muda dikalikan dulu dengan bagian mereka di kampung itu. */
 export function hitungWarga(D: Data, t: Tempat | null): { warga: Record<IdWajah, number>; anak: number } {
   const k = kabDari(D, t), p = provDari(D, t), d = t?.desa, n = (x: number | null) => Math.max(1, Math.round(x ?? 1)), balita = d ? (100 * d[3]) / d[2] : k[2], lansia = d ? (100 * d[4]) / d[2] : k[4];
-  return { anak: Math.round(balita + 14), warga: { uang: n(k[5]), lansia: n(lansia), gizi: n(((k[9] ?? 20) * balita) / 100), berhenti: n(p[1] * 0.16), air: n(Math.max(k[7] ?? 0, k[8] ?? 0)), kerja: n((p[4] ?? 5) * 0.18), nikah: 1, difabel: 2, bencana: 2, judol: n(judolDari(D, t).n), pinjol: 2 } };
+  return { anak: Math.round(balita + 14), warga: { uang: n(k[5]), lansia: n(lansia), gizi: n(((k[9] ?? 20) * balita) / 100), berhenti: n(p[1] * 0.16), air: n(Math.max(k[7] ?? 0, k[8] ?? 0)), kerja: n((p[4] ?? 5) * 0.18), nikah: 1, difabel: 2, bencana: 2, judol: n(judolDari(D, t).n), pinjol: 2, jalanan: 1, korban: 8, pulang: 1 } };
 }
 /** Pesisir, kota padat, dan mayoritas warganya tidak muslim, dari batas desa (BIG) dan penduduknya (Dukcapil). */
 export function bentangDari(D: Data, t: Tempat | null) { const m = t?.desa?.[7] ?? (t && D.medan?.[t.kode]) ?? 0; return { pesisir: Boolean(m & 1), kota: Boolean(m & 2), balai: Boolean(m & 4) }; }

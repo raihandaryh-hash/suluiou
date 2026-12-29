@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { HIDUP, HIDUP2 as H2, IDE_LAIN, KAMPUNG as K, SAPA, SETAHUN, TEMPAT, UCAP } from "@/data/kampungContent";
 import { jalanBaktiContent as JB } from "@/data/jalanBaktiContent";
-import { SUKA, TEKS_SERATUS as T, URUTAN, WAJAH, type IdSuka, type IdWajah } from "@/data/seratusContent";
+import { PPKS, SUKA, TEKS_SERATUS as T, URUTAN, WAJAH, type IdSuka, type IdWajah } from "@/data/seratusContent";
 import { angka, bentangDari, hitungWarga, idePeduli, namaTempat, pendek, ribu, type Data, type Peduli, type Tempat } from "@/lib/seratus";
 import { mintaKampung, type JalanKampung } from "@/lib/alurBakti";
 import { hitungSkill, janji as cariJanji, nyata, riwayat, rupaPeduli, RUPA_SUKA, SKILL, tahapDari, tebakSuka, tinggiSkill } from "@/lib/kampungku";
@@ -35,7 +35,7 @@ const ujung = (j: JenisBenang) => URUTAN.filter((w) => BENANG.some((b) => b.j ==
 const punya = (id: string) => URUTAN.filter((w) => WAJAH[w].peduli.includes(id));
 const BUTIR: Record<Lensa, Butir[]> = {
   zakat: L.tier1Items.map((x) => ({ nama: x.label, isi: x.desc, w: punya(x.id) })),
-  negara: L.tier2Wajah.map((x) => ({ nama: x.label, w: punya(x.id) })),
+  negara: PPKS.map((x) => ({ nama: x.nama, isi: x.isi.map((k) => k.replace(/[A-Z][a-z]+/g, (h) => h.toLowerCase())).join(", "), w: x.w })),
   benang: [{ nama: TW.beban, isi: TW.bebanIsi, w: ujung("beban"), j: "beban" }, { nama: TW.tolong, isi: TW.tolongIsi, w: ujung("tolong"), j: "tolong" }],
   dunia: [...new Set(URUTAN.map((w) => WAJAH[w].sdg.no))].sort((a, b) => a - b).map((n) => { const w = URUTAN.filter((x) => WAJAH[x].sdg.no === n); return { nama: `${n}. ${WAJAH[w[0]].sdg.nama}`, w }; }),
 };
@@ -174,7 +174,7 @@ export default function KampungSeratus({ D, t, awal, sukaAwal, uid, kenal, onPil
         <Sambungan w={w} onBuka={buka} sudah={(x) => babak(x) > 0} />
         {tiraiDari(w).map((x) => <Link key={x} to={`/tirai/${x}`} className="kain-baris mt-4 block rounded-2xl border-2 border-[#22304a] px-4 py-3 text-white"><span className="block text-base">{TT.dariKampung}</span><span className={cn(tegas, "block text-xl leading-tight")}>{TIRAI[x].nama}</span></Link>)}
         <Link to={`/baca/${w}`} className="mt-3 flex min-h-11 items-center text-base font-medium underline underline-offset-4">{M.dalam}</Link>
-        {(w === "nikah" || w === "kerja" || w === "judol" || w === "pinjol") && <Link to="/bila-tidak-baik-baik-saja" className="flex min-h-11 items-center text-base font-medium underline underline-offset-4">Kalau ini kamu, ada yang bisa membantu</Link>}
+        {(w === "korban" || w === "nikah" || w === "kerja" || w === "judol" || w === "pinjol") && <Link to="/bila-tidak-baik-baik-saja" className="flex min-h-11 items-center text-base font-medium underline underline-offset-4">Kalau ini kamu, ada yang bisa membantu</Link>}
         <div className="sticky -bottom-6 -mx-1 mt-2 bg-white px-1 pb-6 pt-3 sisi:-bottom-7 sisi:pb-7"><button type="button" className={cn(utama, "w-full")} onClick={() => (sukaAwal ? suka(sukaAwal) : setLangkah("suka"))}>{K.bantu}</button></div></div>
       : langkah === "suka" ? <div><p className={cn(tegas, "text-3xl leading-none")}>{K.suka}</p><TulisSendiri onSambung={(a) => void sambung(a)} /><p className="mt-4 text-base">{HIDUP.atau}</p><div className="mt-2 grid grid-cols-2 gap-2">{(Object.keys(SUKA) as IdSuka[]).map((x) => { const I = IKON[x]; return <button key={x} type="button" onClick={() => suka(x)} className={cn(tinta, "flex min-h-14 items-center gap-2.5 rounded-2xl border-2 bg-white px-3 py-1.5 text-left text-base font-semibold leading-tight hover:bg-[#fff3cf]", s === x && "bg-[#ffc22e]")}><I aria-hidden className="h-6 w-6 shrink-0" />{SUKA[x].label}</button>; })}</div></div>
       : langkah === "jadi" && s ? <div><p className="font-tulis text-[1.45rem] font-bold leading-[1.25]">{T.tulisan(info(w), namaTempat(D, t), khas ? "" : SUKA[s].label)}</p><p className="mt-3 text-base font-medium leading-snug">{T.kecil}: {bunyiIde(0)}</p>
