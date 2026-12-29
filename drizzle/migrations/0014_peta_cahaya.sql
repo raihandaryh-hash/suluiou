@@ -11,8 +11,10 @@ create table if not exists public.sulu_cahaya (
   unique (sidik, hari, jenis, apa)
 );
 create index if not exists sulu_cahaya_hari on public.sulu_cahaya (hari);
-alter table public.sulu_cahaya enable row level security;
 revoke all on public.sulu_cahaya from public, anon, authenticated;
+-- Hanya server yang menyentuh tabelnya langsung; klien lewat dua fungsi di bawah.
+GRANT SELECT, INSERT, DELETE ON public.sulu_cahaya TO service_role;
+alter table public.sulu_cahaya enable row level security;
 
 create or replace function public.sulu_nyalakan(p_kab text, p_jenis text, p_apa text, p_sidik text)
 returns boolean language plpgsql security definer set search_path = public as $$
