@@ -1,4 +1,5 @@
 // Rencana Bakti: satu langkah tiga puluh hari lebih dulu, renungan dan pertanyaan yang lebih panjang menyusul. Isian lamanya tetap di kunci yang sama.
+import { TEKS_CERITA } from "@/data/ceritaContent";
 import { TEKS_UJUNG } from "@/data/ujungContent";
 import { bacaHal } from "@/lib/hal";
 import { useEffect, useMemo, useState } from "react";
@@ -103,7 +104,7 @@ export default function RencanaAksi() {
       <section className="rounded-[28px] bg-[#dff3ea] p-5 md:p-8"><h2 className={cn(tegas, "text-3xl leading-none")}>{T.doa}</h2><p className="mt-4 text-lg leading-relaxed">{R.doa.pengantar}</p><div className="mt-5"><Ayat arab={R.doa.ayatArab} terjemah={R.doa.ayatTerjemah} rujukan={R.doa.ayatRujukan} /></div><p className="mt-5 text-lg leading-relaxed">{R.doa.setelah}</p>
         <details className="group mt-3"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-lg font-semibold underline underline-offset-4 [&::-webkit-details-marker]:hidden">{T.baca}</summary><p className="mt-2 text-lg leading-relaxed">{R.doa.istianah}</p><p className="mt-3 text-lg leading-relaxed">{track === "mahasiswa_iou" ? R.doa.khidmahNudgeDewasa : R.doa.khidmahNudge}</p></details></section>
 
-      <div className="flex flex-wrap items-center gap-4"><Link to="/proposal-diri" className={cn(utama, "inline-flex items-center")}>{T.lanjut}{kali > 0 ? ` (${kali} kali)` : ""}</Link><Link to="/ringkasan" className={cn(kecil, "inline-flex items-center")}>{T.surat}</Link><Link to="/tangga" className={cn(kecil, "inline-flex items-center")}>{TEKS_TANGGA.dariJalan}</Link></div>
+      <div className="flex flex-wrap items-center gap-4"><Link to="/proposal-diri" className={cn(utama, "inline-flex items-center")}>{T.lanjut}{kali > 0 ? ` (${kali} kali)` : ""}</Link><Link to="/ringkasan" className={cn(kecil, "inline-flex items-center")}>{T.surat}</Link><Link to="/tangga" className={cn(kecil, "inline-flex items-center")}>{TEKS_TANGGA.dariJalan}</Link><Link to="/tangga#cerita" className={cn(kecil, "inline-flex items-center")}>{TEKS_CERITA.lagi}</Link></div>
       <section className="border-t-2 border-[#22304a]/15 pt-5"><h2 className="text-lg font-semibold">{T.dasar}</h2><ul className="mt-2 space-y-2 text-base leading-snug">{T.dasarIsi.map((x) => <li key={x.u}>{x.t} <a href={x.u} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{x.s}</a></li>)}</ul></section>
     </main>
   );

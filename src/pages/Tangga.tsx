@@ -1,16 +1,18 @@
 // Tangga: puncak yang dipilih siswa dihitung mundur per semester sampai yang ia bangun hari ini. Isi: tanggaContent.ts; hitungan: lib/tangga.ts.
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Check } from "lucide-react";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
+import { CeritaKu, DasarCerita, Suntikan, Tokoh } from "@/components/pendamping/Cerita";
 import { kecil, tegas, tinta, utama } from "@/components/pendamping/gayaKampung";
+import { TEKS_CERITA } from "@/data/ceritaContent";
 import { ANAK_TANGGA, BEKAL_DUNIA, BIDANG, KELAS_TANGGA, PUNCAK, TEKS_TANGGA as T, type IdBidang, type IdPuncak } from "@/data/tanggaContent";
 import { SULIT, type IdSulit } from "@/data/teduhContent";
 import { useAuth } from "@/hooks/useAuth";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import { bacaFase } from "@/lib/perangkat";
 import { hariIni } from "@/lib/penanggalan";
-import { muatPerjalanan } from "@/lib/proposalDiri";
+import { muatPerjalanan, type MentahPerjalanan } from "@/lib/proposalDiri";
 import type { Isian } from "@/lib/rencana30";
 import { kelasKini, sulitDari, susunTangga, usulBidang } from "@/lib/tangga";
 import { track } from "@/lib/track";
@@ -21,9 +23,9 @@ const kotak = cn(tinta, "w-full rounded-2xl border-2 bg-white px-4 py-3 text-lg 
 const Cip = ({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) => <button type="button" aria-pressed={on} onClick={onClick} className={cn(tinta, "min-h-11 rounded-full border-2 px-4 py-1.5 text-left text-base font-semibold leading-snug", on ? "bg-[#22304a] text-white" : "bg-white hover:bg-[#fff3cf]")}>{children}</button>;
 
 export default function Tangga() {
-  const { user, loading } = useAuth(), uid = user?.id ?? null, ke = useNavigate(), d = hariIni();
+  const { user, loading } = useAuth(), uid = user?.id ?? null, ke = useNavigate(), { hash } = useLocation(), d = hariIni();
   const [f, setF] = useState<Isian>({}), [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang"), [ulang, setUlang] = useState(0), [ubah, setUbah] = useState(false);
-  const [usul, setUsul] = useState<IdBidang[]>([]), [punya, setPunya] = useState("");
+  const [usul, setUsul] = useState<IdBidang[]>([]), [punya, setPunya] = useState(""), [M, setM] = useState<MentahPerjalanan | null>(null);
   const { status, simpan } = useSimpanOtomatis({ tabel: "phase_5_action_plan", kunciLokal: LS, uid, data: f, siap: muat === "siap" });
   useEffect(() => {
     if (loading) return; let hidup = true; setMuat("sedang");
@@ -33,9 +35,10 @@ export default function Tangga() {
         if (hidup) { setF(x); setUbah(!susunTangga(x, hariIni())); setMuat("siap"); }
       } catch (e) { console.error(e); if (hidup) setMuat("gagal"); }
     })();
-    void muatPerjalanan(uid).then((m) => { if (!hidup) return; const a = (m.j.alur ?? {}) as { punya?: unknown; punyaLain?: unknown; lembar?: { kubangun?: unknown } }; setUsul(usulBidang([...(Array.isArray(a.punya) ? a.punya.map(String) : []), String(a.punyaLain ?? "")])); setPunya(typeof a.lembar?.kubangun === "string" ? a.lembar.kubangun.trim() : ""); }).catch(() => undefined);
+    void muatPerjalanan(uid).then((m) => { if (!hidup) return; setM(m); const a = (m.j.alur ?? {}) as { punya?: unknown; punyaLain?: unknown; lembar?: { kubangun?: unknown } }; setUsul(usulBidang([...(Array.isArray(a.punya) ? a.punya.map(String) : []), String(a.punyaLain ?? ""), ...[...Object.values(m.a), ...Object.values(m.b)].filter((x): x is string => typeof x === "string")])); setPunya(typeof a.lembar?.kubangun === "string" ? a.lembar.kubangun.trim() : ""); }).catch(() => undefined);
     return () => { hidup = false; };
   }, [uid, loading, ulang]);
+  useEffect(() => { if (muat === "siap" && M && hash === "#cerita") document.getElementById("cerita")?.scrollIntoView(); }, [muat, M, hash]);
   const t = useMemo(() => susunTangga(f, d), [f, d]), atur = (x: Isian) => setF((p) => ({ ...p, ...x })), kelas = kelasKini(f, d), tahap = t ? (t.kini ? t.kini.ke : 5) : 0;
   const naik = (n: number) => { atur({ t_tahap: String(n) }); track("tangga_naik", { value: String(n) }); requestAnimationFrame(() => document.getElementById("kini")?.scrollIntoView({ behavior: "smooth", block: "center" })); };
   if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
@@ -45,11 +48,12 @@ export default function Tangga() {
     {ubah || !t ? <div className="mx-auto max-w-3xl space-y-10 px-4 pt-4">
       <Link to="/jalan-bakti" className={cn(kecil, "inline-grid w-11 place-items-center px-0")} aria-label="Ke Jalan Bakti"><ArrowLeft aria-hidden className="h-5 w-5" /></Link>
       <header><h1 className={cn(tegas, "text-[2.9rem] leading-[0.95] md:text-7xl")}>{T.judul}</h1><p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{T.isi}</p></header>
-      <section><h2 className={soal}>{T.puncak}</h2><ul className="mt-4 space-y-2.5">{(Object.keys(PUNCAK) as IdPuncak[]).map((k) => { const on = f.t_puncak === k; return <li key={k}><button type="button" aria-pressed={on} onClick={() => atur({ t_puncak: k })} className={cn(tinta, "block w-full rounded-[22px] px-5 py-4 text-left", on ? "bg-[#16233f] text-white" : "bg-white hover:bg-[#fff3cf]")}><span className={cn(tegas, "block text-xl leading-tight md:text-2xl")}>{PUNCAK[k].judul}</span><span className="mt-1 block text-base leading-snug">{PUNCAK[k].arti}</span></button></li>; })}</ul>
+      <Suntikan f={f} atur={atur} />
+      <section><h2 className={soal}>{TEKS_CERITA.bayang}</h2><p className="mt-3 text-lg leading-snug">{TEKS_CERITA.bayangIsi}</p><ul className="mt-4 space-y-2.5">{(Object.keys(PUNCAK) as IdPuncak[]).map((k) => { const on = f.t_puncak === k; return <li key={k}><button type="button" aria-pressed={on} onClick={() => atur({ t_puncak: k })} className={cn(tinta, "block w-full rounded-[22px] px-5 py-4 text-left", on ? "bg-[#16233f] text-white" : "bg-white hover:bg-[#fff3cf]")}><span className={cn(tegas, "block text-xl leading-tight md:text-2xl")}>{PUNCAK[k].judul}</span><span className="mt-1 block text-base leading-snug">{PUNCAK[k].arti}</span></button></li>; })}</ul>
         <label className="mt-4 block text-lg font-semibold">{T.puncakLain}<input maxLength={120} placeholder={T.contohLain} className={cn(kotak, "mt-2 font-normal")} value={f.t_lain ?? ""} onChange={(e) => atur({ t_lain: e.target.value })} /></label></section>
       <section><h2 className={soal}>{T.kelas}</h2><div className="mt-4 flex flex-wrap gap-2">{KELAS_TANGGA.map((k) => <Cip key={k.v} on={kelas === k.v} onClick={() => atur({ t_kelas: String(k.v), t_sejak: d })}>{k.label}</Cip>)}</div></section>
       <section><h2 className={soal}>{T.bidang}</h2>{usul.length > 0 && <div className="mt-4 rounded-[22px] bg-[#fff3cf] p-4"><p className="text-base">{T.saranBidang}</p><div className="mt-2 flex flex-wrap gap-2">{usul.map((k) => <Cip key={k} on={f.t_bidang === k} onClick={() => atur({ t_bidang: k })}>{BIDANG[k].label}</Cip>)}</div></div>}
-        <div className="mt-4 flex flex-wrap gap-2">{(Object.keys(BIDANG) as IdBidang[]).filter((k) => !usul.includes(k)).map((k) => <Cip key={k} on={f.t_bidang === k} onClick={() => atur({ t_bidang: k })}>{BIDANG[k].label}</Cip>)}</div></section>
+        <div className="mt-4 flex flex-wrap gap-2">{(Object.keys(BIDANG) as IdBidang[]).filter((k) => !usul.includes(k)).map((k) => <Cip key={k} on={f.t_bidang === k} onClick={() => atur({ t_bidang: k })}>{BIDANG[k].label}</Cip>)}</div><Link to="/kenali-dirimu" className={cn(garis, "mt-3")}>{TEKS_CERITA.belumTahu}</Link></section>
       <section><h2 className={soal}>{T.sulit}</h2><p className="mt-3 text-lg leading-snug">{T.sulitIsi}</p><div className="mt-4 flex flex-wrap gap-2">{(Object.keys(SULIT) as IdSulit[]).map((k) => { const a = sulitDari(f); return <Cip key={k} on={a.includes(k)} onClick={() => atur({ t_sulit: (a.includes(k) ? a.filter((x) => x !== k) : [...a, k]).join(",") })}>{SULIT[k].label}</Cip>; })}</div><Link to="/teduh" className={cn(garis, "mt-3")}>{T.teduh}</Link></section>
       <button type="button" disabled={!t} className={cn(utama, "w-full text-xl disabled:opacity-45 md:w-auto")} onClick={() => { setUbah(false); window.scrollTo({ top: 0 }); track("tangga_susun", { value: `${f.t_puncak || "sendiri"}:${f.t_bidang}` }); }}>{T.buka}</button>
     </div>
@@ -71,11 +75,14 @@ export default function Tangga() {
       </div></section>
       <div className="mx-auto max-w-3xl space-y-10 px-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2"><p className="text-base">{T.simpan}</p><TandaSimpan status={status} onUlangi={() => void simpan()} /><Link to="/proposal-diri" className={garis}>{T.proposal}</Link></div>
+        {M && <CeritaKu f={f} m={M} kini={d} atur={atur} />}
+        <Tokoh id={t.id} />
         {tahap < 2 && <section><h2 className={soal}>{T.dekat}</h2><p className="mt-3 text-lg leading-snug">{T.dekatIsi}</p><Link to="/seratus" className={cn(utama, "mt-4 inline-flex items-center")}>{T.cari}</Link></section>}
         {P && <section><h2 className={soal}>{T.fakta}</h2><ul className="mt-4 divide-y-2 divide-[#22304a]/15 border-y-2 border-[#22304a]/15">{P.fakta.map((x) => <li key={x.t} className="py-4"><p className="text-lg leading-snug">{x.t}</p>{x.u && <a href={x.u} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-base underline underline-offset-4">{x.s}</a>}</li>)}</ul><p className="mt-3 text-base leading-snug">{T.dicek}</p></section>}
         {P && <section className="rounded-[28px] bg-[#fff3cf] p-5 md:p-8"><h2 className={soal}>{T.tertutup}</h2><p className="mt-3 text-lg leading-snug">{P.tertutup}</p></section>}
         <section><h2 className={soal}>{T.arah}</h2><p className="mt-3 text-lg leading-snug">{B!.arah}</p></section>
         <section><h2 className={soal}>{T.bekal}</h2><ul className="mt-4 space-y-5">{BEKAL_DUNIA.map((x) => <li key={x.judul}><h3 className="text-xl font-semibold leading-tight">{x.judul}</h3><p className="mt-1 text-lg leading-snug">{x.kenapa}</p>{x.u.startsWith("/") ? <Link to={x.u} className={garis}>{x.di}</Link> : <a href={x.u} target="_blank" rel="noopener noreferrer" className={garis}>{x.di}</a>}</li>)}</ul></section>
+        <DasarCerita />
       </div></>}
   </main>;
 }

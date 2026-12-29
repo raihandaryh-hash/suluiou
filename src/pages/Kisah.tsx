@@ -1,4 +1,5 @@
 // Kisahku: siswa pelaku utamanya. Satu langkah sulit pada satu waktu, dan buku yang terisi dari semua yang ia kerjakan di Sulu.
+import { TEKS_CERITA } from "@/data/ceritaContent";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -135,6 +136,7 @@ function Buku({ B, n, lanjut, jeda, onBuka, uid, K, ubah, onUbah, onHapus }: { K
       <div className="mt-10 border-t border-[hsl(var(--garis))] pt-6"><H2>{T.jelajah}</H2><ul className="mt-3 grid gap-x-8 sm:grid-cols-2">{JELAJAH.map((x) => <li key={x.ke} className="border-b border-[hsl(var(--garis))]"><Link to={x.ke} className="block min-h-[52px] py-3 text-[17px] font-medium hover:bg-[hsl(var(--garis))]/30">{x.t}<span className="block text-[15px] font-normal text-[hsl(var(--ink-deep))]/75">{x.b}</span></Link></li>)}</ul></div>
       {K.length > 0 && <div className="mt-8"><Button variant="ghost" className={senyap} aria-expanded={ubah} onClick={onUbah}>{ubah ? T.ubahSelesai : T.ubah}</Button>
         {ubah && <ul className="mt-2 border-t border-[hsl(var(--garis))]">{K.map((x) => <li key={x.id} className="flex items-center justify-between gap-4 border-b border-[hsl(var(--garis))] py-2"><span className="leading-snug">{sebutan(x)}</span><Button variant="ghost" className={senyap} aria-label={`${T.hapus}: ${sebutan(x)}`} onClick={() => onHapus(x.id)}>{T.hapus}</Button></li>)}</ul>}</div>}
+      <Link to="/tangga#cerita" className={cn("mt-8 inline-flex min-h-11 items-center text-lg font-semibold underline underline-offset-4")}>{TEKS_CERITA.depan}</Link>
       <div className="mt-8 space-y-3">{n > 0 && <p><Link to="/proposal-diri" className="underline underline-offset-4">{T.proposal}</Link></p>}{!uid && B.length > 0 && <p className="text-[hsl(var(--ink-deep))]/80">{T.masukIsi} <Link to="/login" className="underline underline-offset-4">{T.masuk}</Link></p>}</div>
     </div>
   );

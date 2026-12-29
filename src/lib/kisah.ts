@@ -38,7 +38,7 @@ export function tingkat(K: Catatan[], r: IdHadang): number {
   if (x.hasil === "tembus") return x.g >= 3 ? -1 : x.g + 1;
   return x.hasil === "belum" ? Math.max(0, x.g - 1) : x.g;
 }
-const kekuatan = (K: Catatan[]) => [...new Set(lalu(K).flatMap((x) => x.c).filter((c) => c in CARA).map((c) => CARA[c].kuat))];
+export const kekuatan = (K: Catatan[]) => [...new Set(lalu(K).flatMap((x) => x.c).filter((c) => c in CARA).map((c) => CARA[c].kuat))];
 /** Bekal untuk Jalan Bakti. Kesulitannya sendiri tidak ikut, hanya kekuatan yang terbentuk darinya. */
 export const bekalKisah = (K: Catatan[]) => kekuatan(K).slice(0, 3).map((k) => `${k[0].toUpperCase()}${k.slice(1)}, terbentuk dari yang pernah aku lewati`);
 
