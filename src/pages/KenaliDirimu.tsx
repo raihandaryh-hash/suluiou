@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { kenaliDirimuContent as C, type Prompt } from "@/data/kenaliDirimuContent";
+import { PINTU, SINGKAT, TEKS_PINTU as P, type IdPintu } from "@/data/kenaliPintuContent";
 import { bacaFase } from "@/lib/perangkat";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import MintaCermin from "@/components/pendamping/MintaCermin";
@@ -178,12 +179,15 @@ export default function KenaliDirimu() {
   const { hash } = useLocation();
   const [semua, setSemua] = useState(false);
   const [i, setI] = useState(-1);
+  // Jalur pendek menurut keadaan hari ini; hanya di ingatan layar, tidak disimpan.
+  const [jalur, setJalur] = useState<Langkah[] | null>(null), U = jalur ?? LANGKAH;
   const isian = useRef<HTMLTextAreaElement>(null);
   const terisi = (id: string) => (a[id] || "").trim().length > 0;
   const jumlah = LANGKAH.filter((x) => terisi(x.id)).length;
   useEffect(() => { if (muat === "siap" && hash === "#cermin") setI(LANGKAH.findIndex((x) => x.cermin)); }, [muat, hash]);
-  const ke = (n: number) => { setI(n); window.scrollTo(0, 0); if (n >= 0 && n < LANGKAH.length) window.setTimeout(() => isian.current?.focus({ preventScroll: true }), 60); };
+  const ke = (n: number) => { if (n < 0) setJalur(null); setI(n); window.scrollTo(0, 0); if (n >= 0 && n < U.length) window.setTimeout(() => isian.current?.focus({ preventScroll: true }), 60); };
   const mulai = () => { const k = LANGKAH.findIndex((x) => !terisi(x.id)); ke(k < 0 ? LANGKAH.length : k); };
+  const lewatPintu = (k: IdPintu) => { setJalur(PINTU[k].isi.map((id) => LANGKAH.find((x) => x.id === id)!)); ke(0); };
   const pakaiAwal = (x: Langkah) => { set(x.id)((x.awal ?? "").replace(/\.\.\..*$/, " ")); isian.current?.focus(); };
 
   if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
@@ -232,30 +236,36 @@ export default function KenaliDirimu() {
       </div>
   );
   if (!semua) {
-    const x = LANGKAH[i], b = x ? BAB.indexOf(x.bab) : -1;
+    const x = U[i], b = x ? BAB.indexOf(x.bab) : -1;
     if (i < 0) return (
       <main className="mx-auto max-w-2xl px-5 pb-28 pt-8 text-[#22304a]">
         <h1>{C.pembuka.h1}</h1>
         <p className="mt-4 text-lg leading-relaxed">{C.pembuka.ayatLead}</p>
         <blockquote className="mt-1 text-2xl font-semibold leading-snug">{C.pembuka.ayat}<span className="mt-1 block text-base font-normal">{C.pembuka.ayatRef}</span></blockquote>
         <p className="mt-5 text-lg leading-relaxed">{C.pembuka.h1sub}</p>
-        <button type="button" className={cn(utama, "mt-7 w-full sm:w-auto")} onClick={mulai}>{jumlah ? C.langkah.lanjutkan : C.langkah.mulai}</button>
-        <p className="mt-3 text-base">{jumlah ? C.langkah.terisi(jumlah, LANGKAH.length) : C.langkah.santai}</p>
-        <ol className="mt-8 border-t-2 border-[#22304a]/15">{BAB.map((k) => { const L = LANGKAH.filter((y) => y.bab === k), n = L.filter((y) => terisi(y.id)).length; return <li key={k} className="border-b-2 border-[#22304a]/15"><button type="button" onClick={() => ke(LANGKAH.indexOf(L.find((y) => !terisi(y.id)) ?? L[0]))} className="flex min-h-14 w-full items-center gap-4 py-2 text-left hover:bg-[#fff3cf]"><span className="flex-1 text-xl font-bold leading-tight">{k}</span><span aria-hidden className="flex gap-1.5">{L.map((y) => <span key={y.id} className={cn("h-3.5 w-3.5 rounded-full border-2 border-[#22304a]", terisi(y.id) ? "bg-[#ffc22e]" : "bg-white")} />)}</span><span className="sr-only">{C.langkah.terisi(n, L.length)}</span></button></li>; })}</ol>
-        <button type="button" className="mt-4 min-h-11 text-base font-medium underline underline-offset-4" onClick={() => { setSemua(true); window.scrollTo(0, 0); }}>{C.langkah.semua}</button><br /><Link to="/seratus" className="inline-flex min-h-11 items-center text-base font-medium underline underline-offset-4">{C.langkah.kampung}</Link>
+        <h2 className={cn(tegas, "mt-9 text-3xl leading-none")}>{P.judul}</h2><p className="mt-2 text-base">{P.isi}</p>
+        <ul className="mt-4 space-y-2.5">{(Object.keys(PINTU) as IdPintu[]).map((k) => <li key={k}><button type="button" onClick={() => lewatPintu(k)} className={cn(tinta, "block min-h-14 w-full rounded-[20px] bg-white px-5 py-3 text-left text-lg font-semibold leading-snug hover:bg-[#ffc22e]")}>{PINTU[k].label}</button></li>)}</ul>
+        <Link to="/kisah" className="mt-2 inline-flex min-h-11 items-center text-base font-medium underline underline-offset-4">{P.nulis}</Link>
+        <h2 className={cn(tegas, "mt-10 text-2xl leading-none")}>{P.semuaBab}</h2><p className="mt-2 text-base">{jumlah ? C.langkah.terisi(jumlah, LANGKAH.length) : C.langkah.santai}</p>
+        <ol className="mt-4 border-t-2 border-[#22304a]/15">{BAB.map((k) => { const L = LANGKAH.filter((y) => y.bab === k), n = L.filter((y) => terisi(y.id)).length; return <li key={k} className="border-b-2 border-[#22304a]/15"><button type="button" onClick={() => ke(LANGKAH.indexOf(L.find((y) => !terisi(y.id)) ?? L[0]))} className="flex min-h-14 w-full items-center gap-4 py-2 text-left hover:bg-[#fff3cf]"><span className="flex-1 text-xl font-bold leading-tight">{k}</span><span aria-hidden className="flex gap-1.5">{L.map((y) => <span key={y.id} className={cn("h-3.5 w-3.5 rounded-full border-2 border-[#22304a]", terisi(y.id) ? "bg-[#ffc22e]" : "bg-white")} />)}</span><span className="sr-only">{C.langkah.terisi(n, L.length)}</span></button></li>; })}</ol>
+        {jumlah > 0 && jumlah < LANGKAH.length && <button type="button" className={cn(kecil, "mt-5")} onClick={mulai}>{C.langkah.lanjutkan}</button>}<br /><button type="button" className="mt-4 min-h-11 text-base font-medium underline underline-offset-4" onClick={() => { setSemua(true); window.scrollTo(0, 0); }}>{C.langkah.semua}</button><br /><Link to="/seratus" className="inline-flex min-h-11 items-center text-base font-medium underline underline-offset-4">{C.langkah.kampung}</Link>
       </main>
     );
+    if (!x && jalur) { const T = jalur.filter((y) => terisi(y.id)); return <main className="mx-auto max-w-2xl px-5 pb-28 pt-8 text-[#22304a]"><h1>{T.length ? P.selesai : P.kosong}</h1>
+      {T.length > 0 && <ul className={cn(tinta, "mt-6 divide-y-2 divide-[#22304a]/12 rounded-[24px] bg-white px-5")}>{T.map((y) => <li key={y.id} className="py-4"><p className="text-base font-semibold leading-snug">{SINGKAT[y.id] ?? y.tanya}</p><p className="mt-1 whitespace-pre-line font-tulis text-[1.45rem] font-bold leading-snug">{a[y.id].trim()}</p></li>)}</ul>}
+      <div className="mt-7 flex flex-wrap gap-3"><Link to="/tangga" className={cn(utama, "inline-flex items-center")}>{P.pakai}</Link><button type="button" className={cn(kecil, "min-h-12")} onClick={() => { setJalur(null); setI(LANGKAH.findIndex((y) => y.cermin)); window.scrollTo(0, 0); }}>{P.cermin}</button><Link to="/kenali-dirimu/skill" className={cn(kecil, "inline-flex min-h-12 items-center")}>{P.bekal}</Link></div>
+      <TandaSimpan status={status} onUlangi={() => void simpan()} /><button type="button" className="mt-3 min-h-11 text-base font-medium underline underline-offset-4" onClick={() => ke(-1)}>{P.lagi}</button></main>; }
     if (!x) return <main className="mx-auto max-w-2xl px-5 pb-28 pt-8 text-[#22304a]"><h1>{C.langkah.selesai}</h1><p className="mb-8 mt-3 text-lg">{C.langkah.terisi(jumlah, LANGKAH.length)}</p>{penutup}{simpanan}<button type="button" className={cn(kecil, "mt-6")} onClick={() => ke(-1)}>{C.langkah.lihat}</button></main>;
     const pertama = LANGKAH.findIndex((y) => y.bab === x.bab) === i, dom = C.domains.find((d) => d.title === x.bab);
-    const pengantar = !pertama ? "" : dom ? dom.subtitle : x.bab === C.achievement.title ? C.achievement.subtitle : x.bab === C.growthEdge.heading ? C.growthEdge.intro : x.bab === C.pelengkapGroup.heading ? C.pelengkapGroup.line : "";
+    const pengantar = !pertama || jalur ? "" : dom ? dom.subtitle : x.bab === C.achievement.title ? C.achievement.subtitle : x.bab === C.growthEdge.heading ? C.growthEdge.intro : x.bab === C.pelengkapGroup.heading ? C.pelengkapGroup.line : "";
     return (
       <main className="mx-auto flex min-h-[calc(100svh-7rem)] max-w-2xl flex-col px-5 pb-28 pt-5 text-[#22304a]">
-        <div aria-hidden className="flex gap-1.5">{BAB.map((k, n) => { const L = LANGKAH.filter((y) => y.bab === k); return <span key={k} className="h-3 flex-1 overflow-hidden rounded-full border-2 border-[#22304a] bg-white"><span className="block h-full bg-[#ffc22e] transition-[width] duration-500" style={{ width: `${n < b ? 100 : n > b ? 0 : (100 * (L.indexOf(x) + 1)) / L.length}%` }} /></span>; })}</div>
-        <div className="mt-3 flex items-baseline justify-between gap-4"><p className="text-base font-semibold">{x.bab}</p><p className="shrink-0 text-base tabular-nums">{i + 1} dari {LANGKAH.length}</p></div>
+        <div aria-hidden className="flex gap-1.5">{jalur ? jalur.map((y, n) => <span key={y.id} className={cn("h-3 flex-1 rounded-full border-2 border-[#22304a]", n <= i ? "bg-[#ffc22e]" : "bg-white")} />) : BAB.map((k, n) => { const L = LANGKAH.filter((y) => y.bab === k); return <span key={k} className="h-3 flex-1 overflow-hidden rounded-full border-2 border-[#22304a] bg-white"><span className="block h-full bg-[#ffc22e] transition-[width] duration-500" style={{ width: `${n < b ? 100 : n > b ? 0 : (100 * (L.indexOf(x) + 1)) / L.length}%` }} /></span>; })}</div>
+        <div className="mt-3 flex items-baseline justify-between gap-4"><p className="text-base font-semibold">{x.bab}</p><p className="shrink-0 text-base tabular-nums">{i + 1} dari {U.length}</p></div>
         <div key={x.id} className="mt-6 flex-1 duration-300 animate-in fade-in motion-reduce:animate-none">
           {pengantar && <p className="mb-5 text-base leading-relaxed">{pengantar}</p>}
           {x.cermin && <div className={cn(tinta, "mb-7 rounded-[22px] border-2 bg-[#dff3ea] p-5")}><p className="text-lg leading-relaxed">{C.zaid.body} <b>{C.zaid.ask}</b></p><MintaCermin /></div>}
-          <label htmlFor={`kd-${x.id}`} className={cn(tegas, "block text-[1.65rem] leading-[1.15] md:text-4xl")}>{x.tanya}</label>
+          <label htmlFor={`kd-${x.id}`} className={cn(tegas, "block text-[1.65rem] leading-[1.15] md:text-4xl")}>{SINGKAT[x.id] ?? x.tanya}</label>{SINGKAT[x.id] && <p className="mt-3 text-base leading-snug">{x.tanya}</p>}
           {x.bantu && <p className="mt-2 text-base leading-snug">{x.bantu}</p>}
           {x.awal && !terisi(x.id) && <button type="button" onClick={() => pakaiAwal(x)} className="mt-3 min-h-11 text-left text-base leading-snug underline underline-offset-4">{C.langkah.awal} “{x.awal}”</button>}
           <textarea ref={isian} id={`kd-${x.id}`} value={a[x.id] || ""} onChange={(e) => set(x.id)(e.target.value)} rows={5} className={cn(tinta, "mt-2 block w-full resize-y rounded-[22px] bg-white p-4 text-lg leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22304a]")} />

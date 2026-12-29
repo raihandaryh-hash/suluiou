@@ -77,11 +77,12 @@ export const TEKS_TEDUH = {
   guruJudul: "Wali dan mursyid", guruAjak: "Empat layanan BK, dan bagian yang bisa diringankan Sulu supaya waktu Anda dipakai untuk bertemu anaknya.", ajak: "Mulai dari keadaanku sekarang", ortu: "Untuk anak yang sulit bercerita",
 };
 /** Keadaan yang mengubah cara mendaki tangga (lib/tangga.ts), supaya jalannya cocok dengan orangnya. */
-export type IdSulit = "hp" | "waktu" | "guru" | "restu" | "malu";
+export type IdSulit = "hp" | "waktu" | "guru" | "restu" | "malu" | "uang";
 export const SULIT: Record<IdSulit, { label: string; akal: string }> = {
   hp: { label: "Cuma punya HP", akal: "Belajar, mencatat, dan memotret bukti bisa dari HP. Untuk yang butuh komputer, minta izin memakai lab sekolah satu jam sesudah pelajaran: “Pak, boleh saya pakai lab tiap Kamis? Saya sedang membuat sesuatu.”" },
   waktu: { label: "Harus kerja atau jaga adik", akal: "Pakai sepuluh menit di jam yang selalu ada, misalnya sesudah Subuh. Satu anak tangga boleh memakan dua semester. Pekerjaanmu sekarang juga boleh jadi bahan karyanya." },
   guru: { label: "Nggak ada yang mengajari", akal: "Cari satu orang yang sudah bisa, lalu tawarkan bantuan sebelum minta diajari. Pertanyaan yang belum terjawab ditulis dulu, jadi sekali bertemu langsung dapat banyak." },
   restu: { label: "Keluarga belum setuju", akal: "Tunjukkan hasil anak tangga pertama sebelum membicarakan puncaknya. Orang tua lebih mudah percaya pada yang sudah kelihatan. Latihan bicaranya ada di Proposal Diri." },
+  uang: { label: "Harus segera punya penghasilan", akal: "Naik ke anak tangga ketiga secepat yang kamu sanggup: minta bayaran kecil sejak orang kedua yang terbantu. Penghasilan pertama itu juga bukti di portofoliomu. Kalau ada yang menawarkan uang cepat dengan setoran dulu, tinggalkan." },
   malu: { label: "Malu atau takut dinilai", akal: "Anak tangga pertama nggak perlu ditunjukkan ke siapa pun. Yang kedua cukup ke satu orang yang kamu percaya." },
 };

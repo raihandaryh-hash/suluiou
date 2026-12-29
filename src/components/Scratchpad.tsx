@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
 import { PencilLine } from "lucide-react";
 import { useSedangTurun, useSudahGulir } from '@/hooks/useSudahGulir';
 import {
@@ -68,20 +67,20 @@ export function ScratchpadPanel() {
 }
 
 // Mobile: tombol di kiri-bawah (jauh dari "Tanya Sulu" di kanan-bawah) → bottom-sheet.
-export function ScratchpadFab() {
+export function ScratchpadFab({ diam = false }: { diam?: boolean }) {
   const { text, update } = useScratchpad();
-  // Di Kenali Dirimu ada tombol maju-mundur di sebelahnya, jadi tombol ini cukup ikonnya.
-  const gulir = useSudahGulir(), turun = useSedangTurun(), kecil = useLocation().pathname === "/kenali-dirimu" || gulir;
+  // Di layar sempit tombol ini menutupi tulisan, jadi cukup ikonnya.
+  const gulir = useSudahGulir(), turun = useSedangTurun();
   return (
     <Drawer>
       <DrawerTrigger asChild>
         <button
           type="button"
           aria-label="Coretan"
-          className={`fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 rounded-full border border-border bg-card p-3.5 text-sm font-medium text-foreground shadow-lg transition-[transform,opacity] duration-300 focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none ${turun ? "translate-y-24 opacity-0" : ""}`}
+          className={`${diam ? "-mt-24 mb-8 ml-5 flex" : "fixed bottom-6 left-6 z-50 inline-flex"} items-center gap-2 rounded-full border border-border bg-card p-3.5 text-sm font-medium text-foreground shadow-lg transition-[transform,opacity] duration-300 focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none ${turun && !diam ? "translate-y-24 opacity-0" : ""}`}
         >
           <PencilLine className="h-4 w-4" />
-          {!kecil && 'Coretan'}
+          {(diam || !gulir) && <span className={diam ? "" : "hidden md:inline"}>Coretan</span>}
         </button>
       </DrawerTrigger>
       <DrawerContent>

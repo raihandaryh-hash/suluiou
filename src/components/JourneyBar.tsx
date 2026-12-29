@@ -37,7 +37,7 @@ export default function JourneyBar() {
       >
         <ol className="container mx-auto flex h-full items-center justify-between sm:justify-center gap-1 px-4 sm:gap-2 overflow-x-auto whitespace-nowrap">
           {steps.map((s, i) => {
-            const active = !s.disabled && pathname === s.href;
+            const active = !s.disabled && (pathname === s.href || pathname.startsWith(`${s.href}/`));
             const numBadge = (
               <span
                 className={cn(

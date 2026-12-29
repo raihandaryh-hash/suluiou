@@ -14,7 +14,7 @@ import { bacaFase } from "@/lib/perangkat";
 import { hariIni } from "@/lib/penanggalan";
 import { muatPerjalanan, type MentahPerjalanan } from "@/lib/proposalDiri";
 import type { Isian } from "@/lib/rencana30";
-import { kelasKini, sulitDari, susunTangga, usulBidang } from "@/lib/tangga";
+import { kelasKini, sulitDari, sulitDariBakti, susunTangga, usulBidang } from "@/lib/tangga";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +38,7 @@ export default function Tangga() {
     void muatPerjalanan(uid).then((m) => { if (!hidup) return; setM(m); const a = (m.j.alur ?? {}) as { punya?: unknown; punyaLain?: unknown; lembar?: { kubangun?: unknown } }; setUsul(usulBidang([...(Array.isArray(a.punya) ? a.punya.map(String) : []), String(a.punyaLain ?? ""), ...[...Object.values(m.a), ...Object.values(m.b)].filter((x): x is string => typeof x === "string")])); setPunya(typeof a.lembar?.kubangun === "string" ? a.lembar.kubangun.trim() : ""); }).catch(() => undefined);
     return () => { hidup = false; };
   }, [uid, loading, ulang]);
+  useEffect(() => { const k = (M?.j.alur as { keadaan?: unknown } | undefined)?.keadaan, q = Array.isArray(k) ? sulitDariBakti(k.map(String)) : []; if (muat === "siap" && q.length) setF((x) => (x.t_sulit === undefined ? { ...x, t_sulit: q.join(",") } : x)); }, [muat, M]);
   useEffect(() => { if (muat === "siap" && M && hash === "#cerita") document.getElementById("cerita")?.scrollIntoView(); }, [muat, M, hash]);
   const t = useMemo(() => susunTangga(f, d), [f, d]), atur = (x: Isian) => setF((p) => ({ ...p, ...x })), kelas = kelasKini(f, d), tahap = t ? (t.kini ? t.kini.ke : 5) : 0;
   const naik = (n: number) => { atur({ t_tahap: String(n) }); track("tangga_naik", { value: String(n) }); requestAnimationFrame(() => document.getElementById("kini")?.scrollIntoView({ behavior: "smooth", block: "center" })); };

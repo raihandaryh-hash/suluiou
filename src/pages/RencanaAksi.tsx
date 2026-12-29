@@ -1,4 +1,5 @@
 // Rencana Bakti: satu langkah tiga puluh hari lebih dulu, renungan dan pertanyaan yang lebih panjang menyusul. Isian lamanya tetap di kunci yang sama.
+import { TEKS_BEKAL } from "@/data/bekalContent";
 import { TEKS_CERITA } from "@/data/ceritaContent";
 import { TEKS_UJUNG } from "@/data/ujungContent";
 import { bacaHal } from "@/lib/hal";
@@ -50,8 +51,8 @@ export default function RencanaAksi() {
   const { status, simpan } = useSimpanOtomatis({ tabel: "phase_5_action_plan", kunciLokal: LS_KEY, uid, data: form, siap: muat === "siap" });
 
   // Yang pernah ditulis siswa atau dibilang orang tentangnya, untuk dipakai lagi dengan satu ketukan.
-  const [bekal, setBekal] = useState<string[]>([]), [langkahJB, setLangkahJB] = useState(""), [skill, setSkill] = useState<string[]>([]);
-  useEffect(() => { if (authLoading) return; let hidup = true; void muatPerjalanan(uid).then((m) => { if (!hidup) return; const p = susunProposal(m); setBekal(bekalKenali(m).slice(0, 5)); setSkill(p.bekal.kompetensi.slice(0, 8)); setLangkahJB((p.lembar?.mingguini ?? "").trim() || (typeof m.j.langkah === "string" ? m.j.langkah.trim() : "")); }).catch(() => undefined); return () => { hidup = false; }; }, [uid, authLoading]);
+  const [bekal, setBekal] = useState<string[]>([]), [langkahJB, setLangkahJB] = useState(""), [langkahBekal, setLangkahBekal] = useState(""), [skill, setSkill] = useState<string[]>([]);
+  useEffect(() => { if (authLoading) return; let hidup = true; void muatPerjalanan(uid).then((m) => { if (!hidup) return; const p = susunProposal(m); setBekal(bekalKenali(m).slice(0, 5)); setSkill(p.bekal.kompetensi.slice(0, 8)); setLangkahBekal(typeof m.b.step === "string" ? m.b.step.trim().split("\n")[0] : ""); setLangkahJB((p.lembar?.mingguini ?? "").trim() || (typeof m.j.langkah === "string" ? m.j.langkah.trim() : "")); }).catch(() => undefined); return () => { hidup = false; }; }, [uid, authLoading]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -85,7 +86,7 @@ export default function RencanaAksi() {
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 text-[#22304a] md:pt-14">
       <header><h1 className={cn(tegas, "text-[2.7rem] leading-[0.98] md:text-6xl")}>{T.judul}</h1><p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{T.isi}</p></header>
-      <Rantai30 f={isi} onUbah={setForm} saran={[[T.dari, langkahJB], [TEKS_TANGGA.dariRencana, langkahTangga], [TEKS_UJUNG.saran, bacaHal()?.h ?? ""]]} />
+      <Rantai30 f={isi} onUbah={setForm} saran={[[T.dari, langkahJB], [TEKS_TANGGA.dariRencana, langkahTangga], [TEKS_BEKAL.dariRencana, langkahBekal], [TEKS_UJUNG.saran, bacaHal()?.h ?? ""]]} />
       <TandaSimpan status={status} onUlangi={() => void simpan()} />
 
       <details className={lipat} open={!form.r30_mulai || undefined}><summary className={kepala}>{T.renungan}<Panah /></summary>

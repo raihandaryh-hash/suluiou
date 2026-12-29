@@ -29,7 +29,7 @@ function JourneyMap() {
       </p>
       <ol className="space-y-1">
         {phases.map((p) => {
-          const active = pathname === p.href;
+          const active = pathname === p.href || pathname.startsWith(`${p.href}/`);
           return (
             <li key={p.href}>
               <Link
@@ -71,6 +71,7 @@ function JourneyMap() {
 
 /** Refleksi terbuka tanpa akun; yang berakun wajib hanya asesmen (AsesmenGuard) dan saran AI (Raihan 13 Jun 2026).
  *  Begitu asesmen dibuka, semua lewat login (Raihan 6 Jul 2026: "Setelah Spine A aktif, SEMUA harus lewat login, tak ada guest"). */
+const HALAMAN_MENULIS = /^\/(kenali-dirimu|jalan-bakti|sintesis|rencana-aksi|tangga|kisah|obor)/;
 const WAJIB_AKUN: boolean = ASESMEN_TERBUKA || ASESMEN_DEWASA_TERBUKA;
 export default function SpineBLayout() {
   const { user, loading } = useAuth();
@@ -104,8 +105,9 @@ export default function SpineBLayout() {
         >
           <ScratchpadPanel />
         </aside>
+        {/* Di halaman yang isinya menulis, tombol mengambang menutupi tombol dan tulisan; di sana Coretan ada di ujung halaman. */}
         <div className="contents lg:hidden">
-          <ScratchpadFab />
+          <ScratchpadFab diam={HALAMAN_MENULIS.test(pathname)} />
         </div>
       </div>
     </>

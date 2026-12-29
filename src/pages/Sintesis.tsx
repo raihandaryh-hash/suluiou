@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
-import { Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
 import { sintesisContent as S } from "@/data/sintesisContent";
 import { jalanBaktiContent as JB } from "@/data/jalanBaktiContent";
-import { kenaliDirimuContent } from "@/data/kenaliDirimuContent";
 import { SuluCompanion } from "@/components/sulu/SuluCompanion";
 import TenunSintesis from "@/components/TenunSintesis";
 import { denganRumusan } from "@/lib/alurBakti";
+import { kecil, tegas, tinta, utama } from "@/components/pendamping/gayaKampung";
+import { SISI, TANYA, TEKS_SATU as W } from "@/data/satuContent";
+import { hariIni } from "@/lib/penanggalan";
+import { muatPerjalanan, type MentahPerjalanan } from "@/lib/proposalDiri";
+import type { Isian } from "@/lib/rencana30";
+import { pilihTanya, susunSisi } from "@/lib/sintesis";
+import { susunTangga } from "@/lib/tangga";
+import { cn } from "@/lib/utils";
 import { bacaFase } from "@/lib/perangkat";
-import { tanpaMerendah } from "@/lib/tanpaMerendah";
-import { alurBakti } from "@/data/alurBaktiContent";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 
@@ -61,73 +61,8 @@ function resolvePeduliLabels(ids: string[]): string[] {
   return ids.map((id) => map.get(id) ?? id);
 }
 
-type SintesisData = { refleksi: string; tenun?: string[]; tenunCatatan?: string };
+type SintesisData = { refleksi: string; tanya?: string; tenun?: string[]; tenunCatatan?: string };
 const EMPTY: SintesisData = { refleksi: "" };
-
-function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
-  return (
-    <div className="mb-5">
-      <h2 className="font-heading text-xl font-semibold text-foreground">{title}</h2>
-      {subtitle && (
-        <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{subtitle}</p>
-      )}
-    </div>
-  );
-}
-
-function Chip({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="rounded-full border border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))]/10 px-3 py-1.5 text-sm text-foreground font-medium">
-      {children}
-    </span>
-  );
-}
-
-function DimensionCard({
-  label,
-  cue,
-  items,
-  emptyText,
-  textBlocks,
-}: {
-  label: string;
-  cue: string;
-  items?: string[];
-  emptyText: string;
-  textBlocks?: { q: string; a: string }[];
-}) {
-  const hasItems = items && items.length > 0;
-  const hasText = textBlocks && textBlocks.length > 0;
-  const isEmpty = !hasItems && !hasText;
-  return (
-    <div className="rounded-xl border border-border bg-card p-5 space-y-3">
-      <div>
-        <p className="font-heading text-base font-semibold text-foreground">{label}</p>
-        <p className="text-xs text-muted-foreground mt-0.5">{cue}</p>
-      </div>
-      {isEmpty ? (
-        <p className="text-sm italic text-muted-foreground">{emptyText}</p>
-      ) : hasItems ? (
-        <div className="flex flex-wrap gap-2">
-          {items!.map((label, i) => (
-            <Chip key={i}>{label}</Chip>
-          ))}
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {textBlocks!.map((b, i) => (
-            <div key={i} className="border-l-2 border-border pl-3">
-              <p className="text-xs text-muted-foreground">{b.q}</p>
-              <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-wrap">
-                {b.a}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function Sintesis() {
   const { user, loading: authLoading } = useAuth();
@@ -137,6 +72,7 @@ export default function Sintesis() {
   const [ulang, setUlang] = useState(0);
   const { status, simpan } = useSimpanOtomatis({ tabel: "phase_4_sintesis", kunciLokal: LS_KEY, uid, data: d, siap: muat === "siap" });
 
+  const [M, setM] = useState<MentahPerjalanan | null>(null);
   // Prior data
   const [sdgTags, setSdgTags] = useState<string[]>([]);
   const [subPicks, setSubPicks] = useState<string[]>([]);
@@ -147,6 +83,7 @@ export default function Sintesis() {
   const [skillSelected, setSkillSelected] = useState<string[]>([]);
   const [fondasi, setFondasi] = useState<Record<string, string>>({});
 
+  useEffect(() => { if (authLoading) return; let hidup = true; void muatPerjalanan(uid).then((m) => { if (hidup) setM(m); }); return () => { hidup = false; }; }, [uid, authLoading]);
   useEffect(() => {
     if (authLoading) return;
     setMuat("sedang");
@@ -212,14 +149,6 @@ export default function Sintesis() {
     })();
   }, [uid, authLoading, ulang]);
 
-  // Minat (sisi-diri) tidak diambil dari sdgTags (itu sisi-lingkungan). L19 (audit niat 24 Nov):
-  // sampai modul minat tersedia, pakai jawaban "ini saya banget" (d2_q1) dari Kenali Dirimu sebagai jejak minat.
-  const minatBlocks = useMemo<{ q: string; a: string }[]>(() => {
-    const prompt = kenaliDirimuContent.domains.flatMap((dm) => dm.prompts).find((x) => x.id === "d2_q1");
-    const mentah = (fondasi["d2_q1"] ?? "").trim();
-    const a = tanpaMerendah(prompt && mentah.startsWith(prompt.starter) ? mentah.slice(prompt.starter.length) : mentah);
-    return a.length >= 3 ? [{ q: S.triangle.dimensi.minat.jejakLabel, a }] : [];
-  }, [fondasi]);
   const kemampuanItems = useMemo(
     () => skillSelected.map((id) => COMPETENCY_LABELS[id] ?? id),
     [skillSelected],
@@ -238,174 +167,30 @@ export default function Sintesis() {
     return blocks;
   }, [fondasi]);
 
-  async function handleSave() {
-    if (await simpan()) toast.success(S.ui.savedToast);
-    else toast.error(S.ui.errorToast);
-  }
-
   if (muat !== "siap") return <LayarMuat gagal={muat === "gagal"} onUlang={() => setUlang((n) => n + 1)} />;
 
-  const T = S.triangle;
+  const kini = hariIni(), sisi = M ? susunSisi(M, baktiItems, kini) : [], isi = sisi.filter((x) => x.isi.length), kosong = sisi.filter((x) => !x.isi.length), tanya = pilihTanya(sisi), t = M ? susunTangga(M.r as Isian, kini) : null;
+  const soal = cn(tegas, "text-3xl leading-none md:text-4xl"), garis = "inline-flex min-h-11 items-center text-base font-semibold underline underline-offset-4", tulis = "font-tulis text-[1.45rem] font-bold leading-snug";
+  const lanjut = [[W.rumusan, alur.rumusan], [W.peran, roles.join(", ")], [W.sekarang, t?.kini?.bangun ?? ""], [W.langkah, langkah.trim()]].filter(([, x]) => x);
+  const cukup = (kemampuanItems.length > 0 || nilaiBlocks.length > 0 || alur.punya.length > 0) && (Boolean(alur.rumusan || alur.lihat) || subPicks.length > 0 || peduliPicks.length > 0 || roles.length > 0);
 
-  return (
-    <main className="container mx-auto px-6 py-12 max-w-2xl">
-      {/* ── PEMBUKA ── */}
-      <section className="space-y-4">
-        <h1 className="font-heading text-2xl font-bold text-foreground">{S.ui.pageTitle}</h1>
-        {S.pembuka.split("\n\n").map((p, i) => (
-          <p key={i} className="text-base leading-relaxed text-foreground/90">
-            {p}
-          </p>
-        ))}
-      </section>
+  return <main className="mx-auto max-w-2xl space-y-12 px-5 pb-28 pt-8 text-[#22304a]">
+    <section><h1>{W.judul}</h1><p className="mt-4 text-lg leading-relaxed">{isi.length ? W.isi : W.kosong}</p>
+      {isi.length > 0 && <dl className={cn(tinta, "mt-6 divide-y-2 divide-[#22304a]/12 rounded-[28px] bg-white px-5 md:px-8")}>{isi.map((x) => <div key={x.id} className="py-5"><dt className="text-base font-semibold">{SISI[x.id].judul}</dt>{x.isi.map((y) => <dd key={y} className={cn(tulis, "mt-1 whitespace-pre-line")}>{y}</dd>)}</div>)}
+        {lanjut.map(([k, x]) => <div key={k} className="py-5"><dt className="text-base font-semibold">{k}</dt><dd className={cn(tulis, "mt-1 whitespace-pre-line")}>{x}</dd></div>)}</dl>}
+      {kosong.length > 0 && <ul className="mt-5 space-y-2.5">{kosong.map((x, n) => <li key={x.id}><Link to={SISI[x.id].ke} className={cn(tinta, "flex min-h-14 flex-wrap items-baseline justify-between gap-x-4 rounded-[20px] px-5 py-3 hover:bg-[#fff3cf]", n ? "bg-white" : "bg-[#ffc22e]")}><span className="text-lg font-semibold leading-snug">{SISI[x.id].judul}</span><span className="text-base underline underline-offset-4">{SISI[x.id].ajak}</span></Link></li>)}</ul>}</section>
 
-      <Separator className="my-10" />
+    <section className={cn(tinta, "rounded-[28px] bg-[#ffc22e] p-5 md:p-8")}><p className="text-base font-semibold">{W.tanya}</p><label htmlFor="st-refleksi" className={cn(tegas, "mt-2 block text-[1.75rem] leading-[1.12] md:text-4xl")}>{TANYA[tanya]}</label>
+      {d.tanya && d.tanya !== TANYA[tanya] && d.refleksi.trim() && <p className="mt-3 text-base leading-snug">{W.lama} “{d.tanya}”</p>}
+      <Textarea id="st-refleksi" value={d.refleksi} placeholder={W.tanyaContoh} onChange={(e) => setD((p) => ({ ...p, refleksi: e.target.value, tanya: TANYA[tanya] }))} className="mt-4 min-h-[110px] border-[#22304a] bg-white text-lg" /><TandaSimpan status={status} onUlangi={() => void simpan()} /></section>
 
-      {/* ── TITIK TEMU ── */}
-      <section className="space-y-5">
-        <SectionHeader title={S.ui.triangleSectionTitle} />
-        <div className="space-y-4">
-          {T.framing.split("\n\n").map((p, i) => (
-            <p key={i} className="text-base leading-relaxed text-foreground/90">
-              {p}
-            </p>
-          ))}
-        </div>
+    {(cukup || (d.tenun ?? []).length > 0) && <section><h2 className={soal}>{W.tenun}</h2><div className="mt-5"><TenunSintesis
+      payload={{ fondasi: nilaiBlocks, skills: [...kemampuanItems, ...alur.punya], bakti: [alur.lihat, ...resolveSubLabels(subPicks)].filter(Boolean), siapa: resolvePeduliLabels(peduliPicks), roles: denganRumusan(roles, alur.rumusan), langkah }}
+      enough initialTenun={d.tenun ?? []} initialCatatan={d.tenunCatatan ?? ""} onResult={(tenun, tenunCatatan) => setD((p) => ({ ...p, tenun, tenunCatatan }))} /></div></section>}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <DimensionCard
-            label={T.dimensi.minat.label}
-            cue={T.dimensi.minat.cue}
-            textBlocks={minatBlocks}
-            emptyText={T.emptyState.minat}
-          />
-          <DimensionCard
-            label={T.dimensi.kemampuan.label}
-            cue={T.dimensi.kemampuan.cue}
-            items={kemampuanItems}
-            emptyText={T.emptyState.kemampuan}
-          />
-          <DimensionCard
-            label={T.dimensi.nilai.label}
-            cue={T.dimensi.nilai.cue}
-            textBlocks={nilaiBlocks}
-            emptyText={T.emptyState.nilai}
-          />
-          <DimensionCard
-            label={T.dimensi.bakti.label}
-            cue={T.dimensi.bakti.cue}
-            items={baktiItems}
-            emptyText={T.emptyState.bakti}
-          />
-        </div>
-      </section>
-
-      <Separator className="my-10" />
-
-      {/* ── YANG MULAI TERBENTUK (sintesis konvergensi + tarik output Gerakan 2/3) ── */}
-      <section className="space-y-4">
-        <SectionHeader title={S.terbentuk.title} />
-        <p className="text-base leading-relaxed text-foreground/90">{S.terbentuk.reflection}</p>
-        {(alur.rumusan || roles.length > 0 || langkah.trim()) && (
-          <div className="rounded-xl border border-[hsl(var(--torch-gold))]/40 bg-card p-5 space-y-3">
-            {alur.rumusan && (
-              <p className="text-sm leading-relaxed text-foreground/90">
-                <span className="text-muted-foreground">{alurBakti.gagasan.rumusanLabel}: </span>
-                <span className="font-medium">{alur.rumusan}</span>
-              </p>
-            )}
-            {roles.length > 0 && (
-              <p className="text-sm leading-relaxed text-foreground/90">
-                <span className="text-muted-foreground">{S.terbentuk.peranLabel}: </span>
-                <span className="font-medium">{roles.join(", ")}</span>
-                <span className="text-muted-foreground"> — {S.terbentuk.peranCue}</span>
-              </p>
-            )}
-            {langkah.trim() && (
-              <p className="text-sm leading-relaxed text-foreground/90">
-                <span className="text-muted-foreground">{S.terbentuk.langkahLabel}: </span>
-                <span className="font-medium whitespace-pre-line">{langkah}</span>
-              </p>
-            )}
-            <p className="text-sm text-muted-foreground">{S.terbentuk.bridgeAksi}</p>
-          </div>
-        )}
-      </section>
-
-      <Separator className="my-10" />
-
-      {/* ── TENUNAN (Sintesis B) — AI menenun kata-kata user sendiri; guardrail anti-foreclosure di edge function ── */}
-      <section className="space-y-5">
-        <SectionHeader title={S.tenunan.sectionTitle} />
-        <TenunSintesis
-          payload={{
-            fondasi: nilaiBlocks,
-            skills: [...kemampuanItems, ...alur.punya],
-            bakti: [alur.lihat, ...resolveSubLabels(subPicks)].filter(Boolean),
-            siapa: resolvePeduliLabels(peduliPicks),
-            roles: denganRumusan(roles, alur.rumusan),
-            langkah,
-          }}
-          enough={
-            (kemampuanItems.length > 0 || nilaiBlocks.length > 0 || alur.punya.length > 0) &&
-            (Boolean(alur.rumusan || alur.lihat) || subPicks.length > 0 || peduliPicks.length > 0 || roles.length > 0)
-          }
-          initialTenun={d.tenun ?? []}
-          initialCatatan={d.tenunCatatan ?? ""}
-          onResult={(tenun, tenunCatatan) => setD((p) => ({ ...p, tenun, tenunCatatan }))}
-        />
-      </section>
-
-      <Separator className="my-10" />
-
-      {/* ── SATU PERTANYAAN TERAKHIR ── */}
-      <section className="space-y-4">
-        <SectionHeader title={S.ui.refleksiSectionTitle} />
-        <p className="text-base leading-relaxed text-foreground/90">{S.refleksiLima}</p>
-        <Textarea
-          value={d.refleksi}
-          onChange={(e) => setD((p) => ({ ...p, refleksi: e.target.value }))}
-          placeholder={S.refleksiPlaceholder}
-          className="min-h-[140px]"
-        />
-      </section>
-
-      <Separator className="my-10" />
-
-      {/* ── PENUTUP ── */}
-      <section className="space-y-5">
-        <SectionHeader title={S.ui.penutupSectionTitle} />
-        {S.penutup.teks.split("\n\n").map((p, i) => (
-          <p key={i} className="text-base leading-relaxed text-foreground/90">
-            {p}
-          </p>
-        ))}
-        <div className="rounded-xl border border-border bg-secondary/40 px-5 py-5 space-y-3 mt-2">
-          <p dir="rtl" lang="ar" className="text-2xl leading-loose text-foreground text-right">
-            {S.penutup.ayatArab}
-          </p>
-          <p className="text-base italic text-foreground/90 leading-relaxed">
-            {S.penutup.ayatTerjemah}
-          </p>
-          <p className="text-xs text-muted-foreground">{S.penutup.ayatRujukan}</p>
-        </div>
-      </section>
-
-      {/* ── SAVE ── */}
-      <div className="flex flex-col items-center gap-3 pt-8 pb-4">
-        <Button onClick={handleSave} disabled={status === "sedang"} size="lg">
-          {status === "sedang" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          {S.ui.saveLabel}
-        </Button>
-        <TandaSimpan status={status} onUlangi={() => void simpan()} />
-      </div>
-
-      <div className="flex flex-col items-center gap-2 pb-12">
-        <Button asChild variant="outline" size="lg">
-          <Link to="/rencana-aksi">Lanjut: Susun Langkahmu →</Link>
-        </Button>
-      </div>
-      {user && <SuluCompanion />}
-    </main>
-  );
+    <section><h2 className={soal}>{S.ui.penutupSectionTitle}</h2><div className="mt-5 space-y-3"><p dir="rtl" lang="ar" className="text-right text-3xl leading-loose [font-family:Amiri,serif]">{S.penutup.ayatArab}</p><p className="text-lg italic leading-relaxed">{S.penutup.ayatTerjemah}</p><p className="text-base">{S.penutup.ayatRujukan}</p></div>
+      <div className="mt-7 flex flex-wrap gap-3"><Link to="/rencana-aksi" className={cn(utama, "inline-flex items-center")}>{W.hari}</Link>{t && <Link to="/tangga#cerita" className={cn(kecil, "inline-flex min-h-12 items-center")}>{W.cerita}</Link>}</div><Link to="/proposal-diri" className={garis}>{W.tunjuk}</Link>
+      <details className="mt-6 border-y-2 border-[#22304a]/15"><summary className="flex min-h-12 cursor-pointer items-center text-lg font-semibold">{W.lipat}</summary><div className="space-y-4 pb-5 text-lg leading-relaxed">{[S.triangle.framing, S.terbentuk.reflection, S.penutup.teks].flatMap((x) => x.split("\n\n")).map((x) => <p key={x}>{x}</p>)}</div></details></section>
+    {user && <SuluCompanion />}
+  </main>;
 }

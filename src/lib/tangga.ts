@@ -35,3 +35,5 @@ const CIRI: Array<[IdBidang, RegExp]> = [["benda", /memperbaiki|servis|bengkel|m
 export const usulBidang = (bekal: string[]): IdBidang[] => CIRI.filter(([, r]) => bekal.some((b) => b !== "Halaman, kebun, atau sawah" && r.test(b))).map(([k]) => k).slice(0, 3);
 /** Keadaan yang ditunjuk siswa, tersimpan sebagai teks "hp,waktu". Tidak ikut ke Proposal Diri atau lembar orang tua. */
 export const sulitDari = (f: Isian): IdSulit[] => (f.t_sulit ?? "").split(",").filter((x): x is IdSulit => x in SULIT);
+/** Keadaan yang sudah ditandai di Jalan Bakti ditawarkan di tangga, supaya siswa tidak menjawab dua kali. Hanya selama ia belum menunjuk sendiri. */
+export const sulitDariBakti = (keadaan: string[]): IdSulit[] => { const o: IdSulit[] = []; if (keadaan.includes("Harus segera punya penghasilan") || keadaan.includes("Biaya kuliah berat")) o.push("uang"); if (keadaan.includes("Sudah bekerja") || keadaan.includes("Mengurus rumah dan anak")) o.push("waktu"); if (keadaan.includes("Keluarga punya harapan lain untukku")) o.push("restu"); return o; };
