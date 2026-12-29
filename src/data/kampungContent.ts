@@ -80,9 +80,11 @@ export const IDE_LAIN: Record<IdSuka, [string, string]> = {
   kumpul: ["Ajak tiga teman, tanya dia lagi butuh apa, lalu kerjakan bareng.", "Kamu memimpin gerakan yang sudah punya cabang di banyak kota."],
 };
 /** Bagian Sulu yang lain sebagai tempat di kampung. */
-export const TEMPAT: Record<"masjid" | "sekolah" | "ronda" | "posyandu" | "penunjuk", { nama: string; isi: string; ke: Array<[string, string]> }> = {
+export const TEMPAT: Record<"masjid" | "sekolah" | "ronda" | "posyandu" | "penunjuk" | "menara" | "baca", { nama: string; isi: string; ke: Array<[string, string]> }> = {
   penunjuk: { nama: "Papan penunjuk jalan", isi: "Dari orang yang kamu pedulikan sampai jadi pekerjaan dan penghidupanmu.", ke: [["/jalan-bakti", "Rancang jalanku"], ["/rencana-aksi", "Tulis rencanaku"], ["/proposal-diri", "Tunjukkan ke orang tua"]] },
   sekolah: { nama: "Sekolah", isi: "Pekerjaan apa yang lagi tumbuh, dan apa yang dicari orang yang sudah puluhan tahun memilih karyawan?", ke: [["/insight", "Dunia lagi berubah ke mana"], ["/compass", "Dengar empat orang ahli"]] },
+  menara: { nama: "Suar di bukit", isi: "Dulu menyala tiap malam. Ceritamu dimulai dari sini.", ke: [] },
+  baca: { nama: "Rumah baca", isi: "Mau tahu lebih dalam? Semua angka, penelitian, dan istilahnya ada di sini.", ke: [["/baca", "Masuk ke rumah baca"], ["/baca#daerah", "Bandingkan daerahku"], ["/glossary", "Buka kamus"]] },
   masjid: { nama: "Masjid", isi: "Duduk sebentar. Kamu ada di kampung ini untuk apa?", ke: [["/mukadimah", "Buka Mukadimah"]] },
   ronda: { nama: "Pos ronda", isi: "Di sini kebaikan diteruskan dari satu orang ke orang berikutnya.", ke: [["/obor", "Teruskan obor"], ["/cahaya", "Lihat Indonesia menyala"], ["/kakak", "Ajak satu kelas ke sini"]] },
   posyandu: { nama: "Posyandu", isi: "Kalau lagi berat, kamu boleh minta ditemani. Ada orang yang siap mendengarkan.", ke: [["/bila-tidak-baik-baik-saja", "Lihat siapa yang bisa dihubungi"]] },

@@ -1,0 +1,14 @@
+/* Rupa kampung untuk halaman-halaman lama: isi dan fungsinya tetap, warnanya, hurufnya, dan garisnya menjadi satu dengan kampung.
+   Akar (Raihan 29 Des 2026): «We have to enhance what's already there … integrate to synthesize everything»; «gems that need to be polished». */
+body.rupa-kampung { --background: 168 28% 96%; --foreground: 219 37% 21%; --card-foreground: 219 37% 21%; --popover-foreground: 219 37% 21%; --primary: 219 37% 21%; --primary-foreground: 0 0% 100%; --secondary: 156 45% 91%; --secondary-foreground: 219 37% 21%; --muted: 168 24% 93%; --muted-foreground: 219 20% 36%; --accent: 43 100% 59%; --accent-foreground: 219 37% 21%; --border: 219 20% 78%; --input: 219 30% 45%; --ring: 219 37% 21%; --radius: 1.15rem; --brand-navy: 219 37% 21%; --torch-gold: 43 100% 50%; --ink-deep: 219 37% 21%; --ink-muted: 219 20% 36%; --bg-scholarly: 168 28% 96%; }
+body.rupa-kampung :is(h1, h2), body.rupa-kampung .font-heading:not(button) { font-family: "Archivo", sans-serif; font-stretch: 86%; font-weight: 800; letter-spacing: -0.005em; }
+body.rupa-kampung h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); line-height: 1.02; text-wrap: balance; }
+body.rupa-kampung main h2, body.rupa-kampung h2.font-heading { font-size: clamp(1.6rem, 4.5vw, 2.1rem); line-height: 1.08; }
+/* Kartu bergaris tinta, seperti lembar di kampung. */
+body.rupa-kampung :is(div, section, article, details, blockquote).border.bg-white, body.rupa-kampung :is(div, section, article, details).border.bg-card { border: 2px solid #22304a; box-shadow: none; }
+/* Tombol utama sama di mana pun: kuning, bergaris tinta. */
+body.rupa-kampung :is(button, a).bg-primary { background: #ffc22e; color: #22304a; border: 2.5px solid #22304a; border-radius: 999px; font-weight: 700; }
+body.rupa-kampung :is(button, a).bg-primary:hover { background: #ffd15c; }
+/* Emas hanya untuk bidang; sebagai huruf di atas latar terang ia digelapkan supaya terbaca. */
+body.rupa-kampung .text-accent, body.rupa-kampung .text-\[hsl\(var\(--torch-gold\)\)\] { color: #8a5a00; }
+body.rupa-kampung :is([class*="bg-[hsl(var(--brand-navy))]"], [class*="bg-[hsl(var(--ink-deep))]"]) :is(.text-accent, .text-\[hsl\(var\(--torch-gold\)\)\]) { color: #ffc22e; }

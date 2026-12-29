@@ -7,6 +7,7 @@ import { TEKS_PANGGIL as TP } from "@/data/kisahContent";
 import { Button } from "@/components/ui/button";
 import { KAL, hariIni } from "@/lib/penanggalan";
 import { KELAS, momenKini, tgl, type Kelas, type Momen } from "@/lib/bahanBK";
+import { catatTanda } from "@/lib/menara";
 import { track } from "@/lib/track";
 import { Bagian, Bingkai, Isi, Judul, Pilih, waBagi } from "@/components/pendamping/bagian";
 import PanduanBicara from "@/components/pendamping/PanduanBicara";
@@ -26,7 +27,7 @@ export default function OrangTua() {
     <Bingkai>
       <Judul sub={T.pengantar}>{T.judul}</Judul>
       <h2 className="mb-3 font-semibold">{T.kelas}</h2>
-      <Pilih label={T.kelas} opsi={KELAS.map((v) => ({ v: v as Kelas | 0, label: `Kelas ${v}` }))} nilai={[K]} onUbah={(v) => { setK(v); try { localStorage.setItem(kunci, String(v)); } catch { /* abaikan */ } }} />
+      <Pilih label={T.kelas} opsi={KELAS.map((v) => ({ v: v as Kelas | 0, label: `Kelas ${v}` }))} nilai={[K]} onUbah={(v) => { setK(v); catatTanda("momen"); try { localStorage.setItem(kunci, String(v)); } catch { /* abaikan */ } }} />
       {m && (
         <div className="mt-6 space-y-5 rounded-lg border border-border bg-white px-5 py-7 md:px-9">
           <div><h2 className="font-heading text-xl font-semibold">{m.n}</h2>

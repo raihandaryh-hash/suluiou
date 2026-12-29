@@ -10,6 +10,7 @@ import { periksaDistress } from "@/lib/distress";
 import { SKILL, tinggiSkill } from "@/lib/kampungku";
 import { bacaFase } from "@/lib/perangkat";
 import { bacaLs } from "@/lib/daftarAkun";
+import { catatTanda } from "@/lib/menara";
 import type { Hasil } from "@/lib/obor";
 import { pendek, sampaiKe, type Peduli } from "@/lib/seratus";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,7 @@ export function Rumah({ uid }: { uid: string | null }) {
   return <div key={q.id}><p className="text-base font-semibold">{H.tanya(q.siapa)}</p><label htmlFor="km-jawab" className="mt-1 block font-tulis text-[1.6rem] font-bold leading-[1.2]">{q.t}</label>
     <textarea id="km-jawab" rows={3} disabled={!siap} value={v} placeholder={H.jawab} className={cn(isian, "mt-3")} onChange={(e) => { const t = e.target.value; setSimpanan(false); setA((x) => ({ ...x, [q.id]: t })); }} /><Bahaya t={v} />
     <p aria-live="polite" className="mt-2 min-h-6 text-base">{simpanan ? H.tersimpan : ""}</p>
-    <div className="mt-1 flex items-center gap-4"><button type="button" disabled={!v.trim()} className={cn(utama, "flex-1 disabled:opacity-50")} onClick={() => { if (simpanan) lanjut(); else void simpan().then((x) => setSimpanan(x)); }}>{simpanan ? H.lain : H.simpan}</button>{!simpanan && <button type="button" className={garis} onClick={lanjut}>{H.lain}</button>}</div>
+    <div className="mt-1 flex items-center gap-4"><button type="button" disabled={!v.trim()} className={cn(utama, "flex-1 disabled:opacity-50")} onClick={() => { if (simpanan) lanjut(); else void simpan().then((x) => { setSimpanan(x); if (x && TANYA_RUMAH.filter((y) => (a[y.id] ?? "").trim()).length > 1) catatTanda("kenali"); }); }}>{simpanan ? H.lain : H.simpan}</button>{!simpanan && <button type="button" className={garis} onClick={lanjut}>{H.lain}</button>}</div>
     <Link to="/kenali-dirimu" className={cn(garis, "mt-1 inline-flex items-center")}>{H.semua}</Link></div>;
 }
 

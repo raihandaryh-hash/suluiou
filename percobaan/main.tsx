@@ -4,6 +4,7 @@ import { db, siapkanContoh, simpanDb } from "./server";
 import App from "@/App";
 import { masukSebagai } from "./klien";
 import "@/index.css";
+import "@/styles/kampung-rupa.css";
 import { muatUlangKe } from "./ruter";
 import { kunciTautan } from "./alamat";
 import { baca, tulis } from "./simpanan";
