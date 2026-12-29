@@ -134,3 +134,7 @@
     height: 1px;
   }
 }
+
+/* Ekor gelembung ucapan di kampung 100 orang. */
+.ekor { position: relative; }
+.ekor::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 11px; height: 11px; background: inherit; border: solid #22304a; border-width: 0 2px 2px 0; transform: translateX(-50%) rotate(45deg); clip-path: polygon(100% 0, 100% 100%, 0 100%); }

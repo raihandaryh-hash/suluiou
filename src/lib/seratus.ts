@@ -103,3 +103,9 @@ export function muatTitik(): Promise<Titik> {
 export const LS_TEMPAT = "sulu_seratus";
 export const bacaTempat = (): Tempat | null => { try { return JSON.parse(localStorage.getItem(LS_TEMPAT) ?? "null") as Tempat | null; } catch { return null; } };
 export const simpanTempat = (t: Tempat | null) => { try { localStorage.setItem(LS_TEMPAT, JSON.stringify(t)); } catch { /* tetap jalan */ } };
+
+/** Berapa dari seratus warga yang mengalami tiap hal. Yang angkanya per anak, per rumah, atau per anak muda dikalikan dulu dengan bagian mereka di kampung itu. */
+export function hitungWarga(D: Data, t: Tempat | null): { warga: Record<IdWajah, number>; anak: number } {
+  const k = kabDari(D, t), p = provDari(D, t), d = t?.desa, n = (x: number | null) => Math.max(1, Math.round(x ?? 1)), balita = d ? (100 * d[3]) / d[2] : k[2], lansia = d ? (100 * d[4]) / d[2] : k[4];
+  return { anak: Math.round(balita + 14), warga: { uang: n(k[5]), lansia: n(lansia), gizi: n(((k[9] ?? 20) * balita) / 100), berhenti: n(p[1] * 0.16), air: n(Math.max(k[7] ?? 0, k[8] ?? 0)), kerja: n((p[4] ?? 5) * 0.18), nikah: 1, difabel: 2, bencana: 2 } };
+}

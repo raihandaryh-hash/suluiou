@@ -1,0 +1,136 @@
+// Adegan kampung: 100 warga, sembilan orang yang memanggil, kamera, dan perubahan yang dibawa siswa.
+// Sosok tanpa wajah, kepala terpisah dari badan (Raihan 30 Nov 2026).
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type { IdWajah } from "@/data/seratusContent";
+import { taruh, TINTA, Tukang } from "./tukang";
+import { alas, hasil, jamban, jemuran, JALAN, JALAN2, kelapa, layangan, masjid, papan, type Papan, pisang, pita, posRonda, posyandu, rindang, rumah, sawah, sekolah, SUNGAI, warung } from "./benda";
+
+type Tutup = "kerudung" | "peci" | "caping" | "rambut";
+interface Warga { x: number; z: number; r: number; s: number; baju: number; kulit: number; tutup: Tutup; atas: number; w?: IdWajah; tokoh?: boolean; jalan?: number; laju?: number; bungkuk?: number; lompat: number; pudar: number; aku?: boolean; ke?: [number, number]; asal: [number, number] }
+export interface Tokoh { x: number; z: number; r: number; s: number; tutup: Tutup; baju: number; atas: number; kam: number }
+/** Letak tiap orang di kampungnya: di tempat hal itu biasanya terjadi. */
+export const TOKOH: Record<IdWajah, Tokoh> = {
+  uang: { x: 4.4, z: -2.3, r: 0, s: 1, tutup: "kerudung", baju: 0xe8794f, atas: 0xf6d27a, kam: 0.25 },
+  lansia: { x: -3.1, z: 3.95, r: 0.3, s: 0.94, tutup: "peci", baju: 0xf3f0e4, atas: 0x2c3550, kam: 0.2 },
+  berhenti: { x: 9.6, z: 3.5, r: -0.5, s: 0.98, tutup: "rambut", baju: 0x5a6b8c, atas: 0x2b2b33, kam: -0.3 },
+  gizi: { x: 9.1, z: -3.2, r: -0.35, s: 0.44, tutup: "rambut", baju: 0xf6e27a, atas: 0x3a2c28, kam: -0.25 },
+  air: { x: -9.4, z: 5, r: 0.5, s: 0.74, tutup: "kerudung", baju: 0x5ab0c4, atas: 0xffffff, kam: 0.35 },
+  difabel: { x: -2.1, z: -2.4, r: 0.2, s: 0.9, tutup: "peci", baju: 0x7a8fd6, atas: 0x2c3550, kam: 0.15 },
+  nikah: { x: 0.35, z: 4.9, r: 0.3, s: 0.94, tutup: "kerudung", baju: 0xc77dba, atas: 0xf0b6d8, kam: 0.3 },
+  kerja: { x: 7.2, z: 0.55, r: 0.2, s: 0.68, tutup: "rambut", baju: 0xd94a3d, atas: 0x3a2c28, kam: 0.1 },
+  bencana: { x: 6.2, z: 7.7, r: -0.4, s: 1, tutup: "caping", baju: 0x7aa05a, atas: 0xe3b96b, kam: -0.35 },
+};
+const BAJU = [0xe8794f, 0xf2b93b, 0x5ab0c4, 0x7a8fd6, 0xf3f0e4, 0xc77dba, 0x66b48a, 0xd94a3d, 0xf0b6a0, 0x486a9c], KERUDUNG = [0xf6d27a, 0xffffff, 0xf0b6d8, 0x9fd6d0, 0xb9a6e6, 0xf5a86a, 0x35475f], KULIT = [0xc98d62, 0xb87a50, 0xdca57a, 0xa86b46];
+const EMAS = new THREE.Color(0xffc22e), PUTIH = new THREE.Color(0xe9ecef);
+
+export interface Pilihan { warga: Partial<Record<IdWajah, number>>; anak: number; lansia: number; benih: string; diam: boolean; onSiap?: () => void; onSapa?: (x: number, y: number) => void }
+export class Kampung {
+  private r: THREE.WebGLRenderer; private s = new THREE.Scene(); private k = new THREE.PerspectiveCamera(26, 1, 1, 260); private o: OrbitControls;
+  private W: Warga[] = []; private bagian: Array<{ badan: THREE.InstancedMesh; garis: THREE.InstancedMesh; milik: number[]; warna: (w: Warga) => number; m: (w: Warga) => THREE.Matrix4 }> = [];
+  private bayang!: THREE.InstancedMesh; private air!: THREE.ShaderMaterial; private benda!: THREE.Mesh; private sungai!: THREE.CatmullRomCurve3; private jalur: THREE.CatmullRomCurve3[] = []; private layang: THREE.Object3D[] = []; private awan: THREE.Group = new THREE.Group();
+  private raf = 0; private tujuan: { p: THREE.Vector3; t: THREE.Vector3 } | null = null; private sorot: Set<IdWajah> | null = null; private kini: IdWajah | null = null; private perubahan = new THREE.Group(); private tahap = 0; private tumbuh = 1; private lepas: Array<() => void> = []; private tadi = 0; private lebar = 1; private tinggi = 1; private bawah = 0; private kanan = 0;
+  constructor(private c: HTMLCanvasElement, private p: Pilihan, private tiap: (letak: Partial<Record<IdWajah, { x: number; y: number; depan: boolean }>>, aku: { x: number; y: number } | null) => void) {
+    this.r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, powerPreference: "high-performance" }); this.r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); this.r.setClearColor(0, 0);
+    this.o = new OrbitControls(this.k, c); Object.assign(this.o, { enableDamping: true, dampingFactor: 0.07, minPolarAngle: 0.5, maxPolarAngle: 1.28, minDistance: 13, maxDistance: 92, zoomSpeed: 0.8, rotateSpeed: 0.55, enablePan: true, screenSpacePanning: false });
+    this.o.addEventListener("start", () => { this.tujuan = null; });
+    this.bangun(); this.warga(); this.ukur(); this.pulang(true);
+    const ro = new ResizeObserver(() => this.ukur()); ro.observe(c.parentElement ?? c);
+    const lihat = () => { cancelAnimationFrame(this.raf); if (!document.hidden) this.raf = requestAnimationFrame(this.gerak); }; document.addEventListener("visibilitychange", lihat);
+    let tx = 0, ty = 0; const turun = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY; }, naik = (e: PointerEvent) => { if (Math.hypot(e.clientX - tx, e.clientY - ty) < 7) this.ketuk(e); }; c.addEventListener("pointerdown", turun); c.addEventListener("pointerup", naik);
+    this.lepas.push(() => ro.disconnect(), () => document.removeEventListener("visibilitychange", lihat), () => c.removeEventListener("pointerdown", turun), () => c.removeEventListener("pointerup", naik));
+    lihat();
+  }
+  private pasang(T: Tukang, ke: THREE.Object3D = this.s) { const { badan, garis } = T.jadi(), a = new THREE.Mesh(badan, new THREE.MeshBasicMaterial({ vertexColors: true })), b = new THREE.Mesh(garis, new THREE.MeshBasicMaterial({ color: TINTA, side: THREE.BackSide })); ke.add(a, b); return a; }
+  private bangun() {
+    const A = new Tukang(); alas(A); this.pasang(A);
+    const T = new Tukang(), P: Papan[] = [];
+    const R: Array<[number, number, number, number, number, boolean?]> = [[-4.6, 1.6 + 0.9, 0.3, 0, 0], [-7.6, 2.6, 0.15, 1, 2], [-10.9, 2.2, 0.35, 2, 3, true], [2.6, 3.0, 0.2, 3, 1], [5.5, 4.6, -0.2, 4, 0], [4, -5.6, 0.1, 6, 2], [-3.6, -6.2, 0.3, 3, 4], [11.4, -4.9, -0.6, 2, 0], [12, 1.9 - 4.2, -0.9, 0, 3], [8.3, 6.3, -0.35, 6, 1, true], [10.6, 9.0, -0.6, 1, 0], [-11.2, 10.2, 2.6, 4, 2, true], [-6, 10.4, 2.9, 0, 1], [-1.2, 11.2, 3.1, 5, 0], [2.6, 12.6, 2.9, 2, 3], [7.4, -12, 0, 3, 0], [1.9, -10.9, 0.2, 4, 1]];
+    for (const [x, z, r, cat, atap, bilik] of R) rumah(T, { x, z, r, cat, atap, bilik, w: bilik ? 2.2 : 2.6 });
+    masjid(T, P, -2.6, -4.7 - 0.6, 0.12); sekolah(T, P, 7.2, -8.4, -0.12); warung(T, P, 4.4, -3.9 + 0.5, 0); posyandu(T, P, 9.2, -5.1, -0.28); posRonda(T, P, 11, 3.4, -0.7); jamban(T, -9.2, 7, 0.1); jemuran(T, -9.2, 3.6, 0.5); jemuran(T, 3.0, 6.9, -0.2); sawah(T);
+    for (const [x, z, s, r] of [[-13.4, 0.8, 1, 0], [-12.6, 3.6, 0.85, 2], [13.3, 2.4, 0.9, 1], [13, 5.2, 1, 3], [12.8, -8, 1.05, 4], [4.4, 11.3, 0.95, 5], [0.4, 13.1, 1, 2.5], [5.6, -12.6, 0.9, 1], [-12.4, -10.2 + 3, 0.8, 0]] as const) kelapa(T, x, z, s, r);
+    for (const [x, z, s] of [[0.9, -2.6 - 1, 0.9], [13.1, -1, 0.8], [-13, 7.6, 0.9], [10.8, -11.2, 1], [3.2, -12.4, 0.75], [-3.7, 12.8, 1], [9.2, 11.9, 0.9], [-6.1, -2.2, 0.85], [1.9, -7.6, 0.7]] as const) rindang(T, x, z, s, x > 5 ? 0x3f8f6a : 0x4f9d55);
+    for (const [x, z] of [[-6.2, 3.9], [6.9, 4.9], [-9.3, 1], [2.9, 1.9], [12.6, 7.4], [-3, 9]] as const) pisang(T, x, z, 0.95);
+    this.benda = this.pasang(T);
+    for (const q of P) { const m = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.h), new THREE.MeshBasicMaterial({ map: papan(q.teks, q.latar, q.huruf, 512, Math.round((512 * q.h) / q.w)) })); m.applyMatrix4(q.m); this.s.add(m); }
+    // Bayangan rumah: jatuhan ke tanah, warna rata.
+    const g = new THREE.Mesh(this.jatuh(T), new THREE.MeshBasicMaterial({ color: 0x79a84f })); g.position.y = 0.012; this.s.add(g);
+    const j1 = pita(JALAN, 1.75, 0.03), j2 = pita(JALAN2, 1.45, 0.031), tepi = (t: Array<[number, number]>, l: number) => new THREE.Mesh(pita(t, l, 0.022).g, new THREE.MeshBasicMaterial({ color: TINTA }));
+    for (const j of [j1, j2]) { this.s.add(new THREE.Mesh(j.g, new THREE.MeshBasicMaterial({ color: 0xf0cd93 }))); this.jalur.push(j.k); } this.s.add(tepi(JALAN, 1.9), tepi(JALAN2, 1.6));
+    const s = pita(SUNGAI, 2.5, 0.034); this.sungai = s.k; this.s.add(tepi(SUNGAI, 2.72)); this.air = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } }, vertexShader: "varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "varying vec2 v;uniform float t;void main(){float a=v.x*34.-t*1.2+sin(v.y*9.+v.x*20.)*.5;float g=step(.86,sin(a)*sin(v.y*16.+floor(a)*2.1));vec3 c=mix(vec3(.27,.70,.74),vec3(.20,.60,.68),smoothstep(.0,.5,abs(v.y-.5)));gl_FragColor=vec4(mix(c,vec3(.93,.99,.97),g),1.);\n#include <colorspace_fragment>\n}" }); this.s.add(new THREE.Mesh(s.g, this.air));
+    for (const u of [0, 1]) { const p = s.k.getPoint(u), t = s.k.getTangent(u).multiplyScalar(u ? 1 : -1), q = new THREE.PlaneGeometry(2.5, 3.4, 1, 1), uv = q.getAttribute("uv") as THREE.BufferAttribute; for (let i = 0; i < 4; i++) uv.setXY(i, 0.2 - 0.09 * uv.getY(i) , i % 2); const m = new THREE.Mesh(q, this.air), g = new THREE.Mesh(new THREE.PlaneGeometry(2.74, 3.5), new THREE.MeshBasicMaterial({ color: TINTA })), G = new THREE.Group(); g.position.z = -0.03; G.add(m, g); G.position.set(p.x, -1.66, p.z); G.rotation.y = Math.atan2(t.x, t.z); this.s.add(G); }
+    const J = new Tukang(); for (let i = 0; i < 9; i++) J.kotak(0.42, 0.1, 1.5, i % 2 ? 0xc99a62 : 0xb98654, -1.7 + i * 0.43, 0.34 + Math.sin((i / 8) * Math.PI) * 0.28, 0, 0, 0.03); for (const q of [-0.7, 0.7]) for (let i = 0; i < 4; i++) J.kotak(0.08, 0.6, 0.08, 0x9a6d43, -1.6 + i * 1.07, 0.42 + Math.sin((i / 3) * Math.PI) * 0.26, q, 0, 0.025);
+    const jb = new THREE.Group(); this.pasang(J, jb); jb.position.set(-1.9, 0, 6.5); jb.rotation.y = Math.PI / 2 - 0.12; this.s.add(jb);
+    for (const [w, x, y, z] of [[0xe8513a, 9, 12.2, -9], [0xf2b93b, -11, 9.4, -9], [0x5a8fd6, 2, 14.6, 5]] as const) { const q = new THREE.Group(); this.pasang(layangan(w), q); q.position.set(x, y, z); q.rotation.z = 0.3; this.s.add(q); this.layang.push(q); }
+    const C = new Tukang(); for (const [x, y, z, q] of [[-17, 9, -12, 1.5], [17, 11.5, -9, 1.8], [-14, 13, 10, 1.3]]) for (const [a, b, r] of [[0, 0, 1], [1.1, -0.15, 0.75], [-1.1, -0.2, 0.7], [0.3, 0.5, 0.7]]) C.tambah(new THREE.IcosahedronGeometry(r * q, 1), 0xffffff, taruh(x + a * q, y + b * q, z), 0.06, false, 0.1); this.pasang(C, this.awan); this.s.add(this.awan, this.perubahan);
+  }
+  private jatuh(T: Tukang) { const { badan, garis } = T.jadi(), p = badan.getAttribute("position") as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const y = Math.max(0, p.getY(i)); p.setXYZ(i, p.getX(i) - y * 0.62, 0, p.getZ(i) - y * 0.36); } badan.deleteAttribute("color"); garis.dispose(); return badan; }
+  private sinar = new THREE.Raycaster();
+  /** Tanah kosong: di dalam pulau, tidak di sungai, tidak di bawah atap atau pohon. */
+  private lapang(x: number, z: number) { if (Math.hypot(x, z) > 13.6) return false; for (let i = 0; i <= 40; i++) { const p = this.sungai.getPoint(i / 40); if (Math.hypot(p.x - x, p.z - z) < 1.6) return false; } for (const [a, b] of [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) { this.sinar.set(new THREE.Vector3(x + a, 12, z + b), new THREE.Vector3(0, -1, 0)); if (this.sinar.intersectObject(this.benda, false).length) return false; } return true; }
+  private warga() {
+    let h = 7; for (const x of this.p.benih) h = (h * 31 + x.charCodeAt(0)) >>> 0; const a = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }, ambil = <X,>(d: X[]) => d[Math.floor(a() * d.length)];
+    const buat = (x: number, z: number, o: Partial<Warga> = {}): Warga => { const tutup = o.tutup ?? (a() < 0.46 ? "kerudung" : a() < 0.35 ? "peci" : a() < 0.12 ? "caping" : "rambut"); return { x, z, r: a() * 6.28, s: 0.92 + a() * 0.14, baju: ambil(BAJU), kulit: ambil(KULIT), tutup, atas: tutup === "kerudung" ? ambil(KERUDUNG) : tutup === "peci" ? 0x2c3550 : tutup === "caping" ? 0xe3b96b : 0x2b2830, lompat: 0, pudar: 0, asal: [x, z], ...o }; };
+    (Object.keys(TOKOH) as IdWajah[]).forEach((w) => { const t = TOKOH[w]; this.W.push(buat(t.x, t.z, { r: t.r, s: t.s, tutup: t.tutup, baju: t.baju, atas: t.atas, w, tokoh: true, bungkuk: w === "lansia" ? 0.32 : 0 })); });
+    // Teman tokoh: ibu di sebelah balita, dua anak muda di pos ronda.
+    this.W.push(buat(9.85, -3.05, { r: -0.6, s: 1, tutup: "kerudung", baju: 0x66b48a, atas: 0xffffff }), buat(10.9, 3.2, { r: -0.9, s: 0.98, tutup: "rambut", baju: 0xf2b93b }), buat(11.4, 4.4, { r: -1.2, s: 1, tutup: "peci", baju: 0x5ab0c4 }));
+    const sisa: IdWajah[] = []; for (const [w, n] of Object.entries(this.p.warga) as Array<[IdWajah, number]>) for (let i = 1; i < Math.min(45, n); i++) sisa.push(w);
+    const depan: Array<[number, number]> = [[-6.3, 0.2], [-10, 0.4], [2, -1.7], [6, 1.9], [6.5, -6.2], [9, -6.6], [-1, -8.4], [4.7, 6.2], [-6.4, 8.8], [-0.8, 9.4], [3.6, 10.8], [-9, 9.2], [12.2, 0.2], [0.6, 1.6], [-5.4, -1.4], [8.6, -10.2], [-12.3, -1.8], [-5.6, -4], [-9.6, -6.6], [-6.4, -9.8]];
+    for (let i = this.W.length, u = 0; i < 100; i++) { const w = sisa.shift(), anak = w === "gizi" || w === "kerja" || (!w && u < this.p.anak), tua = w === "lansia"; if (!w) u++; const d = depan[i % depan.length], jalan = !tua && a() < 0.42 ? (a() < 0.72 ? 0 : 1) : undefined; let px = d[0], pz = d[1]; for (let j = 0; j < 9; j++) { px = d[0] + (a() - 0.5) * (2.4 + j * 0.4); pz = d[1] + (a() - 0.5) * (1.8 + j * 0.4); if (this.lapang(px, pz) && this.W.every((q) => Math.hypot(q.x - px, q.z - pz) > 0.55)) break; } this.W.push(buat(px, pz, { w, s: w === "gizi" ? 0.46 : anak ? 0.6 + a() * 0.12 : undefined as unknown as number, bungkuk: tua ? 0.3 : 0, jalan, laju: (a() < 0.5 ? 1 : -1) * (0.55 + a() * 0.35) })); const q = this.W[this.W.length - 1]; q.s ??= 0.92 + a() * 0.14; if (jalan !== undefined) q.asal = [a(), (a() - 0.5) * 1.1]; }
+    this.W.push(buat(-3.6, -0.7, { aku: true, baju: 0xffc22e, tutup: "rambut", atas: 0x22304a, s: 1.04, r: 0 }));
+    const T = (f: (t: Tukang) => void) => { const t = new Tukang(); f(t); return t.jadi(); };
+    const badan = T((t) => t.tambah(new THREE.CylinderGeometry(0.17, 0.3, 0.78, 9), 0xffffff, taruh(0, 0.41, 0), 0.035, true, 0).tambah(new THREE.SphereGeometry(0.17, 9, 4, 0, 6.3, 0, 1.57), 0xffffff, taruh(0, 0.8, 0), 0.035, true, 0)), kepala = T((t) => t.tambah(new THREE.SphereGeometry(0.2, 10, 8), 0xffffff, taruh(0, 1.24, 0), 0.032, true, 0));
+    const kerudung = T((t) => t.tambah(new THREE.SphereGeometry(0.25, 10, 7, 0.95, 4.4), 0xffffff, taruh(0, 1.25, -0.01, 1.57 + 0.02), 0.03, true, 0).tambah(new THREE.ConeGeometry(0.31, 0.42, 10, 1, true), 0xffffff, taruh(0, 1.0, -0.02), 0.03, true, 0)), peci = T((t) => t.tabung(0.18, 0.2, 0.17, 0xffffff, 0, 1.35, 0, 9, 0.028)), caping = T((t) => t.tambah(new THREE.ConeGeometry(0.42, 0.26, 10), 0xffffff, taruh(0, 1.46, 0), 0.03)), rambut = T((t) => t.tambah(new THREE.SphereGeometry(0.225, 9, 5, 0, 6.3, 0, 1.45), 0xffffff, taruh(0, 1.26, -0.025), 0.028, true, 0));
+    const tambah = (g: { badan: THREE.BufferGeometry; garis: THREE.BufferGeometry }, milik: number[], warna: (w: Warga) => number, naik = false) => { if (!milik.length) return; const x = new THREE.InstancedMesh(g.badan, new THREE.MeshBasicMaterial({ vertexColors: true }), milik.length), y = new THREE.InstancedMesh(g.garis, new THREE.MeshBasicMaterial({ color: TINTA, side: THREE.BackSide }), milik.length); x.frustumCulled = y.frustumCulled = false; this.s.add(x, y); this.bagian.push({ badan: x, garis: y, milik, warna, m: (w) => this.letak(w, naik) }); };
+    const semua = this.W.map((_, i) => i); tambah(badan, semua, (w) => w.baju); tambah(kepala, semua, (w) => w.kulit, true); for (const [t, g] of [["kerudung", kerudung], ["peci", peci], ["caping", caping], ["rambut", rambut]] as const) tambah(g, semua.filter((i) => this.W[i].tutup === t), (w) => w.atas, true);
+    this.bayang = new THREE.InstancedMesh(new THREE.CircleGeometry(0.34, 12).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: TINTA, transparent: true, opacity: 0.22, depthWrite: false }), this.W.length); this.bayang.frustumCulled = false; this.s.add(this.bayang);
+    // Benda yang dibawa: kursi roda, tongkat, jeriken, bayi, keranjang.
+    const B = new Tukang(), kr = TOKOH.difabel; for (const s of [-0.34, 0.34]) B.tambah(new THREE.TorusGeometry(0.33, 0.045, 5, 14), 0x35475f, taruh(kr.x + Math.cos(kr.r) * s, 0.36, kr.z - Math.sin(kr.r) * s, kr.r + Math.PI / 2), 0.02); B.kotak(0.55, 0.1, 0.5, 0xe8513a, kr.x, 0.34, kr.z, kr.r, 0.03).kotak(0.55, 0.62, 0.08, 0xe8513a, kr.x - Math.sin(kr.r) * 0.27, 0.36, kr.z - Math.cos(kr.r) * 0.27, kr.r, 0.03);
+    B.kotak(0.05, 0.85, 0.05, 0x7a4a34, TOKOH.lansia.x + 0.42, 0, TOKOH.lansia.z + 0.25, 0, 0.02); for (const s of [-0.4, 0.4]) B.kotak(0.24, 0.32, 0.18, 0xf2b93b, TOKOH.air.x + s, 0.16, TOKOH.air.z + 0.05, 0.4, 0.028); const n = TOKOH.nikah; B.tambah(new THREE.SphereGeometry(0.17, 7, 5), 0xffffff, taruh(n.x + 0.16, 0.72, n.z + 0.3), 0.03, true, 0).tambah(new THREE.SphereGeometry(0.11, 7, 5), 0xc98d62, taruh(n.x + 0.32, 0.86, n.z + 0.32), 0.025, true, 0); const q = TOKOH.kerja; B.kotak(0.55, 0.22, 0.36, 0xc99a62, q.x, 0.42, q.z + 0.32, 0, 0.03); for (let i = 0; i < 4; i++) B.kotak(0.1, 0.24, 0.24, [0xffffff, 0xf6d27a][i % 2], q.x - 0.18 + i * 0.12, 0.6, q.z + 0.32, 0, 0.02); this.pasang(B);
+  }
+  private e = new THREE.Euler(); private v = new THREE.Vector3(); private q = new THREE.Quaternion(); private sk = new THREE.Vector3(); private mm = new THREE.Matrix4();
+  private letak(w: Warga, kepala: boolean) { const y = w.lompat + (w.tokoh && w.w === "difabel" ? 0.12 : 0), g = w.jalan !== undefined || w.ke ? Math.sin(this.tadi / 95 + w.asal[0] * 40) * 0.05 : Math.sin(this.tadi / 640 + w.x * 3) * 0.018; const b = w.bungkuk ?? 0; this.e.set(b, w.r, g, "YXZ"); this.sk.setScalar(w.s); this.v.set(w.x, y + (kepala ? Math.abs(Math.sin(this.tadi / 640 + w.z * 2)) * 0.03 : 0), w.z); return this.mm.compose(this.v, this.q.setFromEuler(this.e), this.sk); }
+  private ukur() { const e = this.c.parentElement ?? this.c; this.lebar = e.clientWidth || 1; this.tinggi = e.clientHeight || 1; this.r.setSize(this.lebar, this.tinggi, false); this.k.aspect = this.lebar / this.tinggi; this.geser(this.bawah, this.kanan); }
+  /** Lembar di bawah menutupi sebagian layar; pusat pandang digeser ke bagian yang masih terlihat. */
+  geser(bawah: number, kanan = 0) { this.bawah = bawah; this.kanan = kanan; if (bawah || kanan) this.k.setViewOffset(this.lebar, this.tinggi, kanan / 2, bawah / 2, this.lebar, this.tinggi); else this.k.clearViewOffset(); this.k.updateProjectionMatrix(); }
+  /** Kamera mendekat ke siswa sendiri. */
+  keAku() { const w = this.W[this.W.length - 1]; this.kini = null; const d = this.lebar < this.tinggi ? 24 : 21; this.tujuan = { t: new THREE.Vector3(w.x, 0.8, w.z), p: new THREE.Vector3(w.x + 3, d * 0.8, w.z + d * 0.6) }; w.lompat = 0.001; (w as Warga & { v?: number }).v = 0.09; }
+  pulang(langsung = false) { const tegak = this.lebar < this.tinggi, d = tegak ? 84 : 47; this.kini = null; const t = new THREE.Vector3(tegak ? 0.5 : 0, 0, 0.6), p = new THREE.Vector3(Math.sin(0.42) * d * 0.72, d * 0.62, Math.cos(0.42) * d * 0.72); if (langsung) { this.k.position.copy(p).multiplyScalar(this.p.diam ? 1 : 1.9); this.o.target.copy(t); } this.tujuan = { p, t }; }
+  /** Sudut kamera dicari sendiri: arah terdekat dari yang sekarang yang tidak terhalang atap atau pohon. */
+  dekati(w: IdWajah) {
+    const t = TOKOH[w], d = this.lebar < this.tinggi ? 19 : 17, pusat = new THREE.Vector3(t.x + 0.4, 0.9, t.z), kini = Math.atan2(this.k.position.x - this.o.target.x, this.k.position.z - this.o.target.z), sinar = new THREE.Raycaster(), arah = new THREE.Vector3(), titik = new THREE.Vector3(); this.kini = w;
+    let nilai = Infinity, pilih = pusat; for (const naik of [0.5, 0.72, 0.95]) for (let i = -7; i <= 7; i++) {
+      const a = t.kam + i * 0.2, p = new THREE.Vector3(pusat.x + Math.sin(a) * Math.cos(naik) * d, 0.9 + Math.sin(naik) * d, pusat.z + Math.cos(a) * Math.cos(naik) * d); let tutup = 0;
+      for (const [s, y, b] of [[0, 1.3, 5], [0, 0.4, 3], [1.2, 0.5, 2], [2.4, 0.6, 1.5], [-1.2, 0.5, 1.5], [1, 2, 1], [3.6, 0.8, 1]]) { titik.set(t.x + Math.cos(a) * s, y * t.s + 0.1, t.z - Math.sin(a) * s); arah.copy(titik).sub(p); const j = arah.length(); sinar.set(p, arah.normalize()); sinar.far = j - 0.55; if (sinar.intersectObject(this.benda, false).length) tutup += b; }
+      const beda = Math.abs(Math.atan2(Math.sin(a - kini), Math.cos(a - kini))), n = tutup * 1.2 + beda * 0.5 + (naik - 0.5) * 1.6; if (n < nilai) { nilai = n; pilih = p; }
+    }
+    this.tujuan = { t: pusat, p: pilih };
+  }
+  lensa(w: IdWajah[] | null) { this.sorot = w ? new Set(w) : null; }
+  /** 0 = kamu datang, 1 = setahun, 2 = sepuluh tahun. */
+  ubah(w: IdWajah | null, tahap = 0) {
+    this.perubahan.clear(); this.tahap = tahap; const aku = this.W[this.W.length - 1], T = w ? TOKOH[w] : null; if (!w || !T) { aku.ke = [-3.6, -0.7]; for (const q of this.W) if (!q.aku && q.jalan === undefined && q.ke) q.ke = q.asal; return; }
+    aku.ke = [T.x + 0.95, T.z + 0.55]; const g = hasil(w, tahap), h = g.jadi(); if (tahap) { this.pasang(g, this.perubahan); this.perubahan.position.set(T.x, 0.03, T.z); this.tumbuh = this.p.diam ? 1 : 0; } h.badan.dispose(); h.garis.dispose();
+    const n = [0, 5, 14][tahap], D = this.W.filter((q) => !q.aku && !q.tokoh && q.jalan === undefined).sort((a, b) => Math.hypot(a.asal[0] - T.x, a.asal[1] - T.z) - Math.hypot(b.asal[0] - T.x, b.asal[1] - T.z)); const tempat: Array<[number, number]> = []; for (let i = 0; tempat.length < n && i < 90; i++) { const a = -0.4 + i * 2.399, r = 1.7 + i * 0.075, x = T.x + Math.cos(a) * r, z = T.z + Math.sin(a) * r; if (this.lapang(x, z) && tempat.every((q) => Math.hypot(q[0] - x, q[1] - z) > 0.62)) tempat.push([x, z]); }
+    D.forEach((q, i) => { if (i < tempat.length) q.ke = tempat[i]; else q.ke = q.ke ? q.asal : undefined; });
+  }
+  private ketuk(e: PointerEvent) { const b = this.c.getBoundingClientRect(); let k = 26, s: Warga | null = null; for (const w of this.W) { if (w.aku) continue; this.v.set(w.x, 0.8 * w.s, w.z).project(this.k); const d = Math.hypot((this.v.x * 0.5 + 0.5) * b.width - (e.clientX - b.left), (-this.v.y * 0.5 + 0.5) * b.height - (e.clientY - b.top)); if (d < k) { k = d; s = w; } } if (s) { s.lompat = 0.001; (s as Warga & { v?: number }).v = 0.075; if (s.tokoh && s.w) this.c.dispatchEvent(new CustomEvent("tokoh", { detail: s.w })); else this.p.onSapa?.(e.clientX - b.left, e.clientY - b.top); } }
+  private gerak = (ms: number) => {
+    const dt = Math.min(0.05, (ms - this.tadi) / 1000 || 0.016), diam = this.p.diam; this.tadi = ms; const lj = 1 - Math.exp(-dt * 3.1);
+    if (this.tujuan) { const a = diam ? 1 : lj; this.k.position.lerp(this.tujuan.p, a); this.o.target.lerp(this.tujuan.t, a); if (this.k.position.distanceTo(this.tujuan.p) < 0.05) this.tujuan = null; }
+    this.o.update(); this.o.target.x = THREE.MathUtils.clamp(this.o.target.x, -13, 13); this.o.target.z = THREE.MathUtils.clamp(this.o.target.z, -13, 13);
+    this.air.uniforms.t.value = diam ? 0 : ms / 1000; if (!diam) { this.layang.forEach((l, i) => { l.position.y += Math.sin(ms / 900 + i * 2) * 0.006; l.rotation.z = 0.3 + Math.sin(ms / 700 + i) * 0.18; l.rotation.y = 0.4; }); this.awan.position.x = Math.sin(ms / 14000) * 1.6; }
+    if (this.tumbuh < 1) this.tumbuh = Math.min(1, this.tumbuh + dt * 1.7); const tb = this.tumbuh, pl = tb < 1 ? 1 + 2.2 * (tb - 1) ** 3 + 1.2 * (tb - 1) ** 2 : 1; this.perubahan.scale.set(1, Math.max(0.01, pl), 1);
+    for (const w of this.W as Array<Warga & { v?: number }>) {
+      if (w.jalan !== undefined && !diam) { w.asal[0] = (w.asal[0] + (w.laju! * dt) / 27 + 1) % 1; const k = this.jalur[w.jalan], u = Math.min(0.985, Math.max(0.015, w.asal[0])), p = k.getPoint(u), t = k.getTangent(u); w.x = p.x - t.z * w.asal[1]; w.z = p.z + t.x * w.asal[1]; w.r = Math.atan2(t.x, t.z) + (w.laju! < 0 ? Math.PI : 0); }
+      if (w.ke) { const dx = w.ke[0] - w.x, dz = w.ke[1] - w.z, d = Math.hypot(dx, dz); if (d < 0.06 || diam) { [w.x, w.z] = w.ke; const T = this.kini ? TOKOH[this.kini] : null; if (T) w.r = Math.atan2(T.x - w.x, T.z - w.z); if (w.ke === w.asal) w.ke = undefined; } else { const l = Math.min(d, dt * Math.max(2.6, d * 1.6)); w.x += (dx / d) * l; w.z += (dz / d) * l; w.r = Math.atan2(dx, dz); } }
+      const nyala = this.sorot && w.w && this.sorot.has(w.w); if (nyala && !diam) w.lompat = Math.abs(Math.sin(ms / 260 + w.x)) * 0.32; else if (w.v !== undefined && w.lompat > 0) { w.lompat += w.v; w.v -= dt * 0.42; if (w.lompat <= 0) w.lompat = 0; } else if (!nyala) w.lompat *= 0.8;
+      const pd = this.sorot && !nyala && !w.aku ? 0.86 : 0; w.pudar += (pd - w.pudar) * lj;
+    }
+    const c = new THREE.Color(); for (const b of this.bagian) { b.milik.forEach((i, j) => { const w = this.W[i], m = b.m(w); b.badan.setMatrixAt(j, m); b.garis.setMatrixAt(j, m); c.setHex(b.warna(w)); if (w.pudar > 0.01) c.lerp(PUTIH, w.pudar); if (w.aku && b.warna(w) === 0xffc22e) c.copy(EMAS); b.badan.setColorAt(j, c); }); b.badan.instanceMatrix.needsUpdate = b.garis.instanceMatrix.needsUpdate = true; if (b.badan.instanceColor) b.badan.instanceColor.needsUpdate = true; }
+    this.W.forEach((w, i) => { const s = w.s * (1 - Math.min(0.5, w.lompat)); this.mm.makeScale(s, 1, s).setPosition(w.x - 0.06, 0.045, w.z - 0.04); this.bayang.setMatrixAt(i, this.mm); }); this.bayang.instanceMatrix.needsUpdate = true;
+    const L: Partial<Record<IdWajah, { x: number; y: number; depan: boolean }>> = {}, ke = (x: number, y: number, z: number) => { this.v.set(x, y, z).project(this.k); return { x: (this.v.x * 0.5 + 0.5) * this.lebar, y: (-this.v.y * 0.5 + 0.5) * this.tinggi, depan: this.v.z < 1 }; }; for (const w of this.W) if (w.tokoh) L[w.w!] = ke(w.x, 1.72 * w.s + w.lompat, w.z); const a = this.W[this.W.length - 1]; this.tiap(L, ke(a.x, 1.85, a.z));
+    this.r.render(this.s, this.k); if (this.p.onSiap) { this.p.onSiap(); this.p.onSiap = undefined; } this.raf = requestAnimationFrame(this.gerak);
+  };
+  buang() { cancelAnimationFrame(this.raf); this.lepas.forEach((f) => f()); this.o.dispose(); this.s.traverse((x) => { const m = x as THREE.Mesh; m.geometry?.dispose(); const t = m.material as THREE.MeshBasicMaterial | undefined; t?.map?.dispose(); t?.dispose?.(); }); this.r.dispose(); }
+}

@@ -37,3 +37,13 @@ describe("seratus cahaya", () => {
     expect(sampaiKe("empati")).toHaveLength(3); expect(new Set(sampaiKe("empati").map((x) => x.w)).size).toBe(3); expect(sampaiKe("klerikal")).toEqual([]);
   });
 });
+
+describe("kampung 100 orang", () => {
+  it("tiap hal punya warga, ucapan, dan jumlahnya masuk akal", async () => {
+    const { UCAP, SETAHUN } = await import("@/data/kampungContent"), { hitungWarga } = await import("@/lib/seratus"), { SUKA, URUTAN } = await import("@/data/seratusContent"), { readFileSync } = await import("node:fs");
+    const D = JSON.parse(readFileSync("public/data/seratus/kab.json", "utf8"));
+    for (const w of URUTAN) expect(UCAP[w]).toBeTruthy();
+    for (const s of Object.keys(SUKA)) expect(SETAHUN[s as keyof typeof SETAHUN]).toBeTruthy();
+    for (const kode of Object.keys(D.kab)) { const h = hitungWarga(D, { kode }); for (const w of URUTAN) { expect(Number.isFinite(h.warga[w])).toBe(true); expect(h.warga[w]).toBeGreaterThan(0); expect(h.warga[w]).toBeLessThanOrEqual(100); } }
+  });
+});
