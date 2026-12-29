@@ -12,7 +12,7 @@ export const AKU: Record<Aku, { label: string; isi: string }> = {
   ortu: { label: "Orang tua", isi: "Aku mau mengerti anakku" },
   pembaca: { label: "Pembaca atau peneliti", isi: "Aku mau lihat data dan penelitiannya" },
 };
-export type IdBab = "datang" | "dengar" | "kenali" | "janji" | "kerja" | "lagi" | "rancang" | "nyalakan" | "kelas" | "temu" | "gerak" | "berkas" | "daerah" | "momen" | "panggil" | "jawab";
+export type IdBab = "datang" | "dengar" | "kenali" | "janji" | "kerja" | "lagi" | "rancang" | "nyalakan" | "kelas" | "temu" | "gerak" | "berkas" | "daerah" | "tirai" | "momen" | "panggil" | "jawab";
 /** `ke` = halaman; kosong berarti dikerjakan di kampung. */
 export interface Bab { judul: string; ajak: string; tombol: string; ke?: string; kakek: string }
 export const BAB: Record<IdBab, Bab> = {
@@ -29,15 +29,16 @@ export const BAB: Record<IdBab, Bab> = {
   gerak: { judul: "Kelasnya bergerak", ajak: "Tunggu sampai ada yang sungguh mengerjakan sesuatu.", tombol: "Lihat kampung kelas", ke: "/kakak", kakek: "Hari ini bukan kamu yang bawa kayu. Mereka." },
   berkas: { judul: "Membaca satu orang", ajak: "Buka satu berkas: seberapa besar, kenapa, dan apa yang mempan.", tombol: "Buka rumah baca", ke: "/baca", kakek: "Menolong tanpa tahu itu seperti bawa kayu basah. Niatnya baik, asapnya saja yang banyak. Baca dulu." },
   daerah: { judul: "Membandingkan daerah", ajak: "Lihat daerahmu di antara 514 kabupaten dan kota.", tombol: "Bandingkan daerah", ke: "/baca#daerah", kakek: "Dari atas menara, kampung orang lain juga kelihatan. Ada yang sudah lebih dulu menyelesaikan masalah kita." },
+  tirai: { judul: "Membuka tirai", ajak: "Lihat bagaimana satu jebakan dibuat.", tombol: "Buka tirai", ke: "/tirai", kakek: "Orang-orang tua di sini suka berbisik kalau kamu lewat. Mereka kira kamu belum tahu. Kamu sudah lihat, kan? Sini, saya ceritakan yang sebenarnya." },
   momen: { judul: "Tahu apa yang sedang ia hadapi", ajak: "Lihat tanggal penting dan yang sedang dipikirkan anakmu.", tombol: "Buka ruang orang tua", ke: "/orang-tua", kakek: "Anak yang diam belum tentu tidak punya cerita. Kadang ia cuma tidak tahu harus mulai dari mana." },
   panggil: { judul: "Mengatakan yang kamu lihat", ajak: "Tulis satu hal baik yang kamu lihat pada seorang anak.", tombol: "Tulis untuknya", ke: "/panggil", kakek: "Dulu ada yang bilang ke saya, “Kamu bisa jaga api ini.” Satu kalimat. Empat puluh tahun saya di sini." },
   jawab: { judul: "Membaca rencananya", ajak: "Minta anakmu mengirim Proposal Diri, lalu jawab bersama.", tombol: "Lihat bentuknya", ke: "/proposal-diri", kakek: "Kalau dia datang bawa rencana, jangan langsung dinilai. Tanya dulu, siapa yang mau dia tolong." },
 };
 export const URUTAN_BAB: Record<Aku, IdBab[]> = {
-  siswa: ["datang", "dengar", "kenali", "janji", "kerja", "lagi", "rancang", "nyalakan"],
-  mahasiswa: ["datang", "dengar", "berkas", "janji", "kerja", "kelas", "temu", "gerak"],
-  guru: ["datang", "dengar", "berkas", "kelas", "temu", "gerak", "panggil"],
-  ortu: ["datang", "dengar", "momen", "panggil", "jawab"],
+  siswa: ["datang", "dengar", "tirai", "kenali", "janji", "kerja", "lagi", "rancang", "nyalakan"],
+  mahasiswa: ["datang", "dengar", "tirai", "berkas", "janji", "kerja", "kelas", "temu", "gerak"],
+  guru: ["datang", "dengar", "tirai", "berkas", "kelas", "temu", "gerak", "panggil"],
+  ortu: ["datang", "dengar", "tirai", "momen", "panggil", "jawab"],
   pembaca: ["datang", "dengar", "berkas", "daerah", "janji", "kerja"],
 };
 export const MENARA = {

@@ -12,3 +12,7 @@ body.rupa-kampung :is(button, a).bg-primary:hover { background: #ffd15c; }
 /* Emas hanya untuk bidang; sebagai huruf di atas latar terang ia digelapkan supaya terbaca. */
 body.rupa-kampung .text-accent, body.rupa-kampung .text-\[hsl\(var\(--torch-gold\)\)\] { color: #8a5a00; }
 body.rupa-kampung :is([class*="bg-[hsl(var(--brand-navy))]"], [class*="bg-[hsl(var(--ink-deep))]"]) :is(.text-accent, .text-\[hsl\(var\(--torch-gold\)\)\]) { color: #ffc22e; }
+/* Kain tirai: lipatan tegak, garis tinta. Dipakai di halaman Di balik tirai. */
+.kain, .kain-baris, .kain-kepala { background-color: #b8322a; background-image: repeating-linear-gradient(90deg, rgba(60, 8, 10, .38) 0 3px, transparent 3px 18px, rgba(255, 160, 130, .16) 18px 30px, transparent 30px 44px); }
+.kain { border-color: #22304a; border-top: 0; border-bottom: 0; }
+.kain-baris :is(span), .kain-kepala :is(h1, p), .kain { text-shadow: 0 2px 0 rgba(80, 14, 12, .75); }

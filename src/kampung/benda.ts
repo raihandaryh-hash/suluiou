@@ -69,3 +69,14 @@ export function hasil(w: string, tahap: number): Tukang { const t = new Tukang()
   else { kebun(1.7, 0.6); if (tahap > 1) { tenda(-2.3, 0.2, 0x74cfc4); kebun(3.6, 0.8); bendera(2.4, 1.6); } }
   return t; }
 export { papan };
+
+/** Angkot hijau yang sedang ngetem di ujung jalan. Sopirnya menunduk ke layar HP. */
+export const ANGKOT: [number, number] = [-11.2, -1.75];
+export function angkot(T: Tukang) {
+  const G = new Tukang(), H = 0x3f9a5c; G.kotak(2.5, 0.62, 1.16, H, 0, 0.26, 0).kotak(1.86, 0.62, 1.08, H, -0.26, 0.86, 0).kotak(1.98, 0.09, 1.2, 0xfffaf0, -0.26, 1.47, 0).kotak(2.54, 0.12, 1.2, 0xffc22e, 0, 0.6, 0, 0, 0);
+  for (const s of [-0.56, 0.56]) { G.kotak(0.52, 0.36, 0.03, 0xcfeef5, 0.32, 0.98, s, 0, 0.02).kotak(0.82, 0.36, 0.03, 0xcfeef5, -0.56, 0.98, s, 0, 0.02); for (const x of [-0.8, 0.78]) G.tambah(new THREE.CylinderGeometry(0.27, 0.27, 0.16, 12), 0x2b2b33, miring(x, 0.27, s, Math.PI / 2, 0, 0), 0.03).tambah(new THREE.CylinderGeometry(0.11, 0.11, 0.2, 8), 0xf3f0e4, miring(x, 0.27, s, Math.PI / 2, 0, 0), 0.01); G.kotak(0.06, 0.16, 0.22, 0xfff3b0, 1.26, 0.44, s * 0.68, 0, 0.02); }
+  G.kotak(0.03, 0.4, 0.9, 0xcfeef5, 0.69, 0.98, 0, 0, 0.02).kotak(0.62, 0.2, 0.06, 0xfffaf0, 0.3, 1.56, 0, Math.PI / 2, 0.02);
+  // Sopirnya duduk di pintu, HP menyala di tangannya.
+  G.tambah(new THREE.CylinderGeometry(0.16, 0.24, 0.52, 9), 0x7a8fd6, taruh(0.36, 0.56, 0.88), 0.03, true, 0).tambah(new THREE.SphereGeometry(0.19, 10, 8), 0xb87a50, taruh(0.36, 1.0, 0.98), 0.03, true, 0).tambah(new THREE.SphereGeometry(0.21, 9, 5, 0, 6.3, 0, 1.45), 0x2b2830, miring(0.36, 1.03, 0.95, 0.35, 0, 0), 0.02, true, 0).kotak(0.15, 0.24, 0.04, 0x22304a, 0.36, 0.62, 1.24, 0, 0.02).kotak(0.12, 0.2, 0.03, 0xffe08a, 0.36, 0.64, 1.215, 0, 0);
+  T.gabung(G, taruh(ANGKOT[0], 0.03, ANGKOT[1], -0.3));
+}

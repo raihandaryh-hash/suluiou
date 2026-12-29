@@ -9,7 +9,7 @@ import { balai, dermaga, kota, pasir, perahu, rumahDaerah, rupa, tambak, tanaman
 import type { Bentang } from "./gaya";
 import type { Rupa } from "./rupa";
 import { miring, taruh, TINTA, Tukang } from "./tukang";
-import { alas, hasil as ubahan, jamban, jemuran, JALAN, JALAN2, kelapa, layangan, masjid, papan, type Papan, pisang, pita, posRonda, posyandu, rindang, rumah, sawah, sekolah, SUNGAI, warung } from "./benda";
+import { alas, angkot, ANGKOT, hasil as ubahan, jamban, jemuran, JALAN, JALAN2, kelapa, layangan, masjid, papan, type Papan, pisang, pita, posRonda, posyandu, rindang, rumah, sawah, sekolah, SUNGAI, warung } from "./benda";
 
 type Tutup = "kerudung" | "peci" | "caping" | "rambut";
 export type IdTokoh = IdWajah | "lain";
@@ -37,8 +37,8 @@ export const petakKebun = (i: number): [number, number] => [KEBUN[0] - 2 + (i % 
 export type Waktu = "pagi" | "siang" | "sore" | "malam";
 const WARNA: Record<Waktu, [number, number]> = { pagi: [0xfff0dc, 0x3b4a6b], siang: [0xffffff, 0x22304a], sore: [0xffd9b8, 0x3a2b4e], malam: [0xa6b1e6, 0x161f47] };
 /** Bangunan yang menjadi pintu ke bagian Sulu yang lain. */
-export type IdLokasi = "masjid" | "sekolah" | "ronda" | "posyandu" | "penunjuk" | "menara" | "baca";
-export const LOKASI: Record<IdLokasi, [number, number, number]> = { masjid: [-2.6, -5.3, 2.6], sekolah: [7.2, -8.4, 1.6], ronda: [11, 3.4, 1.6], posyandu: [9.2, -5.1, 1.5], penunjuk: [1.7, -0.9, 1.5], menara: [MENARA[0], MENARA[1], 1.9], baca: [2.6, 3, 1.9] };
+export type IdLokasi = "masjid" | "sekolah" | "ronda" | "posyandu" | "penunjuk" | "menara" | "baca" | "angkot";
+export const LOKASI: Record<IdLokasi, [number, number, number]> = { masjid: [-2.6, -5.3, 2.6], sekolah: [7.2, -8.4, 1.6], ronda: [11, 3.4, 1.6], posyandu: [9.2, -5.1, 1.5], penunjuk: [1.7, -0.9, 1.5], menara: [MENARA[0], MENARA[1], 1.9], baca: [2.6, 3, 1.9], angkot: [ANGKOT[0], ANGKOT[1], 1.5] };
 export interface Nyata { w: IdTokoh; rupa: Rupa; tahap: number }
 const tinta = (o: THREE.MeshBasicMaterialParameters = {}) => { const m = new THREE.MeshBasicMaterial({ color: TINTA, ...o }); m.userData.garis = true; return m; };
 const EMAS = new THREE.Color(0xffc22e), PUTIH = new THREE.Color(0xe9ecef);
@@ -70,10 +70,10 @@ export class Kampung {
     rumah(T, { x: -7.6, z: 2.6, r: 0.15, cat: 2, atap: 0, w: 2.8 }); jendela.push([-6.8, 1, 4], [-7.9, 1, 4]); P.push({ teks: "RUMAHKU", latar: "#ffc22e", huruf: "#22304a", w: 1.5, h: 0.36, m: taruh(-7.6, 0, 2.6, 0.15).multiply(miring(0, 1.5, 2.02, -0.1, 0, 0)) });
     menara(T); P.push({ teks: "RUMAH BACA", latar: "#74cfc4", huruf: "#22304a", w: 1.7, h: 0.36, m: taruh(2.6, 0, 3, 0.2).multiply(miring(0, 1.5, 2.02, -0.1, 0, 0)) });
     if (B.balai) balai(T, P, B.gaya, -2.6, -5.3, 0.12); else masjid(T, P, -2.6, -5.3, 0.12);
-    sekolah(T, P, 7.2, -8.4, -0.12); warung(T, P, 4.4, -3.4, 0); posyandu(T, P, 9.2, -5.1, -0.28); posRonda(T, P, 11, 3.4, -0.7); jamban(T, -9.2, 7, 0.1); jemuran(T, -9.9, 4.4, 0.5); jemuran(T, 3.0, 6.9, -0.2);
+    sekolah(T, P, 7.2, -8.4, -0.12); warung(T, P, 4.4, -3.4, 0); posyandu(T, P, 9.2, -5.1, -0.28); posRonda(T, P, 11, 3.4, -0.7); angkot(T); jamban(T, -9.2, 7, 0.1); jemuran(T, -9.9, 4.4, 0.5); jemuran(T, 3.0, 6.9, -0.2);
     if (B.kota) kota(T, P); else if (B.pesisir) tambak(T); else sawah(T); if (B.pesisir) dermaga(T);
     jendela.push([-3.6, 1.1, -3.1], [-1.4, 1.1, -3.1], [4.4, 1.3, -2.4], [9.2, 1, -3.7], [11, 1.4, 3.6], [6, 1.2, -7], [8.4, 1.2, -7]);
-    for (const [x, z, s, r] of [[-13.4, 0.8, 1, 0], [-12.6, 3.6, 0.85, 2], [13.3, 2.4, 0.9, 1], [13, 5.2, 1, 3], [12.8, -8, 1.05, 4], [4.4, 11.3, 0.95, 5], [0.4, 13.1, 1, 2.5], [5.6, -12.6, 0.9, 1], [-12.4, -7.2, 0.8, 0]] as const) if (!B.kota || x > 5 || z > 10) kelapa(T, x, z, s, r);
+    for (const [x, z, s, r] of [[-13.2, -4.4, 1, 0], [-12.6, 3.6, 0.85, 2], [13.3, 2.4, 0.9, 1], [13, 5.2, 1, 3], [12.8, -8, 1.05, 4], [4.4, 11.3, 0.95, 5], [0.4, 13.1, 1, 2.5], [5.6, -12.6, 0.9, 1], [-12.4, -7.2, 0.8, 0]] as const) if (!B.kota || x > 5 || z > 10) kelapa(T, x, z, s, r);
     if (B.pesisir) for (const [x, z, s, r] of [[-8.6, 14.4, 1, 1], [9.4, 13, 1.05, 4], [2.6, 15.6, 0.9, 2]] as const) kelapa(T, x, z, s, r);
     for (const [x, z, s] of [[0.9, -3.6, 0.9], [13.1, -1, 0.8], [-13, 7.6, 0.9], [10.8, -11.2, 1], [5.1, -11.6, 0.75], [-3.7, 12.8, 1], [9.2, 11.9, 0.9], [-1.6, -8.9, 0.7]] as const) rindang(T, x, z, s, x > 5 ? 0x3f8f6a : 0x4f9d55);
     for (const [x, z] of [[-5.9, 5.0], [6.9, 4.9], [2.9, 1.9], [12.6, 7.4], [-3, 9]] as const) pisang(T, x, z, 0.95);
@@ -105,7 +105,7 @@ export class Kampung {
   private jatuh(T: Tukang) { const { badan, garis } = T.jadi(), p = badan.getAttribute("position") as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const y = Math.max(0, p.getY(i)); p.setXYZ(i, p.getX(i) - y * 0.62, 0, p.getZ(i) - y * 0.36); } badan.deleteAttribute("color"); garis.dispose(); return badan; }
   private sinar = new THREE.Raycaster();
   /** Tanah kosong: di dalam pulau, tidak di sungai, tidak di bawah atap atau pohon. */
-  private lapang(x: number, z: number) { if (Math.hypot(x, z) > 13.6 || Math.hypot(x - 1.7, z + 0.9) < 0.9 || (Math.abs(x - KEBUN[0]) < 2.9 && Math.abs(z - KEBUN[1]) < 1.8)) return false; for (let i = 0; i <= 40; i++) { const p = this.sungai.getPoint(i / 40); if (Math.hypot(p.x - x, p.z - z) < 1.6) return false; } for (const [a, b] of [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) { this.sinar.set(new THREE.Vector3(x + a, 12, z + b), new THREE.Vector3(0, -1, 0)); if (this.sinar.intersectObject(this.benda, false).length) return false; } return true; }
+  private lapang(x: number, z: number) { if (Math.hypot(x, z) > 13.6 || Math.hypot(x - ANGKOT[0] + 0.3, z - ANGKOT[1] - 1.1) < 1.5 || Math.hypot(x - 1.7, z + 0.9) < 0.9 || (Math.abs(x - KEBUN[0]) < 2.9 && Math.abs(z - KEBUN[1]) < 1.8)) return false; for (let i = 0; i <= 40; i++) { const p = this.sungai.getPoint(i / 40); if (Math.hypot(p.x - x, p.z - z) < 1.6) return false; } for (const [a, b] of [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) { this.sinar.set(new THREE.Vector3(x + a, 12, z + b), new THREE.Vector3(0, -1, 0)); if (this.sinar.intersectObject(this.benda, false).length) return false; } return true; }
   private warga() {
     let h = 7; for (const x of this.p.benih) h = (h * 31 + x.charCodeAt(0)) >>> 0; const a = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }, ambil = <X,>(d: X[]) => d[Math.floor(a() * d.length)];
     const balai = this.p.bentang.balai, buat = (x: number, z: number, o: Partial<Warga> = {}): Warga => { if (balai && (o.tutup === "kerudung" || o.tutup === "peci")) o = { ...o, tutup: "rambut", atas: 0x2b2830 }; const tutup = o.tutup ?? (a() < (balai ? 0.05 : 0.46) ? "kerudung" : a() < (balai ? 0.04 : 0.35) ? "peci" : a() < 0.12 ? "caping" : "rambut"); return { x, z, r: a() * 6.28, s: 0.92 + a() * 0.14, baju: ambil(BAJU), kulit: ambil(KULIT), tutup, atas: tutup === "kerudung" ? ambil(KERUDUNG) : tutup === "peci" ? 0x2c3550 : tutup === "caping" ? 0xe3b96b : 0x2b2830, lompat: 0, pudar: 0, asal: [x, z], ...o }; };
@@ -145,7 +145,7 @@ export class Kampung {
   /** Benang antarwarga; kosong menyembunyikannya. */
   benang(L: Untai[], tebal = 1) { if (!this.jaring.g.parent) this.s.add(this.jaring.g); this.jaring.pasang(L, (w) => [TOKOH[w].x, 1.72 * TOKOH[w].s, TOKOH[w].z], tebal); }
   suar(n: number) { this.api.atur(n); }
-  keLokasi(l: IdLokasi) { if (l === "menara") { this.keMenara(); return; } this.kini = null; const [x, z] = LOKASI[l]; this.sudut(x, z + (l === "penunjuk" ? 0 : 2), l === "sekolah" ? -0.1 : 0.1, 1, l === "penunjuk" ? 15 : 20); }
+  keLokasi(l: IdLokasi) { if (l === "menara") { this.keMenara(); return; } this.kini = null; const [x, z] = LOKASI[l]; if (l === "angkot") { const d = this.lebar < this.tinggi ? 1.35 : 1.05; this.tujuan = { t: new THREE.Vector3(x + 0.05, 0.7, z + 0.6), p: new THREE.Vector3(x + 0.9 * d, 5.6 * d, z + 5.4 * d) }; return; } this.sudut(x, z + (l === "penunjuk" ? 0 : 2), l === "sekolah" ? -0.1 : 0.1, 1, l === "penunjuk" ? 15 : 20); }
   /** Berputar pelan mengelilingi kampung, untuk kisah yang diputar. */
   kelilingi(ya: boolean) { this.o.autoRotate = ya && !this.p.diam; this.o.autoRotateSpeed = 0.9; }
   /** Gambar kampung saat ini dengan judulnya, siap dikirim. Tidak memuat cerita atau nama siswa. */

@@ -1,4 +1,5 @@
 // Halaman orang tua: apa yang sedang dihadapi anak menurut kelas dan tanggalnya, dan cara membicarakannya. Tanpa akun.
+import { TEKS_TIRAI as TT } from "@/data/tiraiContent";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { TEKS_GURU, TEKS_ORTU as T } from "@/data/pendampingContent";
@@ -40,6 +41,7 @@ export default function OrangTua() {
         </div>
       )}
       <Bagian judul={T.bicara} ajak={T.bicaraAjak} id="bicara"><PanduanBicara untuk="ortu" /></Bagian>
+      <Bagian judul={TT.judul} ajak={TT.dewasaIsi} id="tirai"><Button asChild size="lg"><Link to="/tirai">{TT.tarik}</Link></Button></Bagian>
       <Bagian judul={TP.guruJudul} ajak={TP.guruAjak} id="panggil"><Button asChild size="lg"><Link to="/panggil">{TP.guruTombol}</Link></Button></Bagian>
       <Bagian judul={T.lembar} id="lembar"><p className="leading-relaxed">{T.lembarIsi}</p>
         <a className="inline-block py-1 font-medium text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer" href={waBagi(`${T.ajakPesan}\n${alamatSitus("/jalan-bakti")}`)}>{T.ajak}</a></Bagian>

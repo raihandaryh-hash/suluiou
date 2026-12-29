@@ -11,6 +11,7 @@ import { BATAS, DASAR, LAIN, TEKS_GURU as T, TEKS_LINGKAR, TEMA } from "@/data/p
 import { alamatSitus } from "@/lib/alamat";
 import { TEKS_OBOR } from "@/data/oborContent";
 import { TEKS_PANGGIL as TP } from "@/data/kisahContent";
+import { TEKS_TIRAI as TT } from "@/data/tiraiContent";
 import { KAKAK as TKK } from "@/data/kakakContent";
 import { KAL, hariIni } from "@/lib/penanggalan";
 import { hitungTema, kelasPas, KELAS, laporKegiatan, laporSemester, layanan, lembarSiswa, momenKini, programSetahun, punyaLayanan, rancangan, rancanganProyek, sumberTema, tgl, type Kelas, type Momen } from "@/lib/bahanBK";
@@ -77,6 +78,7 @@ export default function GuruBK() {
             <ul className="mt-3 space-y-2">{lain.map((x) => <li key={x.id}><button type="button" className={tautan} aria-current={x.id === m.id} onClick={() => { setPilih(x); document.getElementById("kegiatan")?.scrollIntoView({ behavior: "smooth" }); }}>{layanan(x.id).t}</button><span className="block text-sm text-muted-foreground">{tgl(x.mulai)} sampai {tgl(x.akhir)}</span></li>)}</ul></details>}
         </Bagian>
 
+        <Bagian judul={TT.judul} ajak={TT.dewasaIsi} id="tirai"><Button asChild size="lg"><Link to="/tirai">{TT.tarik}</Link></Button></Bagian>
         <Bagian judul={TKK.dariGuru} ajak={TKK.dariGuruAjak} id="kakak"><Button asChild size="lg"><Link to="/kakak">{TKK.dariGuruTombol}</Link></Button></Bagian>
         <Bagian judul={TP.guruJudul} ajak={TP.guruAjak} id="panggil"><Button asChild size="lg"><Link to="/panggil">{TP.guruTombol}</Link></Button></Bagian>
         <Bagian judul={TEKS_OBOR.guru} ajak={TEKS_OBOR.guruAjak} id="obor">
