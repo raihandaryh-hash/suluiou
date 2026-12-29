@@ -15,7 +15,7 @@ export interface Kebaikan {
 }
 export const KUNCI_OBOR = "obor";
 const daftar = daftarAkun<Kebaikan>("sulu_obor_v1", KUNCI_OBOR, (a) => a.filter((x) => x.berat in BERAT).sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0)).slice(0, 200));
-export const bacaObor = daftar.baca, simpanObor = daftar.simpan, selaraskanObor = daftar.selaraskan;
+export const bacaObor = daftar.baca, simpanObor = daftar.simpan, hapusObor = daftar.hapus, selaraskanObor = daftar.selaraskan;
 export const selesai = (K: Kebaikan[]) => K.filter((k) => k.hasil);
 
 /** Rantai menyimpan dua belas orang terakhir; jumlah seluruhnya tetap dihitung. */
@@ -36,23 +36,29 @@ const sering = (a: string[]) => [...a.reduce((m, x) => m.set(x, (m.get(x) ?? 0) 
 export function benang(K: Kebaikan[]): string[] {
   const S = selesai(K);
   if (S.length < 2) return [];
-  const o: string[] = [`Kamu sudah datang untuk ${S.length} orang.`];
+  const o: string[] = [`Kamu sudah bantu ${S.length} orang.`];
   const b = sering(S.filter((k) => k.berat !== "tanya").map((k) => k.berat))[0], a = sering(S.flatMap((k) => k.alat ?? []));
-  if (b && b[1] > 1) o.push(`${b[1]} kali kamu tergerak oleh orang yang ${BERAT[b[0] as IdBerat].masalah}.`);
+  if (b && b[1] > 1) o.push(`Sudah ${b[1]} kali kamu bantu orang yang ${BERAT[b[0] as IdBerat].masalah}. Kayaknya kamu peduli soal ini.`);
   const u = a.filter((x) => x[1] > 1).slice(0, 2).map((x) => kecil(x[0]));
-  if (u.length) o.push(`Yang paling sering kamu pakai: ${u.join(" dan ")}.`);
-  else if (a.length > 3) o.push("Tiap kali kamu memakai kelebihan yang berbeda. Coba lagi, polanya akan terlihat.");
+  if (u.length) o.push(`Yang paling sering kamu pakai: ${u.join(" dan ")}. Kayaknya itu kekuatanmu.`);
+  else if (a.length > 3) o.push("Kelebihan yang kamu pakai beda-beda terus. Coba lagi, nanti kelihatan polanya.");
   return o;
 }
 /** Kelebihan yang sudah terbukti dipakai, dengan buktinya; menjadi bekal di Jalan Bakti. */
 export function bekalObor(K: Kebaikan[]): string[] {
-  return selesai(K).filter((k) => k.alat?.length).slice(0, 4).map((k) => `${k.alat!.join(", ")}: sudah kupakai saat ${kecil(k.aksi)}`);
+  return selesai(K).filter((k) => k.alat?.length).slice(0, 4).map((k) => `${k.alat!.join(", ")}: sudah aku pakai waktu ${kecil(sudahDikerjakan(k.aksi))}`);
 }
-export const baris = (k: Kebaikan) => `${k.aksi}${k.cerita ? `. ${k.cerita}` : ""}`;
+// Pilihan ditulis sebagai ajakan ("Ajari satu hal"); sesudah dikerjakan dibaca sebagai cerita ("Mengajari satu hal").
+const KERJA: Record<string, string> = { ambil: "mengambil", temani: "menemani", siapkan: "menyiapkan", dengarkan: "mendengarkan", ajak: "mengajak", ajari: "mengajari", bantu: "membantu", cek: "mengecek", jelaskan: "menjelaskan", latihan: "latihan", carikan: "mencarikan", antarkan: "mengantarkan", kerjakan: "mengerjakan", betulkan: "membetulkan", rapikan: "merapikan", kirim: "mengirim", buatkan: "membuatkan", foto: "memfoto", tanya: "menanyai" };
+export const sudahDikerjakan = (s: string) => s.replace(/(^|, lalu )([A-Za-z]+)/g, (u, a: string, v: string) => {
+  const k = KERJA[v.toLowerCase()];
+  return k ? a + (/^[A-Z]/.test(v) ? k[0].toUpperCase() + k.slice(1) : k) : u;
+});
+export const baris = (k: Kebaikan) => `${sudahDikerjakan(k.aksi)}${k.cerita ? `. ${k.cerita}` : ""}`;
 /** Dari satu orang menjadi masalah yang dirancang jalannya. */
 export function bibit(k: Kebaikan): string {
   const j = k.banyak === "banyak" ? "Banyak orang di sekitarku" : "Beberapa orang di sekitarku";
-  return `${j} ${BERAT[k.berat].masalah}. Aku mengetahuinya waktu membantu seseorang yang kukenal.${k.cerita ? ` ${k.cerita}` : ""}`;
+  return `${j} ${BERAT[k.berat].masalah}. Aku tahu karena habis bantu satu orang yang aku kenal.${k.cerita ? ` ${k.cerita}` : ""}`;
 }
 export const LS_BIBIT = "sulu_obor_bibit";
 export const pesanWa = (p: string, url: string) => `${T.pesanWa(p)}\n${url}`;

@@ -73,7 +73,7 @@ export function tulisPerangkat<T>(nama: string, pemilik: string, data: T) {
 // Kunci Sulu lain yang memuat data pengguna di perangkat (pemeriksa kode 2a, S1).
 const KUNCI_SULU_LAIN = ['sulu.studentSession.v1', 'sulu.assessmentComplete.v1', 'jalan_bakti_v1', 'sulu_phase2a', 'sulu_phase2b',
   'sulu_phase4_sintesis', 'sulu_phase5_action_plan', 'sulu_notes_v1', 'sulu_scratchpad_v1', 'kd_session_id', 'sulu.pendingClaim.v1',
-  'sulu_insight_persona', 'sulu.analytics.hari.v1'];
+  'sulu_insight_persona', 'sulu.analytics.hari.v1', 'sulu_kisah_v1', 'sulu_obor_v1', 'sulu_jawaban_v1', 'sulu_obor_bibit'];
 
 /** Tombol "Hapus dari perangkat ini" (C.7): semua data Sulu mode perangkat ikut terhapus. */
 export function hapusSemuaDariPerangkat() {
@@ -139,8 +139,43 @@ function buangDraf(tabel: TabelFase, userId: string, sampai: number) {
   } catch { /* abaikan */ }
 }
 
-/** Baca data fase: server bila berizin, perangkat bila tidak. Bentuk keluaran sama dengan `.select('data').maybeSingle()`. */
+// Isian tamu. Halaman refleksi terbuka tanpa akun (KEPUTUSAN Raihan 13 Jun 2026: "Gated hanya battery psikometri saja").
+// Saat tamu lalu masuk di tab yang sama, isiannya ikut ke akunnya. Penandanya di sessionStorage, supaya isian orang
+// sebelumnya di komputer bersama tidak ikut terbawa.
+export const KUNCI_TAMU: Record<TabelFase, string> = { phase_2a_inventory: 'sulu_phase2a', phase_2b_skills: 'sulu_phase2b', phase_3_jalan_bakti: 'jalan_bakti_v1', phase_4_sintesis: 'sulu_phase4_sintesis', phase_5_action_plan: 'sulu_phase5_action_plan' };
+const tandaTamu = (t: TabelFase) => `sulu.tamu.${t}`;
+export function tandaiTamu(t: TabelFase) { try { sessionStorage.setItem(tandaTamu(t), '1'); } catch { /* abaikan */ } }
+const kosong = (v: unknown) => v === undefined || v === null || v === '' || v === false || (typeof v === 'object' && !Object.keys(v as object).length);
+/** Isian akun menang; isian tamu mengisi yang masih kosong, sampai ke bagian di dalamnya. */
+export function lengkapi(akun: Record<string, unknown>, tamu: Record<string, unknown>): Record<string, unknown> {
+  const o = { ...akun }, objek = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+  for (const [k, v] of Object.entries(tamu)) o[k] = kosong(o[k]) ? v : objek(o[k]) && objek(v) ? lengkapi(o[k] as Record<string, unknown>, v) : o[k];
+  return o;
+}
+const bawaan = new Map<string, Promise<void>>();
+function bawaTamu(tabel: TabelFase, userId: string): Promise<void> {
+  const nama = `${tabel}.${userId}`, jalan = bawaan.get(nama);
+  if (jalan) return jalan;
+  let tamu: Record<string, unknown> | null = null;
+  try { if (sessionStorage.getItem(tandaTamu(tabel))) tamu = JSON.parse(localStorage.getItem(KUNCI_TAMU[tabel]) ?? 'null'); } catch { /* rusak: dilewati */ }
+  if (!tamu) return Promise.resolve();
+  const isi = tamu;
+  const p = (async () => {
+    const r = await bacaFaseSaja(tabel, userId);
+    if (r.error) return; // akun belum terbaca: penanda dibiarkan, dicoba lagi pada pembacaan berikutnya
+    const { error } = await simpanFase(tabel, userId, lengkapi((r.data?.data ?? {}) as Record<string, unknown>, isi));
+    if (!error) sessionStorage.removeItem(tandaTamu(tabel));
+  })().catch(() => { /* isian tamu tetap di perangkat */ }).finally(() => bawaan.delete(nama));
+  bawaan.set(nama, p);
+  return p;
+}
 export async function bacaFase(tabel: TabelFase, userId: string): Promise<{ data: { data: unknown } | null; error?: { message: string } | null }> {
+  await bawaTamu(tabel, userId);
+  return bacaFaseSaja(tabel, userId);
+}
+
+/** Baca data fase: server bila berizin, perangkat bila tidak. Bentuk keluaran sama dengan `.select('data').maybeSingle()`. */
+async function bacaFaseSaja(tabel: TabelFase, userId: string): Promise<{ data: { data: unknown } | null; error?: { message: string } | null }> {
   const draf = bacaDraf(tabel, userId);
   if (draf !== null) return { data: { data: draf }, error: null };
   if (await bolehSimpan()) {

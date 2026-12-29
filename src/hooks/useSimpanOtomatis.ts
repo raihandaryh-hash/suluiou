@@ -2,7 +2,7 @@
 // Tiap perubahan langsung ditulis ke draf di perangkat ini, lalu dikirim sesudah jeda. Draf dibuang begitu kiriman berhasil,
 // jadi tulisan detik terakhir tetap ada bila halaman tertutup atau sinyal putus.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { bacaDraf, bolehSimpan, simpanFase, tulisDraf, type TabelFase } from "@/lib/perangkat";
+import { bacaDraf, bolehSimpan, simpanFase, tandaiTamu, tulisDraf, type TabelFase } from "@/lib/perangkat";
 
 export const JEDA_SIMPAN_MS = 1200;
 export type StatusSimpan = "" | "sedang" | "sudah" | "perangkat" | "gagal";
@@ -48,6 +48,7 @@ export function useSimpanOtomatis<T>({ tabel, kunciLokal, uid, data, siap }: {
     const isi = JSON.stringify(data);
     // Draf dari kunjungan sebelumnya belum terkirim: perlakukan sebagai perubahan, supaya dikirim sekarang.
     if (tersimpan.current === null) tersimpan.current = uid && bacaDraf(tabel, uid) !== null ? "" : isi;
+    if (!uid && isi.length > 2) tandaiTamu(tabel);
     if (isi === tersimpan.current) return;
     if (uid) tulisDraf(tabel, uid, data);
     else { try { localStorage.setItem(kunciLokal, isi); } catch { /* penuh */ } }

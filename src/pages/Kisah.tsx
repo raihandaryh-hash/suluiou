@@ -12,7 +12,7 @@ import { barisGaris, H1, H2, kedua, kotak, Pilihan, Ruang, senyap, utama } from 
 import { CARA, HADANG, JELAJAH, LALU, TEKS_KISAH as T, UNTUK, type IdCara, type IdHadang, type IdLalu } from "@/data/kisahContent";
 import { useAuth } from "@/hooks/useAuth";
 import { periksaDistress } from "@/lib/distress";
-import { aktif, berikut, bukaPanggilan, hitungKerja, simpanKisah, selaraskanKisah, susunBab, tingkat, TUJUAN, type Bab, type Catatan, type Hadang, type HasilHadang, type IdBab, type Panggilan } from "@/lib/kisah";
+import { aktif, berikut, bukaPanggilan, hitungKerja, simpanKisah, hapusKisah, selaraskanKisah, susunBab, tingkat, TUJUAN, type Bab, type Catatan, type Hadang, type HasilHadang, type IdBab, type Panggilan } from "@/lib/kisah";
 import { LS_BANGUN } from "@/lib/bangun";
 import { idBaru } from "@/lib/lingkar";
 import { selaraskanObor } from "@/lib/obor";
@@ -27,25 +27,26 @@ type Layar = "" | "lalu" | "untuk" | "hadang";
 export default function Kisah() {
   const { hash } = useLocation(), { user, loading } = useAuth(), uid = user?.id ?? null;
   const [m, setM] = useState<MentahPerjalanan | null>(null), [layar, setLayar] = useState<Layar>("");
-  const [panggil, setPanggil] = useState<Panggilan | null>(null), [selesai, setSelesai] = useState<Hadang | null>(null), [lewat, setLewat] = useState(false);
+  const [panggil, setPanggil] = useState<Panggilan | null>(null), [selesai, setSelesai] = useState<Hadang | null>(null), [lewat, setLewat] = useState(false), [ganti, setGanti] = useState<string | null>(null), [ubah, setUbah] = useState(false);
   useEffect(() => { let hidup = true; if (hash.length > 8) void bukaPanggilan(hash).then((p) => { if (hidup) setPanggil(p); }); return () => { hidup = false; }; }, [hash]);
   useEffect(() => { if (loading) return; let hidup = true; void (async () => { if (uid) { await selaraskanObor(uid); await selaraskanKisah(uid); } const x = await muatPerjalanan(uid); if (hidup) setM(x); })().catch(() => { if (hidup) setM({ a: {}, b: {}, j: {}, r: {} }); }); return () => { hidup = false; }; }, [uid, loading]);
   const K = (m?.r.kisah ?? []) as Catatan[];
   const simpan = useCallback((x: Catatan) => { setM((p) => (p ? { ...p, r: { ...p.r, kisah: [...((p.r.kisah ?? []) as Catatan[]).filter((y) => y.id !== x.id), x] } } : p)); void simpanKisah(x, uid); }, [uid]);
-  const ke = (l: Layar) => { setLayar(l); setSelesai(null); window.scrollTo(0, 0); };
+  const ke = (l: Layar, g: string | null = null) => { setGanti(g); setLayar(l); setSelesai(null); window.scrollTo(0, 0); };
   if (!m) return <Ruang><p role="status">Memuat…</p></Ruang>;
   const a = aktif(K), B = susunBab(m, K), baruMulai = !B.length && !a && !lewat;
   const pakaiPanggilan = panggil && !K.some((x) => x.j === "hadang" && x.dari?.id === panggil.id) ? panggil : null;
-  const ambil = (r: IdHadang, g: number, t: string, dari?: Panggilan) => { simpan({ id: a?.id ?? idBaru(), d: hariIni(), j: "hadang", r, g, t, ...(dari ? { dari } : {}) }); setPanggil(null); track("kisah_ambil", { value: `${r}-${g}` }); ke(""); };
+  // Tantangan yang sedang berjalan hanya tertimpa bila siswa memang menggantinya; pesan baru dan tantangan tambahan berdiri sendiri.
+  const ambil = (r: IdHadang, g: number, t: string, dari?: Panggilan) => { simpan({ id: !dari && ganti ? ganti : idBaru(), d: hariIni(), j: "hadang", r, g, t, ...(dari ? { dari } : {}) }); setPanggil(null); track("kisah_ambil", { value: `${r}-${g}` }); ke(""); };
   return (
     <Ruang>
       {pakaiPanggilan && layar === "" ? <Dipanggil p={pakaiPanggilan} onTerima={() => ambil(pakaiPanggilan.r, Math.max(0, HADANG[pakaiPanggilan.r].t.indexOf(pakaiPanggilan.t)), pakaiPanggilan.t, pakaiPanggilan)} onLain={() => { setPanggil(null); ke("hadang"); }} />
         : selesai ? <Sesudah h={selesai} K={K} onLanjut={(r) => { setSelesai(null); setLayar(r ? "hadang" : ""); window.scrollTo(0, 0); }} />
-        : layar === "hadang" ? <Memilih K={K} awal={a?.r ?? K.filter((x): x is Hadang => x.j === "hadang").at(-1)?.r ?? tahan()} dari={a?.dari} onAmbil={ambil} onBatal={() => ke("")} />
-        : layar === "untuk" ? <UntukSiapa onSimpan={(t) => { simpan({ id: "untuk", d: hariIni(), j: "untuk", t }); ke(a ? "" : "hadang"); }} />
-        : layar === "lalu" || baruMulai ? <Lewat awal={baruMulai} onSimpan={(r, c) => { simpan({ id: idBaru(), d: hariIni(), j: "lalu", r, c }); ke(B.some((x) => x.id === "untuk") ? "" : "untuk"); }} onLewat={() => { setLewat(true); ke("untuk"); }} />
-        : <>{a && <Menghadapi key={a.id + a.t} h={a} onGanti={() => ke("hadang")} onSelesai={(h) => { simpan(h); setSelesai(h); track("kisah_hasil", { value: h.hasil }); window.scrollTo(0, 0); }} />}
-            <Buku B={B} n={hitungKerja(m, K)} lanjut={berikut(B, K)} jeda={Boolean(a)} onBuka={ke} uid={uid} /></>}
+        : layar === "hadang" ? <Memilih K={K} awal={(ganti ? a?.r : undefined) ?? K.filter((x): x is Hadang => x.j === "hadang").at(-1)?.r ?? tahan()} dari={ganti ? a?.dari : undefined} onAmbil={ambil} onBatal={() => ke("")} />
+        : layar === "untuk" ? <UntukSiapa onSimpan={(t) => { simpan({ id: "untuk", d: hariIni(), j: "untuk", t }); ke(a || B.some((x) => x.id === "hadang") ? "" : "hadang"); }} />
+        : layar === "lalu" || baruMulai ? <Lewat awal={baruMulai} onSimpan={(r, c, t) => { simpan({ id: idBaru(), d: hariIni(), j: "lalu", r, c, ...(t ? { t } : {}) }); ke(B.some((x) => x.id === "untuk") ? "" : "untuk"); }} onLewat={() => { setLewat(true); ke("untuk"); }} />
+        : <>{a && <Menghadapi key={a.id + a.t} h={a} onGanti={() => ke("hadang", a.id)} onSelesai={(h) => { simpan(h); setSelesai(h); track("kisah_hasil", { value: h.hasil }); window.scrollTo(0, 0); }} />}
+            <Buku ubah={ubah} onUbah={() => setUbah((x) => !x)} K={K} onHapus={(id) => { setM((p) => (p ? { ...p, r: { ...p.r, kisah: ((p.r.kisah ?? []) as Catatan[]).filter((y) => y.id !== id) } } : p)); void hapusKisah(id, uid); }} B={B} n={hitungKerja(m, K)} lanjut={berikut(B, K)} jeda={Boolean(a)} onBuka={ke} uid={uid} /></>}
     </Ruang>
   );
 }
@@ -55,19 +56,20 @@ function Dipanggil({ p, onTerima, onLain }: { p: Panggilan; onTerima: () => void
     <div className="space-y-8"><H1>{p.s ? `${p.s}, ` : ""}{T.dipanggil(p.n)}</H1>
       {(p.l || p.c) && <blockquote className="border-y border-[hsl(var(--garis))] py-5 font-tegas text-2xl font-medium leading-snug">{p.l && `Kamu ${p.l[0].toLowerCase()}${p.l.slice(1)}.`}{p.c && <span className="mt-2 block font-body text-lg font-normal text-[hsl(var(--ink-deep))]/80">{p.c}</span>}</blockquote>}
       <div className="space-y-3"><p className="text-lg text-[hsl(var(--brand-navy))]">{T.permintaan(p.n)}</p><p className="font-tegas text-2xl font-semibold leading-snug">{p.t}</p></div>
-      <p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80">“{p.m ? T.janjiTemani : T.janji}”</p>
+      <p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80">“{p.y || (p.m ? T.janjiTemani : T.janji)}”</p>
       <div className="flex flex-col gap-3 sm:flex-row"><Button size="lg" className={utama} onClick={onTerima}>{T.terima}</Button><Button size="lg" variant="ghost" className={senyap} onClick={onLain}>{T.pikir}</Button></div></div>
   );
 }
-function Lewat({ awal, onSimpan, onLewat }: { awal: boolean; onSimpan: (r: IdLalu, c: IdCara[]) => void; onLewat: () => void }) {
-  const [r, setR] = useState<IdLalu | "">(""), [c, setC] = useState<IdCara[]>([]);
+function Lewat({ awal, onSimpan, onLewat }: { awal: boolean; onSimpan: (r: IdLalu, c: IdCara[], t: string) => void; onLewat: () => void }) {
+  const [r, setR] = useState<IdLalu | "">(""), [c, setC] = useState<IdCara[]>([]), [tulis, setTulis] = useState<string | null>(null);
+  const otomatis = r ? T.bekal(LALU[r].saat, c.map((x) => CARA[x].laku)) : "";
   return (
     <div className="space-y-10">
       {awal && <section className="space-y-5"><H1>{T.judul}</H1>{!lewatPembuka() && T.bara.map((x, i) => <p key={x} className={cn("leading-relaxed", i ? "text-lg text-[hsl(var(--ink-deep))]/80" : "font-tegas text-2xl font-medium text-[hsl(var(--brand-navy))]")}>{x}</p>)}</section>}
       <section className="space-y-4"><H2>{T.lalu}</H2><p className="text-[hsl(var(--ink-deep))]/80">{T.laluIsi}</p><Pilihan label={T.lalu} opsi={(Object.keys(LALU) as IdLalu[]).map((v) => ({ v, label: LALU[v].label }))} nilai={r ? [r] : []} onUbah={(v: IdLalu) => setR(v)} />
         {!r && <Button variant="ghost" className={senyap} onClick={onLewat}>{T.laluLewat}</Button>}</section>
       {r && <section className="space-y-4"><H2>{T.cara}</H2><Pilihan label={T.cara} opsi={(Object.keys(CARA) as IdCara[]).map((v) => ({ v, label: CARA[v].label }))} nilai={c} onUbah={(v: IdCara) => setC((x) => (x.includes(v) ? x.filter((y) => y !== v) : [...x, v]))} /></section>}
-      {r && c.length > 0 && <section className="space-y-4 border-t border-[hsl(var(--garis))] pt-8"><p className="font-tegas text-2xl font-medium leading-snug">{T.bekal(LALU[r].saat, "kamu", c.map((x) => CARA[x].laku))}</p><p className="text-lg text-[hsl(var(--brand-navy))]">{T.bekalKuat(c.map((x) => CARA[x].kuat.toLowerCase()).join(", "))}</p><Button size="lg" className={utama} onClick={() => onSimpan(r, c)}>{T.simpan}</Button></section>}
+      {r && c.length > 0 && <section className="space-y-4 border-t border-[hsl(var(--garis))] pt-8"><Textarea aria-label={T.bekalUbah} rows={3} maxLength={300} className={kotak} value={tulis ?? otomatis} onChange={(e) => setTulis(e.target.value)} /><p className="text-[15px] text-[hsl(var(--ink-deep))]/75">{T.bekalUbah}</p><p className="font-tegas text-2xl font-bold leading-snug [font-stretch:88%]">{T.bekalKuat(c.map((x) => CARA[x].kuat))}</p><Button size="lg" className={utama} onClick={() => onSimpan(r, c, tulis && tulis.trim() !== otomatis ? tulis.trim() : "")}>{T.simpan}</Button></section>}
     </div>
   );
 }
@@ -98,7 +100,7 @@ function Menghadapi({ h, onGanti, onSelesai }: { h: Hadang; onGanti: () => void;
   if (!buka) return <section className="space-y-6 pb-12"><p className="text-lg text-[hsl(var(--brand-navy))]">{h.dari ? T.permintaan(h.dari.n) : T.sedang}</p><H1>{h.t}</H1><p className="text-lg leading-relaxed text-[hsl(var(--ink-deep))]/80">{T.tutup}</p><div className="flex flex-col gap-3 sm:flex-row"><Button size="lg" className={utama} onClick={() => setBuka(true)}>{T.sudah}</Button><Button size="lg" variant="ghost" className={senyap} onClick={onGanti}>{T.ganti}</Button></div></section>;
   return (
     <section className="space-y-7 pb-12"><H1>{T.bagaimana}</H1><Pilihan label={T.bagaimana} opsi={(Object.keys(T.hasil) as HasilHadang[]).map((v) => ({ v, label: T.hasil[v] }))} nilai={x ? [x] : []} onUbah={(v: HasilHadang) => setX(v)} />
-      {x && <><label htmlFor="ks-cerita" className="block font-tegas text-xl font-semibold">{T.tanya[x]}</label><Textarea id="ks-cerita" rows={3} maxLength={400} className={kotak} value={c} onChange={(e) => setC(e.target.value)} /><Button size="lg" className={utama} onClick={() => onSelesai({ ...h, hasil: x, selesai: hariIni(), ...(c.trim() ? { cerita: c.trim() } : {}) })}>{T.simpan}</Button></>}</section>
+      {x && <><label htmlFor="ks-cerita" className="block font-tegas text-xl font-semibold">{T.tanya[x]} <span className="font-body text-base font-normal text-[hsl(var(--ink-deep))]/70">{T.tanyaBantu}</span></label><Textarea id="ks-cerita" rows={3} maxLength={400} className={kotak} value={c} onChange={(e) => setC(e.target.value)} /><Button size="lg" className={utama} onClick={() => onSelesai({ ...h, hasil: x, selesai: hariIni(), ...(c.trim() ? { cerita: c.trim() } : {}) })}>{T.simpan}</Button></>}</section>
   );
 }
 function Sesudah({ h, K, onLanjut }: { h: Hadang; K: Catatan[]; onLanjut: (r: boolean) => void }) {
@@ -114,8 +116,8 @@ function Sesudah({ h, K, onLanjut }: { h: Hadang; K: Catatan[]; onLanjut: (r: bo
         <Button size="lg" variant="ghost" className={senyap} onClick={() => onLanjut(false)}>{T.buku}</Button></div></div>
   );
 }
-function Buku({ B, n, lanjut, jeda, onBuka, uid }: { B: Bab[]; n: number; lanjut: IdBab[]; jeda: boolean; onBuka: (l: Layar) => void; uid: string | null }) {
-  const diam = useReducedMotion(), [pokok, ...lain] = lanjut;
+function Buku({ B, n, lanjut, jeda, onBuka, uid, K, ubah, onUbah, onHapus }: { K: Catatan[]; ubah: boolean; onUbah: () => void; onHapus: (id: string) => void; B: Bab[]; n: number; lanjut: IdBab[]; jeda: boolean; onBuka: (l: Layar) => void; uid: string | null }) {
+  const diam = useReducedMotion(), [pokok, ...lain] = lanjut, pilihan = [...new Set(jeda ? lanjut : lain)];
   const buka = (id: IdBab, isi: React.ReactNode, kelas: string) => TUJUAN[id] ? <Link to={TUJUAN[id]!} className={kelas}>{isi}</Link> : <button type="button" className={kelas} onClick={() => onBuka(id as Layar)}>{isi}</button>;
   return (
     <div className={cn(jeda && "border-t border-[hsl(var(--garis))] pt-10")}>
@@ -125,8 +127,10 @@ function Buku({ B, n, lanjut, jeda, onBuka, uid }: { B: Bab[]; n: number; lanjut
           <h2 className="font-tegas text-xl font-bold leading-8 [font-stretch:88%]">{i + 1}. {T.bab[b.id]}</h2><ul>{b.baris.map((x) => { const [cetak, tulis] = x.includes("\n") ? x.split("\n") : ["", x]; return <li key={x} className="leading-8">{cetak && <span className="block">{cetak}</span>}<span className="block font-tulis text-[19px] leading-8 text-[hsl(var(--pena))]">{tulis}</span></li>; })}</ul></motion.li>)}
         {!jeda && pokok && <li className="pt-8"><p className="font-tegas text-xl font-bold leading-8 [font-stretch:88%]">{B.length + 1}. {T.ajak[pokok].t}</p><p className="leading-8 text-[hsl(var(--ink-deep))]/80">{T.ajak[pokok].b}</p><div className="pt-8">{buka(pokok, T.mulai, cn("inline-flex items-center", utama))}</div></li>}
       </ol>
-      {!jeda && lain.length > 0 && <div className="mt-10 border-t border-[hsl(var(--garis))] pt-6"><p className="text-[hsl(var(--ink-deep))]/80">Atau pilih sendiri</p><ul className="mt-2">{[...new Set(lain)].map((id) => <li key={id}>{buka(id, T.ajak[id].t, "min-h-11 py-2 text-left underline underline-offset-4 inline-block")}</li>)}</ul></div>}
+      {pilihan.length > 0 && <div className="mt-10 border-t border-[hsl(var(--garis))] pt-6"><p className="text-[hsl(var(--ink-deep))]/80">{T.atau}</p><ul className="mt-2">{pilihan.map((id) => <li key={id}>{buka(id, T.ajak[id].l, "min-h-11 py-2 text-left underline underline-offset-4 inline-block")}</li>)}</ul></div>}
       <div className="mt-10 border-t border-[hsl(var(--garis))] pt-6"><H2>{T.jelajah}</H2><ul className="mt-3 grid gap-x-8 sm:grid-cols-2">{JELAJAH.map((x) => <li key={x.ke} className="border-b border-[hsl(var(--garis))]"><Link to={x.ke} className="block min-h-[52px] py-3 text-[17px] font-medium hover:bg-[hsl(var(--garis))]/30">{x.t}<span className="block text-[15px] font-normal text-[hsl(var(--ink-deep))]/75">{x.b}</span></Link></li>)}</ul></div>
+      {K.length > 0 && <div className="mt-8"><Button variant="ghost" className={senyap} aria-expanded={ubah} onClick={onUbah}>{ubah ? T.ubahSelesai : T.ubah}</Button>
+        {ubah && <ul className="mt-2 border-t border-[hsl(var(--garis))]">{K.map((x) => <li key={x.id} className="flex items-center justify-between gap-4 border-b border-[hsl(var(--garis))] py-2"><span className="leading-snug">{x.j === "lalu" ? x.t || LALU[x.r].label : x.t}</span><Button variant="ghost" className={senyap} aria-label={`${T.hapus}: ${x.j === "lalu" ? LALU[x.r].label : x.t}`} onClick={() => onHapus(x.id)}>{T.hapus}</Button></li>)}</ul>}</div>}
       <div className="mt-8 space-y-3">{n > 0 && <p><Link to="/proposal-diri" className="underline underline-offset-4">{T.proposal}</Link></p>}{!uid && B.length > 0 && <p className="text-[hsl(var(--ink-deep))]/80">{T.masukIsi} <Link to="/login" className="underline underline-offset-4">{T.masuk}</Link></p>}</div>
     </div>
   );

@@ -30,8 +30,10 @@ const sebagai = (untuk: string, cadangan: string) => muatUlangKe(baca<string>(ku
 function Bilah() {
   const tombol = "underline underline-offset-4";
   return (
-    <div style={{ background: "#14283c", color: "#fff", padding: "8px 16px", fontSize: 13, display: "flex", flexWrap: "wrap", gap: "4px 16px" }}>
-      <span>Percobaan. Isian hanya tersimpan di peramban ini. Kode siswa: <b>SULU 2345</b></span>
+    <details style={{ background: "#14283c", color: "#fff", padding: "6px 16px", fontSize: 13 }}>
+      <summary style={{ cursor: "pointer" }}>Percobaan: ganti peran</summary>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", padding: "8px 0" }}>
+      <span>Isian hanya tersimpan di peramban ini. Kode siswa: <b>SULU 2345</b></span>
       <button type="button" className={tombol} onClick={seminggu}>Seminggu kemudian</button>
       <button type="button" className={tombol} onClick={() => sebagai("ortu", "/orang-tua")}>Jadi orang tua</button>
       <button type="button" className={tombol} onClick={() => sebagai("bk", "/guru-bk")}>Jadi Guru BK</button>
@@ -40,7 +42,7 @@ function Bilah() {
       <button type="button" className={tombol} onClick={() => sebagai("obor", "/obor")}>Jadi penerima obor</button>
       <button type="button" className={tombol} onClick={() => sebagai("panggil", "/kisah")}>Jadi siswa yang dipanggil</button>
       <button type="button" className={tombol} onClick={() => { localStorage.clear(); sessionStorage.clear(); db.tabel = {}; db.akun = []; db.token = {}; void siapkanContoh().then(() => window.location.reload()); }}>Mulai dari awal</button>
-    </div>
+    </div></details>
   );
 }
 
