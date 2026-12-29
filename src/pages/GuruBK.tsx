@@ -1,5 +1,7 @@
 // Ruang Guru BK: kegiatan yang pas untuk saat ini, layar kelas, laporan otomatis, siswa yang membagikan lembarnya,
 // tema yang mereka lihat, dan panduan bicara. Catatannya tinggal di perangkat guru (src/lib/lingkar.ts).
+import { EmpatBk } from "@/components/pendamping/EmpatBk";
+import { KAHFI, TEKS_TEDUH } from "@/data/teduhContent";
 import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -82,6 +84,8 @@ export default function GuruBK() {
             <ul className="mt-3 space-y-2">{lain.map((x) => <li key={x.id}><button type="button" className={tautan} aria-current={x.id === m.id} onClick={() => { setPilih(x); document.getElementById("kegiatan")?.scrollIntoView({ behavior: "smooth" }); }}>{layanan(x.id).t}</button><span className="block text-sm text-muted-foreground">{tgl(x.mulai)} sampai {tgl(x.akhir)}</span></li>)}</ul></details>}
         </Bagian>
 
+        <Bagian judul={TEKS_TEDUH.guruJudul} ajak={TEKS_TEDUH.guruAjak} id="wali">
+          <p className="leading-relaxed"><span dir="rtl" lang="ar" className="text-2xl [font-family:Amiri,serif]">{KAHFI.wali}</span> <a className={tautan} href={KAHFI.waliU} target="_blank" rel="noopener noreferrer">{KAHFI.waliDari}</a></p><p className="leading-relaxed">{KAHFI.waliIsi}</p><EmpatBk untuk="guru" /></Bagian>
         <Bagian judul={TT.judul} ajak={TT.dewasaIsi} id="tirai"><Button asChild size="lg"><Link to="/tirai">{TT.tarik}</Link></Button></Bagian>
         <Bagian judul={TKK.dariGuru} ajak={TKK.dariGuruAjak} id="kakak"><Button asChild size="lg"><Link to="/kakak">{TKK.dariGuruTombol}</Link></Button></Bagian>
         <Bagian judul={TP.guruJudul} ajak={TP.guruAjak} id="panggil"><Button asChild size="lg"><Link to="/panggil">{TP.guruTombol}</Link></Button></Bagian>

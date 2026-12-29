@@ -88,7 +88,7 @@ export const TEMPAT: Record<"masjid" | "sekolah" | "ronda" | "posyandu" | "penun
   angkot: { nama: "Angkot yang lagi ngetem", isi: "Sopirnya menunduk ke HP. Kamu lihat gambarnya berputar. Kamu tahu itu apa, dan nggak ada yang bilang apa-apa.", ke: [["/tirai/judol", "Buka tirainya"], ["/tirai", "Lihat tirai yang lain"]] },
   masjid: { nama: "Masjid", isi: "Duduk sebentar. Kamu ada di kampung ini untuk apa?", ke: [["/mukadimah", "Buka Mukadimah"]] },
   ronda: { nama: "Pos ronda", isi: "Di sini kebaikan diteruskan dari satu orang ke orang berikutnya.", ke: [["/obor", "Teruskan obor"], ["/cahaya", "Lihat Indonesia menyala"], ["/kakak", "Ajak satu kelas ke sini"]] },
-  posyandu: { nama: "Posyandu", isi: "Kalau lagi berat, kamu boleh minta ditemani. Ada orang yang siap mendengarkan.", ke: [["/bila-tidak-baik-baik-saja", "Lihat siapa yang bisa dihubungi"]] },
+  posyandu: { nama: "Posyandu", isi: "Kalau lagi berat, kamu boleh minta ditemani. Ada orang yang siap mendengarkan.", ke: [["/teduh", "Masuk ke tempat teduh"], ["/bila-tidak-baik-baik-saja", "Lihat siapa yang bisa dihubungi"]] },
 };
 export const HIDUP2 = {
   semuaTempat: "Semua tempat", semuaIsi: "Ketuk bangunannya di kampung, atau pilih dari sini.", rumah: "Rumahku", rumahIsi: "Tempat kamu ditanya dan menjawab pelan-pelan.", kebunIsi: "Skill yang tumbuh dari perbuatanmu.", balai: "Balai Desa",

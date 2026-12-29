@@ -1,5 +1,6 @@
 // Menghitung mundur tangga per semester. Tersimpan sebagai teks datar di isian Rencana Aksi (kunci t_*), tanpa tabel baru.
 import { ANAK_TANGGA, BIDANG, PUNCAK, type IdBidang, type IdPuncak } from "@/data/tanggaContent";
+import { SULIT, type IdSulit } from "@/data/teduhContent";
 import { KAL } from "@/lib/penanggalan";
 import type { Isian } from "@/lib/rencana30";
 export interface Semester { kelas: number; sem: 1 | 2; mulai: string; nama: string }
@@ -32,3 +33,5 @@ export const intiTangga = (f: Isian, kini: string): string[] => barisTangga(f, k
 const CIRI: Array<[IdBidang, RegExp]> = [["benda", /memperbaiki|servis|bengkel|merakit|mesin/i], ["tanam", /bertani|beternak|kebun(?!,)|ternak/i], ["rawat", /merawat/i], ["ajar", /mengajar/i], ["jual", /jualan|masak|menjahit|dagang/i], ["cerita", /menulis|menggambar|video|desain/i], ["hitung", /berhitung|matematika/i], ["ilmu", /mengaji/i], ["kode", /komputer|aplikasi|coding|ngoprek|koding/i]];
 /** Usul bidang dari yang sudah ditandai di Jalan Bakti. Siswa tetap yang memilih. */
 export const usulBidang = (bekal: string[]): IdBidang[] => CIRI.filter(([, r]) => bekal.some((b) => b !== "Halaman, kebun, atau sawah" && r.test(b))).map(([k]) => k).slice(0, 3);
+/** Keadaan yang ditunjuk siswa, tersimpan sebagai teks "hp,waktu". Tidak ikut ke Proposal Diri atau lembar orang tua. */
+export const sulitDari = (f: Isian): IdSulit[] => (f.t_sulit ?? "").split(",").filter((x): x is IdSulit => x in SULIT);

@@ -1,6 +1,7 @@
 import { TEKS_KISAH } from "@/data/kisahContent";
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { TEKS_TEDUH } from "@/data/teduhContent";
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Nusantara } from '@/components/pendamping/Nusantara';
 import { TEKS_BERANDA as B } from '@/data/cahayaContent';
@@ -39,7 +40,7 @@ const Hero = () => {
             <Link to={M.ctaTo} className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] bg-[hsl(var(--torch-gold))] px-6 text-lg font-semibold text-[hsl(var(--ink-deep))] hover:bg-[#f3c65e]">{M.ctaLabel}<ArrowRight aria-hidden /></Link>
             <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{tempat ? KAMPUNG.pulang(tempat.desa?.[0]) : B.cari}<ArrowRight aria-hidden /></Link>
           </div>
-          <p className="mt-3 flex flex-wrap gap-x-6"><Link to="/cahaya" className={tautan}>{B.peta}</Link>{!user && <Link to="/kisah" className={tautan}>{TEKS_KISAH.berandaAjak}</Link>}</p>
+          <p className="mt-3 flex flex-wrap gap-x-6"><Link to="/cahaya" className={tautan}>{B.peta}</Link><Link to="/teduh" className={tautan}>{TEKS_TEDUH.ajak}</Link>{!user && <Link to="/kisah" className={tautan}>{TEKS_KISAH.berandaAjak}</Link>}</p>
         </div>
       </section>
       <section className="mx-auto max-w-[680px] px-6 pb-20 pt-10">

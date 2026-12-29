@@ -5,13 +5,14 @@ import { ArrowLeft, Check } from "lucide-react";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 import { kecil, tegas, tinta, utama } from "@/components/pendamping/gayaKampung";
 import { ANAK_TANGGA, BEKAL_DUNIA, BIDANG, KELAS_TANGGA, PUNCAK, TEKS_TANGGA as T, type IdBidang, type IdPuncak } from "@/data/tanggaContent";
+import { SULIT, type IdSulit } from "@/data/teduhContent";
 import { useAuth } from "@/hooks/useAuth";
 import { useSimpanOtomatis } from "@/hooks/useSimpanOtomatis";
 import { bacaFase } from "@/lib/perangkat";
 import { hariIni } from "@/lib/penanggalan";
 import { muatPerjalanan } from "@/lib/proposalDiri";
 import type { Isian } from "@/lib/rencana30";
-import { kelasKini, susunTangga, usulBidang } from "@/lib/tangga";
+import { kelasKini, sulitDari, susunTangga, usulBidang } from "@/lib/tangga";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
@@ -49,6 +50,7 @@ export default function Tangga() {
       <section><h2 className={soal}>{T.kelas}</h2><div className="mt-4 flex flex-wrap gap-2">{KELAS_TANGGA.map((k) => <Cip key={k.v} on={kelas === k.v} onClick={() => atur({ t_kelas: String(k.v), t_sejak: d })}>{k.label}</Cip>)}</div></section>
       <section><h2 className={soal}>{T.bidang}</h2>{usul.length > 0 && <div className="mt-4 rounded-[22px] bg-[#fff3cf] p-4"><p className="text-base">{T.saranBidang}</p><div className="mt-2 flex flex-wrap gap-2">{usul.map((k) => <Cip key={k} on={f.t_bidang === k} onClick={() => atur({ t_bidang: k })}>{BIDANG[k].label}</Cip>)}</div></div>}
         <div className="mt-4 flex flex-wrap gap-2">{(Object.keys(BIDANG) as IdBidang[]).filter((k) => !usul.includes(k)).map((k) => <Cip key={k} on={f.t_bidang === k} onClick={() => atur({ t_bidang: k })}>{BIDANG[k].label}</Cip>)}</div></section>
+      <section><h2 className={soal}>{T.sulit}</h2><p className="mt-3 text-lg leading-snug">{T.sulitIsi}</p><div className="mt-4 flex flex-wrap gap-2">{(Object.keys(SULIT) as IdSulit[]).map((k) => { const a = sulitDari(f); return <Cip key={k} on={a.includes(k)} onClick={() => atur({ t_sulit: (a.includes(k) ? a.filter((x) => x !== k) : [...a, k]).join(",") })}>{SULIT[k].label}</Cip>; })}</div><Link to="/teduh" className={cn(garis, "mt-3")}>{T.teduh}</Link></section>
       <button type="button" disabled={!t} className={cn(utama, "w-full text-xl disabled:opacity-45 md:w-auto")} onClick={() => { setUbah(false); window.scrollTo({ top: 0 }); track("tangga_susun", { value: `${f.t_puncak || "sendiri"}:${f.t_bidang}` }); }}>{T.buka}</button>
     </div>
     : <><section className="bg-gradient-to-b from-[#0d1730] via-[#24427a] to-[#e4f5ec] px-4 pb-10 pt-4"><div className="mx-auto max-w-5xl">
@@ -60,6 +62,7 @@ export default function Tangga() {
               {punya && x.ke < 3 && <div className="mt-4 rounded-2xl bg-white p-4"><p className="text-base">{T.punyamu}</p><p className="mt-1 font-tulis text-xl font-bold leading-snug">{punya}</p></div>}
               <div className="mt-5 grid gap-5 md:grid-cols-2"><div><p className="text-base font-semibold">{T.pelajari}</p><ul className="mt-1.5 list-disc space-y-1 pl-5 text-lg leading-snug">{x.belajar.map((b) => <li key={b}>{b[0].toUpperCase() + b.slice(1)}</li>)}</ul></div>
                 <label className="block text-base font-semibold">{T.bukti}<span className="mt-1.5 block text-lg font-normal leading-snug">{A.bukti}</span><input maxLength={160} placeholder={T.buktiIsi} className={cn(kotak, "mt-2 font-normal")} value={f[`t_bukti${x.ke}`] ?? ""} onChange={(e) => atur({ [`t_bukti${x.ke}`]: e.target.value })} /></label></div>
+              {sulitDari(f).length > 0 && <div className="mt-5 border-t-2 border-[#22304a]/25 pt-4"><p className="text-base font-semibold">{T.akal}</p><ul className="mt-1.5 space-y-2 text-lg leading-snug">{sulitDari(f).map((k) => <li key={k}><b className="font-semibold">{SULIT[k].label}.</b> {SULIT[k].akal}</li>)}</ul></div>}
               <div className="mt-6 flex flex-wrap gap-3"><button type="button" className={cn(utama, "bg-[#22304a] text-white hover:bg-[#33466b]")} onClick={async () => { await simpan(); ke("/rencana-aksi"); }}>{T.hari}</button><button type="button" className={kecil} onClick={() => naik(x.ke + 1)}>{T.sampai}</button></div><p className="mt-3 text-base leading-snug">{T.hariIsi(x.ulang)}</p>
               {x.ke > 0 && <button type="button" className={garis} onClick={() => naik(x.ke - 1)}>{T.turun}</button>}</article>
           : x.keadaan === "sudah" ? <article className={cn(tinta, "flex gap-3 rounded-[22px] bg-[#dff3ea] px-5 py-4")}><Check aria-hidden className="mt-0.5 h-6 w-6 shrink-0" strokeWidth={3} /><div><h2 className={cn(tegas, "text-xl leading-tight")}>{A.judul}</h2><p className="mt-0.5 text-base leading-snug">{x.bukti || x.bangun}</p></div></article>

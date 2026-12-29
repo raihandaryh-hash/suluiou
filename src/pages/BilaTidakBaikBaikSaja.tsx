@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { TEKS_TEDUH } from "@/data/teduhContent";
 import { distressContent as D } from '@/data/distressContent';
 import { DaftarRujukan, urutanRujukan } from '@/components/RujukanDistress';
 import { useUserTrack } from '@/hooks/useUserTrack';
@@ -22,6 +23,7 @@ export default function BilaTidakBaikBaikSaja() {
           <h2 className="text-lg font-semibold">{H.judulDaftar}</h2>
           <DaftarRujukan urut={urutanRujukan('tanda_berat', track)} />
         </section>
+        <Link to="/teduh" className="block text-lg font-semibold underline underline-offset-4">{TEKS_TEDUH.ajak}</Link>
         <Link to="/" className="inline-block text-sm underline">
           {H.kembali}
         </Link>
