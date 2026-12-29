@@ -4,9 +4,12 @@ import { Loader2 } from "lucide-react";
 import RujukanDistress from "@/components/RujukanDistress";
 import { alurBakti } from "@/data/alurBaktiContent";
 import { BIDANG, TEKS_TANGGA } from "@/data/tanggaContent";
+import { SUKA } from "@/data/seratusContent";
 import { SULIT } from "@/data/teduhContent";
 import { mintaTangga } from "@/lib/alurBakti";
 import type { TingkatDistress } from "@/lib/distress";
+import { peduli, type Catatan } from "@/lib/kisah";
+import { pendek } from "@/lib/seratus";
 import { hariIni } from "@/lib/penanggalan";
 import type { MentahPerjalanan } from "@/lib/proposalDiri";
 import { bekalKenali } from "@/lib/proposalDiri";
@@ -19,11 +22,12 @@ import { kecil, tegas, tinta, utama } from "./gayaKampung";
 /** Tangga umum selalu ada lebih dulu. Kalau siswa mau, kelima anak tangganya ditulis ulang dari ceritanya sendiri, dan bisa dikembalikan. */
 export function TanggaKhas({ f, m, t, atur }: { f: Isian; m: MentahPerjalanan; t: Tangga; atur: (x: Isian) => void }) {
   const T = TEKS_TANGGA.khas, alur = (m.j.alur ?? {}) as { lihat?: string; desa?: string; kabkota?: { nama?: string } | null; punya?: string[]; keadaan?: string[] };
-  const [isi, setIsi] = useState(f.t_lihat ?? alur.lihat ?? ""), [s, setS] = useState<{ sibuk?: boolean; galat?: string; tolong?: TingkatDistress | null }>({}), ada = anakku(f) !== null;
+  const orang = peduli((m.r.kisah ?? []) as Catatan[]).at(-1), awal = orang ? `Aku mau membantu ${pendek(orang)}.${orang.a ? ` ${orang.a}` : ""}` : "";
+  const [isi, setIsi] = useState(f.t_lihat || alur.lihat || awal), [s, setS] = useState<{ sibuk?: boolean; galat?: string; tolong?: TingkatDistress | null }>({}), ada = anakku(f) !== null;
   const minta = async () => {
     setS({ sibuk: true }); atur({ t_lihat: isi.trim() });
     const r = await mintaTangga({ puncak: puncakUntukAI({ ...f, t_ai: "" }, hariIni()), tangga: BIDANG[t.bidang].anak.map(([a, b, c]) => `${a} Belajar: ${b.join(", ")}. Latihan: ${c}.`), lihat: isi.trim(),
-      punya: [...new Set([...(alur.punya ?? []), ...bekalKenali(m).slice(0, 6)])].join("; "), keadaan: [...(alur.keadaan ?? []), ...sulitDari(f).map((k) => SULIT[k].label)].join("; "), tempat: [alur.desa, alur.kabkota?.nama].filter(Boolean).join(", ") });
+      punya: [...new Set([...(orang ? [`Suka ${SUKA[orang.s].label}`] : []), ...(alur.punya ?? []), ...bekalKenali(m).slice(0, 6)])].join("; "), keadaan: [...(alur.keadaan ?? []), ...sulitDari(f).map((k) => SULIT[k].label)].join("; "), tempat: [alur.desa, alur.kabkota?.nama].filter(Boolean).join(", ") });
     setS({ galat: "galat" in r ? r.galat : "", tolong: "distress" in r ? r.distress : r.pertolongan ?? null });
     if ("hasil" in r) { atur({ t_ai: simpanAnakku(f, r.hasil.anak) }); track("tangga_khas"); document.getElementById("kini")?.scrollIntoView({ behavior: "smooth", block: "center" }); }
   };

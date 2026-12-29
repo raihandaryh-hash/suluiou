@@ -1,5 +1,6 @@
 // Menghitung mundur tangga per semester. Tersimpan sebagai teks datar di isian Rencana Aksi (kunci t_*), tanpa tabel baru.
 import { ANAK_TANGGA, BIDANG, PUNCAK, type IdBidang, type IdPuncak } from "@/data/tanggaContent";
+import type { IdSuka } from "@/data/seratusContent";
 import { SULIT, type IdSulit } from "@/data/teduhContent";
 import { KAL } from "@/lib/penanggalan";
 import type { Isian } from "@/lib/rencana30";
@@ -45,6 +46,9 @@ export function barisTangga(f: Isian, kini: string): string[] {
 export const intiTangga = (f: Isian, kini: string): string[] => barisTangga(f, kini).filter((x) => /^(Puncaknya|Sekarang|Yang sedang)/.test(x));
 const CIRI: Array<[IdBidang, RegExp]> = [["coba", /percobaan|eksperimen|meneliti|penasaran|suka tanya|sains/i], ["benda", /memperbaiki|servis|bengkel|merakit|mesin/i], ["tanam", /bertani|beternak|kebun(?!,)|ternak/i], ["rawat", /merawat/i], ["ajar", /mengajar/i], ["jual", /jualan|masak|menjahit|dagang/i], ["cerita", /menulis|menggambar|video|desain/i], ["hitung", /berhitung|matematika/i], ["ilmu", /mengaji/i], ["kode", /komputer|aplikasi|coding|ngoprek|koding/i]];
 /** Usul bidang dari yang sudah ditandai di Jalan Bakti. Siswa tetap yang memilih. */
+/** Kesukaan yang ditunjuk di kampung sudah cukup untuk mengusulkan bidangnya. */
+const DARI_SUKA: Record<IdSuka, IdBidang[]> = { ngobrol: ["cerita", "rawat"], gambar: ["cerita"], ngoprek: ["benda", "kode"], jualan: ["jual"], hitung: ["hitung", "coba"], ajar: ["ajar", "ilmu"], alam: ["tanam", "coba"], kumpul: ["ajar", "jual"] };
+export const bidangSuka = (s: IdSuka[]): IdBidang[] => [...new Set(s.flatMap((x) => DARI_SUKA[x] ?? []))].slice(0, 3);
 export const usulBidang = (bekal: string[]): IdBidang[] => CIRI.filter(([, r]) => bekal.some((b) => b !== "Halaman, kebun, atau sawah" && r.test(b))).map(([k]) => k).slice(0, 3);
 /** Keadaan yang ditunjuk siswa, tersimpan sebagai teks "hp,waktu". Tidak ikut ke Proposal Diri atau lembar orang tua. */
 export const sulitDari = (f: Isian): IdSulit[] => (f.t_sulit ?? "").split(",").filter((x): x is IdSulit => x in SULIT);

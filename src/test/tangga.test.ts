@@ -35,3 +35,6 @@ describe("tangga khas", () => {
   it("simpanan rusak tidak merusak tangga", () => { for (const x of ["{", "null", '{"s":"kampus|jual","a":[{}]}']) expect(susunTangga({ ...f, t_ai: x }, "2026-12-30")!.pijak.length).toBe(5); });
   it("Jalan Bakti menerima puncak dan anak tangga sekarang; kosong bila belum memilih", () => { expect(puncakUntukAI(f, "2026-12-30")).toMatch(/kampus terbaik dunia.*kelas 10/i); expect(puncakUntukAI({}, "2026-12-30")).toBe(""); });
 });
+import { SUKA, type IdSuka } from "@/data/seratusContent";
+import { bidangSuka } from "@/lib/tangga";
+it("tiap kesukaan di kampung mengusulkan bidang", () => { for (const s of Object.keys(SUKA) as IdSuka[]) expect(bidangSuka([s]).length).toBeGreaterThan(0); });
