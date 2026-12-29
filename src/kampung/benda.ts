@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { limas, miring, papan, pelana, sengkuap, taruh, tanah, Tukang } from "./tukang";
 
-const GENTENG = [0xd9582f, 0xb8553f, 0xe8894a, 0x3f86b8, 0x8d6a5a], CAT = [0xf6c6b0, 0xa9dcc4, 0xf8df8c, 0x74cfc4, 0xf3f0e4, 0xc9b6ea, 0xffb27a];
+const GENTENG = [0xd9582f, 0xb8553f, 0xe8894a, 0x5b8fae, 0x8d6a5a], CAT = [0xf6c6b0, 0xa9dcc4, 0xf8df8c, 0x74cfc4, 0xf3f0e4, 0xc9b6ea, 0xffb27a];
 export interface Papan { teks: string; latar: string; huruf: string; m: THREE.Matrix4; w: number; h: number }
 type Rumah = { x: number; z: number; r: number; w?: number; d?: number; cat?: number; atap?: number; bilik?: boolean };
 
@@ -63,7 +63,7 @@ export function hasil(w: string, tahap: number): Tukang { const t = new Tukang()
   const tenda = (x: number, z: number, c: number) => { for (const a of [-0.7, 0.7]) for (const b of [-0.5, 0.5]) t.tabung(0.04, 0.04, 1.3, 0xf3f0e4, x + a, 0, z + b, 5, 0.02); t.tambah(limas(1.8, 0.55, 1.4), c, taruh(x, 1.55, z), 0.045); t.kotak(1.2, 0.5, 0.45, 0xf6d27a, x, 0, z); };
   const bendera = (x: number, z: number) => { for (let i = 0; i < 7; i++) t.tambah(new THREE.ConeGeometry(0.13, 0.26, 3), [0xe8513a, 0xf2b93b, 0x5a8fd6, 0xffffff][i % 4], miring(x - 1.5 + i * 0.5, 1.9 - Math.sin((i / 6) * Math.PI) * 0.25, z, Math.PI, 0, 0), 0.015); };
   if (w === "uang") { tenda(1.9, 0.7, 0xe8513a); if (tahap > 1) { tenda(3.9, 0.9, 0x5a8fd6); tenda(-2.5, -0.3, 0xf2b93b); bendera(2.6, 1.5); } }
-  else if (w === "air") { t.tabung(0.5, 0.55, 0.7, 0xb8bfc6, 1.2, 0, 0.6, 10); t.kotak(0.08, 1.5, 0.08, 0x5a8fd6, 1.75, 0, 0.6); if (tahap > 1) { t.tabung(0.75, 0.75, 1.2, 0xf08a3c, 2.6, 2, -0.8, 10); for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) t.tabung(0.06, 0.06, 2, 0x55799e, 2.6 + a, 0, -0.8 + b, 5); t.kotak(1.3, 1.5, 1.2, 0xfffaf0, 4.4, 0, 0.3); t.tambah(pelana(1.7, 0.5, 1.7), 0x3f86b8, taruh(4.4, 1.5, 0.3)); } }
+  else if (w === "air") { t.tabung(0.5, 0.55, 0.7, 0xb8bfc6, 1.2, 0, 0.6, 10); t.kotak(0.08, 1.5, 0.08, 0x5a8fd6, 1.75, 0, 0.6); if (tahap > 1) { t.tabung(0.75, 0.75, 1.2, 0xf08a3c, 2.6, 2, -0.8, 10); for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) t.tabung(0.06, 0.06, 2, 0x55799e, 2.6 + a, 0, -0.8 + b, 5); t.kotak(1.3, 1.5, 1.2, 0xfffaf0, 4.4, 0, 0.3); t.tambah(pelana(1.7, 0.5, 1.7), 0x5b8fae, taruh(4.4, 1.5, 0.3)); } }
   else if (w === "bencana") { for (let i = 0; i < 4 + tahap * 3; i++) { t.tabung(0.07, 0.09, 0.6, 0x8a6547, -2 + i * 0.62, 0, 1.4 + (i % 2) * 0.3, 5, 0.02); t.tambah(new THREE.IcosahedronGeometry(0.36, 1), i % 2 ? 0x4f9d55 : 0x66b45c, taruh(-2 + i * 0.62, 0.8, 1.4 + (i % 2) * 0.3), 0.035); } if (tahap > 1) { t.kotak(0.1, 3.2, 0.1, 0xf3f0e4, 2.4, 0, -0.5); t.tambah(new THREE.ConeGeometry(0.38, 0.55, 8), 0xf2b93b, miring(2.4, 3.1, -0.3, Math.PI / 2, 0, 0)); } }
   else if (w === "difabel") { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([-0.7, 0, 1.6, 0.7, 0, 1.6, 0.7, 0.32, -0.6, -0.7, 0, 1.6, 0.7, 0.32, -0.6, -0.7, 0.32, -0.6, 0.7, 0, 1.6, 0.7, 0, -0.6, 0.7, 0.32, -0.6, -0.7, 0, -0.6, -0.7, 0, 1.6, -0.7, 0.32, -0.6], 3)); t.tambah(g, 0xf2b93b, taruh(0, 0.02, -1.6)); for (const s of [-0.7, 0.7]) t.kotak(0.05, 0.75, 2.1, 0x5a8fd6, s, 0.1, -1.1, 0, 0.02); if (tahap > 1) { tenda(2.7, 0.6, 0x74cfc4); bendera(1.6, 1.6); } }
   else { kebun(1.7, 0.6); if (tahap > 1) { tenda(-2.3, 0.2, 0x74cfc4); kebun(3.6, 0.8); bendera(2.4, 1.6); } }

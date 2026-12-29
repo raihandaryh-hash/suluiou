@@ -26,7 +26,7 @@ export const KAMPUNG = {
   pulang: (n?: string) => (n ? `Pulang ke ${n}` : "Pulang ke kampungku"),
   lanjut: "Lanjut", keliling: "Keliling kampung", lewati: "Lewati",
   petunjuk: "Geser untuk keliling, ketuk siapa saja.",
-  lihat: "Siapa yang perlu ditolong? Lihat dari sisi:", kembali: "Kembali", tutup: "Tutup", suara: "Suara", tulisan: "Versi tulisan",
+  lihat: "Siapa yang perlu ditolong? Lihat dari sisi:", siapa: "Siapa yang perlu ditolong?", kembali: "Kembali", tutup: "Tutup", suara: "Suara", tulisan: "Versi tulisan",
   lensa: { zakat: "Zakat", negara: "Negara", dunia: "Dunia", benang: "Benang" },
   lensaIsi: { zakat: "Delapan golongan yang berhak atas zakat.", negara: "Kelompok yang didahulukan negara untuk dibantu.", dunia: "Tujuan yang disepakati semua negara, SDGs.", benang: "Nggak ada yang susah sendirian, dan nggak ada yang cuma bisa ditolong. Pilih salah satu." },
   belum: "Belum kelihatan di kampung ini. Mungkin kamu yang tahu orangnya.", kenal: "Aku tahu orangnya", semua: "Lihat semua kelompok",
@@ -61,6 +61,8 @@ export const HIDUP = {
   kebunJudul: "Kebun skillmu", kebunIsi: "Ada 17 benih di sini. Yang tumbuh hanya yang sungguh kamu pakai buat orang. Ketuk satu.",
   kebunIsiAda: (n: number) => `${n} dari 17 sudah tumbuh, dari yang sungguh kamu kerjakan. Ketuk satu.`,
   tumbuh: ["Masih benih", "Baru tumbuh: sudah kamu pakai sekali", "Makin besar", "Sudah berbuah"], kali: (n: number) => `Sudah kamu pakai ${n} kali.`, dipakai: "Di kampung ini, dibutuhkan sama:", peta: "Lihat di Peta Keterampilan",
+  // Rencana "kapan" dan "kalau terhalang": Wang, Wang, Gai 2021, 24 ukuran efek, g = 0,336, https://doi.org/10.3389/fpsyg.2021.565202
+  kapan: "Kapan kamu ke sana?", kapanPilih: (balai: boolean) => ["Begitu pulang", balai ? "Sore ini" : "Habis Ashar", "Malam ini", "Akhir pekan ini"], kalau: "Kalau pas waktunya kamu malas?", kalauPilih: ["Lima menit saja dulu", "Ajak satu teman", "Besok, jam yang sama"], kalauIsi: "Kalau malas", tercatat: "Tercatat di kampungmu.",
   janji: "Janjimu", sudah: "Sudah aku kerjakan", belum: "Belum sempat", gimana: "Gimana hasilnya?", hasil: { ringan: "Dia terbantu", sebagian: "Lumayan, belum selesai", belum: "Belum berhasil" }, cerita: "Ceritakan sedikit, kalau mau",
   catat: "Catat", berubah: "Kampungmu berubah karena kamu.", berubahIsi: "Perbuatanmu sungguhan, dan bekasnya tetap ada tiap kamu pulang ke sini.", gagal: "Kamu sudah coba. Itu juga tumbuh.", gagalIsi: "Di kebunmu ada yang tumbuh dari sini: kemampuan bangkit lagi.",
   tulis: "Tulis sendiri", tulisContoh: "Misalnya: aku suka catur, aku pengin bikin…", sambung: "Sambungkan", atau: "Atau pilih yang paling dekat", pikir: "Sebentar, lagi disambungkan…",

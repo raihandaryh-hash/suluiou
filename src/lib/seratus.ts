@@ -69,7 +69,7 @@ export function angka(D: Data, t: Tempat | null, w: IdWajah): string {
   }
 }
 /** `r` = benda yang tumbuh di kampung dari ide ini; `a` = kesukaan atau ide dengan kata siswa sendiri. */
-export interface Peduli { id: string; d: string; j: "peduli"; w: IdWajah | "lain"; s: IdSuka; t: string; k: string; b?: string; o?: string; r?: string; a?: string }
+export interface Peduli { id: string; d: string; j: "peduli"; w: IdWajah | "lain"; s: IdSuka; t: string; k: string; b?: string; o?: string; r?: string; a?: string; /** Kapan ia akan mengerjakannya. */ kp?: string; /** Rencana kalau terhalang. */ kl?: string }
 export const pendek = (x: Pick<Peduli, "w" | "o">) => (x.w === "lain" ? x.o ?? "" : WAJAH[x.w].pendek);
 export const idePeduli = (w: IdWajah | "lain", s: IdSuka) => (w === "lain" ? [T.lainIde.kecil, T.lainIde.besar] : WAJAH[w].ide[s]);
 /** Kebalikannya, untuk Peta Keterampilan: satu keterampilan, tiga orang yang bisa dijangkaunya. */
