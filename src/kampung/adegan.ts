@@ -1,6 +1,7 @@
 // Adegan kampung: 100 warga, sembilan orang yang memanggil, kamera, dan perubahan yang dibawa siswa.
 // Sosok tanpa wajah, kepala terpisah dari badan (Raihan 30 Nov 2026).
 import * as THREE from "three";
+import { Jaring, type Untai } from "./benang";
 import { Api, MENARA, menara } from "./menara";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { IdWajah } from "@/data/seratusContent";
@@ -12,7 +13,7 @@ import { alas, hasil as ubahan, jamban, jemuran, JALAN, JALAN2, kelapa, layangan
 
 type Tutup = "kerudung" | "peci" | "caping" | "rambut";
 export type IdTokoh = IdWajah | "lain";
-interface Warga { x: number; z: number; r: number; s: number; baju: number; kulit: number; tutup: Tutup; atas: number; w?: IdTokoh; tokoh?: boolean; jalan?: number; laju?: number; bungkuk?: number; lompat: number; pudar: number; aku?: boolean; ke?: [number, number]; asal: [number, number] }
+interface Warga { x: number; z: number; r: number; s: number; baju: number; kulit: number; tutup: Tutup; atas: number; w?: IdTokoh; tokoh?: boolean; jalan?: number; laju?: number; bungkuk?: number; lompat: number; pudar: number; aku?: boolean; penjaga?: boolean; ke?: [number, number]; asal: [number, number] }
 export interface Tokoh { x: number; z: number; r: number; s: number; tutup: Tutup; baju: number; atas: number; kam: number }
 /** Letak tiap orang di kampungnya: di tempat hal itu biasanya terjadi. */
 export const TOKOH: Record<IdTokoh, Tokoh> = {
@@ -47,7 +48,7 @@ export class Kampung {
   private r: THREE.WebGLRenderer; private s = new THREE.Scene(); private k = new THREE.PerspectiveCamera(26, 1, 1, 260); private o: OrbitControls;
   private W: Warga[] = []; private bagian: Array<{ badan: THREE.InstancedMesh; garis: THREE.InstancedMesh; milik: number[]; warna: (w: Warga) => number; m: (w: Warga) => THREE.Matrix4 }> = [];
   private bayang!: THREE.InstancedMesh; private air!: THREE.ShaderMaterial; private benda!: THREE.Mesh; private sungai!: THREE.CatmullRomCurve3; private jalur: THREE.CatmullRomCurve3[] = []; private layang: THREE.Object3D[] = []; private awan: THREE.Group = new THREE.Group();
-  private api!: Api; private raf = 0; private tujuan: { p: THREE.Vector3; t: THREE.Vector3 } | null = null; private sorot: Set<IdWajah> | null = null; private kini: IdTokoh | null = null; private perubahan = new THREE.Group(); private nyata = new THREE.Group(); private tanam = new THREE.Group(); private lampu = new THREE.Group(); private waktu: Waktu = "siang"; private laut: THREE.ShaderMaterial | null = null; private kapal: THREE.Object3D[] = []; private tahap = 0; private tumbuh = 1; private lepas: Array<() => void> = []; private tadi = 0; private lebar = 1; private tinggi = 1; private bawah = 0; private berat = 16; private tanda!: THREE.Mesh; private tandaMs = 0; private hewan: Array<{ g: THREE.Object3D; x: number; z: number; ke: [number, number]; t: number }> = []; private burung: THREE.Object3D[] = []; private turun = 0; private kanan = 0;
+  private jaring = new Jaring(); private api!: Api; private raf = 0; private tujuan: { p: THREE.Vector3; t: THREE.Vector3 } | null = null; private sorot: Set<IdWajah> | null = null; private kini: IdTokoh | null = null; private perubahan = new THREE.Group(); private nyata = new THREE.Group(); private tanam = new THREE.Group(); private lampu = new THREE.Group(); private waktu: Waktu = "siang"; private laut: THREE.ShaderMaterial | null = null; private kapal: THREE.Object3D[] = []; private tahap = 0; private tumbuh = 1; private lepas: Array<() => void> = []; private tadi = 0; private lebar = 1; private tinggi = 1; private bawah = 0; private berat = 16; private tanda!: THREE.Mesh; private tandaMs = 0; private hewan: Array<{ g: THREE.Object3D; x: number; z: number; ke: [number, number]; t: number }> = []; private burung: THREE.Object3D[] = []; private turun = 0; private kanan = 0;
   constructor(private c: HTMLCanvasElement, private p: Pilihan, private tiap: (letak: Partial<Record<IdTokoh | "rumahku" | "kebun" | IdLokasi, { x: number; y: number; depan: boolean }>>, aku: { x: number; y: number } | null) => void) {
     this.r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, powerPreference: "high-performance" }); this.r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); this.r.setClearColor(0, 0);
     this.o = new OrbitControls(this.k, c); Object.assign(this.o, { enableDamping: true, dampingFactor: 0.07, minPolarAngle: 0.5, maxPolarAngle: 1.28, minDistance: 13, maxDistance: 92, zoomSpeed: 0.8, rotateSpeed: 0.55, enablePan: true, screenSpacePanning: false });
@@ -111,6 +112,7 @@ export class Kampung {
     (Object.keys(TOKOH) as IdTokoh[]).forEach((w) => { const t = TOKOH[w]; this.W.push(buat(t.x, t.z, { r: t.r, s: t.s, tutup: t.tutup, baju: t.baju, atas: t.atas, w, tokoh: true, bungkuk: w === "lansia" ? 0.32 : 0 })); if (w === "lain") this.W[this.W.length - 1].s = 0; });
     // Teman tokoh: ibu di sebelah balita, dua anak muda di pos ronda.
     this.W.push(buat(9.85, -3.05, { r: -0.6, s: 1, tutup: "kerudung", baju: 0x66b48a, atas: 0xffffff }), buat(10.9, 3.2, { r: -0.9, s: 0.98, tutup: "rambut", baju: 0xf2b93b }), buat(11.4, 4.4, { r: -1.2, s: 1, tutup: "peci", baju: 0x5ab0c4 }));
+    this.W.push(buat(MENARA[0] + 1.75, MENARA[1] + 2.15, { r: 0.25, s: 0.95, tutup: "peci", baju: 0xf3f0e4, atas: 0x7a4a34, bungkuk: 0.22, penjaga: true }));
     const sisa: IdWajah[] = []; for (const [w, n] of Object.entries(this.p.warga) as Array<[IdWajah, number]>) for (let i = 1; i < Math.min(45, n); i++) sisa.push(w);
     const depan: Array<[number, number]> = [[-8.8, 0.2], [-10.6, 0.4], [2, -1.7], [6, 1.9], [6.5, -6.2], [9, -6.6], [-1, -8.4], [4.7, 6.2], [-6.4, 8.8], [-0.8, 9.4], [3.6, 10.8], [-9, 9.2], [12.2, 0.2], [0.6, 1.6], [-0.6, -2.2], [8.6, -10.2], [-12.3, -1.8], [-5.6, -4], [0.2, 5.6], [5, 8.6]];
     for (let i = this.W.length, u = 0; i < 100; i++) { const w = sisa.shift(), anak = w === "gizi" || w === "kerja" || (!w && u < this.p.anak), tua = w === "lansia"; if (!w) u++; const d = depan[i % depan.length], jalan = !tua && a() < 0.42 ? (a() < 0.72 ? 0 : 1) : undefined; let px = d[0], pz = d[1]; for (let j = 0; j < 9; j++) { px = d[0] + (a() - 0.5) * (2.4 + j * 0.4); pz = d[1] + (a() - 0.5) * (1.8 + j * 0.4); if (this.lapang(px, pz) && this.W.every((q) => Math.hypot(q.x - px, q.z - pz) > 0.55)) break; if (j === 8) for (let n = 0; n < 60; n++) { const t = a() * 6.28, r = 3 + a() * 10; px = Math.cos(t) * r; pz = Math.sin(t) * r; if (this.lapang(px, pz)) break; } } this.W.push(buat(px, pz, { w, s: w === "gizi" ? 0.46 : anak ? 0.6 + a() * 0.12 : undefined as unknown as number, bungkuk: tua ? 0.3 : 0, jalan, laju: (a() < 0.5 ? 1 : -1) * (0.55 + a() * 0.35) })); const q = this.W[this.W.length - 1]; q.s ??= 0.92 + a() * 0.14; if (jalan !== undefined) q.asal = [a(), (a() - 0.5) * 1.1]; }
@@ -140,6 +142,8 @@ export class Kampung {
   keKebun() { this.kini = null; const j = this.lebar < this.tinggi ? 1.95 : 1; this.tujuan = { t: new THREE.Vector3(KEBUN[0], 0.3, KEBUN[1]), p: new THREE.Vector3(KEBUN[0] + 0.8, 14 * j, KEBUN[1] + 5.2 * j) }; }
   /** Dari bawah menara, menghadap suar-suar jauh. */
   keMenara() { this.kini = null; const [x, z] = MENARA, d = this.lebar < this.tinggi ? 2.05 : 1.3; this.tujuan = { t: new THREE.Vector3(x, 4.7, z), p: new THREE.Vector3(x + 2.6 * d, 4.7 + 5 * d, z + 12.5 * d) }; }
+  /** Benang antarwarga; kosong menyembunyikannya. */
+  benang(L: Untai[], tebal = 1) { if (!this.jaring.g.parent) this.s.add(this.jaring.g); this.jaring.pasang(L, (w) => [TOKOH[w].x, 1.72 * TOKOH[w].s, TOKOH[w].z], tebal); }
   suar(n: number) { this.api.atur(n); }
   keLokasi(l: IdLokasi) { if (l === "menara") { this.keMenara(); return; } this.kini = null; const [x, z] = LOKASI[l]; this.sudut(x, z + (l === "penunjuk" ? 0 : 2), l === "sekolah" ? -0.1 : 0.1, 1, l === "penunjuk" ? 15 : 20); }
   /** Berputar pelan mengelilingi kampung, untuk kisah yang diputar. */
@@ -200,7 +204,7 @@ export class Kampung {
       const u = this.sinar.ray.distanceToPoint(new THREE.Vector3(LOKASI.penunjuk[0], 1.3, LOKASI.penunjuk[1])) < 0.9 ? "penunjuk" as IdLokasi : kena && (Object.keys(LOKASI) as IdLokasi[]).find((l) => Math.hypot(LOKASI[l][0] - kena.x, LOKASI[l][1] - kena.z) < (l === "sekolah" ? 3.3 : l === "masjid" ? 3.2 : l === "menara" ? 2.3 : 1.9));
       if (u) { this.c.dispatchEvent(new CustomEvent("lokasi", { detail: u })); return; } if (kena && Math.hypot(kena.x - RUMAHKU[0], kena.z - 2.6) < 1.9) { this.c.dispatchEvent(new CustomEvent("lokasi", { detail: "rumah" })); return; }
       this.melangkah(e, b); }
-    if (s) { s.lompat = 0.001; (s as Warga & { v?: number }).v = 0.075; if (s.tokoh && s.w) this.c.dispatchEvent(new CustomEvent("tokoh", { detail: s.w })); else this.p.onSapa?.(e.clientX - b.left, e.clientY - b.top); } }
+    if (s) { s.lompat = 0.001; (s as Warga & { v?: number }).v = 0.075; if (s.penjaga) this.c.dispatchEvent(new CustomEvent("lokasi", { detail: "menara" })); else if (s.tokoh && s.w) this.c.dispatchEvent(new CustomEvent("tokoh", { detail: s.w })); else this.p.onSapa?.(e.clientX - b.left, e.clientY - b.top); } }
   private gerak = (ms: number) => {
     // HP yang lambat: ketajaman diturunkan bertahap sampai geraknya lancar lagi.
     const jeda = ms - this.tadi; if (jeda > 0 && jeda < 400) { this.berat += (jeda - this.berat) * 0.04; if (this.berat > 34 && ms - this.turun > 2500 && this.r.getPixelRatio() > 0.8) { this.turun = ms; this.r.setPixelRatio(Math.max(0.8, this.r.getPixelRatio() * 0.75)); this.ukur(); } }
@@ -221,7 +225,7 @@ export class Kampung {
     const c = new THREE.Color(); for (const b of this.bagian) { b.milik.forEach((i, j) => { const w = this.W[i], m = b.m(w); b.badan.setMatrixAt(j, m); b.garis.setMatrixAt(j, m); c.setHex(b.warna(w)); if (w.pudar > 0.01) c.lerp(PUTIH, w.pudar); if (w.aku && b.warna(w) === 0xffc22e) c.copy(EMAS); b.badan.setColorAt(j, c); }); b.badan.instanceMatrix.needsUpdate = b.garis.instanceMatrix.needsUpdate = true; if (b.badan.instanceColor) b.badan.instanceColor.needsUpdate = true; }
     this.W.forEach((w, i) => { const s = w.s * (1 - Math.min(0.5, w.lompat)); this.mm.makeScale(s, 1, s).setPosition(w.x - 0.06, 0.045, w.z - 0.04); this.bayang.setMatrixAt(i, this.mm); }); this.bayang.instanceMatrix.needsUpdate = true;
     const L: Partial<Record<IdTokoh | "rumahku" | "kebun" | IdLokasi, { x: number; y: number; depan: boolean }>> = {}, ke = (x: number, y: number, z: number) => { this.v.set(x, y, z).project(this.k); return { x: (this.v.x * 0.5 + 0.5) * this.lebar, y: (-this.v.y * 0.5 + 0.5) * this.tinggi, depan: this.v.z < 1 }; }; L.rumahku = ke(RUMAHKU[0], 2.1, RUMAHKU[1] - 0.9); L.kebun = ke(KEBUN[0], 1.3, KEBUN[1]); for (const l of Object.keys(LOKASI) as IdLokasi[]) L[l] = ke(LOKASI[l][0], LOKASI[l][2] + 0.7, LOKASI[l][1]); for (const w of this.W) if (w.tokoh) L[w.w!] = ke(w.x, 1.72 * w.s + w.lompat, w.z); const a = this.W[this.W.length - 1]; this.tiap(L, ke(a.x, 1.85, a.z));
-    this.api.gerak(ms, lj, diam, this.waktu === "malam");
+    this.jaring.gerak(ms, diam); this.api.gerak(ms, lj, diam, this.waktu === "malam");
     this.r.render(this.s, this.k); if (this.p.onSiap) { this.p.onSiap(); this.p.onSiap = undefined; } this.raf = requestAnimationFrame(this.gerak);
   };
   buang() { cancelAnimationFrame(this.raf); this.lepas.forEach((f) => f()); this.o.dispose(); this.s.traverse((x) => { const m = x as THREE.Mesh; m.geometry?.dispose(); const t = m.material as THREE.MeshBasicMaterial | undefined; t?.map?.dispose(); t?.dispose?.(); }); this.r.dispose(); }

@@ -145,42 +145,20 @@ function PersonaInlineHint({ onSwitch }: { onSwitch: (p: Persona) => void }) {
 }
 
 // ───── Penampar Card Item ─────
-function PenamparCardItem({ card }: { card: PenamparCard }) {
+function PenamparCardItem({ card, awal }: { card: PenamparCard; awal?: boolean }) {
   return (
-    <div className="bg-secondary/60 border border-border rounded-2xl p-6 flex flex-col gap-4 h-full">
-      {/* Klaster tag */}
-      <span className="inline-flex self-start text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase bg-background/60 border border-border rounded-full px-3 py-1">
-        {card.klaster}
-      </span>
-
-      {/* Title */}
-      <h3 className="font-heading font-medium text-xl text-foreground leading-tight">
-        {card.title}
-      </h3>
-
-      {/* Hook */}
-      <p className="text-sm text-foreground/80 leading-relaxed">
-        {card.hook}
-      </p>
-
-      {/* Stat block */}
-      <div className="border-t border-border pt-4">
-        <p className="font-heading font-bold text-2xl md:text-3xl text-[hsl(var(--torch-gold))] leading-tight">
-          {card.statNumber}
-        </p>
-        <p className="text-xs text-muted-foreground mt-1 leading-snug">
-          {card.statLabel}
-        </p>
+    <details open={awal || undefined} className="group border-t-2 border-foreground/20 last:border-b-2">
+      <summary className="grid cursor-pointer list-none grid-cols-[7.5rem_1fr] items-center gap-4 py-5 [&::-webkit-details-marker]:hidden md:grid-cols-[11rem_1fr]">
+        <span className="font-heading text-[1.7rem] leading-none text-foreground md:text-4xl">{card.statNumber}</span>
+        <span><span className="block text-sm text-muted-foreground">{card.klaster}</span><span className="block text-lg font-bold leading-tight text-foreground underline-offset-4 group-hover:underline md:text-xl">{card.title}</span></span>
+      </summary>
+      <div className="space-y-3 pb-6 md:pl-[12rem]">
+        <p className="text-base text-muted-foreground leading-snug">{card.statLabel}</p>
+        <p className="text-lg leading-relaxed">{card.hook}</p>
+        <p className="text-lg font-semibold leading-relaxed">{card.peluang}</p>
+        <p className="text-sm text-muted-foreground leading-snug">Sumber: <SumberTeks teks={card.source} /></p>
       </div>
-
-      {/* Peluang */}
-      <p className="text-sm text-foreground/80 leading-relaxed mt-auto">
-        {card.peluang}
-      </p>
-
-      {/* Sumber (No-Overclaim) */}
-      <p className="text-[10px] text-muted-foreground/70 leading-snug mt-1">Sumber: <SumberTeks teks={card.source} /></p>
-    </div>
+    </details>
   );
 }
 
@@ -1076,9 +1054,9 @@ const Insight = () => {
               Empat kondisi nyata di sekitarmu. Bukan untuk menakut-nakuti, tapi untuk membuka mata pada ruang yang sebenarnya menunggu untuk diisi.
             </p>
           </div>
-          <div className="max-w-2xl grid grid-cols-1 gap-5">
-            {penamparSection.cards.map((card) => (
-              <PenamparCardItem key={card.id} card={card} />
+          <div className="max-w-2xl">
+            {penamparSection.cards.map((card, i) => (
+              <PenamparCardItem key={card.id} card={card} awal={i === 0} />
             ))}
           </div>
         </section>

@@ -41,6 +41,7 @@ export const URUTAN_BAB: Record<Aku, IdBab[]> = {
   pembaca: ["datang", "dengar", "berkas", "daerah", "janji", "kerja"],
 };
 export const MENARA = {
+  buka1: { besar: "Dulu ada api di bukit ini", isi: "Orang yang tersesat melihatnya dari jauh, lalu tahu ke mana harus jalan. Sekarang gelap. Nggak ada yang tahu siapa yang harus menyalakannya." },
   nama: "Suar di bukit", siapa: "Kakek penjaga suar", tanya: "Kamu datang sebagai siapa?", tanyaIsi: "Kampungnya sama. Jalannya saja yang beda. Kapan pun bisa diganti di menara.", ganti: "Ganti peran", bab: (n: number, dari: number) => `Bab ${n} dari ${dari}`, buka: "Ceritanya",
   selesai: "Suarnya menyala penuh.", selesaiIsi: "Di seberang laut, satu per satu kampung lain ikut menyala. Ceritanya nggak berhenti di sini; api ini perlu dijaga.", bebas: "Boleh dikerjakan tidak berurutan. Nggak ada yang terkunci.", ucap: "Dulu ini menyala",
   lihat: "Lihat suarnya", dalam: "Baca lebih dalam tentang ini",

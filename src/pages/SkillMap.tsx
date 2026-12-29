@@ -1,5 +1,6 @@
 import { TEKS_SERATUS, WAJAH } from "@/data/seratusContent";
 import { sampaiKe } from "@/lib/seratus";
+import SkillHidup, { TEKS_SKILL_HIDUP } from "@/components/SkillHidup";
 import { useState, useMemo, useEffect, useRef, createContext, useContext, type ReactNode } from "react";
 import SumberTeks from "@/components/SumberTeks";
 import { useLocation, Link } from "react-router-dom";
@@ -17,7 +18,7 @@ import RancangBekal from "@/components/RancangBekal";
 import { PETA_BEKAL_AI_TERBUKA } from "@/data/flags";
 import { getNote, upsertNote, pemilikCatatan } from "@/lib/notes";
 import { aturJejak, bacaJejak, hapusRencana, intipJejak, kunciJejakCocok, mencobaLama, rencanaBerisi, ringkasJejak, simpanRencana, ulangJejak, PERISTIWA_JEJAK, type Jejak, type RencanaPercobaan, type StatusJejak } from "@/lib/jejakPeta";
-import { jejakContent, lompatKePeta, tanggalPendek } from "@/data/skillMapGel4Content";
+import { jejakContent, tanggalPendek } from "@/data/skillMapGel4Content";
 import { track } from "@/lib/track";
 
 type NodeType = SkillNode;
@@ -1241,19 +1242,15 @@ export default function SkillMap() {
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 pt-8 pb-2">
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Peta Bekal</h1>
-        <p className="text-muted-foreground mt-2 leading-relaxed">
-          Skill apa yang membuatmu tetap dibutuhkan? Empat lapis, dari akar yang membentuk dirimu sampai sektor yang sedang tumbuh. Ketuk mana saja untuk melihat keterkaitannya.
-        </p>
-        <a
-          href="#peta"
-          onClick={(e) => { e.preventDefault(); const p = document.getElementById("peta"); p?.scrollIntoView({ behavior: "smooth", block: "start" }); p?.focus({ preventScroll: true }); }}
-          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-2"
-        >
-          {lompatKePeta} <ArrowRight className="w-4 h-4 rotate-90" aria-hidden />
-        </a>
+        <SkillHidup onBuka={(id) => { setSorot({ ids: [id], n: Date.now() }); const e = document.getElementById("peta"); e?.scrollIntoView({ behavior: "smooth", block: "start" }); e?.focus({ preventScroll: true }); }} />
+        <div className="mt-10" />
         <PayungPeta />
-        <PetakuPanel onSorot={setSorot} />
-        {PETA_BEKAL_AI_TERBUKA && <RancangBekal onSorot={setSorot} />}
+        <details open={hash === "#bekalku" || undefined} className="mt-6 rounded-2xl border border-border bg-white px-5 py-2">
+          <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold">{TEKS_SKILL_HIDUP.sendiri}</summary>
+          <PetakuPanel onSorot={setSorot} />
+          {PETA_BEKAL_AI_TERBUKA && <RancangBekal onSorot={setSorot} />}
+        </details>
+        <h2 className="mt-12 text-2xl font-bold">{TEKS_SKILL_HIDUP.lengkap}</h2>
       </div>
 
       <div id="peta" tabIndex={-1} className="scroll-mt-4 outline-none">
@@ -1263,7 +1260,7 @@ export default function SkillMap() {
       <div className="max-w-4xl mx-auto px-4 md:px-8 mt-12 space-y-12">
         <section aria-labelledby="judul-setelah-peta">
           <h2 id="judul-setelah-peta" className="sr-only">Setelah membaca peta</h2>
-          <SetelahPeta tanpaJembatan />
+          <details className="rounded-2xl border border-border bg-white px-5 py-2"><summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold">{TEKS_SKILL_HIDUP.tumbuhkan}</summary><SetelahPeta tanpaJembatan /></details>
         </section>
         <FaqSkillMap />
         <Link to="/kenali-dirimu/skill" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2">
