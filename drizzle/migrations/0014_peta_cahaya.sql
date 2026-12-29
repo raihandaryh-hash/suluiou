@@ -10,10 +10,10 @@ create table if not exists public.sulu_cahaya (
   hari date not null default (now() at time zone 'Asia/Jakarta')::date,
   unique (sidik, hari, jenis, apa)
 );
-create index if not exists sulu_cahaya_hari on public.sulu_cahaya (hari);
-revoke all on public.sulu_cahaya from public, anon, authenticated;
 -- Hanya server yang menyentuh tabelnya langsung; klien lewat dua fungsi di bawah.
 GRANT SELECT, INSERT, DELETE ON public.sulu_cahaya TO service_role;
+create index if not exists sulu_cahaya_hari on public.sulu_cahaya (hari);
+revoke all on public.sulu_cahaya from public, anon, authenticated;
 alter table public.sulu_cahaya enable row level security;
 
 create or replace function public.sulu_nyalakan(p_kab text, p_jenis text, p_apa text, p_sidik text)
