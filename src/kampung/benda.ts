@@ -49,9 +49,9 @@ export function jemuran(T: Tukang, x: number, z: number, r: number) { const t = 
 export function layangan(warna: number) { const t = new Tukang(), g = new THREE.OctahedronGeometry(0.62, 0); g.scale(0.85, 1.15, 0.06); t.tambah(g, warna, new THREE.Matrix4(), 0.04, false, 0); t.kotak(0.06, 0.9, 0.03, 0xffffff, 0, -1.5, 0, 0, 0.02); return t; }
 
 /** Alas: sepetak kampung yang dipotong rapi, dengan sungai membelahnya dan sawah berundak di ujung. */
-export function alas(T: Tukang) {
+export function alas(T: Tukang, pesisir = false) {
   const tepi: Array<[number, number]> = []; for (let i = 0; i < 44; i++) { const a = (i / 44) * Math.PI * 2, r = 14.6 + Math.sin(a * 5 + 1) * 0.35 + Math.sin(a * 3) * 0.4; tepi.push([Math.cos(a) * r, Math.sin(a) * r]); }
-  T.tambah(tanah(tepi.map(([x, z]) => [x * 0.985, z * 0.985]), 1.1), 0xb9794c, taruh(0, -1.65, 0), 0.07); T.tambah(tanah(tepi, 0.55), 0x9fce63, taruh(0, -0.55, 0), 0.07);
+  if (!pesisir) T.tambah(tanah(tepi.map(([x, z]) => [x * 0.985, z * 0.985]), 1.1), 0xb9794c, taruh(0, -1.65, 0), 0.07); T.tambah(tanah(tepi, 0.55), 0x9fce63, taruh(0, -0.55, 0), 0.07);
 }
 export const SUNGAI: Array<[number, number]> = [[-13.9, 6.6], [-10.5, 7.2], [-6, 5.6], [-1.5, 6.6], [3, 9], [6, 12], [6.9, 13.7]];
 export const JALAN: Array<[number, number]> = [[-13.3, -1.1], [-8, 0.6], [-2.5, 1.2], [3, 0.4], [8, 1.4], [13.9, 0.4]], JALAN2: Array<[number, number]> = [[0.2, 0.9], [0.8, -4], [-0.4, -8.4], [-1, -13.3]];

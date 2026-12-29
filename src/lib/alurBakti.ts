@@ -103,7 +103,7 @@ export type JawabanAI<H> = ({ hasil: H } | { distress: TingkatDistress } | { gal
 
 export type JenisSaran = "gagasan" | "jalan" | "hidup" | "lembar";
 
-async function minta<H>(langkah: JenisSaran, isi: Record<string, unknown>, tulisan: string[]): Promise<JawabanAI<H>> {
+async function minta<H>(langkah: JenisSaran | "kampung", isi: Record<string, unknown>, tulisan: string[]): Promise<JawabanAI<H>> {
   try {
     const { data, error } = await supabase.functions.invoke("susun-jalan", { body: { langkah, ...isi } });
     const berhenti = hanyaPertolongan(data);
@@ -175,3 +175,7 @@ export const lembarBerisi = (l: unknown): l is Lembar =>
 /** Rumusan pengguna ikut ke Sintesis bersama peran yang ia telusuri. */
 export const denganRumusan = (roles: string[] | undefined, rumusan: string | undefined): string[] =>
   [...(roles ?? []), ...(rumusan?.trim() ? [`${T.gagasan.rumusanLabel}: ${rumusan.trim()}`] : [])];
+
+export interface JalanKampung { minggu: string; tahun: string; sepuluh: string; rupa: string }
+/** Satu orang di kampung dan satu kalimat siswa, disambungkan menjadi jalan miliknya. */
+export const mintaKampung = (x: { tempat: string; lihat: string; punya: string; angka: string[] }) => minta<JalanKampung>("kampung", x, [x.lihat, x.punya]);

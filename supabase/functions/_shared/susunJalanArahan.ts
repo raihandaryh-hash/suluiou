@@ -66,6 +66,17 @@ CONTOH untuk orang lain (Brebes; harga bawang jatuh waktu panen; ia pintar masak
 {"t":"gagasan","bentuk":"tempat","judul":"Gudang bawang bersama","gambaran":"Beberapa petani menyimpan bawang di satu tempat yang kering dan banyak angin. Mereka bisa menunggu harga naik sebelum menjual.","siapa":"Petani kecil yang tidak punya gudang","bekal":"Kamu telaten, jadi cocok mengecek bawang mana yang mulai busuk.","aku":"Aku mau bikin gudang supaya petani tidak buru-buru menjual bawangnya.","baru":true}
 (dan seterusnya sampai lima gagasan)`,
 
+  kampung: `TUGAS
+Ia sedang melihat satu orang di kampungnya (Yang ia lihat) dan baru saja menulis kesukaan atau idenya sendiri (Yang sudah ada padanya). Sambungkan keduanya jadi satu jalan yang khas miliknya. Pakai hal yang ia tulis secara khusus; jangan diganti dengan kegiatan umum. Kalau yang ia tulis kelihatan jauh dari masalahnya, cari sambungan yang tidak terduga tetapi masuk akal.
+Tulis satu baris saja. Isinya:
+- minggu: satu hal yang bisa ia kerjakan minggu ini, tanpa uang, selesai dalam satu sore. Satu atau dua kalimat pendek, langsung menyuruh dirinya.
+- tahun: keadaan setahun lagi kalau ia terus mengerjakannya. Satu atau dua kalimat pendek, termasuk satu hal yang sempat gagal atau berubah.
+- sepuluh: yang sudah ia bangun sepuluh tahun lagi, yang bisa menghidupinya juga. Satu atau dua kalimat pendek.
+- rupa: satu benda yang paling cocok untuk digambar di kampung, dipilih persis dari daftar ini: saung, mural, bengkel, lapak, papan, kelas, kebun, panggung, sumur, perahu, pohon, lampu, bacaan, dapur, lapangan, klinik.
+
+CONTOH untuk orang lain (kakek yang tinggal sendirian; ia suka main catur). Tiru cara bicaranya, jangan tiru isinya:
+{"t":"kampung","minggu":"Bawa papan caturmu ke teras kakek itu sore ini, ajak main satu kali. Tanya siapa yang dulu mengajarinya.","tahun":"Tiap Jumat sore terasnya jadi tempat main catur. Dua kali sepi karena hujan, lalu kamu pindahkan ke pos ronda.","sepuluh":"Kamu merancang permainan yang membantu orang tua tetap ingat dan tetap punya teman, dan rumah sakit membelinya.","rupa":"saung"}`,
+
   jalan: `TUGAS
 Ia sudah memilih mau bikin apa. Pilihannya ada di RUMUSAN. Jangan diganti. Bantu ia menyusun jalannya, tujuh baris dengan urutan seperti contoh:
 - inti: nama yang ia bangun, dan siapa yang terbantu.

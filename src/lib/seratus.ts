@@ -3,8 +3,8 @@ import { SUKA, TEKS_SERATUS as T, URUTAN, WAJAH, type IdSuka, type IdWajah } fro
 
 type Kab = [nama: string, jiwa: number, balita: number, muda: number, lansia: number, miskin: number | null, tahun: number | null, air: number | null, wc: number | null, pendek: number | null];
 type Prov = [nama: string, neet: number, luar: number, nikah: number | null, kerja: number | null, lapar: number | null, siaga: number, desa: number];
-export interface Data { nas: Kab; pnas: Prov; prov: Record<string, Prov>; kab: Record<string, Kab> }
-export type Desa = [nama: string, kec: string, jiwa: number, balita: number, lansia: number, remaja: number, kuliah: number];
+export interface Data { nas: Kab; pnas: Prov; prov: Record<string, Prov>; kab: Record<string, Kab>; medan?: Record<string, number> }
+export type Desa = [nama: string, kec: string, jiwa: number, balita: number, lansia: number, remaja: number, kuliah: number, medan?: number];
 export interface Tempat { kode: string; desa?: Desa }
 
 const DASAR = `${import.meta.env.BASE_URL}data/seratus/`;
@@ -66,7 +66,8 @@ export function angka(D: Data, t: Tempat | null, w: IdWajah): string {
     case "difabel": return "2 dari 100 orang di Indonesia punya kesulitan berat, misalnya saat berjalan, melihat, atau mendengar";
   }
 }
-export interface Peduli { id: string; d: string; j: "peduli"; w: IdWajah | "lain"; s: IdSuka; t: string; k: string; b?: string; o?: string }
+/** `r` = benda yang tumbuh di kampung dari ide ini; `a` = kesukaan atau ide dengan kata siswa sendiri. */
+export interface Peduli { id: string; d: string; j: "peduli"; w: IdWajah | "lain"; s: IdSuka; t: string; k: string; b?: string; o?: string; r?: string; a?: string }
 export const pendek = (x: Pick<Peduli, "w" | "o">) => (x.w === "lain" ? x.o ?? "" : WAJAH[x.w].pendek);
 export const idePeduli = (w: IdWajah | "lain", s: IdSuka) => (w === "lain" ? [T.lainIde.kecil, T.lainIde.besar] : WAJAH[w].ide[s]);
 /** Kebalikannya, untuk Peta Keterampilan: satu keterampilan, tiga orang yang bisa dijangkaunya. */
@@ -109,3 +110,5 @@ export function hitungWarga(D: Data, t: Tempat | null): { warga: Record<IdWajah,
   const k = kabDari(D, t), p = provDari(D, t), d = t?.desa, n = (x: number | null) => Math.max(1, Math.round(x ?? 1)), balita = d ? (100 * d[3]) / d[2] : k[2], lansia = d ? (100 * d[4]) / d[2] : k[4];
   return { anak: Math.round(balita + 14), warga: { uang: n(k[5]), lansia: n(lansia), gizi: n(((k[9] ?? 20) * balita) / 100), berhenti: n(p[1] * 0.16), air: n(Math.max(k[7] ?? 0, k[8] ?? 0)), kerja: n((p[4] ?? 5) * 0.18), nikah: 1, difabel: 2, bencana: 2 } };
 }
+/** Pesisir, kota padat, dan mayoritas warganya tidak muslim, dari batas desa (BIG) dan penduduknya (Dukcapil). */
+export function bentangDari(D: Data, t: Tempat | null) { const m = t?.desa?.[7] ?? (t && D.medan?.[t.kode]) ?? 0; return { pesisir: Boolean(m & 1), kota: Boolean(m & 2), balai: Boolean(m & 4) }; }

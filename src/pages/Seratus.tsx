@@ -32,7 +32,7 @@ export default function Seratus() {
   const diam = useReducedMotion(), [q] = useSearchParams(), { user } = useAuth(), pindah = useNavigate();
   const dariLuar = q.get("w") as IdWajah | null, sLuar = q.get("s") as IdSuka | null;
   const [D, setD] = useState<Data | null>(null), [gagal, setGagal] = useState(false);
-  const [t, setT] = useState<Tempat | null>(bacaTempat), [tahap, setTahap] = useState<Tahap>(dariLuar && dariLuar in WAJAH ? "kampung" : "tempat");
+  const [t, setT] = useState<Tempat | null>(bacaTempat), [tahap, setTahap] = useState<Tahap>(dariLuar && dariLuar in WAJAH ? "kampung" : bacaTempat() ? "kampung" : "tempat"), [kenal] = useState(() => Boolean(bacaTempat()));
   const [i, setI] = useState(0), [w, setW] = useState<IdWajah | "lain">(dariLuar && dariLuar in WAJAH ? dariLuar : "uang"), [o, setO] = useState("");
   const [s, setS] = useState<IdSuka | "">(sLuar && sLuar in SUKA ? sLuar : ""), [catatan, setCatatan] = useState<Peduli | null>(null);
   const bahaya = periksaDistress(o);
@@ -43,9 +43,9 @@ export default function Seratus() {
   const pilihTempat = (x: Tempat | null) => { setT(x); setI(0); simpanTempat(x); track("seratus_tempat", { value: x?.desa ? "desa" : x ? "kab" : "nasional" }); ke(x && !diam ? "turun" : "kampung"); };
   if (!D) return <Malam><p role="status" className="text-lg">{gagal ? T.gagal : "Memuat…"}</p>{gagal && <Link to="/kisah" className={tautan}>{T.kisah}</Link>}</Malam>;
   const layar = L[Math.min(i, L.length - 1)], tempat = namaTempat(D, t), n = tahap === "hitung" ? layar.n : 0;
-  const ambil = (w_ = w, s_ = s, diTempat = false) => {
+  const ambil = (w_ = w, s_ = s, diTempat = false, khas: Partial<Peduli> = {}) => {
     if (!s_) return;
-    const w = w_, s = s_, [k, b] = idePeduli(w, s), x: Peduli = { id: `peduli-${w}`, d: hariIni(), j: "peduli", w, s, t: tempat, k, b, ...(w === "lain" ? { o: o.trim() } : {}) };
+    const w = w_, s = s_, [k, b] = idePeduli(w, s), x: Peduli = { id: `peduli-${w}`, d: hariIni(), j: "peduli", w, s, t: tempat, k, b, ...(w === "lain" ? { o: o.trim() } : {}), ...khas };
     setCatatan(x); void simpanKisah(x, user?.id ?? null); track("seratus_ide", { value: `${w}-${s}` }); if (!diTempat) ke("hasil");
   };
   const lanjutKe = (x: Peduli, ke_: "obor" | "jalan") => {
@@ -53,7 +53,7 @@ export default function Seratus() {
     if (ke_ === "jalan") { try { localStorage.setItem(LS_BIBIT, T.bibit(pendek(x), x.t, x.w === "lain" ? "" : `${angka(D, t, x.w)}.`, x.k, x.b ?? "")); } catch { /* tetap dibuka */ } }
     pindah(ke_ === "obor" ? "/obor" : "/jalan-bakti");
   };
-  if (tahap === "kampung") return <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#bfe6f5] text-lg text-[#22304a]" role="status">Memuat…</main>}><KampungSeratus D={D} t={t} awal={w !== "lain" && (catatan || (dariLuar && dariLuar in WAJAH)) ? w : null} sukaAwal={sLuar && sLuar in SUKA ? sLuar : ""} onKembali={() => ke("tempat")} onTulisan={() => { setI(0); ke("hitung"); }} onLain={(x) => { setO(x); setW("lain"); setS(""); ke(x ? "suka" : "pilih"); }} onPilih={(x, y) => { setW(x); setS(y); ambil(x, y, true); }} onLanjut={(x) => { if (catatan) lanjutKe(catatan, x); }} /></Suspense>;
+  if (tahap === "kampung") return <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#bfe6f5] text-lg text-[#22304a]" role="status">Memuat…</main>}><KampungSeratus D={D} t={t} uid={user?.id ?? null} kenal={kenal} awal={w !== "lain" && (catatan || (dariLuar && dariLuar in WAJAH)) ? w : null} sukaAwal={sLuar && sLuar in SUKA ? sLuar : ""} onKembali={() => ke("tempat")} onTulisan={() => { setI(0); ke("hitung"); }} onPilih={(x) => { setW(x.w); setS(x.s); if (x.o) setO(x.o); ambil(x.w, x.s, true, x); }} onLanjut={(x) => { if (catatan) lanjutKe(catatan, x); }} /></Suspense>;
   const pakaiKanvas = tahap === "hitung" || tahap === "hasil";
   return (
     <Malam mundur={mundur[tahap]} kanan={tahap === "hitung" ? <button type="button" className={cn(tautan, "text-right")} onClick={() => ke("pilih")}>{T.lewati}</button> : null}>

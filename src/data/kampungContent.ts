@@ -33,3 +33,48 @@ export const KAMPUNG = {
   bantu: "Aku mau bantu dia", suka: "Kamu suka apa?", ganti: "Ganti kesukaan", lain: "Orangnya nggak ada di sini",
   masa: ["Minggu ini", "Setahun lagi", "Sepuluh tahun lagi"], bayang: "Bayangkan", jalan: "Ini jalanku",
 };
+/** Tujuh belas skill dalam bahasa sehari-hari; penjelasan lengkapnya di Peta Keterampilan. */
+export const SKILL_KATA: Record<string, [string, string]> = {
+  "rasa-ingin-tahu": ["Penasaran terus", "Tetap bertanya walau nilainya sudah keluar."], resiliensi: ["Bangkit lagi", "Gagal, istirahat sebentar, coba cara lain."],
+  "kesadaran-diri": ["Kenal diri sendiri", "Tahu apa yang bikin kamu jalan dan apa yang bikin kamu macet."], etika: ["Bisa dipercaya", "Tetap lurus waktu nggak ada yang lihat."],
+  metakognisi: ["Mengecek cara berpikir sendiri", "Sadar di tengah jalan bahwa caranya kurang pas, lalu ganti."], "berpikir-analitis": ["Membongkar masalah", "Masalah besar dipecah jadi potongan yang bisa diperiksa satu-satu."],
+  "berpikir-kreatif": ["Menemukan cara lain", "Ide yang nggak ada di petunjuknya."], "berpikir-sistemik": ["Melihat sambungannya", "Tahu yang di sini berubah, yang di sana ikut."],
+  empati: ["Mendengarkan sampai paham", "Mengerti keadaan orang sebelum menawarkan bantuan."], kepemimpinan: ["Menggerakkan orang", "Orang ikut karena percaya sama kamu."],
+  "literasi-ai": ["Membaca data dan AI", "Bisa menilai jawaban mesin sebelum memakainya."], "keamanan-digital": ["Menjaga keamanan digital", "Melindungi data dan akun, punyamu dan punya orang."],
+  "literasi-teknologi": ["Luwes dengan teknologi", "Alat baru cepat kamu pahami dan kamu tahu kapan memakainya."], "manajemen-proyek": ["Menyelesaikan rencana", "Rencana besar jadi langkah kecil yang benar-benar beres."],
+  "komunikasi-kompleks": ["Menjelaskan yang rumit", "Hal sulit jadi jelas buat orang yang berbeda-beda."], "kepedulian-lingkungan": ["Menjaga alam", "Memikirkan tanah, air, dan udara waktu mengambil keputusan."], mengajar: ["Mengajari sampai bisa", "Orang lain bisa mengerjakannya sendiri sesudah kamu ajari."],
+};
+/** Pertanyaan Kenali Dirimu yang ditanyakan orang rumah; `id` sama, jadi jawabannya terbaca di kedua tempat. */
+export const TANYA_RUMAH: Array<{ id: string; siapa: string; t: string }> = [
+  { id: "d2_q1", siapa: "Temanmu", t: "Kamu pernah nggak ngerjain sesuatu sampai lupa waktu? Lagi ngapain itu?" },
+  { id: "d3_q3", siapa: "Adikmu", t: "Di rumah, orang paling sering minta tolong apa ke kamu?" },
+  { id: "d3_q1", siapa: "Ibumu", t: "Siapa yang pernah memuji kamu? Dia bilang apa?" },
+  { id: "d2_q2", siapa: "Gurumu", t: "Orang yang baru kenal kamu, biasanya bilang kamu orangnya gimana?" },
+  { id: "d1_q1", siapa: "Kakekmu", t: "Kalau hati lagi berat, ayat atau doa mana yang bikin kamu tenang?" },
+  { id: "ach_q3", siapa: "Tetanggamu", t: "Pernah ada yang berat, tapi belakangan kamu bersyukur itu terjadi?" },
+  { id: "ge_gap", siapa: "Gurumu", t: "Satu hal yang mau kamu kuatkan tahun ini, apa?" },
+  { id: "d4_q1", siapa: "Ayahmu", t: "Lima tahun lagi, kamu mau rumah dan kampung ini kayak gimana?" },
+];
+export const HIDUP = {
+  rumah: "Sini, ngobrol dulu", kebun: "Kebun skillku", tanya: (s: string) => `${s} tanya`, jawab: "Tulis sesukamu", simpan: "Simpan", lain: "Pertanyaan lain", tersimpan: "Tersimpan di Kenali Dirimu.", semua: "Buka semua di Kenali Dirimu",
+  kebunJudul: "Kebun skillmu", kebunIsi: "Ada 17 benih di sini. Yang tumbuh hanya yang sungguh kamu pakai buat orang. Ketuk satu.",
+  kebunIsiAda: (n: number) => `${n} dari 17 sudah tumbuh, dari yang sungguh kamu kerjakan. Ketuk satu.`,
+  tumbuh: ["Masih benih", "Baru tumbuh: sudah kamu pakai sekali", "Makin besar", "Sudah berbuah"], kali: (n: number) => `Sudah kamu pakai ${n} kali.`, dipakai: "Di kampung ini, dibutuhkan sama:", peta: "Lihat di Peta Keterampilan",
+  janji: "Janjimu", sudah: "Sudah aku kerjakan", belum: "Belum sempat", gimana: "Gimana hasilnya?", hasil: { ringan: "Dia terbantu", sebagian: "Lumayan, belum selesai", belum: "Belum berhasil" }, cerita: "Ceritakan sedikit, kalau mau",
+  catat: "Catat", berubah: "Kampungmu berubah karena kamu.", berubahIsi: "Yang ini sungguhan, dan akan tetap ada tiap kamu pulang ke sini.", gagal: "Kamu sudah coba. Itu juga tumbuh.", gagalIsi: "Di kebunmu ada yang tumbuh dari sini: kemampuan bangkit lagi.",
+  tulis: "Tulis sendiri", tulisContoh: "Misalnya: aku suka catur, aku pengin bikin…", sambung: "Sambungkan", atau: "Atau pilih yang paling dekat", pikir: "Sebentar, lagi disambungkan…",
+  galat: { masuk: "Kalau kamu masuk, Sulu bisa merangkai idenya dari tulisanmu. Sementara ini yang paling dekat.", lain: "Sulu lagi nggak bisa merangkai dari tulisanmu. Sementara ini yang paling dekat." }, masuk: "Masuk",
+  siapa: "Siapa yang kamu lihat?", siapaIsi: "Banyak yang nggak masuk angka. Ceritakan, nanti dia ada di kampung ini.", siapaContoh: "Misalnya: tukang parkir depan sekolah yang tidur di emperan", hadir: "Hadirkan dia", ucapLain: "Aku di sini",
+  siang: "Jadikan siang", malam: "Jadikan malam",
+};
+/** Untuk orang yang diceritakan siswa sendiri: [minggu ini, sepuluh tahun lagi], menurut kesukaan. */
+export const IDE_LAIN: Record<IdSuka, [string, string]> = {
+  ngobrol: ["Sapa dia waktu kamu lewat bareng teman. Tanya kabarnya, dengarkan sampai selesai.", "Kamu bekerja mendampingi orang yang biasanya dilewati, dan kota mendengarkan laporanmu."],
+  gambar: ["Gambar atau rekam satu cerita tentang harinya, sesudah dia mengizinkan.", "Karyamu membuat orang melihat mereka, dan bantuan datang ke tempat yang benar."],
+  ngoprek: ["Perhatikan satu alat yang bikin harinya repot. Coba perbaiki atau buatkan yang lebih enak dipakai.", "Kamu merancang alat murah yang dipakai ribuan orang dengan pekerjaan seperti dia."],
+  jualan: ["Tanya apa yang bisa dia buat atau kerjakan, lalu carikan satu pembeli.", "Usahamu mempekerjakan orang yang dulu susah diterima kerja."],
+  hitung: ["Bantu hitung uang masuk dan keluarnya selama seminggu, kalau dia mau.", "Hitunganmu dipakai pemerintah daerah untuk memutuskan siapa yang didahulukan."],
+  ajar: ["Ajari satu hal yang dia ingin bisa. Dua puluh menit cukup.", "Kamu membuka tempat belajar yang jamnya mengikuti jam kerja mereka."],
+  alam: ["Masak satu porsi lebih, makan bareng dia.", "Dapur dan kebunmu memberi makan sekaligus memberi kerja."],
+  kumpul: ["Ajak tiga teman, tanya dia lagi butuh apa, lalu kerjakan bareng.", "Kamu memimpin gerakan yang sudah punya cabang di banyak kota."],
+};

@@ -9,8 +9,10 @@ import { bersihkanKonteks } from "./pesan.ts";
 /** Teks tetap yang dikirim ke model; dikecualikan dari samaran supaya contohnya tidak berubah. */
 export const ARAHAN_TETAP = [INTI, ...Object.values(TUGAS), SESUDAH_MENCOBA, PEMBACA_LAIN, PENGANTAR_BAHAN, UPAH_RESMI];
 
-export type Langkah = "gagasan" | "jalan" | "hidup" | "lembar";
-export const LANGKAH: Langkah[] = ["gagasan", "jalan", "hidup", "lembar"];
+export type Langkah = "gagasan" | "jalan" | "hidup" | "lembar" | "kampung";
+export const LANGKAH: Langkah[] = ["gagasan", "jalan", "hidup", "lembar", "kampung"];
+/** Benda yang bisa digambar di kampung; salinan src/kampung/rupa.ts, disamakan oleh uji. */
+export const RUPA_KAMPUNG = ["saung", "mural", "bengkel", "lapak", "papan", "kelas", "kebun", "panggung", "sumur", "perahu", "pohon", "lampu", "bacaan", "dapur", "lapangan", "klinik"];
 
 type Rekam = Record<string, unknown>;
 const rekam = (v: unknown): Rekam => (v && typeof v === "object" && !Array.isArray(v) ? (v as Rekam) : {});
@@ -56,6 +58,7 @@ export const tulisanPengguna = (m: Masukan): string[] => [m.lihat, m.bantu, m.pu
 
 /** Kurang bahan untuk langkah ini → klien diminta melengkapi, model tidak dipanggil. */
 export function kurangIsi(langkah: Langkah, m: Masukan): boolean {
+  if (langkah === "kampung") return !m.lihat || !m.punya;
   if (!m.lihat && !m.tantangan.length && !m.rumusan) return true;
   return langkah !== "gagasan" && !m.rumusan;
 }
@@ -95,7 +98,7 @@ export function susunPesan(langkah: Langkah, m: Masukan, untukOrangTua: boolean)
     TUGAS[langkah] + (langkah === "lembar" && !untukOrangTua ? `\n${PEMBACA_LAIN}` : "")
       + (langkah === "jalan" && m.dicoba ? `\n${SESUDAH_MENCOBA}` : ""),
     bahan.length ? `<BAHAN>\n${PENGANTAR_BAHAN}\n${bahan.map((x) => `- ${x}`).join("\n")}\n</BAHAN>` : "",
-    langkah === "gagasan" ? "" : `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`,
+    langkah === "gagasan" || langkah === "kampung" ? "" : `<RUMUSAN>\n${m.rumusan}\n</RUMUSAN>`,
     langkah === "hidup" || langkah === "lembar" ? blokJalan(m.jalan) || "JALAN belum disusun; pakai RUMUSAN dan DATA saja." : "",
     langkah === "hidup" || langkah === "lembar" ? UPAH_RESMI : "",
     blokData(m),
@@ -148,6 +151,7 @@ const WAJIB: Record<Langkah, Array<[string, number]>> = {
   jalan: [["inti", 1], ["tahap", 4], ["berat", 1], ["langkah", 1]],
   hidup: [["nafkah", 1], ["belajar", 2], ["orang", 2], ["kuliah", 1], ["niat", 1]],
   lembar: [["lembar", 1]],
+  kampung: [["kampung", 1]],
 };
 
 /** Jenis baris yang belum ada, untuk satu kali permintaan ulang yang menyebut kekurangannya. */
@@ -183,6 +187,10 @@ export const modelBerhenti = (baris: Rekam[]): boolean => baris.some((x) => x.t 
 export function rapikanJawaban(langkah: Langkah, baris: Rekam[]): Rekam | null {
   const semua = (t: string) => baris.filter((x) => x.t === t);
   const satu = (t: string) => rekam(semua(t)[0]);
+  if (langkah === "kampung") {
+    const x = satu("kampung"), hasil = { minggu: teks(x.minggu, 260), tahun: teks(x.tahun, 260), sepuluh: teks(x.sepuluh, 260), rupa: RUPA_KAMPUNG.includes(String(x.rupa)) ? String(x.rupa) : "" };
+    return hasil.minggu && hasil.sepuluh ? hasil : null;
+  }
   if (langkah === "gagasan") {
     const gagasan = semua("gagasan")
       .map((x) => ({
