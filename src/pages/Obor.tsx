@@ -16,6 +16,7 @@ import { periksaDistress } from "@/lib/distress";
 import { hariIni } from "@/lib/penanggalan";
 import { idBaru } from "@/lib/lingkar";
 import { bacaObor, benang, bibit, bukaRantai, kemasRantai, LS_BIBIT, pesanWa, sambung, selaraskanObor, selesai, simpanObor, hapusObor, sudahDikerjakan, type Hasil, type Kebaikan, type Rantai } from "@/lib/obor";
+import { TEKS_CAHAYA } from "@/data/cahayaContent";
 import { LS_AWAL_OBOR } from "@/lib/seratus";
 import { track } from "@/lib/track";
 import { waBagi } from "@/components/pendamping/bagian";
@@ -155,6 +156,7 @@ function Menyala({ k, K, simpan, onHapus, uid, onLagi, onJalan }: { k: Kebaikan;
         <div className="flex flex-col gap-3 sm:flex-row">
           {k.banyak && k.banyak !== "satu" && <Button size="lg" className={utama} onClick={() => onJalan(k)}>{T.jalan}</Button>}
           <Button size="lg" variant="outline" className={kedua} onClick={onLagi}>{T.lagi}</Button>
+          {k.hasil !== "belum" && !tertekan.cocok && <Button asChild size="lg" variant="outline" className={kedua}><Link to={`/cahaya?j=obor&a=${k.berat}`}>{TEKS_CAHAYA.tombol}</Link></Button>}
           <Button asChild size="lg" variant="ghost" className={senyap}><Link to="/kisah">{TEKS_KISAH.dariObor}</Link></Button>
         </div>
         <Button variant="ghost" className={senyap} onClick={() => onHapus(k.id)}>{T.hapus}</Button>

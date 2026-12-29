@@ -21,6 +21,13 @@ describe("seratus cahaya", () => {
     }
     expect(susunLayar(D, { kode: "3202", desa })[0].besar).toBe(desa[0]); expect(sebut(0.3)).toBe("Belum sampai 1");
   });
+  it("titik desa sejalan dengan berkas desanya", () => {
+    const U = JSON.parse(readFileSync("public/data/seratus/titik.json", "utf8")) as Array<[string, number]>, b = readFileSync("public/data/seratus/titik.bin");
+    expect(b.byteLength).toBe(5 * U.reduce((s, x) => s + x[1], 0)); expect(U).toHaveLength(514);
+    for (const [k, n] of U.filter((x) => x[0].startsWith("32"))) expect(J[k]).toHaveLength(n);
+    const i = U.slice(0, U.findIndex((x) => x[0] === "3273")).reduce((s, x) => s + x[1], 0), n = b.byteLength / 5;
+    expect(94 + (48 * b.readUInt16LE(i * 2)) / 65535).toBeCloseTo(107.6, 0); expect(-12 + (19 * b.readUInt16LE(2 * (n + i))) / 65535).toBeCloseTo(-6.9, 0);
+  });
   it("pencarian mendahulukan yang berawalan sama", () => { expect(cari(Object.values(D.kab), (x) => x[0], "karawang")[0][0]).toBe("Kab. Karawang"); expect(namaTempat(D, { kode: "3273" })).toBe("Kota Bandung"); });
   it("tiap orang tersambung ke Jalan Bakti dan Peta Keterampilan", () => {
     const sub = new Set<string>(JB.klaster.flatMap((k) => k.subTantangan.map((x) => x.id as string))), id = new Set(NODES.map((n) => n.id)), tag = new Set<string>(JB.sdg.items.map((x) => x.id as string));

@@ -85,3 +85,21 @@ export function titip(x: Peduli, tujuan: "obor" | "jalan") {
     else if (w) localStorage.setItem(LS_TANDA_JB, JSON.stringify({ sub: w.sub, peduli: w.peduli, tag: w.tag }));
   } catch { /* tetap dibuka tanpa titipan */ }
 }
+
+/** Letak 82 ribu desa, urutannya sama dengan berkas desa_*.json. */
+export interface Titik { n: number; x: Uint16Array; y: Uint16Array; p: Uint8Array; mulai: Record<string, [number, number]> }
+let titik: Promise<Titik> | null = null;
+export function muatTitik(): Promise<Titik> {
+  titik ??= (async () => {
+    const [U, r] = await Promise.all([ambil<Array<[string, number]>>("titik.json"), fetch(`${DASAR}titik.bin`)]);
+    if (!r.ok) throw new Error(String(r.status));
+    const b = await r.arrayBuffer(), n = b.byteLength / 5, mulai: Titik["mulai"] = {};
+    let i = 0; for (const [k, m] of U) { mulai[k] = [i, i + m]; i += m; }
+    return { n, x: new Uint16Array(b, 0, n), y: new Uint16Array(b, n * 2, n), p: new Uint8Array(b, n * 4, n), mulai };
+  })();
+  titik.catch(() => { titik = null; });
+  return titik;
+}
+export const LS_TEMPAT = "sulu_seratus";
+export const bacaTempat = (): Tempat | null => { try { return JSON.parse(localStorage.getItem(LS_TEMPAT) ?? "null") as Tempat | null; } catch { return null; } };
+export const simpanTempat = (t: Tempat | null) => { try { localStorage.setItem(LS_TEMPAT, JSON.stringify(t)); } catch { /* tetap jalan */ } };

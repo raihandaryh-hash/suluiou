@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Lock } from 'lucide-react';
+import { BookOpen, Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   Tooltip,
@@ -18,6 +18,7 @@ type Step = {
 };
 
 const steps: Step[] = [
+  { num: 0, label: 'Kisahku', pendek: 'Kisahku', href: '/kisah' },
   { num: 1, label: 'Kenali Dunia', pendek: 'Dunia', href: '/insight' },
   { num: 2, label: 'Kenali Dirimu', pendek: 'Dirimu', href: '/kenali-dirimu' },
   { num: 3, label: 'Kenali Jalan Baktimu', pendek: 'Jalan Bakti', href: '/jalan-bakti' },
@@ -46,7 +47,7 @@ export default function JourneyBar() {
                     : 'border-border bg-secondary/40 group-hover:border-foreground/40',
                 )}
               >
-                {s.num}
+                {s.num || <BookOpen className="h-3.5 w-3.5" aria-hidden />}
               </span>
             );
 
@@ -65,7 +66,7 @@ export default function JourneyBar() {
             );
 
             const labelPendek = (
-              <span className={cn('sm:hidden', active && 'border-b-2 border-[hsl(var(--torch-gold))] pb-0.5 text-foreground')}>{s.pendek}</span>
+              <span className={cn('sm:hidden', active && 'border-b-2 border-[hsl(var(--torch-gold))] pb-0.5 text-foreground')}>{s.num ? s.pendek : <BookOpen className="h-5 w-5" aria-label={s.label} />}</span>
             );
 
             const itemClass = cn(

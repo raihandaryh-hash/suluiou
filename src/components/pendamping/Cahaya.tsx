@@ -6,8 +6,8 @@ function acak(benih: string) { let h = 2166136261; for (const c of benih) h = Ma
 type Titik = { u: number; v: number; x: number; y: number; t: number; fase: number };
 
 /** `n` cahaya yang disebut; `kamu` satu cahaya emas; `berdua` cahayamu dan satu orang yang kamu pilih, tersambung. */
-export function Cahaya({ benih, n, kamu, berdua, label, className }: { benih: string; n: number; kamu?: boolean; berdua?: boolean; label: string; className?: string }) {
-  const el = useRef<HTMLCanvasElement>(null), mau = useRef({ n, kamu, berdua });
+export function Cahaya({ benih, n, kamu, berdua, mekar, label, className }: { benih: string; n: number; kamu?: boolean; berdua?: boolean; /** Memecah dari satu titik desa menjadi seratus. */ mekar?: boolean; label: string; className?: string }) {
+  const el = useRef<HTMLCanvasElement>(null), mau = useRef({ n, kamu, berdua }), pecah = useRef(mekar);
   mau.current = { n, kamu, berdua };
   const bangun = useRef<() => void>(() => {});
   useEffect(() => { bangun.current(); }, [n, kamu, berdua]);
@@ -20,7 +20,7 @@ export function Cahaya({ benih, n, kamu, berdua, label, className }: { benih: st
     const lampu = (warna: string) => { const s = document.createElement("canvas"); s.width = s.height = 64; const k = s.getContext("2d")!, w = k.createRadialGradient(32, 32, 0, 32, 32, 32); w.addColorStop(0, `rgba(${warna},1)`); w.addColorStop(0.16, `rgba(${warna},.95)`); w.addColorStop(0.3, `rgba(${warna},.28)`); w.addColorStop(1, `rgba(${warna},0)`); k.fillStyle = w; k.fillRect(0, 0, 64, 64); return s; };
     const hangat = lampu("255,226,170"), emas = lampu("240,180,60"), dingin = lampu("150,176,206");
     let W = 0, H = 0, raf = 0, awal = true, garis = 0;
-    const ukur = () => { const d = Math.min(2, window.devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); awal = true; };
+    const ukur = () => { if (W === c.clientWidth && H === c.clientHeight) return; const d = Math.min(2, window.devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); awal = !(pecah.current && !diam); if (!awal) { pecah.current = false; for (const p of P) { p.x = W / 2; p.y = H / 2; p.t = 1; } } };
     const lukis = (ms: number) => {
       const { n: k, kamu: aku, berdua: dua } = mau.current, hitung = !aku && !dua && k > 0, baris = Math.ceil(k / 10), s = Math.min(34, (W - 24) / 10, (H * 0.74) / Math.max(1, baris)), bawah = hitung ? baris * s + 22 : 0, laju = diam || awal ? 1 : 0.085;
       g.clearRect(0, 0, W, H);

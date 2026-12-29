@@ -50,7 +50,13 @@ export const supabase = {
     k.then = ((ya, tidak) => jawab((r) => { simpanDb(); return r; }).then(ya, tidak)) as typeof k.then;
     return k;
   },
-  rpc: async (nama: string) => ({ data: nama.startsWith("boleh_simpan") ? boleh() : null, error: null }),
+  rpc: async (nama: string, isi?: Record<string, string>) => {
+    // Peta cahaya ditiru di peramban ini saja, mulai dari kosong. Aturannya sama dengan drizzle/migrations/0014.
+    const C = baca<Array<Record<string, string>>>("percobaan.cahaya") ?? [], hari = new Date().toISOString().slice(0, 10);
+    if (nama === "sulu_nyalakan" && isi) { if (!C.some((x) => x.kab === isi.p_kab && x.jenis === isi.p_jenis && x.apa === isi.p_apa && x.hari === hari)) tulis("percobaan.cahaya", [...C, { kab: isi.p_kab, jenis: isi.p_jenis, apa: isi.p_apa, hari }]); return { data: true, error: null }; }
+    if (nama === "sulu_lihat_cahaya") { const m = new Map<string, Record<string, unknown> & { n: number }>(); for (const x of C) { const k = `${x.kab}|${x.jenis}|${x.apa}`, a = m.get(k); m.set(k, { kab: x.kab, jenis: x.jenis, apa: x.apa, n: (a?.n ?? 0) + 1, akhir: x.hari }); } return { data: [...m.values()].reverse(), error: null }; }
+    return { data: nama.startsWith("boleh_simpan") ? boleh() : null, error: null };
+  },
   functions: {
     invoke: async (nama: string, { body }: { body?: unknown } = {}) => {
       const r = await panggilFungsi(nama, body, sesi()?.access_token);

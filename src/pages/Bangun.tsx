@@ -64,7 +64,7 @@ export default function Bangun() {
           <h1 ref={judul} tabIndex={-1} className={cn(besar, "text-[4.2rem] leading-[0.9] outline-none md:text-8xl")}>{T.terang}</h1>
           <p className="mt-6 max-w-[36ch] text-xl leading-relaxed">{jawab === "ragu" ? tahan : T.terangYa} {T.terangIsi}</p>
           <figure className="mt-10 border-t border-[hsl(var(--garis))] pt-7"><p dir="rtl" lang="ar" className="text-right text-2xl leading-[2.1] [font-family:Amiri,serif]">{d.ar}</p><blockquote className="mt-3 max-w-[56ch] leading-relaxed text-[hsl(var(--ink-deep))]/85">{d.tr.replace(/\*\*/g, "")}</blockquote><figcaption className="mt-1 text-sm text-[hsl(var(--ink-deep))]/70">{d.ref}</figcaption></figure>
-          <button type="button" onClick={() => navigate("/kisah")} className="mt-10 flex min-h-[68px] w-full items-center justify-between bg-[hsl(var(--brand-navy))] px-7 text-xl font-semibold text-white hover:bg-[hsl(var(--ink-deep))] sm:w-auto sm:self-start sm:gap-10">{T.buka}<ArrowRight aria-hidden /></button>
+          <button type="button" onClick={() => navigate("/seratus")} className="mt-10 flex min-h-[68px] w-full items-center justify-between bg-[hsl(var(--brand-navy))] px-7 text-xl font-semibold text-white hover:bg-[hsl(var(--ink-deep))] sm:w-auto sm:self-start sm:gap-10">{T.buka}<ArrowRight aria-hidden /></button>
         </motion.div>
       </motion.main>
     );

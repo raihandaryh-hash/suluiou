@@ -18,6 +18,7 @@ import { idBaru } from "@/lib/lingkar";
 import { selaraskanObor } from "@/lib/obor";
 import { hariIni } from "@/lib/penanggalan";
 import { muatPerjalanan, type MentahPerjalanan } from "@/lib/proposalDiri";
+import { TEKS_CAHAYA } from "@/data/cahayaContent";
 import { pendek } from "@/lib/seratus";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -115,6 +116,7 @@ function Sesudah({ h, K, onLanjut }: { h: Hadang; K: Catatan[]; onLanjut: (r: bo
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {h.dari ? wa(T.kabari(h.dari.n), T.pesanKabar(h.dari.n, h.t, T.kabarHasil[x], h.cerita ?? ""), true) : x === "besar" && wa(T.panggilOrang, T.pesanTolong(h.t, h.cerita ?? ""), true)}
         {g < 0 ? <Button asChild size="lg" className={utama}><Link to="/obor">{T.ajak.obor.t}</Link></Button> : <Button size="lg" className={h.dari || x === "besar" ? kedua : utama} onClick={() => onLanjut(true)}>{T.lanjut}</Button>}
+        {(x === "tembus" || x === "sebagian") && !d.cocok && <Button asChild size="lg" variant="outline" className={kedua}><Link to={`/cahaya?j=tantangan&a=${h.r}`}>{TEKS_CAHAYA.tombol}</Link></Button>}
         <Button size="lg" variant="ghost" className={senyap} onClick={() => onLanjut(false)}>{T.buku}</Button></div></div>
   );
 }
