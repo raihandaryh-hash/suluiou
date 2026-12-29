@@ -1,60 +1,24 @@
+import { ChevronDown } from 'lucide-react';
 import Cite from '@/components/Cite';
 import { mismatchMukadimah as M } from '@/data/mismatchContent';
 
-/**
- * Mukadimah Insight: menjembatani Kartu Penampar (kebutuhan riil Indonesia) ke
- * Babak 2 (Pak Evan). Menyampaikan "kenapa" & "so-what": ada mismatch antara
- * kebutuhan riil dan arah anak muda + pendidikan. Membangunkan, lalu mengajak
- * masuk ke materi Pak Evan. Semua siswa-facing. Lebar kolom dijaga max-w-2xl
- * agar selevel dengan narasi tengah lain.
- */
+/** Dari lima tebakan ke Pak Evan: kebutuhannya di mana-mana, antreannya di satu pintu. Rinciannya dibuka satu per satu. */
 export default function MismatchMukadimah() {
   return (
-    <section className="container mx-auto px-6 py-12 max-w-3xl">
-      <div className="max-w-2xl space-y-12">
-        {/* Reframe kartu penampar */}
-        <div>
-          <p className="text-xs font-semibold tracking-[0.2em] text-accent mb-3 uppercase">{M.snapshotKicker}</p>
-          <p className="text-base md:text-[17px] text-foreground/85 leading-[1.75]">{M.snapshotLead}</p>
-        </div>
-
-        {/* The turn — mismatch */}
-        <div>
-          <h3 className="font-heading font-semibold text-xl md:text-2xl text-foreground tracking-tight leading-tight mb-4">
-            {M.turnKicker}
-          </h3>
-          <p className="text-base md:text-[17px] text-foreground/85 leading-[1.75]">{M.turnLead}</p>
-        </div>
-
-        {/* Structural reality */}
-        <div>
-          <p className="text-xs font-semibold tracking-[0.2em] text-muted-foreground mb-4 uppercase">{M.realitaKicker}</p>
-          <div className="space-y-5">
-            {M.realita.map((r, i) => (
-              <div key={i} className="border-l-2 border-border pl-5">
-                <h4 className="font-heading font-medium text-base text-foreground mb-1">{r.judul}</h4>
-                <p className="text-sm text-foreground/75 leading-relaxed">
-                  {r.body}
-                  {r.cite && <Cite id={r.cite} />}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* The danger */}
-        <div>
-          <h3 className="font-heading font-semibold text-xl md:text-2xl text-foreground tracking-tight leading-tight mb-4">
-            {M.bahayaKicker}
-          </h3>
-          <p className="text-base md:text-[17px] text-foreground/85 leading-[1.75]">{M.bahayaLead}</p>
-        </div>
-
-        {/* Wake-up + bridge to Pak Evan */}
-        <div className="border-t border-border pt-8">
-          <p className="text-base md:text-[17px] text-foreground/90 leading-[1.75] font-medium">{M.bridgeLead}</p>
-        </div>
+    <section className="mx-auto max-w-4xl px-5 py-10 text-[#22304a]">
+      <h2 className="font-heading text-3xl leading-tight">{M.turnKicker}</h2>
+      <p className="mt-3 max-w-[62ch] text-xl leading-snug">{M.turnLead}</p>
+      <h3 className="mt-8 text-lg font-semibold">{M.realitaKicker}</h3>
+      <div className="mt-2 max-w-[46rem]">
+        {M.realita.map((r) => (
+          <details key={r.judul} className="group border-t-2 border-[#22304a]/20 last:border-b-2">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-xl font-semibold leading-snug [&::-webkit-details-marker]:hidden">{r.judul}<ChevronDown aria-hidden className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" /></summary>
+            <p className="pb-5 text-lg leading-relaxed">{r.body}{r.cite && <Cite id={r.cite} />}</p>
+          </details>
+        ))}
       </div>
+      <p className="mt-8 max-w-[62ch] text-xl leading-snug"><b>{M.bahayaKicker}.</b> {M.bahayaLead}</p>
+      <p className="mt-4 max-w-[62ch] text-xl font-semibold leading-snug">{M.bridgeLead}</p>
     </section>
   );
 }

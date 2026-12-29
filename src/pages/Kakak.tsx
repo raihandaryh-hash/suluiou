@@ -4,8 +4,11 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Check, Copy, MessageCircle, Monitor } from "lucide-react";
 import { waBagi } from "@/components/pendamping/bagian";
 import { kecil, tegas, tinta, utama } from "@/components/pendamping/gayaKampung";
+import LayarPertemuan from "@/components/pendamping/LayarPertemuan";
+import { KISAH_KELAS, TEKS_LAYAR as TL } from "@/data/layarKelasContent";
 import { KAKAK as K, PERTEMUAN, type Pertemuan } from "@/data/kakakContent";
-import { WAJAH } from "@/data/seratusContent";
+import { WAJAH, type IdWajah } from "@/data/seratusContent";
+import { WARGA } from "@/data/wargaContent";
 import { alamatSitus } from "@/lib/alamat";
 import { tgl } from "@/lib/bahanBK";
 import { bacaKakak, jamTotal, laporanKakak, tulisKakak, type BukuKakak, type CatatPertemuan } from "@/lib/kakak";
@@ -38,9 +41,10 @@ export default function Kakak() {
 }
 function Satu({ p, i, b, awal, onCatat }: { p: Pertemuan; i: number; b: BukuKakak | null; awal: boolean; onCatat: (c: CatatPertemuan | null) => void }) {
   const c = b?.catat[p.id], [f, setF] = useState<CatatPertemuan>(() => c ?? { d: hariIni(), jam: p.menit / 60, hadir: b?.jumlah ?? 30, c: "" });
+  const [w, setW] = useState<IdWajah>(KISAH_KELAS[p.id][0]), [layar, setLayar] = useState(false), O = WARGA[w];
   const angka = (x: string, a: number, z: number) => Math.min(z, Math.max(a, Number(x.replace(",", ".")) || 0));
   return <li><details open={awal || undefined} className="group py-1"><summary className="flex min-h-14 cursor-pointer list-none items-center gap-3.5 py-2 [&::-webkit-details-marker]:hidden"><span className={cn(tinta, tegas, "grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 text-lg", c ? "bg-[#ffc22e]" : "bg-white")}>{c ? <Check aria-hidden className="h-5 w-5" /> : i + 1}</span><span className="flex-1"><span className={cn(tegas, "block text-xl leading-tight")}>{p.judul}</span><span className="text-base">{c ? `${tgl(c.d, true)}, ${String(c.jam).replace(".", ",")} jam` : `${p.menit} menit`}</span></span></summary>
-    <div className="pb-5 pl-[54px]"><ol className="list-decimal space-y-1.5 pl-5 text-lg leading-snug">{p.langkah.map((x) => <li key={x}>{x}</li>)}</ol><p className="mt-4 text-base">{K.tanya}</p><p className="font-tulis text-2xl font-bold leading-tight">{p.tanya}</p>{p.buka && <Link to={p.buka[0]} className={cn(garis, "mt-1")}>{p.buka[1]}</Link>}
+    <div className="pb-5 md:pl-[54px]"><div className="mb-5 rounded-[20px] border-2 border-[#22304a] bg-[#dff3ea] p-4 md:p-5"><p className="text-base font-semibold">{TL.bahan}</p><p className="mt-1 text-lg leading-snug"><b>{O.nama}</b>, {O.siapa}. {WAJAH[w].rasa[0]}</p><div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" className={cn(utama, "inline-flex items-center gap-2 text-base")} onClick={() => setLayar(true)}><Monitor aria-hidden className="h-5 w-5" />{TL.mulai}</button><label className="text-base font-semibold"><span className="sr-only">{TL.ganti}</span><select value={w} onChange={(e) => setW(e.target.value as IdWajah)} className={cn(kecil, "max-w-[15rem]")}>{(Object.keys(WARGA) as IdWajah[]).map((k) => <option key={k} value={k}>{WARGA[k].nama}</option>)}</select></label></div></div>{layar && <LayarPertemuan p={p} w={w} kode={b?.kode ?? ""} onTutup={() => setLayar(false)} />}<ol className="list-decimal space-y-1.5 pl-5 text-lg leading-snug">{p.langkah.map((x) => <li key={x}>{x}</li>)}</ol><p className="mt-4 text-base">{K.tanya}</p><p className="font-tulis text-2xl font-bold leading-tight">{p.tanya}</p>{p.buka && <Link to={p.buka[0]} className={cn(garis, "mt-1")}>{p.buka[1]}</Link>}
       {b && <form className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-[1.4fr_1fr_1fr]" onSubmit={(e) => { e.preventDefault(); onCatat(f); }}><label className="col-span-2 text-base font-semibold md:col-span-1">{K.tanggal}<input type="date" required max={hariIni()} value={f.d} className={isian} onChange={(e) => setF({ ...f, d: e.target.value })} /></label><label className="text-base font-semibold">{K.jam}<input type="number" step="0.25" min={0.25} max={6} required value={f.jam} className={isian} onChange={(e) => setF({ ...f, jam: angka(e.target.value, 0, 6) })} /></label><label className="text-base font-semibold">{K.hadir}<input type="number" min={1} max={60} required value={f.hadir} className={isian} onChange={(e) => setF({ ...f, hadir: angka(e.target.value, 0, 60) })} /></label><label className="col-span-2 text-base font-semibold md:col-span-3">{K.catatan}<textarea rows={2} maxLength={400} value={f.c} className={isian} onChange={(e) => setF({ ...f, c: e.target.value })} /></label>
         <div className="col-span-2 flex flex-wrap items-center gap-4 md:col-span-3"><button type="submit" className={cn(utama, "text-base")}>{K.selesai}</button>{c && <button type="button" className={garis} onClick={() => onCatat(null)}>{K.batal}</button>}</div></form>}</div></details></li>;
 }

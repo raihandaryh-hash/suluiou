@@ -11,7 +11,7 @@ export default function DaftarTungguTarik() {
       <p className="text-sm text-foreground">{TEKS_PINTU.daftarTungguAnak}</p>
       <div className="flex flex-wrap gap-3">
         {KANAL_PENERIMAAN.map((k) => (
-          <Button key={k.nomorWa} asChild variant="outline">
+          <Button key={k.nomorWa} asChild variant="outline" className="h-auto min-h-11 whitespace-normal text-left">
             <a href={tautanTarik(k.nomorWa, [])} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="w-4 h-4 mr-2" />
               {TEKS_TARIK.tombol} · {k.label}

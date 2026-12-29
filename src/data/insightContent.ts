@@ -73,7 +73,7 @@ export const hero = {
 
 // ─── SECTION 1: INDONESIA ─────────────────────────────────────────
 export const indonesiaSection = {
-  tag: 'INI YANG SEDANG TERJADI SEKARANG',
+  tag: 'Ini yang sedang terjadi sekarang',
   headline: 'Satu dari lima anak muda Indonesia sekarang tidak sedang sekolah, bekerja, atau berlatih.',
   intro: {
     siswa: 'Ini lapangan yang sebentar lagi kamu masuki. Cuma supaya kamu kenal medannya sebelum melangkah.',
@@ -145,7 +145,7 @@ export const indonesiaSection = {
 
 // ─── LINK AND MATCH ───────────────────────────────────────────────
 export const linkMatchSection = {
-  tag: 'JEMBATAN YANG BELUM NYAMBUNG',
+  tag: 'Jembatan yang belum nyambung',
   headline: 'Pendidikan dan dunia kerja masih sering tidak nyambung.',
   // Dibetulkan 29 Nov 2026 (riset URL Insight): SMK 8,63% → 9,01%, https://www.bps.go.id/id/pressrelease/2024/11/05/2373/
   body: 'Pemerintah Indonesia melalui program Link and Match 8+i mendorong kerjasama SMK dengan industri. Namun realisasinya menghadapi tantangan nyata: tingkat pengangguran lulusan SMK masih 9,01%, banyak kerjasama bersifat formalitas, dan kurikulum sulit mengikuti perubahan teknologi. Yang paling sering terabaikan: pemahaman diri siswa terhadap kekuatan dan minat mereka sendiri.',
@@ -159,7 +159,7 @@ export const linkMatchSection = {
 
 // ─── REALITA DUNIA KERJA ──────────────────────────────────────────
 export const laborRealitySection = {
-  tag: 'YANG PALING TERASA, BUKAN CUMA AI',
+  tag: 'Yang paling terasa selain AI',
   headline: 'Bukan hanya AI. Ini yang paling langsung terasa sekarang.',
   intro: {
     siswa: 'Sebelum memilih jalur, kenali dulu medan yang akan kamu masuki.',
@@ -208,7 +208,7 @@ export const laborRealitySection = {
 
 // ─── SECTION 2: NEET ASEAN ────────────────────────────────────────
 export const neetSection = {
-  tag: 'POSISI INDONESIA DI KAWASAN',
+  tag: 'Posisi Indonesia di kawasan',
   headline: 'Diukur dengan ukuran yang sama, posisi Indonesia ada di urutan paling tinggi di kawasan.',
   intro: 'Bukan untuk berkecil hati. Justru di sinilah ruang paling lebar yang menunggu kamu isi.',
   maxPercent: 25,
@@ -228,7 +228,7 @@ export const neetSection = {
 
 // ─── SECTION 3a: SKILL LANDSCAPE (siswa) ──────────────────────────
 export const skillSection = {
-  tag: 'YANG TUMBUH DAN YANG MENYUSUT',
+  tag: 'Yang tumbuh dan yang menyusut',
   headline: 'Yang menentukan bukan skill yang tren sekarang, tapi yang masih dibutuhkan saat kamu lulus.',
   intro: 'Skill bukan tentang apa yang tren sekarang. Skill adalah tentang apa yang masih dibutuhkan ketika kamu lulus.',
   growing: {
@@ -255,7 +255,7 @@ export const skillSection = {
 
 // ─── SECTION 3b: ROI PENDIDIKAN (orangtua) ────────────────────────
 export const roiSection = {
-  tag: 'SEPADAN ATAU TIDAK',
+  tag: 'Sepadan atau tidak',
   headline: 'Sepadan atau tidak, itu pertanyaan yang pantas kamu tanyakan.',
   intro: 'Pertanyaan yang wajar: apakah biaya yang dikeluarkan sepadan dengan jalur yang dipilih?',
   cards: [
@@ -279,7 +279,7 @@ export const roiSection = {
 
 // ─── SECTION 3c: KONDISI BK (gurubk) ──────────────────────────────
 export const bkSection = {
-  tag: 'YANG TERJADI DI RUANG BK',
+  tag: 'Yang terjadi di ruang BK',
   headline: 'Beginilah kondisi ruang bimbingan konseling di Indonesia, apa adanya.',
   intro: 'Data tentang kondisi BK di Indonesia, untuk referensi dan advokasi.',
   cards: [
@@ -298,7 +298,7 @@ export const bkSection = {
 
 // ─── SECTION 4: DUNIA 2025–2030 ───────────────────────────────────
 export const worldSection = {
-  tag: 'KE MANA DUNIA INI BERGERAK',
+  tag: 'Ke mana dunia ini bergerak',
   headline: 'Ada puluhan juta pekerjaan baru menjelang 2030, tapi menuntut skill yang berbeda.',
   intro: {
     siswa: 'Ini bukan krisis global yang abstrak. Ini yang akan membentuk pilihan karier kamu.',
@@ -351,7 +351,7 @@ export const worldSection = {
 
 // ─── SECTION 5: PELUANG SDM ───────────────────────────────────────
 export const opportunitySection = {
-  tag: 'KURSI YANG MASIH KOSONG',
+  tag: 'Kursi yang masih kosong',
   headline: 'Banyak kursi yang masih kosong, dan salah satunya bisa jadi milikmu.',
   intro: {
     siswa: 'Ada banyak pintu yang butuh orang, tapi belum cukup yang datang. Ini bukan hype. Ini kursi yang benar-benar masih kosong, dan salah satunya bisa jadi milikmu.',
@@ -371,7 +371,7 @@ export const opportunitySection = {
 
 // ─── KONTEKS JAWA BARAT ───────────────────────────────────────────
 export const jabarSection = {
-  tag: 'DI JAWA BARAT, LEBIH DEKAT LAGI',
+  tag: 'Di Jawa Barat, lebih dekat lagi',
   headline: 'Ekonominya tumbuh, tapi lulusan SMK-nya paling rentan menganggur.',
   subtext: 'Ekonomi Jawa Barat tumbuh 5,79% di kuartal pertama 2026. Namun pengangguran lulusan SMK-nya 12,81% (Agustus 2025), lebih dari dua kali lulusan universitas. Pertumbuhan dan pengangguran bisa hidup berdampingan. Yang menentukan kamu ada di sisi mana adalah persiapan.',
   source: 'BPS Jawa Barat 2025; Bank Indonesia Jawa Barat Q1 2026',
@@ -389,7 +389,7 @@ export const jabarSection = {
 
 // ─── ALUMNI YANG SUDAH MEMBUKTIKAN ────────────────────────────────
 export const alumniSection = {
-  tag: 'MEREKA YANG SUDAH MEMBUKTIKAN',
+  tag: 'Mereka yang sudah membuktikan',
   headline: 'Lulusan madrasah dan pesantren bukan hanya ustaz dan guru agama.',
   subtext: 'Ini pola yang terdokumentasi dari alumni pendidikan Islam Indonesia yang masuk ke sektor-sektor yang tidak pernah diduga.',
   stories: [
@@ -410,7 +410,7 @@ export const dataDisclaimer = {
 
 // ─── EXPERT QUOTES ────────────────────────────────────────────────
 export const expertSection = {
-  tag: 'KATA YANG MEMBACA DATANYA',
+  tag: 'Kata yang membaca datanya',
   headline: 'Ini bukan opini acak, tapi pembacaan dari orang yang rekam jejaknya bisa dicek.',
   intro: {
     siswa: 'Ini bukan opini acak. Ini pakar Indonesia dengan rekam jejak yang bisa dicek.',
@@ -448,7 +448,7 @@ export const maadinSection = {
 
 // ─── SECTION 6: SKILL MAP TEASER ─────────────────────────────────
 export const skillMapTeaser = {
-  tag: 'JADI, APA YANG MEMBUATMU TETAP DIBUTUHKAN',
+  tag: 'Jadi, apa yang membuatmu tetap dibutuhkan',
   headline: 'Kamu tidak masuk ke dunia ini dengan tangan kosong.',
   body: 'Sampai sini kamu sudah lihat medannya. Sekarang giliran bekalnya. Bukan daftar jargon, tapi peta yang bisa kamu baca: dari karakter dasar yang tidak tergantikan mesin, sampai keahlian teknis tiap sektor. Lengkap dengan kaitan sebab-akibat yang sudah teruji dan data pasar kerja Indonesia.',
   cta: 'Buka Peta Skill',
@@ -744,7 +744,7 @@ export const evanInsights = {
 // Rumpun = pengelompokan 15 Global Challenges (The Millennium Project), kualitatif tanpa angka.
 // Tekstur: prosa surat (prinsip W1 16 Jun), BUKAN pola InsightCard. Header = kalimat-klaim.
 export const worldLayerSection = {
-  tag: 'SEBELUM MELANGKAH, LIHAT SEKALI LAGI LEBIH LUAS',
+  tag: 'Sebelum melangkah, lihat sekali lagi lebih luas',
   beats: [
     {
       headline: 'Dunia mewariskan pekerjaan yang belum selesai.',
@@ -779,7 +779,7 @@ export const worldLayerSection = {
 // (verifikasi primer satu-per-satu, lihat Evidence Base Notion). SDG 3 vs SDG 10
 // masih drift belum diputuskan Raihan — sengaja TIDAK dimasukkan di sini.
 export const sdgSection = {
-  tag: 'WAJAH SDG DI INDONESIA',
+  tag: 'Wajah SDG di Indonesia',
   headline: 'Di balik 17 tujuan global, ada angka nyata yang menyentuh hidup sehari-hari.',
   intro: {
     siswa: 'Ini bukan daftar cita-cita PBB. Ini kondisi nyata di sekitarmu, per angka.',
@@ -832,7 +832,7 @@ export const sdgSection = {
 
 // Pusat Rujukan — Gig Economy Indonesia. Riset 6 Jul 2026, semua ber-sumber primer.
 export const gigEconomySection = {
-  tag: 'DUNIA KERJA YANG BERUBAH BENTUK',
+  tag: 'Dunia kerja yang berubah bentuk',
   headline: 'Bukan cuma soal ojek online — ekonomi gig sudah jadi bagian besar dunia kerja Indonesia.',
   intro: {
     siswa: 'Kalau nanti kamu kerja lepas atau jadi mitra platform, ini konteks yang perlu kamu tahu duluan.',
