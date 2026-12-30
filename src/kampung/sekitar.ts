@@ -26,7 +26,7 @@ vec3 petak(vec2 p,float y){
 vec3 blok(vec2 p){vec2 g=p/6.4,f=fract(g),i=floor(g);float l=min(min(f.x,1.-f.x),min(f.y,1.-f.y));vec3 c=mix(vec3(.52,.55,.52),mix(vec3(.62,.6,.55),uR1,step(.7,acak(i))),step(.13,l));return c*(.95+.1*derau(p));}
 void main(){vec2 p=vW.xz;float r=length(p),s=smoothstep(14.6,17.5,r+derau(p*.5)*2.4-1.2);vec3 c;if(s<.01)c=rumput(p);else{c=uKota>.5?blok(p):petak(p,vW.y);if(s<.99)c=mix(rumput(p),c,s);}
 vec3 n=normalize(vN);float t=dot(n,uArah),b=max(1.-smoothstep(.3,.62,t),jatuh(vW,n));b=max(b*(r<18.?1.:.55),awanLewat(p)*.55);
-c=mix(c*1.04,c*uTeduh,b);c+=c*uLangit*.1*b;c=bukakan(kabuti(c*uGelap,vW),vW);gl_FragColor=vec4(c,1.);
+c=(uRupa>.5&&uRupa<1.5||uRupa>4.5)&&r>16.?mix(warnai(c,b,vW,n,3.),pow(vec3(.60,.33,.15),vec3(2.2)),smoothstep(.5,.2,c.g)*.5):warnai(c,b,vW,n,uRupa>1.5&&uRupa<3.5?0.:3.);c+=c*uLangit*.1*b;c=bukakan(kabuti(c*uGelap,vW),vW);gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`;
 const ALAM = "varying vec3 vW,vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}";
@@ -43,7 +43,7 @@ void main(){float x=v.x*24.,d=abs(v.y-.5)*2.,g=derau(vec2(x*.9-uT*.55,v.y*5.))*.
 vec3 c=mix(vec3(.06,.36,.46),vec3(.16,.58,.60),smoothstep(.15,.95,d+g*.25));c=mix(c,uLangit,.16+.2*smoothstep(.45,.7,g));
 float alir=smoothstep(.70,.73,derau(vec2(x*.8-uT*.8,v.y*15.)))*step(d,.86),buih=smoothstep(.0,.05,d-(.86+.1*sin(x*2.3+uT*.8)*derau(vec2(x*1.7,uT*.3))));
 float kilau=smoothstep(.80,.84,derau(vec2(x*7.-uT*1.4,v.y*34.+uT)))*(1.-awanLewat(vW.xz)*2.);c=mix(c,vec3(.86,.97,.95),max(max(alir*.42,buih*.8),kilau*.55));
-float b=max(jatuh(vW,vec3(0.,1.,0.)),awanLewat(vW.xz)*.5);c=mix(c,c*uTeduh,b*.9);gl_FragColor=vec4(bukakan(kabuti(c*uGelap,vW),vW),1.);
+float b=max(jatuh(vW,vec3(0.,1.,0.)),awanLewat(vW.xz)*.5);float hd=hidupDi(vW);if(uRupa>.5&&hd<0.){float gl=max(max(alir,buih),kilau);if(uRupa<1.5||uRupa>4.5)c=mix(pow(vec3(.17,.29,.47),vec3(2.2)),pow(vec3(.93,.90,.80),vec3(2.2)),gl*.8);else if(uRupa>3.5)c=mix(pow(vec3(.05,.36,.40),vec3(2.2)),pow(vec3(.97,.93,.84),vec3(2.2)),gl);}c=mix(c,c*uTeduh,b*.9);gl_FragColor=vec4(bukakan(kabuti(c*uGelap,vW),vW),1.);
 #include <colorspace_fragment>
 }` });
 /** Rumput dan bunga liar. Warnanya diambil dari tanah di bawahnya, jadi selalu menyatu. */
@@ -51,7 +51,7 @@ export function rumputan(tempat: Titik, hemat: boolean) {
   const f: number[] = [], u: number[] = []; for (const [x, z, r, h] of [[0, 0, 0.2, 0.3], [0.1, 0.05, 1.4, 0.24], [-0.09, 0.07, 2.6, 0.2], [0.02, -0.1, 0.9, 0.17]].slice(0, hemat ? 3 : 4)) { const c = Math.cos(r) * 0.042, s = Math.sin(r) * 0.042; f.push(x - c, 0, z - s, x + c, 0, z + s, x + s * 1.3, h, z - c * 1.3); u.push(0, 0, 1); }
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(f, 3)); g.setAttribute("ujung", new THREE.Float32BufferAttribute(u, 1)); const a = acakan(91), L: number[] = []; for (const [x, z] of tempat) L.push(x, z, a() * 6.28, 0.7 + a() * 0.75); g.setAttribute("letak", new THREE.InstancedBufferAttribute(new Float32Array(L), 4)); g.instanceCount = tempat.length;
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, vertexShader: `attribute float ujung;attribute vec4 letak;varying float vU;varying vec3 vW;uniform float uT;void main(){float c=cos(letak.z),s=sin(letak.z);vec3 q=position*letak.w;q.xz=mat2(c,s,-s,c)*q.xz;float a=sin(uT*1.6+letak.x*.55+letak.y*.4)*.5+sin(uT*2.9+letak.x*1.7)*.22;q.x+=a*ujung*.13;q.z+=a*ujung*.05;vU=ujung;vW=vec3(letak.x,0.,letak.y);gl_Position=projectionMatrix*viewMatrix*vec4(q+vW,1.);}`, fragmentShader: `varying float vU;varying vec3 vW;${GLSL}
-void main(){vec3 c=rumput(vW.xz)*mix(.84,1.3,vU);float b=max(jatuh(vW,vec3(0.,1.,0.)),awanLewat(vW.xz)*.55);c=mix(c*1.04,c*uTeduh,b);gl_FragColor=vec4(bukakan(c*uGelap,vW),1.);
+void main(){vec3 c=rumput(vW.xz)*mix(.84,1.3,vU);float b=max(jatuh(vW,vec3(0.,1.,0.)),awanLewat(vW.xz)*.55);c=warnai(c,b,vW,vec3(0.,1.,0.),(uRupa>3.5&&uRupa<4.5)?0.:3.);if((uRupa>.5&&uRupa<1.5||uRupa>4.5))c=mix(c,pow(vec3(.60,.33,.15),vec3(2.2)),vU*.8*step(hidupDi(vW),0.));gl_FragColor=vec4(bukakan(c*uGelap,vW),1.);
 #include <colorspace_fragment>
 }` })); m.frustumCulled = false; return m;
 }

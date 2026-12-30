@@ -1,3 +1,4 @@
+import { GAYA_COBA, pakaiGaya } from "./gayaCoba";
 import "./simpanan";
 import { createRoot } from "react-dom/client";
 import { db, siapkanContoh, simpanDb } from "./server";
@@ -46,6 +47,7 @@ function Bilah() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", padding: "8px 0" }}>
       <span>Isian hanya tersimpan di peramban ini. Kode siswa: <b>SULU 2345</b></span>
       <button type="button" className={tombol} onClick={() => window.dispatchEvent(new CustomEvent("percobaan:layar", { detail: "/seratus" }))}>Buka kampung</button>
+      <span>Gaya gambar kampung:</span>{GAYA_COBA.map((g, i) => <button key={g} type="button" className={tombol} onClick={() => pakaiGaya(i)}>{g}</button>)}
       <button type="button" className={tombol} onClick={masukSiswa}>Masuk sebagai siswa (menyalakan AI)</button>
       <button type="button" className={tombol} onClick={() => muatUlangKe("/kakak")}>Bawa satu kelas</button>
       <button type="button" className={tombol} onClick={isiKampung}>Isi contoh teman sedesa</button>
@@ -65,3 +67,5 @@ void siapkanContoh().then(() => {
   createRoot(document.getElementById("bilah")!).render(<Bilah />);
   createRoot(document.getElementById("root")!).render(<App />);
 });
+
+window.addEventListener("percobaan:rupa", (e) => pakaiGaya((e as CustomEvent<number>).detail));
