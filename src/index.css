@@ -134,3 +134,16 @@
     height: 1px;
   }
 }
+
+/* Ekor gelembung ucapan di kampung 100 orang. */
+.ekor { position: relative; }
+.ekor::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 11px; height: 11px; background: inherit; border: solid #22304a; border-width: 0 2px 2px 0; transform: translateX(-50%) rotate(45deg); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+/* Kartu orang untuk satu kelas: dua per lembar A4, halaman lainnya tidak ikut tercetak. */
+@media print {
+  body:has(> .kartu-cetak) > *:not(.kartu-cetak) { display: none !important; }
+  .kartu-cetak { grid-template-columns: 1fr; gap: 0; }
+  .kartu-cetak > article { height: 128mm; padding: 9mm; border: 1.5pt solid #000; margin-bottom: 5mm; break-inside: avoid; }
+  .kartu-cetak .garis-tulis { padding-bottom: 11mm; border-bottom: 0.75pt solid #777; }
+  .kartu-cetak img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

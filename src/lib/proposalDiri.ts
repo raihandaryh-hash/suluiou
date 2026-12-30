@@ -13,6 +13,11 @@ import { bacaJawaban, KUNCI_JAWABAN, type Jawaban } from "@/lib/lingkar";
 import { bacaObor, bekalObor, baris, KUNCI_OBOR, selesai, type Kebaikan } from "@/lib/obor";
 import { TEKS_OBOR } from "@/data/oborContent";
 import { bacaKisah, bekalKisah, KUNCI_KISAH, type Catatan } from "@/lib/kisah";
+import { hariIni } from "@/lib/penanggalan";
+import { bacaBengkel, KUNCI_BENGKEL } from "@/lib/bengkel";
+import { buktiRantai, type Isian } from "@/lib/rencana30";
+import { barisTangga, intiTangga } from "@/lib/tangga";
+import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { lembarBerisi, lembarUsang, type Lembar } from "@/lib/alurBakti";
 
 type Rekam = Record<string, unknown>;
@@ -47,7 +52,7 @@ function bacaLokal(k: string): Rekam {
 }
 
 export async function muatPerjalanan(userId: string | null): Promise<MentahPerjalanan> {
-  const tambahan = { [KUNCI_JAWABAN]: await bacaJawaban(userId), [KUNCI_OBOR]: await bacaObor(userId), [KUNCI_KISAH]: await bacaKisah(userId) };
+  const tambahan = { [KUNCI_JAWABAN]: await bacaJawaban(userId), [KUNCI_OBOR]: await bacaObor(userId), [KUNCI_KISAH]: await bacaKisah(userId), [KUNCI_BENGKEL]: await bacaBengkel(userId) };
   if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: { ...bacaLokal(LS.r), ...tambahan } };
   const [a, b, j, r] = await Promise.all([
     bacaFase("phase_2a_inventory", userId),
@@ -134,6 +139,8 @@ export interface ProposalDiri {
   bekal: { kompetensi: string[]; alasan: string; sering: string[] };
   arah: { medan: string[]; peran: string[]; rumusan: Butir[] };
   langkah: Butir[];
+  /** Jalan panjang yang dihitung mundur dari puncaknya (src/lib/tangga.ts). */
+  tangga: string[]; tanggaInti: string[];
   /** Lembar dari alur Jalan Bakti; tampil paling atas dan menjadi isi pesan WhatsApp. */
   lembar: Lembar | null;
   /** Rencana di Jalan Bakti sudah berubah sejak lembar ini ditulis. */
@@ -156,7 +163,8 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
   const diri = DIRI_TERPILIH.map((k) => ({ label: LABELS_2A[k] ?? k, isi: tanpaMerendah(teks(m.a[k])) })).filter((x) => x.isi);
   // Bukti lebih kuat daripada pengakuan, jadi diletakkan paling atas.
   const kerja = selesai((m.r[KUNCI_OBOR] ?? []) as Kebaikan[]).slice(0, 3).map(baris).join("\n");
-  if (kerja) diri.unshift({ label: TEKS_OBOR.proposal, isi: kerja });
+  const rantai30 = buktiRantai(m.r as Isian, hariIni()), bukti = [...(kerja ? kerja.split("\n") : []), ...(rantai30 ? [rantai30] : [])];
+  if (bukti.length) diri.unshift({ label: TEKS_OBOR.proposal, isi: bukti.join("\n") });
 
   const kompetensi = daftar(m.b.selected).map((id) => LABELS_2B[id] ?? id);
   const sering = seringDipraktikkan(m);
@@ -184,13 +192,14 @@ export function susunProposal(m: MentahPerjalanan): ProposalDiri {
     langkah.unshift({ label: RA_LABELS.aksi30 ?? "Rencana Aksi 30 Hari", isi: langkahJB });
   }
 
+  const tangga = barisTangga(m.r as Isian, hariIni()), tanggaInti = intiTangga(m.r as Isian, hariIni());
   const identitas = teks(m.r[KUNCI_IDENTITAS]);
   const tanya = teks(m.r[KUNCI_TANYA]);
   const adaIsi =
     Boolean(lembar) ||
-    diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length > 0 ||
+    diri.length + kompetensi.length + medan.length + peran.length + rumusan.length + langkah.length + tangga.length > 0 ||
     Boolean(identitas || tanya || bekal.alasan);
-  return { identitas, tanya, diri, bekal, arah, langkah, lembar, usang: lembarUsang(m.j.alur, m.j.langkah), adaIsi };
+  return { identitas, tanya, diri, bekal, arah, langkah, lembar, tangga, tanggaInti, usang: lembarUsang(m.j.alur, m.j.langkah), adaIsi };
 }
 
 /**
@@ -274,7 +283,9 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
     // Lembar sudah merangkum bekal, arah, dan langkah; rincian lamanya tetap ada di halaman dan versi cetak.
     const l = p.lembar;
     if (p.identitas) baris.push("", p.identitas);
+    tambah(TEKS_OBOR.proposal, buktiKerja(p).slice(0, 4).map((x) => `- ${x}`));
     alurBakti.lembar.bagian.forEach(([k, judul]) => tambah(judul, [(l[k] ?? "").trim()]));
+    tambah(TEKS_TANGGA.proposalJudul, p.tanggaInti ?? []);
     tambah(B.bicara, [p.tanya]);
     return [...baris, ...penutup].join("\n");
   }
@@ -291,6 +302,10 @@ export function teksProposal(p: ProposalDiri, namaDepan = "", untukOrangTua = tr
     p.arah.medan.length || p.arah.peran.length ? B.arahCatatan : "",
   ]);
   tambah(B.langkah, p.langkah.map((l) => `${l.label}: ${l.isi}`));
+  tambah(TEKS_TANGGA.proposalJudul, p.tanggaInti ?? []);
   tambah(B.bicara, [p.tanya]);
   return [...baris, ...penutup].join("\n");
 }
+
+/** Yang sudah dikerjakan, dipisah dari cerita tentang diri: bukti dibaca lebih dulu. */
+export const buktiKerja = (p: ProposalDiri): string[] => (p.diri.find((x) => x.label === TEKS_OBOR.proposal)?.isi ?? "").split("\n").filter(Boolean);

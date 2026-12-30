@@ -1,6 +1,6 @@
 // Alur utuh (KEPUTUSAN Raihan 25 Des 2026 18.14, butir 2): satu fungsi untuk empat permintaan yang saling menyambung.
 // langkah "gagasan" (lima hal yang bisa dibangun), "jalan" (tahap dan langkah minggu ini),
-// "hidup" (cara menghidupi dan yang perlu dipelajari, menyusul sesudah jalan), "lembar" (untuk orang tua).
+// "tangga" (lima anak tangga ditulis ulang dari ceritanya), "hidup" (cara menghidupi dan yang perlu dipelajari, menyusul sesudah jalan), "lembar" (untuk orang tua).
 // Tidak menyimpan apa pun; hasilnya disimpan klien di baris Jalan Bakti milik pengguna.
 // Model bisa berbeda per langkah: AI_MODEL_GAGASAN, AI_MODEL_JALAN, AI_MODEL_HIDUP, AI_MODEL_LEMBAR (nama model pada penyedia yang
 // sedang dipakai; kosong = model bawaan). Pembaca jawaban, permintaan ulang, dan penyaring tidak bergantung pada penyedia.

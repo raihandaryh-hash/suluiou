@@ -1,3 +1,4 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import SumberTeks from "@/components/SumberTeks";
 import { Link } from 'react-router-dom';
@@ -33,7 +34,6 @@ import {
   dataSources,
   dataSourcesLabel,
   sourcePrefix,
-  penamparSection,
   faktorPenghambatSection,
   maadinSection,
   evanInsights,
@@ -41,8 +41,8 @@ import {
   type Persona,
   type ContentPersona,
   type Tone,
-  type PenamparCard,
 } from '@/data/insightContent';
+import TebakDunia, { TebakBatang } from '@/components/pendamping/TebakDunia';
 import { SkillMapView } from '@/pages/SkillMap';
 import { getNote, upsertNote, removeNote, pemilikCatatan } from '@/lib/notes';
 import { useAuth } from '@/hooks/useAuth';
@@ -144,49 +144,9 @@ function PersonaInlineHint({ onSwitch }: { onSwitch: (p: Persona) => void }) {
   );
 }
 
-// ───── Penampar Card Item ─────
-function PenamparCardItem({ card }: { card: PenamparCard }) {
-  return (
-    <div className="bg-secondary/60 border border-border rounded-2xl p-6 flex flex-col gap-4 h-full">
-      {/* Klaster tag */}
-      <span className="inline-flex self-start text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase bg-background/60 border border-border rounded-full px-3 py-1">
-        {card.klaster}
-      </span>
-
-      {/* Title */}
-      <h3 className="font-heading font-medium text-xl text-foreground leading-tight">
-        {card.title}
-      </h3>
-
-      {/* Hook */}
-      <p className="text-sm text-foreground/80 leading-relaxed">
-        {card.hook}
-      </p>
-
-      {/* Stat block */}
-      <div className="border-t border-border pt-4">
-        <p className="font-heading font-bold text-2xl md:text-3xl text-[hsl(var(--torch-gold))] leading-tight">
-          {card.statNumber}
-        </p>
-        <p className="text-xs text-muted-foreground mt-1 leading-snug">
-          {card.statLabel}
-        </p>
-      </div>
-
-      {/* Peluang */}
-      <p className="text-sm text-foreground/80 leading-relaxed mt-auto">
-        {card.peluang}
-      </p>
-
-      {/* Sumber (No-Overclaim) */}
-      <p className="text-[10px] text-muted-foreground/70 leading-snug mt-1">Sumber: <SumberTeks teks={card.source} /></p>
-    </div>
-  );
-}
-
-// ───── Evan Insights (accordion) ─────
+// ───── Pak Evan: lima bagian, dibaca satu per satu ─────
 function EvanInsights() {
-  const [open, setOpen] = useState(false);
+  const [bag, setBag] = useState(0);
   const d = evanInsights;
 
   function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -197,128 +157,66 @@ function EvanInsights() {
     );
   }
 
-  const maxJuta = Math.max(...d.kondisi.ageChart.map(r => r.juta));
-  function AgeChart() {
-    return (
-      <div className="space-y-2">
-        {d.kondisi.ageChart.map((row) => {
-          const pct = (row.juta / maxJuta) * 100;
-          const isYoung = row.age === '20–24';
-          return (
-            <div key={row.age} className="flex items-center gap-3">
-              <div className="w-14 text-xs text-right text-muted-foreground shrink-0">{row.age}</div>
-              <div className="flex-1 flex items-center gap-2">
-                <div
-                  className={cn(
-                    'h-5 rounded-sm transition-all',
-                    isYoung ? 'bg-[hsl(var(--torch-gold))]' : 'bg-secondary border border-border'
-                  )}
-                  style={{ width: `${pct}%` }}
-                />
-                <span className={cn('text-xs font-semibold shrink-0', isYoung ? 'text-[hsl(var(--torch-gold))]' : 'text-muted-foreground')}>
-                  {row.juta} jt
-                </span>
-              </div>
-            </div>
-          );
-        })}
-        <p className="text-[10px] text-muted-foreground/60 pt-1">{d.kondisi.ageChartNote}</p>
-      </div>
-    );
-  }
-
-  const maxTpt = Math.max(...d.ironi.eduChart.map(r => r.tpt));
-  function EduChart() {
-    return (
-      <div className="space-y-2">
-        {d.ironi.eduChart.map((row) => {
-          const pct = (row.tpt / maxTpt) * 100;
-          return (
-            <div key={row.edu} className="flex items-center gap-3">
-              <div className="w-20 text-xs text-right text-muted-foreground shrink-0 leading-tight">{row.edu}</div>
-              <div className="flex-1 flex items-center gap-2">
-                <div
-                  className={cn('h-5 rounded-sm', row.highlight ? 'bg-[hsl(var(--torch-gold))]' : 'bg-secondary border border-border')}
-                  style={{ width: `${pct}%` }}
-                />
-                <span className={cn('text-xs font-semibold shrink-0', row.highlight ? 'text-[hsl(var(--torch-gold))]' : 'text-muted-foreground')}>
-                  {row.tpt}%
-                </span>
-              </div>
-            </div>
-          );
-        })}
-        <p className="text-[10px] text-muted-foreground/60 pt-1">{d.ironi.eduChartNote}</p>
-      </div>
-    );
-  }
+  const bagian = [d.kondisi.title, d.ironi.title, d.arah.title, d.survive.title, d.ekosistem.title];
+  const pindah = (n: number) => { setBag(n); document.getElementById('evan')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
   return (
     <section className="container mx-auto px-6 max-w-4xl">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between gap-4 bg-secondary/60 border border-border rounded-2xl px-6 py-4 hover:bg-secondary/80 transition-colors text-left"
-      >
-        <div>
-          <span className="text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase block mb-1">INSIGHTS PRAKTISI HR</span>
-          <span className="font-heading font-semibold text-base text-foreground">{d.buttonLabel}</span>
-        </div>
-        <ChevronDown className={cn('w-5 h-5 text-muted-foreground transition-transform shrink-0', open && 'rotate-180')} />
-      </button>
-
-      {open && (
-        <div className="border border-t-0 border-border rounded-b-2xl bg-background divide-y divide-border">
+      <div id="evan" className="scroll-mt-28 border-[2.5px] border-[#22304a] rounded-[28px] bg-white overflow-hidden">
           {/* Profile */}
           <div className="px-6 py-6">
             <p className="font-heading font-semibold text-base text-foreground">{d.profile.name}</p>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{d.profile.bio}</p>
           </div>
 
+          <ol className="flex overflow-x-auto border-y-2 border-[#22304a] [scrollbar-width:none]">
+            {bagian.map((j, n) => (
+              <li key={j} className="min-w-[9.5rem] flex-1">
+                <button type="button" aria-current={bag === n} onClick={() => setBag(n)} className={cn('flex h-full min-h-14 w-full items-center gap-2 px-4 py-2 text-left text-base font-semibold leading-tight', bag === n ? 'bg-[#ffc22e]' : 'hover:bg-[#fff3cf]')}><span className="font-heading text-xl">{n + 1}</span>{j}</button>
+              </li>
+            ))}
+          </ol>
+
           {/* Kondisi */}
-          <div className="px-6 py-8 space-y-6">
+          <div hidden={bag !== 0} className="px-5 md:px-8 py-8 space-y-6">
             <SectionTitle>{d.kondisi.title}</SectionTitle>
             <div className="bg-secondary/60 border border-border rounded-2xl p-5">
               <p className="font-heading font-bold text-3xl text-[hsl(var(--torch-gold))] leading-tight">{d.kondisi.highlight}</p>
               <p className="text-sm text-muted-foreground mt-1">{d.kondisi.highlightSub}</p>
-              <p className="text-xs text-muted-foreground/60 mt-2">{d.kondisi.highlightSource}</p>
+              <p className="text-xs text-muted-foreground mt-2">{d.kondisi.highlightSource}</p>
             </div>
-            <div className="bg-secondary/40 border border-border rounded-2xl p-5">
-              <AgeChart />
-            </div>
+            <TebakBatang tanya="Umur berapa yang paling banyak menganggur?" B={d.kondisi.ageChart.map((r) => ({ nama: r.age === '45+' ? '45 ke atas' : r.age, n: r.juta }))} satuan=" juta" catatan={d.kondisi.ageChartNote} />
             <div>
-              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground mb-4">INI BUKAN STATISTIK — INI MANUSIA</p>
+              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground mb-4">Orang di balik angkanya</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {d.kondisi.kisah.map((k, i) => (
                   <div key={i} className="border-l-2 border-[hsl(var(--torch-gold))] pl-4 py-1">
                     <p className="text-sm font-semibold text-foreground">{k.label}</p>
                     <p className="text-sm text-muted-foreground leading-relaxed mt-0.5">{k.story}</p>
-                    <p className="text-[10px] text-muted-foreground/60 mt-1 italic"><SumberTeks teks={k.source} /></p>
+                    <p className="text-[10px] text-muted-foreground mt-1 italic"><SumberTeks teks={k.source} /></p>
                   </div>
                 ))}
               </div>
             </div>
             <div className="bg-secondary/40 border border-border rounded-xl p-4">
               <p className="text-sm text-foreground/80 leading-relaxed">{d.kondisi.neetNote}</p>
-              <p className="text-xs text-muted-foreground/70 mt-1">Sumber: {d.kondisi.neetSource}</p>
+              <p className="text-xs text-muted-foreground mt-1">Sumber: {d.kondisi.neetSource}</p>
             </div>
           </div>
 
           {/* Ironi */}
-          <div className="px-6 py-8 space-y-6">
+          <div hidden={bag !== 1} className="px-5 md:px-8 py-8 space-y-6">
             <SectionTitle>{d.ironi.title}</SectionTitle>
             <blockquote className="border-l-4 border-[hsl(var(--torch-gold))] pl-4 py-1">
               <p className="font-heading font-semibold text-lg text-foreground leading-snug">"{d.ironi.pullQuote}"</p>
-              <p className="text-xs text-muted-foreground mt-1">— {d.ironi.pullQuoteSource}</p>
+              <p className="text-xs text-muted-foreground mt-1">{d.ironi.pullQuoteSource}</p>
             </blockquote>
-            <div className="bg-secondary/40 border border-border rounded-2xl p-5">
-              <p className="text-sm font-semibold text-foreground mb-4">{d.ironi.eduChartTitle}</p>
-              <EduChart />
-            </div>
+            <TebakBatang tanya="Lulusan mana yang paling banyak menganggur?" B={d.ironi.eduChart.map((r) => ({ nama: r.edu, n: r.tpt }))} satuan="%" catatan={d.ironi.eduChartNote} />
             <div className="bg-secondary/60 border border-border rounded-xl p-4">
               <p className="text-sm text-foreground/80 italic leading-relaxed">"{d.ironi.apindoInsight}"</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground mb-3">KESENJANGAN SUPPLY & DEMAND</p>
+              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground mb-3">Yang ditawarkan dan yang dicari</p>
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-secondary/40 border border-border rounded-2xl p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">Yang Ditawarkan</p>
@@ -350,7 +248,7 @@ function EvanInsights() {
           </div>
 
           {/* Arah */}
-          <div className="px-6 py-8 space-y-6">
+          <div hidden={bag !== 2} className="px-5 md:px-8 py-8 space-y-6">
             <SectionTitle>{d.arah.title}</SectionTitle>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {d.arah.tamparan.map((t, i) => (
@@ -395,7 +293,7 @@ function EvanInsights() {
           </div>
 
           {/* Survive */}
-          <div className="px-6 py-8 space-y-6">
+          <div hidden={bag !== 3} className="px-5 md:px-8 py-8 space-y-6">
             <SectionTitle>{d.survive.title}</SectionTitle>
             <blockquote className="border-l-2 border-border pl-4 py-1">
               <p className="text-sm text-foreground/80 italic leading-relaxed">{d.survive.quote}</p>
@@ -413,7 +311,7 @@ function EvanInsights() {
               <div className="mt-3 text-center">
                 <p className="text-base text-foreground/90 leading-relaxed" dir="rtl">{d.survive.ayatAliImran.arabic}</p>
                 <p className="text-xs text-muted-foreground italic mt-1">{d.survive.ayatAliImran.translation}</p>
-                <p className="text-[10px] text-muted-foreground/60">{d.survive.ayatAliImran.ref}</p>
+                <p className="text-[10px] text-muted-foreground">{d.survive.ayatAliImran.ref}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -433,7 +331,7 @@ function EvanInsights() {
           </div>
 
           {/* Ekosistem */}
-          <div className="px-6 py-8 space-y-6">
+          <div hidden={bag !== 4} className="px-5 md:px-8 py-8 space-y-6">
             <SectionTitle>{d.ekosistem.title}</SectionTitle>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {d.ekosistem.items.map((p, i) => (
@@ -447,7 +345,7 @@ function EvanInsights() {
               ))}
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-3">ROADMAP: MULAI DARI SEKARANG</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-3">Mulai dari sekarang</p>
               <div className="space-y-0">
                 {d.ekosistem.roadmap.map((r, i) => (
                   <div key={i} className="flex gap-4 items-start">
@@ -465,11 +363,11 @@ function EvanInsights() {
                 ))}
               </div>
             </div>
-            <p className="text-xs text-muted-foreground/70 italic">⚠️ {d.ekosistem.projection}</p>
+            <p className="text-xs text-muted-foreground italic">{d.ekosistem.projection}</p>
           </div>
 
           {/* Footer dalil */}
-          <div className="px-6 py-6">
+          <div hidden={bag !== 4} className="px-5 md:px-8 py-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[d.footer.ayat, d.footer.hadith].map((item, i) => (
                 <div key={i} className="bg-secondary/40 border border-border rounded-2xl p-5 text-center">
@@ -480,8 +378,11 @@ function EvanInsights() {
               ))}
             </div>
           </div>
-        </div>
-      )}
+          <div className="flex justify-between gap-3 px-5 pb-6 md:px-8">
+            {bag > 0 ? <Button variant="outline" onClick={() => pindah(bag - 1)}>Sebelumnya</Button> : <span />}
+            {bag < 4 && <Button variant="outline" onClick={() => pindah(bag + 1)}>{bagian[bag + 1]}<ChevronRight className="ml-1 h-4 w-4" /></Button>}
+          </div>
+      </div>
     </section>
   );
 }
@@ -606,7 +507,7 @@ export function StatCard({ card, persona }: { card: StatCardData; persona: Perso
 export function SectionHeader({ tag, headline, intro }: { tag?: string; headline?: string; intro?: string }) {
   return (
     <div className="mb-8">
-      {tag && <p className="text-xs font-medium tracking-wide text-muted-foreground/80 mb-2">{tag}</p>}
+      {tag && <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">{tag}</p>}
       {headline && <h2 className="font-heading font-semibold text-2xl md:text-3xl text-foreground tracking-tight leading-tight mb-3 max-w-2xl">{headline}</h2>}
       {intro && <p className="text-base md:text-lg text-foreground/80 max-w-2xl leading-relaxed">{intro}</p>}
     </div>
@@ -639,7 +540,7 @@ export function UsefulFeedback({ section, persona }: { section: string; persona:
   }
   return (
     <div className="container mx-auto px-6 max-w-4xl">
-      <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground/70 pb-2">
+      <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground pb-2">
         {vote ? (
           <span>Terima kasih!</span>
         ) : (
@@ -923,7 +824,7 @@ function StepProgress({ step }: { step: StepId }) {
                   ? 'border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))] text-[hsl(var(--ink-deep))] font-semibold'
                   : s < step
                     ? 'border-[hsl(var(--torch-gold))]/50 bg-[hsl(var(--torch-gold))]/10 text-foreground/70'
-                    : 'border-border text-muted-foreground/60',
+                    : 'border-border text-muted-foreground',
               )}
             >
               {s}
@@ -972,7 +873,7 @@ const Insight = () => {
   // konten (artinya/subtext/dll) pakai contentPersona, bukan persona mentah, supaya
   // tidak pernah blank/crash. Begitu copy dewasa lands, tinggal isi entri asli.
   const contentPersona: ContentPersona = persona === 'mahasiswa' ? 'siswa' : persona;
-  const { years, months } = useCountdownTo(hero.countdown.targetIso);
+  const { months } = useCountdownTo(hero.countdown.targetIso);
   const [step, setStep] = useState<StepId>(1);
 
   const handleSwitch = (p: Persona) => {
@@ -1015,73 +916,14 @@ const Insight = () => {
 
       {step === 1 && (
       <>
-      <FirstTimerBanner />
-
       {/* ════════ BABAK 1 — TARUHAN (hati → stakes) ════════ */}
       <section id="babak-1">
-        {/* Hero */}
-        <section className="container mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-16 max-w-4xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="font-heading font-semibold tracking-tight text-3xl md:text-5xl leading-[1.1] text-foreground whitespace-pre-line"
-          >
-            {hero.headline}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-sm md:text-base text-muted-foreground mt-6 max-w-xl"
-          >
-            {hero.subtext[contentPersona]}
-          </motion.p>
-          <div className="mt-4">
-            <Badge variant="outline" className="text-[10px] text-muted-foreground font-normal">≈ 4 menit</Badge>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-10 flex flex-wrap gap-3"
-          >
-            <div className="bg-secondary/60 border border-border rounded-full px-4 py-2 text-sm">
-              <span className="font-semibold text-foreground">{years}</span>{' '}
-              <span className="text-muted-foreground">{hero.countdown.years.suffix}</span>
-            </div>
-            <div className="bg-secondary/60 border border-border rounded-full px-4 py-2 text-sm">
-              <span className="font-semibold text-foreground">{months}</span>{' '}
-              <span className="text-muted-foreground">{hero.countdown.months.suffix}</span>
-            </div>
-            <div className="bg-secondary/60 border border-border rounded-full px-4 py-2 text-sm">
-              <span className="font-semibold text-foreground">{hero.countdown.fixed.value}</span>{' '}
-              <span className="text-muted-foreground">{hero.countdown.fixed.suffix}</span>
-              <Cite id="bappenas-bonus-demografi" />
-            </div>
-          </motion.div>
-        </section>
+        <TebakDunia siswa={contentPersona === 'siswa'} bulan={months} />
 
         {/* Persona inline hint (one-liner, siswa-first + reveal ortu/BK) */}
         <PersonaInlineHint onSwitch={handleSwitch} />
 
-        {/* Kartu penampar — potret Indonesia saat ini */}
-        <section className="container mx-auto px-6 py-12 max-w-3xl">
-          <div className="mb-8 max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.2em] text-muted-foreground mb-3 uppercase">POTRET INDONESIA</p>
-            <h2 className="font-heading font-semibold text-2xl md:text-3xl text-foreground tracking-tight leading-tight mb-3">
-              {penamparSection.headline}
-            </h2>
-            <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
-              Empat kondisi nyata di sekitarmu. Bukan untuk menakut-nakuti, tapi untuk membuka mata pada ruang yang sebenarnya menunggu untuk diisi.
-            </p>
-          </div>
-          <div className="max-w-2xl grid grid-cols-1 gap-5">
-            {penamparSection.cards.map((card) => (
-              <PenamparCardItem key={card.id} card={card} />
-            ))}
-          </div>
-        </section>
+        <FirstTimerBanner />
 
         {/* Mukadimah: kenapa & so-what → membangunkan → jembatan ke Pak Evan */}
         <MismatchMukadimah />
@@ -1122,10 +964,10 @@ const Insight = () => {
 
         {/* Cara membaca peta + urgensi: apa yang wajib dimiliki di era AI */}
         <section className="container mx-auto px-6 pb-8 max-w-3xl">
-          <div className="max-w-2xl">
-            <h3 className="font-heading font-semibold text-xl md:text-2xl text-foreground tracking-tight leading-tight mb-4">
+          <details className="max-w-2xl rounded-2xl border border-border bg-white px-5 py-2">
+            <summary className="flex min-h-11 cursor-pointer items-center py-2 text-lg font-semibold">
               Cara membaca peta ini, dan apa yang wajib kamu miliki
-            </h3>
+            </summary>
             <p className="text-base text-foreground/80 leading-[1.75] mb-5">
               Peta ini punya empat lapis. Bukan semuanya setara, ada yang jadi fondasi yang menentukan kamu bertahan atau tidak, ada yang jadi pintu masuk ke sektor tertentu.
             </p>
@@ -1150,9 +992,9 @@ const Insight = () => {
               </div>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed mt-5">
-              Ketuk simpul mana saja untuk melihat keterkaitannya. Yang ditandai merah bukan untuk ditakuti, tapi untuk dikenali, dan yang hijau untuk kamu tumbuhkan.
+              Ketuk simpul mana saja untuk melihat keterkaitannya. Kenali yang merah, tumbuhkan yang hijau.
             </p>
-          </div>
+          </details>
         </section>
 
         {/* Peta skill — embed inline (komponen yang sama dengan /skill-map) */}
@@ -1198,23 +1040,23 @@ const Insight = () => {
           <p className="text-xs font-semibold tracking-[0.2em] text-muted-foreground mb-8 uppercase">
             {worldLayerSection.tag}
           </p>
-          <div className="space-y-12">
+          <div>
             {worldLayerSection.beats.map((beat, i) => (
-              <div key={`w1-${i}`}>
-                <h3 className="font-heading font-semibold text-xl md:text-2xl text-foreground leading-snug mb-4">
-                  {beat.headline}
-                </h3>
-                <div className="space-y-4">
+              <details key={`w1-${i}`} open={i === 0 || undefined} className="group border-t-2 border-foreground/20 last:border-b-2">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-heading text-xl text-foreground leading-snug md:text-2xl [&::-webkit-details-marker]:hidden">
+                  {beat.headline}<ChevronDown aria-hidden className="h-6 w-6 shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="space-y-4 pb-6">
                   {beat.body.map((p, j) => (
                     <p key={`w1-${i}-${j}`} className="text-base text-foreground/85 leading-[1.75]">
                       {p}
                     </p>
                   ))}
                 </div>
-              </div>
+              </details>
             ))}
           </div>
-          <p className="font-heading text-lg md:text-xl text-foreground/90 italic leading-relaxed mt-12">
+          <p className="font-heading text-lg md:text-xl text-foreground/90 leading-relaxed mt-12">
             {worldLayerSection.bridge}
           </p>
           <p className="text-xs text-muted-foreground mt-6">
@@ -1233,17 +1075,17 @@ const Insight = () => {
           <p className="text-base text-foreground/80 leading-[1.75] mb-8 max-w-2xl">
             {faktorPenghambatSection.ack}
           </p>
-          <div className="space-y-5">
+          <div>
             {faktorPenghambatSection.faktor.map((f, i) => (
-              <div key={i} className="border-l-2 border-border pl-5">
-                <h4 className="font-heading font-medium text-base text-foreground mb-1.5">
-                  {f.judul}
-                </h4>
-                <p className="text-sm text-foreground/75 leading-relaxed">
+              <details key={i} className="group border-t-2 border-foreground/20 last:border-b-2">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold leading-snug [&::-webkit-details-marker]:hidden">
+                  {f.judul}<ChevronDown aria-hidden className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="pb-5 text-lg text-foreground/85 leading-relaxed">
                   {f.body}
                   {f.cite && <Cite id={f.cite} />}
                 </p>
-              </div>
+              </details>
             ))}
           </div>
           <p className="text-base text-foreground/85 leading-[1.75] mt-8 max-w-2xl">
@@ -1277,6 +1119,7 @@ const Insight = () => {
           <p className="text-sm md:text-base text-muted-foreground mt-4 max-w-xl mx-auto">
             Langkah berikutnya: kenali apa yang sudah Allah titipkan dalam dirimu: nilai, minat, dan kemampuan.
           </p>
+          <Ujung di="insight" className="mt-8" />
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button asChild size="lg" className="group">
               <Link to="/kenali-dirimu">

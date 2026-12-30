@@ -1,4 +1,6 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useState } from "react";
+import { kecil, tegas, tinta } from "@/components/pendamping/gayaKampung";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ChevronDown, Check } from "lucide-react";
@@ -54,144 +56,21 @@ const sectionColors: Record<
   },
 };
 
-function SectionCard({
-  section,
-  index,
-}: {
-  section: CompassSection;
-  index: number;
-}) {
-  const c = sectionColors[section.color];
+/** Satu ahli: intinya dan satu pertanyaan lebih dulu. Penjelasan lengkap dan pertanyaan lainnya dibuka kalau pembaca mau. */
+function SectionCard({ section }: { section: CompassSection; index: number }) {
+  const c = sectionColors[section.color], [pertama, ...lain] = section.questions;
   return (
-    <motion.article
-      id={section.id}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay: 0.05 }}
-      className={cn(
-        "relative rounded-2xl border p-6 md:p-10 lg:p-14",
-        c.bg,
-        c.border,
-      )}
-    >
-      <div className="flex flex-wrap items-center gap-3 mb-6">
-        <span
-          className={cn(
-            "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wider",
-            c.badge,
-          )}
-        >
-          {section.day}
-        </span>
-        <span
-          className={cn(
-            "ml-auto text-[11px] font-semibold tracking-[0.18em] uppercase",
-            c.tag,
-          )}
-        >
-          {section.tag}
-        </span>
-      </div>
-
-      <h2 className="font-heading text-2xl md:text-4xl lg:text-5xl leading-[1.15] tracking-tight text-foreground whitespace-pre-line mb-6">
-        {section.headline}
-      </h2>
-
-      <div className="flex items-start gap-3 mb-8 pb-6 border-b border-border/60">
-        <div className="flex-1">
-          <p className="font-semibold text-foreground text-sm md:text-base">
-            {section.speaker}
-          </p>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1 leading-relaxed">
-            {section.role}
-          </p>
-        </div>
-      </div>
-
-      <div className="prose prose-neutral max-w-none">
-        {section.body.split("\n\n").map((p, i) => (
-          <p
-            key={i}
-            className="text-foreground/85 leading-[1.8] text-base md:text-[17px] mb-5"
-          >
-            {p}
-          </p>
-        ))}
-      </div>
-
-      {section.assessmentNote && (
-        <div
-          className={cn(
-            "mt-8 rounded-xl border p-5 text-sm leading-relaxed text-foreground/80",
-            c.border,
-            "bg-background/60",
-          )}
-        >
-          <span className={cn("font-semibold", c.accent)}>Catatan: </span>
-          {section.assessmentNote}
-        </div>
-      )}
-
-      <div className="mt-10 grid gap-4">
-        <p
-          className={cn(
-            "text-[11px] font-semibold tracking-[0.2em] uppercase",
-            c.tag,
-          )}
-        >
-          Pertanyaan untuk Direnungkan
-        </p>
-        {section.questions.map((q, i) => (
-          <div
-            key={i}
-            className={cn(
-              "rounded-xl border bg-background/70 p-5 md:p-6",
-              c.border,
-            )}
-          >
-            <div className="flex gap-3">
-              <span
-                className={cn(
-                  "shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold",
-                  c.badge,
-                )}
-              >
-                {i + 1}
-              </span>
-              <p className="text-foreground/90 leading-relaxed text-[15px] md:text-base">
-                {q}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div
-        className={cn(
-          "mt-10 rounded-xl border-l-4 px-5 py-4 bg-background/50",
-          section.color === "navy"
-            ? "border-primary"
-            : section.color === "gold"
-              ? "border-accent"
-              : section.color === "teal"
-                ? "border-[hsl(180_45%_30%)]"
-                : "border-[hsl(var(--mid-blue))]",
-        )}
-      >
-        <p
-          className={cn(
-            "text-[10px] font-semibold tracking-[0.2em] uppercase mb-2",
-            c.tag,
-          )}
-        >
-          Inti
-        </p>
-        <p className="text-foreground/90 text-[15px] md:text-base leading-relaxed italic">
-          {section.keyInsight}
-        </p>
-      </div>
-    </motion.article>
+    <article id={section.id} className={cn(tinta, "scroll-mt-20 rounded-[28px] p-5 md:p-9", c.bg)}>
+      <p className="text-lg font-bold leading-tight">{section.speaker}</p>
+      <p className="mt-1 text-base leading-snug">{section.role}</p>
+      <h2 className={cn(tegas, "mt-6 whitespace-pre-line text-[2rem] leading-[1.05] md:text-5xl")}>{section.headline}</h2>
+      <p className="mt-5 max-w-[62ch] text-xl leading-snug">{section.keyInsight}</p>
+      <div className={cn(tinta, "mt-7 rounded-[20px] border-2 bg-white p-5")}><p className="text-base font-semibold">Pertanyaan untukmu</p><p className="mt-1.5 font-tulis text-[1.5rem] font-bold leading-[1.22]">{pertama}</p></div>
+      <details className="group mt-5"><summary className={cn(kecil, "inline-flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden")}>Dengar penjelasannya<ChevronDown aria-hidden className="h-5 w-5 transition-transform group-open:rotate-180" /></summary>
+        <div className="mt-5 max-w-[66ch] space-y-4 text-lg leading-relaxed">{section.body.split("\n\n").map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+          {section.assessmentNote && <p><b>Catatan:</b> {section.assessmentNote}</p>}
+          {lain.length > 0 && <div className="border-t-2 border-[#22304a]/15 pt-4"><p className="text-base font-semibold">Masih mau ditanya?</p>{lain.map((q) => <p key={q} className="mt-2 font-tulis text-[1.4rem] font-bold leading-[1.22]">{q}</p>)}</div>}</div></details>
+    </article>
   );
 }
 
@@ -452,6 +331,7 @@ export default function Compass() {
             {compassCTA.subtext}
           </p>
         </motion.div>
+        <Ujung di="compass" className="mb-10" />
         {/* L23 (audit niat 24 Nov): daftar tunggu asesmen diganti ajakan ke perjalanan yang sudah terbuka. */}
         <div className="flex justify-center">
           <Link

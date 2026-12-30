@@ -1,3 +1,4 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Search, ChevronDown } from "lucide-react";
@@ -11,10 +12,10 @@ import DapurPetaTab from "@/components/DapurPetaTab";
 
 const FIELD_LABELS: { key: keyof GlossaryEntry; label: string }[] = [
   { key: "arti", label: "Apa artinya" },
-  { key: "indonesia", label: "Yang sedang terjadi" },
-  { key: "data", label: "Data" },
-  { key: "konsekuensi", label: "Konsekuensi untuk kamu" },
-  { key: "navigasi", label: "Cara navigasi" },
+  { key: "konsekuensi", label: "Kenapa ini soal kamu" },
+  { key: "navigasi", label: "Yang bisa kamu lakukan" },
+  { key: "indonesia", label: "Yang sedang terjadi di Indonesia" },
+  { key: "data", label: "Datanya" },
 ];
 
 function matchesQuery(e: GlossaryEntry, q: string): boolean {
@@ -31,7 +32,7 @@ function EntryCard({ entry, open, onToggle }: { entry: GlossaryEntry; open: bool
     <div className="rounded-2xl border border-border bg-card overflow-hidden">
       <button onClick={onToggle} className="w-full flex items-start justify-between gap-3 px-5 py-4 text-left">
         <div>
-          <h3 className="font-semibold text-base text-foreground leading-tight">{entry.term}</h3>
+          <h3 className="font-semibold text-xl text-foreground leading-tight">{entry.term}</h3>
           {entry.padanan && <p className="text-sm text-muted-foreground mt-0.5">{entry.padanan}</p>}
         </div>
         <ChevronDown className={cn("w-4 h-4 shrink-0 mt-1 text-muted-foreground transition-transform", open && "rotate-180")} />
@@ -43,13 +44,13 @@ function EntryCard({ entry, open, onToggle }: { entry: GlossaryEntry; open: bool
             if (!val) return null;
             return (
               <div key={key}>
-                <p className="text-xs font-bold tracking-widest uppercase text-muted-foreground mb-1">{label}</p>
-                <p className="text-sm leading-relaxed text-foreground/85">{val}</p>
+                <p className="mb-1 text-base font-semibold text-foreground">{label}</p>
+                <p className="text-lg leading-relaxed text-foreground/85">{val}</p>
               </div>
             );
           })}
           {entry.sumber && (
-            <p className="text-xs text-muted-foreground/80 pt-1 border-t border-border/40 mt-2">
+            <p className="text-xs text-muted-foreground pt-1 border-t border-border/40 mt-2">
               <span className="font-semibold">Sumber:</span> {entry.sumber}
             </p>
           )}
@@ -97,8 +98,8 @@ function DataTab({ query, setQuery }: { query: string; setQuery: (v: string) => 
     <div>
       <div className="max-w-3xl mx-auto px-4 md:px-8">
         <p className="text-sm text-muted-foreground mb-6">
-          Data dan narasi dunia kerja yang lebih berat -- kondisi NEET, mismatch, K-shaped, konteks Jawa Barat, dan
-          pandangan ahli -- ada di bawah, untuk kamu yang mau menelusuri lebih dalam.
+          Buat kamu yang mau menelusuri lebih dalam: anak muda yang berhenti di tengah, lulusan yang tidak cocok dengan
+          pekerjaannya, keadaan Jawa Barat, dan pandangan para ahli.
         </p>
       </div>
 
@@ -148,7 +149,7 @@ function DataTab({ query, setQuery }: { query: string; setQuery: (v: string) => 
             </ol>
           </section>
         ))}
-        <p className="text-xs text-muted-foreground/80 italic pb-6">
+        <p className="text-xs text-muted-foreground italic pb-6">
           Daftar ini akan terus bertambah seiring konten Sulu berkembang.
         </p>
       </div>
@@ -269,7 +270,8 @@ export default function Glossary() {
                 </section>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground/80 mt-10 italic">{glossaryIntro.note}</p>
+            <p className="mt-10 text-base"><Link to="/baca" className="font-semibold underline underline-offset-4">Cari istilah, angka, dan orangnya sekaligus di Rumah Baca</Link></p>
+            <p className="text-xs text-muted-foreground mt-3">{glossaryIntro.note}</p>
           </>
         )}
       </div>
@@ -279,6 +281,7 @@ export default function Glossary() {
       {tab === 'data' && <DataTab query={query} setQuery={setQuery} />}
       {tab === 'eraai' && <EraAITab />}
       {tab === 'dapurpeta' && <DapurPetaTab />}
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-10"><Ujung di="kamus" /></div>
     </div>
   );
 }

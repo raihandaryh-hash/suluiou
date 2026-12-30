@@ -1,5 +1,9 @@
 // Ruang Guru BK: kegiatan yang pas untuk saat ini, layar kelas, laporan otomatis, siswa yang membagikan lembarnya,
 // tema yang mereka lihat, dan panduan bicara. Catatannya tinggal di perangkat guru (src/lib/lingkar.ts).
+import { TEKS_TUMBUH as TU } from "@/data/tumbuhContent";
+import { EmpatBk } from "@/components/pendamping/EmpatBk";
+import { KAHFI, TEKS_TEDUH } from "@/data/teduhContent";
+import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Copy, MessageCircle, Presentation, Printer } from "lucide-react";
@@ -11,11 +15,14 @@ import { BATAS, DASAR, LAIN, TEKS_GURU as T, TEKS_LINGKAR, TEMA } from "@/data/p
 import { alamatSitus } from "@/lib/alamat";
 import { TEKS_OBOR } from "@/data/oborContent";
 import { TEKS_PANGGIL as TP } from "@/data/kisahContent";
+import { TEKS_TIRAI as TT } from "@/data/tiraiContent";
+import { KAKAK as TKK } from "@/data/kakakContent";
 import { KAL, hariIni } from "@/lib/penanggalan";
 import { hitungTema, kelasPas, KELAS, laporKegiatan, laporSemester, layanan, lembarSiswa, momenKini, programSetahun, punyaLayanan, rancangan, rancanganProyek, sumberTema, tgl, type Kelas, type Momen } from "@/lib/bahanBK";
 import { bacaBuku, BUKU_KOSONG, gabungBuku, idBaru, kabarBerikut, kemas, tulisBuku, type BukuGuru, type CatatanKelas, type SiswaBerbagi } from "@/lib/lingkar";
 import { track } from "@/lib/track";
 import { Bagian, Bingkai, Isi, Judul, Pilih, useSalin, waBagi } from "@/components/pendamping/bagian";
+import TahunGuru from "@/components/pendamping/TahunGuru";
 import ModeKelas from "@/components/pendamping/ModeKelas";
 import PanduanBicara from "@/components/pendamping/PanduanBicara";
 
@@ -53,6 +60,8 @@ export default function GuruBK() {
         </div>
         {jatuh.length > 0 && <a href="#siswa" className="mt-4 block rounded-lg border border-[hsl(var(--torch-gold))] bg-white px-5 py-4 font-medium">{T.jatuh}: {jatuh.map((s) => s.k.n || "Siswa").slice(0, 4).join(", ")}{jatuh.length > 4 ? ` dan ${jatuh.length - 4} lainnya` : ""}</a>}
 
+        <div className="mt-10"><TahunGuru d={d} /></div>
+
         <Bagian judul={T.kegiatan} ajak={T.kegiatanAjak} id="kegiatan">
           <Pilih label={T.kegiatan} opsi={KELAS.map((k) => ({ v: k, label: T.pilihan[k] }))} nilai={[K]} onUbah={(k) => { setK(k); setPilih(null); }} />
           <div className="space-y-5 rounded-lg border border-border bg-white px-5 py-6 md:px-8">
@@ -76,6 +85,11 @@ export default function GuruBK() {
             <ul className="mt-3 space-y-2">{lain.map((x) => <li key={x.id}><button type="button" className={tautan} aria-current={x.id === m.id} onClick={() => { setPilih(x); document.getElementById("kegiatan")?.scrollIntoView({ behavior: "smooth" }); }}>{layanan(x.id).t}</button><span className="block text-sm text-muted-foreground">{tgl(x.mulai)} sampai {tgl(x.akhir)}</span></li>)}</ul></details>}
         </Bagian>
 
+        <Bagian judul={TEKS_TEDUH.guruJudul} ajak={TEKS_TEDUH.guruAjak} id="wali">
+          <p className="leading-relaxed"><span dir="rtl" lang="ar" className="text-2xl [font-family:Amiri,serif]">{KAHFI.wali}</span> <a className={tautan} href={KAHFI.waliU} target="_blank" rel="noopener noreferrer">{KAHFI.waliDari}</a></p><p className="leading-relaxed">{KAHFI.waliIsi}</p><EmpatBk untuk="guru" /></Bagian>
+        <Bagian judul={TT.judul} ajak={TT.dewasaIsi} id="tirai"><Button asChild size="lg"><Link to="/tirai">{TT.tarik}</Link></Button></Bagian>
+        <Bagian judul={TU.dariGuru} ajak={TU.dariGuruIsi} id="tumbuh"><Button asChild size="lg"><Link to="/tumbuh">{TU.dariGuruTombol}</Link></Button></Bagian>
+        <Bagian judul={TKK.dariGuru} ajak={TKK.dariGuruAjak} id="kakak"><Button asChild size="lg"><Link to="/kakak">{TKK.dariGuruTombol}</Link></Button></Bagian>
         <Bagian judul={TP.guruJudul} ajak={TP.guruAjak} id="panggil"><Button asChild size="lg"><Link to="/panggil">{TP.guruTombol}</Link></Button></Bagian>
         <Bagian judul={TEKS_OBOR.guru} ajak={TEKS_OBOR.guruAjak} id="obor">
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -98,6 +112,7 @@ export default function GuruBK() {
           {DASAR.map((x) => <p key={x.url} className="leading-relaxed">{x.isi} <a className="text-primary underline underline-offset-4" href={x.url} target="_blank" rel="noopener noreferrer">{x.sumber}</a></p>)}
           <p className="leading-relaxed text-muted-foreground">{BATAS}</p>
           <Link className={tautan + " inline-block"} to="/insight">Data kondisi BK dan dunia kerja</Link>
+          <Link className={tautan + " block"} to="/tangga">{TEKS_TANGGA.judul}</Link><p className="leading-relaxed">{TEKS_TANGGA.dewasa}</p>
           <Link className={tautan + " block"} to="/jalan-bakti">{T.sendiri}</Link>
         </Bagian>
 

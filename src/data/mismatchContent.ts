@@ -5,16 +5,12 @@
 // Semua siswa-facing ("kamu"). Angka ber-atribusi (lihat cite → references.ts).
 
 export const mismatchMukadimah = {
-  // Reframing kartu penampar
-  snapshotKicker: 'Apa yang barusan kamu lihat',
-  snapshotLead: 'Empat kartu tadi bukan sekadar angka. Itu potret Indonesia hari ini: guru madrasah yang menunggu giliran sertifikasi, desa yang kehilangan anak-anak terbaiknya, remaja yang memendam tekanan sendirian, ekonomi syariah yang ruangnya luas tapi sepi penggarap. Semuanya punya satu kesamaan: kebutuhan yang nyata, mendesak, dan belum terpenuhi.',
-
   // The turn: mismatch
-  turnKicker: 'Lalu, ke mana arah kita?',
-  turnLead: 'Anehnya, di saat kebutuhan-kebutuhan itu menganga, sebagian besar dari kita justru berebut menuju tempat yang sama: pekerjaan "aman" di sektor formal, menjadi PNS, atau merantau ke kota besar yang kursinya makin sempit. Bukan salah yang memilih itu. Tapi ketika hampir semua orang mengejar pintu yang sama, antrean menumpuk, sementara ruang-ruang yang benar-benar membutuhkan justru ditinggalkan.',
+  turnKicker: 'Semua berebut pintu yang sama',
+  turnLead: 'Kebutuhannya menganga di mana-mana. Tapi kebanyakan dari kita antre di tempat yang sama: kantor, PNS, kota besar. Yang memilih itu nggak salah. Cuma, antreannya makin panjang, sedangkan ruang yang paling butuh orang malah kosong.',
 
   // Structural reality
-  realitaKicker: 'Padahal strukturnya sudah berubah',
+  realitaKicker: 'Padahal dunianya sudah berubah',
   realita: [
     {
       judul: 'Mayoritas justru di luar sektor formal',
@@ -23,20 +19,20 @@ export const mismatchMukadimah = {
     },
     {
       judul: 'Dunia bergerak ke arah yang lebih cair',
-      body: 'Ekonomi gig dan kerja lepas tumbuh, kontrak menggantikan jabatan tetap, dan satu orang kini lazim memegang beberapa peran sekaligus. Dunia menjadi VUCA: bergejolak, tidak pasti, rumit, dan ambigu.',
+      body: 'Ekonomi gig dan kerja lepas tumbuh, kontrak menggantikan jabatan tetap, dan satu orang kini lazim memegang beberapa peran sekaligus. Keadaannya cepat berubah dan susah ditebak.',
       cite: 'bps-informal-mayoritas',
     },
     {
       judul: 'AI sudah merambah hampir semua sektor',
-      body: 'Sementara itu kecerdasan buatan masuk ke hampir setiap bidang, sedangkan literasi digital kita baru di tingkat sedang. Yang dituntut bukan lagi sekadar gelar, melainkan kemampuan memadukan keahlian dengan keterampilan manusia yang tak tergantikan.',
+      body: 'Sementara itu kecerdasan buatan masuk ke hampir setiap bidang, sedangkan literasi digital kita baru di tingkat sedang. Yang dicari sekarang: orang yang ahli di bidangnya, dan tetap pandai menghadapi manusia.',
       cite: 'literasi-digital-kominfo',
     },
   ],
 
   // The danger
-  bahayaKicker: 'Di sinilah letak bahayanya',
-  bahayaLead: 'Ada jurang antara apa yang Indonesia butuhkan dan ke mana anak mudanya bergerak. Pendidikan kita pun masih banyak mengejar gelar, bukan keterampilan dan kemampuan beradaptasi. Akibatnya, kebutuhan yang genting tak tergarap, sementara energi besar generasi muda mengalir ke arah yang menyempit. Jika dibiarkan, bonus demografi yang seharusnya jadi berkah bisa berbalik menjadi beban.',
+  bahayaKicker: 'Kalau dibiarkan',
+  bahayaLead: 'Sekolah kita masih lebih rajin mengejar gelar daripada melatih orang beradaptasi. Anak muda sebanyak ini seharusnya jadi berkah. Kalau semuanya lari ke arah yang menyempit, berkah itu berbalik jadi beban.',
 
   // Wake-up + bridge to Pak Evan
-  bridgeLead: 'Tapi ini bukan untuk membuatmu putus asa. Justru sebaliknya: begitu kamu melihat jurang ini, kamu juga melihat peluang yang orang lain lewatkan. Maka langkah pertama adalah benar-benar memahami medannya, bukan dari kabar burung, tapi dari yang sudah puluhan tahun ada di dalamnya. Mari kita mulai dari Pak Evan.',
+  bridgeLead: 'Yang melihat celahnya lebih dulu, melihat peluang yang dilewatkan orang lain. Sekarang dengarkan Pak Evan. Dua puluh lima tahun lebih ia memimpin urusan orang di perusahaan besar.',
 };

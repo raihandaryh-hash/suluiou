@@ -11,7 +11,7 @@ export const dikenal = (j: string, a: string): j is Jenis => (j === "obor" && a 
 export const kalimat = (c: Pick<Cahaya, "jenis" | "apa">) => (c.jenis === "obor" ? `membantu orang yang ${BERAT[c.apa as keyof typeof BERAT].masalah}` : `menghadapi hal yang berat: ${HADANG[c.apa as keyof typeof HADANG].label.toLowerCase()}`);
 
 const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-function sidik(): string {
+export function sidikHarian(): string {
   try {
     const a = JSON.parse(localStorage.getItem(LS_SIDIK) ?? "null") as { h: string; s: string } | null;
     if (a?.h === hari()) return a.s;
@@ -27,7 +27,7 @@ const rpc = async (nama: string, isi?: Record<string, unknown>) => { try { const
 export async function nyalakan(kab: string, jenis: Jenis, apa: string): Promise<boolean> {
   if (!dikenal(jenis, apa) || !/^[1-9]\d{3}$/.test(kab)) return false;
   const K = milikku(); if (!K.some((x) => x.kab === kab && x.jenis === jenis && x.apa === apa && x.akhir === hari())) { try { localStorage.setItem(LS, JSON.stringify([...K, { kab, jenis, apa, n: 1, akhir: hari() }].slice(-200))); } catch { /* tetap dikirim */ } }
-  return (await rpc("sulu_nyalakan", { p_kab: kab, p_jenis: jenis, p_apa: apa, p_sidik: sidik() })) === true;
+  return (await rpc("sulu_nyalakan", { p_kab: kab, p_jenis: jenis, p_apa: apa, p_sidik: sidikHarian() })) === true;
 }
 /** `bersama` false bila peta bersama belum bisa dibaca, sehingga yang tampil hanya milik sendiri. */
 export async function lihat(): Promise<{ C: Cahaya[]; bersama: boolean }> {

@@ -62,8 +62,8 @@ export default function DapurPetaTab() {
                 <tr key={row.nodeId} className={i % 2 === 0 ? "bg-background" : "bg-secondary/20"}>
                   <td className="px-3 py-2 font-medium text-foreground/90 whitespace-nowrap">{row.kotakSulu}</td>
                   <td className="px-3 py-2 text-foreground/70">{row.wefGst}</td>
-                  <td className="px-3 py-2 text-muted-foreground/70">{row.education40}</td>
-                  <td className="px-3 py-2 text-muted-foreground/70">{row.onet}</td>
+                  <td className="px-3 py-2 text-muted-foreground">{row.education40}</td>
+                  <td className="px-3 py-2 text-muted-foreground">{row.onet}</td>
                   <td className="px-3 py-2 text-foreground/70">{row.esco}</td>
                   <td className="px-3 py-2 text-foreground/70">{row.nace}</td>
                 </tr>
@@ -165,7 +165,7 @@ export default function DapurPetaTab() {
       </section>
 
       {/* Penutup */}
-      <p className="text-xs text-muted-foreground/80 italic pb-6">
+      <p className="text-xs text-muted-foreground italic pb-6">
         {dapurPetaPenutup.body} (Kanal koreksi:{" "}
         <a href={`mailto:${dapurPetaPenutup.email}`} className="underline underline-offset-2">
           {dapurPetaPenutup.email}

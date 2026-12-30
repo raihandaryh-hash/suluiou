@@ -1,5 +1,8 @@
+import { Ujung } from "@/components/pendamping/Ujung";
+import { SKILL_KATA } from "@/data/kampungContent";
 import { TEKS_SERATUS, WAJAH } from "@/data/seratusContent";
 import { sampaiKe } from "@/lib/seratus";
+import SkillHidup, { TEKS_SKILL_HIDUP } from "@/components/SkillHidup";
 import { useState, useMemo, useEffect, useRef, createContext, useContext, type ReactNode } from "react";
 import SumberTeks from "@/components/SumberTeks";
 import { useLocation, Link } from "react-router-dom";
@@ -17,7 +20,7 @@ import RancangBekal from "@/components/RancangBekal";
 import { PETA_BEKAL_AI_TERBUKA } from "@/data/flags";
 import { getNote, upsertNote, pemilikCatatan } from "@/lib/notes";
 import { aturJejak, bacaJejak, hapusRencana, intipJejak, kunciJejakCocok, mencobaLama, rencanaBerisi, ringkasJejak, simpanRencana, ulangJejak, PERISTIWA_JEJAK, type Jejak, type RencanaPercobaan, type StatusJejak } from "@/lib/jejakPeta";
-import { jejakContent, lompatKePeta, tanggalPendek } from "@/data/skillMapGel4Content";
+import { jejakContent, tanggalPendek } from "@/data/skillMapGel4Content";
 import { track } from "@/lib/track";
 
 type NodeType = SkillNode;
@@ -296,7 +299,7 @@ function NodePill({ node, isActive, isConnected, isJembatanHighlighted, dimmed, 
   return (
     <button id={`node-${node.id}`} onClick={onClick} className={className} style={style} aria-pressed={isActive}>
       {sectorDot && <span className="w-2 h-2 rounded-full" style={{ backgroundColor: sectorDot }} />}
-      <span>{node.name}</span>
+      <span>{SKILL_KATA[node.id]?.[0] ?? node.name}</span>
       {node.isProvenCausal && <span className="text-violet-500 text-xs font-bold ml-0.5">★</span>}
       <TandaJejak status={jejak} />
     </button>
@@ -342,10 +345,10 @@ function NodeDetail({ node, onClose, onNavigate, chrome = true }: { node: NodeTy
         <div className="flex justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-0.5">
-              <h3 className="font-bold text-base leading-tight" style={{ color: lc.text }}>{node.name}</h3>
+              <h3 className="font-bold text-xl leading-tight" style={{ color: lc.text }}>{SKILL_KATA[node.id]?.[0] ?? node.name}</h3>
               {node.isProvenCausal && <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-violet-100 text-violet-700">★ Relasi kausal terbukti secara eksperimental</span>}
             </div>
-            <p className="text-xs font-mono text-muted-foreground">{node.techName}</p>
+            <p className="text-sm text-muted-foreground">{SKILL_KATA[node.id] ? `${node.name}, ` : ""}{node.techName}</p>
           </div>
           <button onClick={onClose} aria-label="Tutup"><X className="w-4 h-4 text-muted-foreground" /></button>
         </div>
@@ -446,10 +449,12 @@ function NodeDetail({ node, onClose, onNavigate, chrome = true }: { node: NodeTy
 const CANVAS_W = 820;
 const SIDE_GUTTER = 24;
 const COLS = 4;
-const HEADER_H = 34;
-const ROW_H = 82;
+const HEADER_H = 46;
+const ROW_H = 96;
 const LANE_PAD_B = 20;
-const CARD_W = 158;
+const CARD_W = 178;
+/** Nama lapis dalam bahasa sehari-hari; nama resminya menyertai. */
+const LAPIS_KATA = ["Akarnya", "Yang cuma manusia bisa", "Yang bisa kamu pelajari", "Bidang tempat memakainya"];
 const CELL_W = (CANVAS_W - SIDE_GUTTER * 2) / COLS;
 
 interface NodePos { x: number; y: number; }
@@ -518,21 +523,19 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect, sorotIds, jeja
       <div className="relative mx-auto" style={{ width: CANVAS_W, height: CANVAS_H }}>
         {/* band backgrounds (selang-seling halus) */}
         {BANDS.map((band, i) => (
-          <div key={band.id} className="absolute left-0" style={{ top: band.top, width: CANVAS_W, height: band.height, backgroundColor: i % 2 === 1 ? "rgba(15,23,42,0.025)" : "transparent", borderRadius: 14 }} />
+          <div key={band.id} className="absolute left-0" style={{ top: band.top, width: CANVAS_W, height: band.height, backgroundColor: i % 2 === 1 ? "#ffffffb3" : "transparent", borderRadius: 22 }} />
         ))}
 
         {/* header strip per band — di atas node, tidak menabrak */}
         {BANDS.map((band) => (
-          <div key={`h-${band.id}`} className="absolute" style={{ top: band.top + 7, left: SIDE_GUTTER - 12, zIndex: 2 }}>
-            <span className="text-[11px] font-bold tracking-[0.15em] uppercase px-2 py-0.5 rounded" style={{ color: band.colors.text, backgroundColor: band.colors.bg }}>
-              L{band.id} · {band.name}
-            </span>
+          <div key={`h-${band.id}`} className="absolute" style={{ top: band.top + 7, left: SIDE_GUTTER - 12, zIndex: 4 }}>
+            <span className="text-lg font-bold leading-none text-[#22304a]">{LAPIS_KATA[band.id]}</span> <span className="ml-1 text-sm text-[#22304a]/80">{band.name}</span>
           </div>
         ))}
 
         {intiBawah > 0 && (
           <div className="absolute" style={{ top: intiAtas + 7, right: 20, zIndex: 2 }}>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[hsl(var(--torch-gold))]/15 text-foreground/80">{intiManusia.label} · L0 + L1</span>
+            <span className="rounded-full bg-[#ffc22e] px-3 py-1 text-sm font-semibold text-[#22304a]">{intiManusia.label}</span>
           </div>
         )}
 
@@ -541,7 +544,7 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect, sorotIds, jeja
           {activeId && activeConns.map(cid => {
             const a = POS[activeId], b = POS[cid];
             if (!a || !b) return null;
-            return <path key={`act-${cid}`} d={edgePath(a, b)} fill="none" stroke="#F59E0B" strokeWidth={1.8} strokeOpacity={0.6} strokeLinecap="round" />;
+            return <path key={`act-${cid}`} d={edgePath(a, b)} fill="none" stroke="#e0a100" strokeWidth={3.5} strokeOpacity={0.95} strokeLinecap="round" />;
           })}
           {intiBawah > 0 && (
             <path d={`M ${CANVAS_W - 14} ${intiAtas + 10} H ${CANVAS_W - 6} V ${intiBawah - 10} H ${CANVAS_W - 14}`} fill="none" stroke="hsl(var(--torch-gold))" strokeWidth={2} strokeLinecap="round" />
@@ -550,7 +553,7 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect, sorotIds, jeja
             const a = POS[e.a], b = POS[e.b];
             if (!a || !b) return null;
             const faded = activeId && activeId !== e.a && activeId !== e.b;
-            return <path key={`cau-${i}`} d={edgePath(a, b)} fill="none" stroke="#7C3AED" strokeWidth={2.5} strokeOpacity={faded ? 0.18 : 0.8} strokeLinecap="round" />;
+            return <path key={`cau-${i}`} d={edgePath(a, b)} fill="none" stroke="#7C3AED" strokeWidth={3} strokeOpacity={faded ? 0.18 : 0.8} strokeLinecap="round" />;
           })}
         </svg>
 
@@ -558,7 +561,6 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect, sorotIds, jeja
         {NODES.map(node => {
           const p = POS[node.id];
           if (!p) return null;
-          const colors = LAYERS[node.layer].colors;
           const isActive = activeId === node.id;
           const isConn = (activeId ? activeConns.includes(node.id) : false) || (adaSorot && sorotIds.has(node.id) && node.id !== activeId);
           const sectorDot = node.sectorStatus === "growing" ? "#22C55E" : node.sectorStatus === "vulnerable" ? "#EF4444" : null;
@@ -569,20 +571,18 @@ function PetaView({ activeId, filteredIds, isFiltering, onSelect, sorotIds, jeja
               onClick={() => onSelect(node)}
               title={node.name}
               aria-pressed={isActive}
-              className="absolute -translate-x-1/2 -translate-y-1/2 flex items-start gap-1 rounded-xl border transition-all text-left scroll-mt-24"
+              className="absolute bg-white -translate-x-1/2 -translate-y-1/2 flex items-start gap-1.5 rounded-2xl border transition-all text-left scroll-mt-24 hover:bg-[#fff3cf]"
               style={{
-                left: p.x, top: p.y, width: CARD_W, minHeight: 44,
-                padding: "7px 10px", borderWidth: 1.5,
-                backgroundColor: isActive ? colors.bg : isConn ? "#FFFBEB" : "#FFFFFF",
-                borderColor: isActive ? colors.dot : isConn ? "#FCD34D" : colors.pillBorder,
-                color: isActive ? colors.text : isConn ? "#78350F" : colors.pillText,
-                boxShadow: isActive ? `0 0 0 2px ${colors.ring}` : "0 1px 3px rgba(0,0,0,0.06)",
-                opacity: dimmed(node.id) ? 0.25 : 1,
+                left: p.x, top: p.y, width: CARD_W, minHeight: 62,
+                padding: "9px 12px", borderWidth: 2, borderColor: "#22304a",
+                backgroundColor: isActive ? "#22304a" : isConn ? "#ffc22e" : undefined,
+                color: isActive ? "#ffffff" : "#22304a",
+                opacity: dimmed(node.id) ? 0.4 : 1,
                 zIndex: isActive ? 20 : 10,
               }}
             >
-              {sectorDot && <span className="w-1.5 h-1.5 rounded-full shrink-0 mt-1" style={{ backgroundColor: sectorDot }} />}
-              <span className="text-[11px] leading-snug line-clamp-2 flex-1">{node.name}</span>
+              {sectorDot && <span className="mt-1 h-3 w-3 shrink-0 rounded-full border-2 border-[#22304a]" style={{ backgroundColor: sectorDot }} />}
+              <span className="flex-1"><span className="block text-[15px] font-bold leading-[1.15]">{SKILL_KATA[node.id]?.[0] ?? node.name}</span>{SKILL_KATA[node.id] && <span className="mt-0.5 block text-[12px] leading-[1.15] opacity-85">{node.name}</span>}</span>
               <TandaJejak status={jejak[node.id]?.status} />
               {node.isProvenCausal && <span className="text-violet-500 text-[11px] font-bold shrink-0 mt-0.5">★</span>}
             </button>
@@ -782,7 +782,7 @@ function SkillMapViewIsi({ embedded = false, sorotLuar }: { embedded?: boolean; 
   const filteredNodes = useMemo(() => {
     return NODES.filter(node => {
       const q = searchQuery.trim().toLowerCase();
-      const matchesSearch = !q || node.name.toLowerCase().includes(q) || node.techName.toLowerCase().includes(q);
+      const matchesSearch = !q || node.name.toLowerCase().includes(q) || (SKILL_KATA[node.id]?.[0].toLowerCase().includes(q) ?? false) || node.techName.toLowerCase().includes(q);
       const matchesFilter =
         activeFilter === "all" ||
         (activeFilter === "growing" && node.sectorStatus === "growing") ||
@@ -894,7 +894,7 @@ function SkillMapViewIsi({ embedded = false, sorotLuar }: { embedded?: boolean; 
             <PetaView activeId={activeId} filteredIds={filteredIds} isFiltering={isFiltering} onSelect={handleSelect} sorotIds={jembatanHighlightIds} jejak={jejak} />
             <p className="text-xs text-foreground/75 mt-2 leading-relaxed">{intiManusia.catatan}</p>
             <p className="text-xs text-muted-foreground mt-1">
-              Ketuk skill untuk melihat keterkaitannya. Garis <span className="text-violet-600 font-semibold">ungu tebal</span> = hubungan sebab-akibat yang terbukti lewat eksperimen, bukan sekadar mirip.
+              Ketuk skill untuk melihat keterkaitannya. Garis <span className="text-violet-600 font-semibold">ungu tebal</span> = hubungan sebab-akibat yang sudah terbukti lewat eksperimen.
             </p>
           </>
         ) : (
@@ -908,7 +908,7 @@ function SkillMapViewIsi({ embedded = false, sorotLuar }: { embedded?: boolean; 
                 <div className="rounded-2xl border" style={{ borderColor: layer.colors.border }}>
                   <button onClick={() => toggleLayer(layer.id)} className="w-full flex items-start justify-between gap-3 px-5 py-3 text-left" style={{ backgroundColor: layer.colors.bg }}>
                     <div>
-                      <p className="font-bold text-sm" style={{ color: layer.colors.text }}>Lapis {layer.id} · {layer.name}</p>
+                      <p className="font-bold text-sm" style={{ color: layer.colors.text }}>{LAPIS_KATA[layer.id]} ({layer.name})</p>
                       <p className="text-xs mt-0.5 leading-relaxed" style={{ color: layer.colors.text, opacity: 0.85 }}>{layer.subtitle}</p>
                     </div>
                     <ChevronDown className={`w-4 h-4 shrink-0 mt-0.5 transition-transform ${open ? "rotate-180" : ""}`} style={{ color: layer.colors.text }} />
@@ -954,8 +954,8 @@ function SkillMapViewIsi({ embedded = false, sorotLuar }: { embedded?: boolean; 
         </div>
 
         {/* Deklarasi V5 (provisional) — kejujuran soal batas peta ini */}
-        <p className="text-xs text-muted-foreground/80 leading-relaxed mt-4 italic">{skillMapDeklarasi.text}</p>
-        {skillMapDeklarasi.addendum && <p className="text-xs text-muted-foreground/80 leading-relaxed mt-2 italic">{skillMapDeklarasi.addendum}</p>}
+        <p className="text-xs text-muted-foreground leading-relaxed mt-4 italic">{skillMapDeklarasi.text}</p>
+        {skillMapDeklarasi.addendum && <p className="text-xs text-muted-foreground leading-relaxed mt-2 italic">{skillMapDeklarasi.addendum}</p>}
             </div>
           </div>
 
@@ -1006,16 +1006,15 @@ function SkillMapViewIsi({ embedded = false, sorotLuar }: { embedded?: boolean; 
       {!sidePanel && activeNode && !sheetOpen && (
         <div className="fixed inset-x-0 bottom-16 z-40 flex justify-center px-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200">
           <div
-            className="flex items-center gap-2 rounded-full border bg-card/95 backdrop-blur pl-3.5 pr-1.5 py-1.5 shadow-lg max-w-[calc(100vw-2rem)]"
+            className="flex items-center gap-2 rounded-3xl border-2 bg-card/95 backdrop-blur pl-3.5 pr-1.5 py-1.5 shadow-lg max-w-[calc(100vw-2rem)]"
             style={{ borderColor: LAYERS[activeNode.layer].colors.border }}
           >
             <span className="flex items-center gap-2 min-w-0">
               <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: LAYERS[activeNode.layer].colors.dot }} />
               <span className="flex flex-col min-w-0 leading-tight">
-                <span className="font-medium text-sm text-foreground/90 truncate">{activeNode.name}</span>
+                <span className="font-bold text-base leading-tight text-foreground">{SKILL_KATA[activeNode.id]?.[0] ?? activeNode.name}</span>
                 <span className="text-[11px] text-muted-foreground">
                   {connectedIds.size > 0 ? `${connectedIds.size} keterkaitan di peta` : "Tidak ada keterkaitan tercatat"}
-                  {activeNode.cobaMingguIni ? ` · ${jejakContent.adaLangkah}` : ""}
                 </span>
               </span>
             </span>
@@ -1241,19 +1240,15 @@ export default function SkillMap() {
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 pt-8 pb-2">
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Peta Bekal</h1>
-        <p className="text-muted-foreground mt-2 leading-relaxed">
-          Skill apa yang membuatmu tetap dibutuhkan? Empat lapis, dari akar yang membentuk dirimu sampai sektor yang sedang tumbuh. Ketuk mana saja untuk melihat keterkaitannya.
-        </p>
-        <a
-          href="#peta"
-          onClick={(e) => { e.preventDefault(); const p = document.getElementById("peta"); p?.scrollIntoView({ behavior: "smooth", block: "start" }); p?.focus({ preventScroll: true }); }}
-          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-2"
-        >
-          {lompatKePeta} <ArrowRight className="w-4 h-4 rotate-90" aria-hidden />
-        </a>
+        <SkillHidup onBuka={(id) => { setSorot({ ids: [id], n: Date.now() }); const e = document.getElementById("peta"); e?.scrollIntoView({ behavior: "smooth", block: "start" }); e?.focus({ preventScroll: true }); }} />
+        <div className="mt-10" />
         <PayungPeta />
-        <PetakuPanel onSorot={setSorot} />
-        {PETA_BEKAL_AI_TERBUKA && <RancangBekal onSorot={setSorot} />}
+        <details open={hash === "#bekalku" || undefined} className="mt-6 rounded-2xl border border-border bg-white px-5 py-2">
+          <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold">{TEKS_SKILL_HIDUP.sendiri}</summary>
+          <PetakuPanel onSorot={setSorot} />
+          {PETA_BEKAL_AI_TERBUKA && <RancangBekal onSorot={setSorot} />}
+        </details>
+        <h2 className="mt-12 text-2xl font-bold">{TEKS_SKILL_HIDUP.lengkap}</h2>
       </div>
 
       <div id="peta" tabIndex={-1} className="scroll-mt-4 outline-none">
@@ -1263,9 +1258,10 @@ export default function SkillMap() {
       <div className="max-w-4xl mx-auto px-4 md:px-8 mt-12 space-y-12">
         <section aria-labelledby="judul-setelah-peta">
           <h2 id="judul-setelah-peta" className="sr-only">Setelah membaca peta</h2>
-          <SetelahPeta tanpaJembatan />
+          <details className="rounded-2xl border border-border bg-white px-5 py-2"><summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold">{TEKS_SKILL_HIDUP.tumbuhkan}</summary><SetelahPeta tanpaJembatan /></details>
         </section>
         <FaqSkillMap />
+        <Ujung di="skill" className="my-10" />
         <Link to="/kenali-dirimu/skill" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2">
           Kenali kompetensimu sendiri <ArrowRight className="w-4 h-4" />
         </Link>

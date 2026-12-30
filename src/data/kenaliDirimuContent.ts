@@ -6,6 +6,7 @@ export type Prompt = { id: string; question: string; starter: string; minH?: str
 export type Domain = { id: string; title: string; subtitle: string; prompts: Prompt[] };
 
 export const kenaliDirimuContent = {
+  langkah: { mulai: "Mulai dari satu pertanyaan", lanjutkan: "Lanjutkan", santai: "Satu layar satu pertanyaan. Boleh dilewati, boleh berhenti kapan saja.", terisi: (n: number, m: number) => `${n} dari ${m} sudah kamu isi`, semua: "Tampilkan semua pertanyaan sekaligus", satu: "Satu per satu saja", awal: "Mulai dengan:", kembali: "Kembali", lanjut: "Lanjut", lewati: "Lewati dulu", lihat: "Daftar bagian", kampung: "Kampungku", selesai: "Sudah sampai ujung" },
   progressSuffix: "dari 4 domain selesai",
 
   pembuka: {

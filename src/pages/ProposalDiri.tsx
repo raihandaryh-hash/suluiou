@@ -2,7 +2,7 @@
 // orang tua. Isi dan rujukan niat: src/data/proposalDiriContent.ts. Tanpa server baru; dibagikan oleh siswa sendiri.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, Printer, Copy, Save } from "lucide-react";
+import { MessageCircle, Printer, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
@@ -16,33 +16,25 @@ import { alamatBagi } from "@/lib/alamat";
 import { bacaJawaban, kataOrang, kemas, selaraskanJawaban, susunKiriman, type Jawaban, type Pembaca } from "@/lib/lingkar";
 import { hariIni } from "@/lib/penanggalan";
 import { TEKS_CERMIN, TEKS_LINGKAR as TL } from "@/data/pendampingContent";
+import { TEKS_TANGGA } from "@/data/tanggaContent";
+import { TEKS_OBOR } from "@/data/oborContent";
+import { cn } from "@/lib/utils";
+import { kecil, tegas, utama } from "@/components/pendamping/gayaKampung";
+import { BagianLembar as Bagian, Bukti, Jalan, Tulisan } from "@/components/pendamping/Lembar";
+import LatihanBicara from "@/components/pendamping/LatihanBicara";
+import { buktiRantai, type Isian } from "@/lib/rencana30";
 import IsiJawaban from "@/components/pendamping/IsiJawaban";
-import { muatPerjalanan, pembacaOrangTua, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
+import { buktiKerja, muatPerjalanan, pembacaOrangTua, simpanIsianProposal, susunProposal, teksProposal, teksProposalWa, type MentahPerjalanan } from "@/lib/proposalDiri";
 
-function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-8 print:break-inside-avoid">
-      <h2 className="font-[Outfit] text-lg font-semibold tracking-tight text-[hsl(var(--ink-deep))]">{judul}</h2>
-      <div className="mt-3 space-y-2 text-[15px] leading-relaxed text-[hsl(var(--ink-deep))]/85">{children}</div>
-    </section>
-  );
-}
+const Baris = ({ label, isi }: { label: string; isi: string }) => <div><p className="text-base">{label}</p><Tulisan isi={isi} /></div>;
 
-function Baris({ label, isi }: { label: string; isi: string }) {
-  return (
-    <p>
-      <span className="font-medium text-[hsl(var(--ink-deep))]">{label}:</span> {isi}
-    </p>
-  );
-}
-
+const garis = "inline-flex min-h-11 items-center text-base font-medium underline underline-offset-4";
 export default function ProposalDiri() {
   const { user, loading } = useAuth();
   const { toast } = useToast();
   const [mentah, setMentah] = useState<MentahPerjalanan | null>(null);
   const [identitas, setIdentitas] = useState("");
   const [tanya, setTanya] = useState("");
-  const [menyimpan, setMenyimpan] = useState(false);
 
   const uid = user?.id ?? null;
   const meta = (user?.app_metadata ?? {}) as Record<string, unknown>;
@@ -81,12 +73,13 @@ export default function ProposalDiri() {
     if (!proposal) return;
     let hidup = true;
     const t = window.setTimeout(async () => {
-      const buat = async (u: Pembaca) => alamatBagi("/lembar", await kemas(susunKiriman(proposal, namaDepan, u, hariIni(), kata.map((x) => x.apa))));
+      const buat = async (u: Pembaca) => alamatBagi("/lembar", await kemas(susunKiriman(proposal, namaDepan, u, hariIni(), kata.map((x) => x.apa), buktiKerja(proposal))));
       const [ortu, bk, lain] = await Promise.all([buat("ortu"), buat("bk"), buat("lain")]);
       if (hidup) setTautan({ ortu, bk, lain });
     }, 200);
     return () => { hidup = false; window.clearTimeout(t); };
   }, [proposal, namaDepan, kata]);
+  const rantai30 = mentah ? buktiRantai(mentah.r as Isian, hariIni()) : "";
   const pembaca: Pembaca = untukOrangTua ? "ortu" : "lain";
   const waUrl = `https://wa.me/?text=${encodeURIComponent(tautan[pembaca] ? `${teksWa}\n\n${TL.pesanAjakJawab[pembaca]}\n${tautan[pembaca]}` : teksWa)}`;
   const waBk = `https://wa.me/?text=${encodeURIComponent(`${TL.pesanBk(namaDepan)}\n\n${TL.pesanAjakJawab.bk}\n${tautan.bk}`)}`;
@@ -96,14 +89,6 @@ export default function ProposalDiri() {
     void (async () => { if (uid) await selaraskanJawaban(uid); const j = await bacaJawaban(uid); if (hidup) setJawaban(j); })();
     return () => { hidup = false; };
   }, [uid, loading]);
-
-  const simpan = async () => {
-    setMenyimpan(true);
-    const ok = await simpanIsianProposal(user?.id ?? null, identitas.trim(), tanya.trim());
-    setMenyimpan(false);
-    toast({ title: ok ? T.toast.tersimpan : T.toast.gagal, variant: ok ? "default" : "destructive" });
-    if (ok) track("proposal_diri_simpan", {});
-  };
 
   // Tersimpan sendiri seperti halaman lain: sesudah jeda mengetik, saat pindah aplikasi, dan saat meninggalkan halaman.
   const kini = useRef({ uid, identitas, tanya, siap: false });
@@ -156,32 +141,24 @@ export default function ProposalDiri() {
     </p>
   );
   const U = untukOrangTua ? T.untukOrangTua : T.untukPembaca;
-  // Tanpa lembar, dua isian ini bahan utamanya (di atas). Dengan lembar, keduanya tambahan (di bawah).
+  const kotak = "mt-2 w-full rounded-2xl border-2 border-[#22304a] bg-white px-4 py-3 text-lg";
   const isian = (
-    <section className="mb-8 space-y-6 rounded-md border border-border/60 bg-white px-6 py-6 print:hidden">
-      <div>
-        <label htmlFor="pd-identitas" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{I.identitas.label}</label>
-        <p id="pd-identitas-hint" className="mt-1 text-sm text-muted-foreground">{I.identitas.hint}</p>
-        <Textarea id="pd-identitas" aria-describedby="pd-identitas-hint" className="mt-2" rows={3} placeholder={I.identitas.prompt} value={identitas} onChange={(e) => setIdentitas(e.target.value)} />
-      </div>
-      <div>
-        <label htmlFor="pd-tanya" className="font-[Outfit] font-semibold text-[hsl(var(--ink-deep))]">{untukOrangTua ? I.tanya.label : I.tanya.labelUmum}</label>
-        <p id="pd-tanya-hint" className="mt-1 text-sm text-muted-foreground">{I.tanya.hint}</p>
-        <Textarea id="pd-tanya" aria-describedby="pd-tanya-hint" className="mt-2" rows={3} placeholder={untukOrangTua ? I.tanya.prompt : I.tanya.promptUmum} value={tanya} onChange={(e) => setTanya(e.target.value)} />
-      </div>
-      <Button onClick={simpan} disabled={menyimpan} variant="outline">
-        <Save className="mr-2 h-4 w-4" /> {T.tombol.simpan}
-      </Button>
+    <section className="space-y-6 print:hidden">
+      <div><label htmlFor="pd-identitas" className={cn(tegas, "text-2xl leading-tight")}>{I.identitas.label}</label><p id="pd-identitas-hint" className="mt-1 text-base">{I.identitas.hint}</p>
+        <Textarea id="pd-identitas" aria-describedby="pd-identitas-hint" className={kotak} rows={2} placeholder={I.identitas.prompt} value={identitas} onChange={(e) => setIdentitas(e.target.value)} /></div>
+      <div><label htmlFor="pd-tanya" className={cn(tegas, "text-2xl leading-tight")}>{untukOrangTua ? I.tanya.label : I.tanya.labelUmum}</label><p id="pd-tanya-hint" className="mt-1 text-base">{I.tanya.hint}</p>
+        <Textarea id="pd-tanya" aria-describedby="pd-tanya-hint" className={kotak} rows={2} placeholder={untukOrangTua ? I.tanya.prompt : I.tanya.promptUmum} value={tanya} onChange={(e) => setTanya(e.target.value)} /></div>
     </section>
   );
+  const bukti = buktiKerja(proposal), diri = proposal.diri.filter((x) => x.label !== TEKS_OBOR.proposal);
+  // Yang membuat lembarnya lebih meyakinkan, satu per satu. Tidak ada yang wajib.
+  const kurang = ([[!proposal.lembar, "lembar"], [!bukti.length, "bukti"], [!kata.length, "kata"], [bukti.length > 0 && !rantai30, "rantai"], [!proposal.tangga.length, "tangga"]] as Array<[boolean, keyof typeof T.kuat.butir]>).filter(([x]) => x).map(([, k]) => k);
 
   return (
-    <div className="bg-[hsl(var(--bg-scholarly))] py-8 md:py-14 print:bg-white print:py-0">
-      <main className="mx-auto max-w-[760px] px-4 print:max-w-none print:px-0">
-        <div className="mb-8 print:hidden">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[hsl(var(--torch-gold))]">{T.kicker}</p>
-          <p className="mt-3 text-[15px] leading-relaxed text-[hsl(var(--ink-deep))]/80">{proposal.lembar ? T.pengantarLembar : untukOrangTua ? T.pengantar : T.pengantarUmum}</p>
-        </div>
+    <div className="py-8 text-[#22304a] md:py-14 print:bg-white print:py-0">
+      <main className="mx-auto max-w-[820px] px-4 print:max-w-none print:px-0">
+        <header className="mb-8 print:hidden"><h1 className={cn(tegas, "text-[2.7rem] leading-[0.98] md:text-6xl")}>{T.kepala}</h1>
+          <p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{untukOrangTua ? T.kepalaIsi : T.kepalaIsiUmum}</p></header>
 
         {!proposal.adaIsi ? (
           <div className="rounded-md border border-border/60 bg-white px-6 py-10 text-center">
@@ -192,27 +169,20 @@ export default function ProposalDiri() {
           </div>
         ) : (
           <>
-            {proposal.lembar && <Link to="/jalan-bakti" className="mb-6 inline-block text-sm text-primary underline underline-offset-4 print:hidden">{T.ubahLembar}</Link>}
-            {!proposal.lembar && isian}
-
-            <article className="rounded-md border border-border/60 bg-white px-6 py-10 shadow-[0_10px_40px_-20px_hsl(var(--brand-navy)/0.18)] md:px-12 print:border-0 print:p-0 print:shadow-none">
-              <h1 className="font-[Outfit] text-2xl font-semibold leading-tight tracking-tight text-[hsl(var(--ink-deep))] md:text-3xl">
-                {untukOrangTua ? T.judul : T.judulUmum}
-              </h1>
-              {namaDepan && <p className="mt-2 text-sm text-muted-foreground">{T.dari} {namaDepan}</p>}
+            <div className="mb-8">{isian}</div>
+            <article className="overflow-hidden rounded-[28px] border-[2.5px] border-[#22304a] bg-white print:rounded-none print:border-0">
+              <header className="bg-[#ffc22e] px-5 py-7 md:px-10 md:py-10 print:bg-white print:px-0 print:py-0"><p className="text-lg font-semibold">{untukOrangTua ? T.judul : T.judulUmum}{namaDepan ? `. ${T.dari} ${namaDepan}.` : ""}</p>
+                {proposal.identitas ? <h2 className="mt-3 font-tulis !text-[2rem] !font-bold !leading-[1.15] md:!text-[2.9rem]">{proposal.identitas}</h2> : <h2 className={cn(tegas, "mt-2 !text-4xl !leading-none md:!text-5xl")}>{T.tanpaKalimat}</h2>}</header>
+              <div className="space-y-6 px-5 py-7 md:px-10 md:py-9 print:px-0">
+              {bukti.length > 0 && <Bukti judul={TEKS_OBOR.proposal} isi={bukti} />}
 
               {proposal.lembar && alurBakti.lembar.bagian.map(([k, judul]) => proposal.lembar?.[k]?.trim() && (
-                <Bagian key={k} judul={judul}><p>{proposal.lembar[k]}</p></Bagian>
+                <Bagian key={k} judul={judul}><Tulisan isi={proposal.lembar[k]} /></Bagian>
               ))}
 
-              {kata.length > 0 && <Bagian judul={TEKS_CERMIN.kumpulan.replace("padamu", "padaku")}><p>{kata.map((k) => `${k.apa} (${TEKS_CERMIN.oleh(k.oleh)})`).join(", ")}</p></Bagian>}
+              {kata.length > 0 && <Bagian judul={TEKS_CERMIN.kumpulan.replace("padamu", "padaku")}><Tulisan isi={kata.map((k) => `${k.apa} (${TEKS_CERMIN.oleh(k.oleh)})`).join(", ")} /></Bagian>}
 
-              {(proposal.identitas || proposal.diri.length > 0) && (
-                <Bagian judul={T.bagian.diri}>
-                  {proposal.identitas && <p className="italic">{proposal.identitas}</p>}
-                  {proposal.diri.map((d) => <Baris key={d.label} label={d.label} isi={d.isi} />)}
-                </Bagian>
-              )}
+              {diri.length > 0 && <Bagian judul={T.bagian.diri}>{diri.map((d) => <Baris key={d.label} label={d.label} isi={d.isi} />)}</Bagian>}
 
               {(proposal.bekal.kompetensi.length > 0 || proposal.bekal.alasan || proposal.bekal.sering.length > 0) && (
                 <Bagian judul={T.bagian.bekal}>
@@ -227,57 +197,35 @@ export default function ProposalDiri() {
                   {proposal.arah.medan.length > 0 && <Baris label={L.medan} isi={proposal.arah.medan.join(", ")} />}
                   {proposal.arah.peran.length > 0 && <Baris label={L.peran} isi={proposal.arah.peran.join(", ")} />}
                   {proposal.arah.rumusan.map((r) => <Baris key={r.label} label={r.label} isi={r.isi} />)}
-                  <p className="text-sm text-muted-foreground">{T.bagian.arahCatatan}</p>
+                  <p className="text-base">{T.bagian.arahCatatan}</p>
                 </Bagian>
               )}
 
-              {proposal.langkah.length > 0 && (
-                <Bagian judul={T.bagian.langkah}>
-                  {proposal.langkah.map((l) => <Baris key={l.label} label={l.label} isi={l.isi} />)}
-                </Bagian>
-              )}
+              {proposal.langkah.length > 0 && <Bagian judul={T.bagian.langkah}>{proposal.langkah.map((l) => <Baris key={l.label} label={l.label} isi={l.isi} />)}</Bagian>}
 
-              {proposal.tanya && (
-                <Bagian judul={T.bagian.bicara}>
-                  <p>{proposal.tanya}</p>
-                </Bagian>
-              )}
+              {proposal.tangga.length > 0 && <Bagian judul={TEKS_TANGGA.proposalJudul}><Jalan isi={proposal.tangga} /></Bagian>}
 
-              <section className="mt-10 rounded-md bg-[hsl(var(--bg-scholarly))] px-5 py-5 print:break-inside-avoid">
-                <h2 className="font-[Outfit] text-base font-semibold text-[hsl(var(--ink-deep))]">{U.judul}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--ink-deep))]/80">{U.isi}</p>
-                <ol role="list" className="mt-2 list-decimal space-y-1 pl-5 text-sm text-[hsl(var(--ink-deep))]/80">
-                  {U.pertanyaan.map((q) => <li key={q}>{q}</li>)}
-                </ol>
-              </section>
+              {proposal.tanya && <Bagian judul={T.bagian.bicara}><Tulisan isi={proposal.tanya} /></Bagian>}
+
+              <section className="rounded-[22px] bg-[#fff3cf] p-5 print:break-inside-avoid"><h2 className="text-lg font-semibold">{U.judul}</h2><p className="mt-1.5 text-lg leading-snug">{U.isi}</p><ol className="mt-2 list-decimal space-y-1.5 pl-5 text-lg leading-snug">{U.pertanyaan.map((q) => <li key={q}>{q}</li>)}</ol></section>
+              </div>
             </article>
 
-            <section className="mx-auto mt-8 flex flex-col gap-3 print:hidden">
+            <section className="mt-6 print:hidden">
               {usang}
-              <Button asChild size="lg" className="w-full sm:w-auto sm:self-center">
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("proposal_diri_bagikan", { method: "wa" })}>
-                  <MessageCircle className="mr-2 h-4 w-4" /> {T.tombol.wa}
-                </a>
-              </Button>
-              {tautan.bk && untukOrangTua && (
-                <Button asChild variant="outline" className="w-full sm:w-auto sm:self-center">
-                  <a href={waBk} target="_blank" rel="noopener noreferrer" onClick={() => track("proposal_diri_bagikan", { method: "wa", persona: "bk" })}>
-                    <MessageCircle className="mr-2 h-4 w-4" /> {TL.mintaBk}
-                  </a>
-                </Button>
-              )}
-              <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
-                <Button variant="outline" onClick={salin}>
-                  <Copy className="mr-2 h-4 w-4" /> {T.tombol.salin}
-                </Button>
-                <Button variant="outline" onClick={() => { track("proposal_diri_bagikan", { method: "cetak" }); window.print(); }}>
-                  <Printer className="mr-2 h-4 w-4" /> {T.tombol.cetak}
-                </Button>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <a href={waUrl} target="_blank" rel="noopener noreferrer" className={cn(utama, "inline-flex w-full items-center justify-center gap-2 md:w-auto")} onClick={() => track("proposal_diri_bagikan", { method: "wa" })}><MessageCircle aria-hidden className="h-5 w-5" />{T.tombol.wa}</a>
+                {tautan.bk && untukOrangTua && <a href={waBk} target="_blank" rel="noopener noreferrer" className={cn(kecil, "inline-flex items-center gap-2")} onClick={() => track("proposal_diri_bagikan", { method: "wa", persona: "bk" })}><MessageCircle aria-hidden className="h-5 w-5" />{TL.mintaBk}</a>}
+                <button type="button" className={cn(kecil, "inline-flex items-center gap-2")} onClick={salin}><Copy aria-hidden className="h-5 w-5" />{T.tombol.salin}</button>
+                <button type="button" className={cn(kecil, "inline-flex items-center gap-2")} onClick={() => { track("proposal_diri_bagikan", { method: "cetak" }); window.print(); }}><Printer aria-hidden className="h-5 w-5" />{T.tombol.cetak}</button>
               </div>
+              <div className="mt-2 flex flex-wrap gap-x-6">{tautan[pembaca] && <Link to={`/lembar#${tautan[pembaca].split("#")[1]}`} className={garis}>{untukOrangTua ? T.lihat : T.lihatUmum}</Link>}{proposal.lembar && <Link to="/jalan-bakti" className={garis}>{T.ubahLembar}</Link>}</div>
             </section>
+            {kurang.length > 0 && <section className="mt-10 print:hidden"><h2 className={cn(tegas, "text-3xl leading-none")}>{T.kuat.judul}</h2><ul className="mt-3 divide-y-2 divide-[#22304a]/15">{kurang.map((k) => <li key={k}><Link to={T.kuat.butir[k][2]} className="block py-3 hover:bg-[#fff3cf]"><span className="block text-lg font-semibold underline underline-offset-4">{T.kuat.butir[k][0]}</span><span className="block text-lg leading-snug">{T.kuat.butir[k][1]}</span></Link></li>)}</ul></section>}
+            {untukOrangTua && <div className="mt-12"><LatihanBicara /></div>}
             <section className="mt-10 border-t border-border pt-8 print:hidden" data-uji="jawaban">
-              <h2 className="font-[Outfit] text-lg font-semibold text-[hsl(var(--ink-deep))]">{TL.judulTanggapan}</h2>
-              {balasan.length === 0 && <p className="mt-2 text-[15px] text-muted-foreground">{TL.belumAda}</p>}
+              <h2 className={cn(tegas, "text-3xl leading-none")}>{TL.judulTanggapan}</h2>
+              {balasan.length === 0 && <p className="mt-2 text-lg leading-snug">{TL.belumAda}</p>}
               {balasan.map((j) => (
                 <div key={j.id} className="mt-4 rounded-md border border-border/60 bg-white px-5 py-6">
                   <h3 className="mb-4 font-semibold">{TL.jawabanDari(j.n)}. {TL.sikapSiswa[j.s]}</h3>
@@ -294,7 +242,6 @@ export default function ProposalDiri() {
                 </Button>
               </section>
             )}
-            {proposal.lembar && <div className="mt-10">{isian}</div>}
           </>
         )}
       </main>

@@ -73,7 +73,9 @@ export const ALUR_KOSONG: Alur = {
 export const LEMBAR_KOSONG: Lembar = { kulihat: "", kupunya: "", kubangun: "", menghidupi: "", mingguini: "", khawatir: "", minta: "" };
 
 /** Yang diserahkan halaman selain isi Alur: contoh masalah yang ditandai, siapa yang ditandai, bekal dari Kenali Dirimu, langkah. */
-export type Sekitar = { tantangan: string[]; subPicks: string[]; siapa: string[]; kenali: string[]; langkah: string };
+export type Sekitar = { tantangan: string[]; subPicks: string[]; siapa: string[]; kenali: string[]; langkah: string;
+  /** Puncak dan anak tangganya sekarang, bila ia sudah memilihnya di Tangga. */
+  puncak?: string };
 
 const gabung = (...x: Array<string | string[]>) => x.flat().map((s) => s.trim()).filter(Boolean).join("; ");
 
@@ -88,6 +90,8 @@ export function ceritaUntukAI(a: Alur, s: Sekitar) {
     keadaan: gabung(a.keadaan, a.keadaanLain),
     dicoba: a.dicoba ? [a.dijawab && `Langkahnya: ${a.dijawab}`, `Ceritanya: ${a.dicoba}`].filter(Boolean).join(" ") : "",
     angka: a.angka,
+    // Hanya ada bila dipilih, supaya sidik cerita lama tetap sama.
+    ...(s.puncak ? { puncak: s.puncak } : {}),
   };
 }
 
@@ -103,7 +107,7 @@ export type JawabanAI<H> = ({ hasil: H } | { distress: TingkatDistress } | { gal
 
 export type JenisSaran = "gagasan" | "jalan" | "hidup" | "lembar";
 
-async function minta<H>(langkah: JenisSaran, isi: Record<string, unknown>, tulisan: string[]): Promise<JawabanAI<H>> {
+async function minta<H>(langkah: JenisSaran | "kampung" | "tangga", isi: Record<string, unknown>, tulisan: string[]): Promise<JawabanAI<H>> {
   try {
     const { data, error } = await supabase.functions.invoke("susun-jalan", { body: { langkah, ...isi } });
     const berhenti = hanyaPertolongan(data);
@@ -175,3 +179,9 @@ export const lembarBerisi = (l: unknown): l is Lembar =>
 /** Rumusan pengguna ikut ke Sintesis bersama peran yang ia telusuri. */
 export const denganRumusan = (roles: string[] | undefined, rumusan: string | undefined): string[] =>
   [...(roles ?? []), ...(rumusan?.trim() ? [`${T.gagasan.rumusanLabel}: ${rumusan.trim()}`] : [])];
+
+export interface JalanKampung { minggu: string; tahun: string; sepuluh: string; rupa: string }
+/** Satu orang di kampung dan satu kalimat siswa, disambungkan menjadi jalan miliknya. */
+export interface AnakTanggaku { bangun: string; belajar: string[]; ulang: string }
+export const mintaTangga = (x: { puncak: string; tangga: string[]; lihat: string; punya: string; keadaan: string; tempat: string }) => minta<{ anak: AnakTanggaku[] }>("tangga", x, [x.lihat, x.punya, x.puncak]);
+export const mintaKampung = (x: { tempat: string; lihat: string; punya: string; angka: string[] }) => minta<JalanKampung>("kampung", x, [x.lihat, x.punya]);

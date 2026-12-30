@@ -1,5 +1,6 @@
 // Lima langkah satu alur Jalan Bakti. Tiap langkah memakai hasil langkah sebelumnya dan bisa dilewati dengan menulis sendiri
 // bila saran AI gagal. Teks: src/data/alurBaktiContent.ts. Data dan permintaan: src/lib/alurBakti.ts.
+import { TEKS_TANGGA } from "@/data/tanggaContent";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
@@ -233,6 +234,7 @@ export function LangkahMenghidupi({ a, ubah, saran, saranHidup }: { a: Alur; uba
                 </li>
               ))}
             </ol>
+            <Link to="/tangga" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{TEKS_TANGGA.dariJalan}</Link>
           </section>
           {j.berat.tantangan && (
             <section className={cn(kartu, "space-y-2")}><Sub>{H.berat}</Sub><p className={isi}>{j.berat.tantangan}</p><p className={isi}>{j.berat.akali}</p></section>

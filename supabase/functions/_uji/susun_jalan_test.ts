@@ -123,3 +123,18 @@ Deno.test("penyedia bergaya chat/completions: panggilan biasa dan beraliran", as
   const teks = await new Response((await aliranAI(cfg, p, { fetchFn: alir })).aliran).text();
   assert(teks.includes('"Ha"') && teks.includes('"lo"'));
 });
+
+const ANAK = [1, 2, 3, 4, 5].map((ke) => ({ t: "anak", ke, bangun: `Karya ${ke}`, belajar: ["a", "b", "c"], ulang: "latih satu hal." }));
+const isiTangga = { langkah: "tangga", puncak: "Kuliah di luar negeri. Ia kelas 10.", tangga: ["satu", "dua", "tiga", "empat", "lima"], lihat: "Tomat dibuang waktu panen.", punya: "Bisa jualan" };
+Deno.test("tangga: puncak, tangga umum, dan cerita sampai ke model; lima anak tangga kembali berurutan", async () => {
+  jawaban = [[...ANAK].reverse().map((x) => JSON.stringify(x)).join("\n")];
+  const { status, d } = await minta(isiTangga);
+  assertEquals([status, d.anak.length, d.anak[0].bangun, d.anak[0].ulang], [200, 5, "Karya 1", "latih satu hal"]);
+  const p = badan[0].messages[0].content;
+  assert(p.includes("Kuliah di luar negeri") && p.includes("5. lima") && p.includes("Tomat dibuang"));
+});
+Deno.test("tangga: tanpa puncak model tidak dipanggil; anak tangga yang kurang diminta sekali lagi", async () => {
+  assertEquals((await minta({ ...isiTangga, puncak: "" })).status, 400);
+  jawaban = [ANAK.slice(0, 3).map((x) => JSON.stringify(x)).join("\n"), ANAK.map((x) => JSON.stringify(x)).join("\n")];
+  assertEquals((await minta(isiTangga)).d.anak.length, 5);
+});

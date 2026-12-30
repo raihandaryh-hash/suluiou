@@ -73,7 +73,8 @@ export function tulisPerangkat<T>(nama: string, pemilik: string, data: T) {
 // Kunci Sulu lain yang memuat data pengguna di perangkat (pemeriksa kode 2a, S1).
 const KUNCI_SULU_LAIN = ['sulu.studentSession.v1', 'sulu.assessmentComplete.v1', 'jalan_bakti_v1', 'sulu_phase2a', 'sulu_phase2b',
   'sulu_phase4_sintesis', 'sulu_phase5_action_plan', 'sulu_notes_v1', 'sulu_scratchpad_v1', 'kd_session_id', 'sulu.pendingClaim.v1',
-  'sulu_insight_persona', 'sulu.analytics.hari.v1', 'sulu_kisah_v1', 'sulu_obor_v1', 'sulu_jawaban_v1', 'sulu_obor_bibit'];
+  'sulu_insight_persona', 'sulu.analytics.hari.v1', 'sulu_kisah_v1', 'sulu_obor_v1', 'sulu_jawaban_v1', 'sulu_obor_bibit',
+  'sulu_trik', 'sulu_jejak_menara', 'sulu_aku', 'sulu_seratus', 'sulu_kakak_v1', 'sulu_kelas_kampung', 'sulu_tahun_guru', 'sulu_nyala', 'sulu_tebak'];
 
 /** Tombol "Hapus dari perangkat ini" (C.7): semua data Sulu mode perangkat ikut terhapus. */
 export function hapusSemuaDariPerangkat() {

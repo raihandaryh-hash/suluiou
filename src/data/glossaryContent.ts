@@ -28,7 +28,7 @@ export interface GlossaryCategory {
 
 export const glossaryIntro = {
   title: "Kamus Istilah",
-  subtitle: "Kata-kata ekonomi dan dunia kerja yang sering kamu dengar — dijelaskan apa adanya, dengan apa yang sedang terjadi dan apa artinya buat kamu.",
+  subtitle: "Kata-kata ekonomi dan dunia kerja yang sering kamu dengar, dijelaskan apa adanya, dengan apa yang sedang terjadi dan apa artinya buat kamu.",
   note: "Semua istilah di sini sudah terjadi atau sedang terjadi, dengan dokumentasi yang bisa diverifikasi.",
 };
 

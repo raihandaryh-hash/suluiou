@@ -11,6 +11,15 @@
 
 export const proposalDiriContent = {
   kicker: "Proposal Diri",
+  kepala: "Tunjukkan jalanmu", kepalaIsi: "Satu lembar untuk Ayah dan Ibu, disusun dari yang sudah kamu tulis dan kerjakan. Lengkapi dua kalimat ini, lalu kirim.", kepalaIsiUmum: "Satu lembar untuk orang yang ingin kamu ajak bicara, disusun dari yang sudah kamu tulis dan kerjakan. Lengkapi dua kalimat ini, lalu kirim.",
+  tanpaKalimat: "Ini jalan yang sedang kurintis", lihat: "Lihat seperti orang tuamu melihatnya", lihatUmum: "Lihat seperti pembacanya melihat",
+  kuat: { judul: "Supaya lebih meyakinkan", butir: {
+    bukti: ["Kerjakan satu kebaikan dulu", "Orang tua lebih percaya yang sudah kamu kerjakan. Satu saja cukup.", "/obor"],
+    kata: ["Tanya satu orang tentang kelebihanmu", "Jawabannya muncul di lembar ini, dengan namanya.", "/kenali-dirimu#cermin"],
+    lembar: ["Tulis rencananya di Jalan Bakti", "Termasuk bagian yang paling sering ditanya: dari mana hidupnya.", "/jalan-bakti"],
+    rantai: ["Mulai tiga puluh hari", "Tiap hari yang kamu kerjakan ikut tercatat di sini.", "/rencana-aksi"],
+    tangga: ["Tunjukkan sejauh apa jalanmu bisa sampai", "Puncaknya, dan apa yang kamu bangun semester ini untuk ke sana.", "/tangga"],
+  } as Record<"bukti" | "kata" | "lembar" | "rantai" | "tangga", [string, string, string]> },
   judul: "Proposal untuk Ayah dan Ibu",
   // Peran selain siswa (INTENT_KANON butir 8): pembaca = siapa pun yang ingin diajak bicara.
   judulUmum: "Proposal Diri untuk orang yang ingin kuajak bicara",

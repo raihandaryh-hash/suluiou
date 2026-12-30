@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SUKA, URUTAN, WAJAH, type IdSuka } from "@/data/seratusContent";
+import { PPKS, SUKA, URUTAN, WAJAH, type IdSuka } from "@/data/seratusContent";
 import { NODES } from "@/data/skillMapContent";
 import { jalanBaktiContent as JB } from "@/data/jalanBaktiContent";
 import { angka, cari, namaTempat, sampaiKe, sebut, susunLayar, type Data, type Desa } from "@/lib/seratus";
@@ -29,11 +29,22 @@ describe("seratus cahaya", () => {
     expect(94 + (48 * b.readUInt16LE(i * 2)) / 65535).toBeCloseTo(107.6, 0); expect(-12 + (19 * b.readUInt16LE(2 * (n + i))) / 65535).toBeCloseTo(-6.9, 0);
   });
   it("pencarian mendahulukan yang berawalan sama", () => { expect(cari(Object.values(D.kab), (x) => x[0], "karawang")[0][0]).toBe("Kab. Karawang"); expect(namaTempat(D, { kode: "3273" })).toBe("Kota Bandung"); });
+  it("ke-26 kelompok PPKS masing-masing punya satu tempat, dan tiap warga baru terjangkau dari sana", () => { const K = PPKS.flatMap((x) => x.isi); expect([...K].sort()).toEqual([...JB.lensaKepedulian.tier2Kategori].sort()); expect(new Set(K).size).toBe(26); for (const w of ["jalanan", "korban", "pulang"] as const) expect(PPKS.some((x) => x.w.includes(w))).toBe(true); });
   it("tiap orang tersambung ke Jalan Bakti dan Peta Keterampilan", () => {
     const sub = new Set<string>(JB.klaster.flatMap((k) => k.subTantangan.map((x) => x.id as string))), id = new Set(NODES.map((n) => n.id)), tag = new Set<string>(JB.sdg.items.map((x) => x.id as string));
     const peduli = new Set<string>([...JB.lensaKepedulian.tier1Items, ...JB.lensaKepedulian.tier2Wajah].map((x) => x.id as string));
     for (const w of Object.values(WAJAH)) { w.sub.forEach((x) => expect(sub.has(x), x).toBe(true)); w.peduli.forEach((x) => expect(peduli.has(x), x).toBe(true)); w.tag.forEach((x) => expect(tag.has(x), x).toBe(true)); expect(Object.keys(w.ide).sort()).toEqual(Object.keys(SUKA).sort()); }
     for (const s of Object.keys(SUKA) as IdSuka[]) SUKA[s].peta.forEach((x) => expect(id.has(x), x).toBe(true));
     expect(sampaiKe("empati")).toHaveLength(3); expect(new Set(sampaiKe("empati").map((x) => x.w)).size).toBe(3); expect(sampaiKe("klerikal")).toEqual([]);
+  });
+});
+
+describe("kampung 100 orang", () => {
+  it("tiap hal punya warga, ucapan, dan jumlahnya masuk akal", async () => {
+    const { UCAP, SETAHUN } = await import("@/data/kampungContent"), { hitungWarga } = await import("@/lib/seratus"), { SUKA, URUTAN } = await import("@/data/seratusContent"), { readFileSync } = await import("node:fs");
+    const D = JSON.parse(readFileSync("public/data/seratus/kab.json", "utf8"));
+    for (const w of URUTAN) expect(UCAP[w]).toBeTruthy();
+    for (const s of Object.keys(SUKA)) expect(SETAHUN[s as keyof typeof SETAHUN]).toBeTruthy();
+    for (const kode of Object.keys(D.kab)) { const h = hitungWarga(D, { kode }); for (const w of URUTAN) { expect(Number.isFinite(h.warga[w])).toBe(true); expect(h.warga[w]).toBeGreaterThan(0); expect(h.warga[w]).toBeLessThanOrEqual(100); } }
   });
 });

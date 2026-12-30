@@ -1,3 +1,4 @@
+import { Ujung } from "@/components/pendamping/Ujung";
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
@@ -209,7 +210,7 @@ const Programs = () => {
                 )}
 
                 {p.deadline && (
-                  <p className="text-xs text-ink-muted/80 mb-4">
+                  <p className="text-xs text-ink-muted mb-4">
                     {p.deadline}
                   </p>
                 )}
@@ -236,10 +237,11 @@ const Programs = () => {
         </div>
       </section>
 
+      <div className="mx-auto max-w-3xl px-6 pb-12"><Ujung di="program" /></div>
       {/* Footer Note */}
       <section className="pb-12 px-6">
         <div className="container mx-auto max-w-3xl text-center">
-          <p className="text-xs text-ink-muted/70">
+          <p className="text-xs text-ink-muted">
             Informasi di halaman ini diperbarui per Juni 2026. Selalu cek website resmi masing-masing program untuk jadwal terkini.
           </p>
         </div>

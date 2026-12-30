@@ -1,4 +1,6 @@
 // Halaman orang tua: apa yang sedang dihadapi anak menurut kelas dan tanggalnya, dan cara membicarakannya. Tanpa akun.
+import { TEKS_TUMBUH as TU } from "@/data/tumbuhContent";
+import { TEKS_TIRAI as TT } from "@/data/tiraiContent";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { TEKS_GURU, TEKS_ORTU as T } from "@/data/pendampingContent";
@@ -7,6 +9,7 @@ import { TEKS_PANGGIL as TP } from "@/data/kisahContent";
 import { Button } from "@/components/ui/button";
 import { KAL, hariIni } from "@/lib/penanggalan";
 import { KELAS, momenKini, tgl, type Kelas, type Momen } from "@/lib/bahanBK";
+import { catatTanda } from "@/lib/menara";
 import { track } from "@/lib/track";
 import { Bagian, Bingkai, Isi, Judul, Pilih, waBagi } from "@/components/pendamping/bagian";
 import PanduanBicara from "@/components/pendamping/PanduanBicara";
@@ -26,7 +29,7 @@ export default function OrangTua() {
     <Bingkai>
       <Judul sub={T.pengantar}>{T.judul}</Judul>
       <h2 className="mb-3 font-semibold">{T.kelas}</h2>
-      <Pilih label={T.kelas} opsi={KELAS.map((v) => ({ v: v as Kelas | 0, label: `Kelas ${v}` }))} nilai={[K]} onUbah={(v) => { setK(v); try { localStorage.setItem(kunci, String(v)); } catch { /* abaikan */ } }} />
+      <Pilih label={T.kelas} opsi={KELAS.map((v) => ({ v: v as Kelas | 0, label: `Kelas ${v}` }))} nilai={[K]} onUbah={(v) => { setK(v); catatTanda("momen"); try { localStorage.setItem(kunci, String(v)); } catch { /* abaikan */ } }} />
       {m && (
         <div className="mt-6 space-y-5 rounded-lg border border-border bg-white px-5 py-7 md:px-9">
           <div><h2 className="font-heading text-xl font-semibold">{m.n}</h2>
@@ -39,6 +42,8 @@ export default function OrangTua() {
         </div>
       )}
       <Bagian judul={T.bicara} ajak={T.bicaraAjak} id="bicara"><PanduanBicara untuk="ortu" /></Bagian>
+      <Bagian judul={TU.dariOrtu} ajak={TU.dariGuruIsi} id="tumbuh"><Button asChild size="lg"><Link to="/tumbuh">{TU.dariGuruTombol}</Link></Button></Bagian>
+      <Bagian judul={TT.judul} ajak={TT.dewasaIsi} id="tirai"><Button asChild size="lg"><Link to="/tirai">{TT.tarik}</Link></Button></Bagian>
       <Bagian judul={TP.guruJudul} ajak={TP.guruAjak} id="panggil"><Button asChild size="lg"><Link to="/panggil">{TP.guruTombol}</Link></Button></Bagian>
       <Bagian judul={T.lembar} id="lembar"><p className="leading-relaxed">{T.lembarIsi}</p>
         <a className="inline-block py-1 font-medium text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer" href={waBagi(`${T.ajakPesan}\n${alamatSitus("/jalan-bakti")}`)}>{T.ajak}</a></Bagian>

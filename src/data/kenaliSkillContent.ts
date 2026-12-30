@@ -12,11 +12,8 @@ export type Pengalaman = "belum_pernah" | "sesekali" | "sering";
 export const PILIHAN_PENGALAMAN: { value: Pengalaman; label: string }[] = [
   { value: "belum_pernah", label: "Belum pernah" },
   { value: "sesekali", label: "Pernah, sesekali" },
-  { value: "sering", label: "Sering saya praktikkan" },
+  { value: "sering", label: "Sering" },
 ];
-
-export const pengantarKompetensi =
-  "Tujuh kompetensi berikut adalah bekal yang relevan di dunia kerja masa kini. Kamu tidak perlu menguasai semuanya sekarang. Untuk tiap kompetensi, ingat-ingat seberapa sering kamu benar-benar mempraktikkannya: di kelas, di rumah, di organisasi, atau saat membantu orang. Ini bukan ujian dan bukan penilaian kemampuan, hanya catatan pengalaman supaya kamu tahu dari mana bisa mulai.";
 
 // Untuk pengguna yang pernah mengisi skala lama (ratings) tetapi belum mengisi catatan pengalaman.
 export const catatanSkalaBaru =

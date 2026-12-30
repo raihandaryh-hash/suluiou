@@ -1,6 +1,11 @@
+import { TEKS_TUMBUH } from "@/data/tumbuhContent";
+import { TEKS_LANGKAHKU as TL } from "@/data/langkahkuContent";
+import { pernahDiSini } from "@/lib/jejak";
+import type { Bacaan } from "@/lib/langkahku";
 import { TEKS_KISAH } from "@/data/kisahContent";
-import { useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { TEKS_TEDUH } from "@/data/teduhContent";
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Nusantara } from '@/components/pendamping/Nusantara';
 import { TEKS_BERANDA as B } from '@/data/cahayaContent';
@@ -13,10 +18,24 @@ import {
 } from '@/components/ui/dialog';
 import { mukadimahContent as M } from '@/data/mukadimahContent';
 import { useAuth } from '@/hooks/useAuth';
+import { bacaTempat } from '@/lib/tempat';
+import { KAMPUNG } from '@/data/kampungContent';
+
+// Orang baru tidak perlu mengunduh pembaca catatan.
+const LangkahKu = lazy(() => import('@/components/pendamping/LangkahKu').then((m) => ({ default: m.LangkahKu })));
 
 const Hero = () => {
   const [open, setOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  const [tempat] = useState(bacaTempat);
+  // Orang yang kembali disambut dengan satu langkah, dibaca dari catatannya sendiri. Orang baru melihat pembuka biasa.
+  const [x, setX] = useState<Bacaan | null>(null), [baca, setBaca] = useState(pernahDiSini), uid = user?.id ?? null;
+  useEffect(() => {
+    if (loading) return; let hidup = true;
+    if (!uid && !pernahDiSini()) { setX(null); setBaca(false); return; }
+void import('@/lib/bacaanKu').then(({ bacaanKu }) => bacaanKu(uid)).then((b) => { if (hidup) setX(b); }).catch(() => undefined).finally(() => { if (hidup) setBaca(false); });
+    return () => { hidup = false; };
+  }, [uid, loading]);
   const tautan = 'inline-flex min-h-11 items-center text-base text-white/85 underline underline-offset-4 hover:text-white';
 
   return (
@@ -30,13 +49,15 @@ const Hero = () => {
         </header>
         <Nusantara layang label={B.labelPeta} className="relative min-h-[34svh] flex-1" />
         <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 pb-10">
-          <h1 className="max-w-[17ch] font-tegas text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.015em] [font-stretch:80%] [text-wrap:balance] md:text-7xl">{M.hook}</h1>
-          <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/85">{B.langit} {B.rumah}</p>
+          <div className={baca ? 'invisible' : 'duration-300 animate-in fade-in motion-reduce:animate-none'}>
+          <h1 className={`max-w-[17ch] font-tegas font-extrabold leading-[1.02] tracking-[-0.015em] [font-stretch:80%] [text-wrap:balance] ${x ? 'text-[2.2rem] md:text-6xl' : 'text-[2.6rem] md:text-7xl'}`}>{x ? (x.anda ? TL.haloAnda : x.lama ? TL.lama : TL.halo) : M.hook}</h1>
+          {x ? <div className="mt-6"><Suspense fallback={<div className="min-h-[15rem]" />}><LangkahKu x={x} /></Suspense></div> : <><p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/85">{B.langit} {B.rumah}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link to={M.ctaTo} className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] bg-[hsl(var(--torch-gold))] px-6 text-lg font-semibold text-[hsl(var(--ink-deep))] hover:bg-[#f3c65e]">{M.ctaLabel}<ArrowRight aria-hidden /></Link>
-            <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{B.cari}<ArrowRight aria-hidden /></Link>
+            <Link to="/seratus" className="flex min-h-[58px] items-center justify-between gap-8 rounded-[3px] border border-white/50 px-6 text-lg font-semibold hover:bg-white/10">{tempat ? KAMPUNG.pulang(tempat.desa?.[0]) : B.cari}<ArrowRight aria-hidden /></Link>
+          </div></>}
+          <p className="mt-3 flex flex-wrap gap-x-6">{x && <><Link to="/seratus" className={tautan}>{tempat ? KAMPUNG.pulang(tempat.desa?.[0]) : B.cari}</Link><Link to={M.ctaTo} className={tautan}>{TL.awal}</Link></>}<Link to="/cahaya" className={tautan}>{B.peta}</Link><Link to="/teduh" className={tautan}>{TEKS_TEDUH.ajak}</Link>{!user && <Link to="/kisah" className={tautan}>{TEKS_KISAH.berandaAjak}</Link>}</p>
           </div>
-          <p className="mt-3 flex flex-wrap gap-x-6"><Link to="/cahaya" className={tautan}>{B.peta}</Link>{!user && <Link to="/kisah" className={tautan}>{TEKS_KISAH.berandaAjak}</Link>}</p>
         </div>
       </section>
       <section className="mx-auto max-w-[680px] px-6 pb-20 pt-10">
@@ -85,7 +106,7 @@ const Hero = () => {
               </DialogContent>
             </Dialog>
         </div>
-        <p className="mt-6 border-t border-white/20 pt-6 text-base text-white/85">Mendampingi siswa? <Link to="/guru-bk" className="underline underline-offset-4">Guru BK</Link> atau <Link to="/orang-tua" className="underline underline-offset-4">orang tua</Link>. Mau lihat datanya? <Link to="/insight" className="underline underline-offset-4">Dunia kerja sekarang</Link>.</p>
+        <p className="mt-6 border-t border-white/20 pt-6 text-base text-white/85">Mendampingi siswa? <Link to="/guru-bk" className="underline underline-offset-4">Guru BK</Link>, <Link to="/kakak" className="underline underline-offset-4">pendamping satu kelas</Link>, <Link to="/tumbuh" className="underline underline-offset-4">{TEKS_TUMBUH.beranda}</Link>, atau <Link to="/orang-tua" className="underline underline-offset-4">orang tua</Link>. Mau lihat data dan penelitiannya? <Link to="/baca" className="underline underline-offset-4">Rumah baca</Link>.</p>
       </section>
     </div>
   );

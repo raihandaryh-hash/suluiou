@@ -30,6 +30,9 @@ import type { TingkatDistress } from "@/lib/distress";
 import { JEDA_SIMPAN_MS, type StatusSimpan } from "@/hooks/useSimpanOtomatis";
 import { LayarMuat, TandaSimpan } from "@/components/SimpanOtomatis";
 import { bacaDraf, bacaFase, bolehSimpan, simpanFase, tandaiTamu, tulisDraf } from "@/lib/perangkat";
+import { hariIni } from "@/lib/penanggalan";
+import type { Isian } from "@/lib/rencana30";
+import { puncakUntukAI } from "@/lib/tangga";
 import { bekalKenali, muatPerjalanan, pembacaOrangTua } from "@/lib/proposalDiri";
 import { LS_BIBIT } from "@/lib/obor";
 import { cn } from "@/lib/utils";
@@ -148,7 +151,7 @@ function Penunjuk({ kini, terjauh, onPilih }: { kini: LangkahAlur; terjauh: Lang
                     ? "border-[hsl(var(--torch-gold))] bg-[hsl(var(--torch-gold))] font-semibold text-[hsl(var(--ink-deep))]"
                     : s <= terjauh
                       ? "border-[hsl(var(--torch-gold))]/60 text-foreground"
-                      : "border-border text-muted-foreground/60",
+                      : "border-border text-muted-foreground",
                 )}
               >
                 {s < terjauh && s !== kini ? <Check className="h-3.5 w-3.5" aria-hidden /> : s}
@@ -172,7 +175,7 @@ export default function JalanBakti() {
   const [muat, setMuat] = useState<"sedang" | "siap" | "gagal">("sedang");
   const [ulangMuat, setUlangMuat] = useState(0);
   const [simpanan, setSimpanan] = useState<StatusSimpan>("");
-  const [kenali, setKenali] = useState<string[]>([]);
+  const [kenali, setKenali] = useState<string[]>([]), [puncak, setPuncak] = useState("");
   const [distress, setDistress] = useState<TingkatDistress | null>(null);
   const [tanyaKembali, setTanyaKembali] = useState(false);
   const [minta, setMinta] = useState<Record<JenisSaran, Permintaan>>({ gagasan: SIAP, jalan: SIAP, hidup: SIAP, lembar: SIAP });
@@ -259,7 +262,7 @@ export default function JalanBakti() {
         if (aktif) setMuat("gagal");
       }
     })();
-    muatPerjalanan(uid).then((m) => { if (aktif) setKenali(bekalKenali(m)); }).catch(() => { /* bekal tetap bisa ditulis sendiri */ });
+    muatPerjalanan(uid).then((m) => { if (aktif) { setKenali(bekalKenali(m)); setPuncak(puncakUntukAI(m.r as Isian, hariIni())); } }).catch(() => { /* bekal tetap bisa ditulis sendiri */ });
     return () => { aktif = false; };
   // Muat per akun, bukan per objek user (TOKEN_REFRESHED membuat objek baru).
   }, [uid, authLoading, ulangMuat]);
@@ -369,7 +372,8 @@ export default function JalanBakti() {
     siapa: [...C.lensaKepedulian.tier1Items, ...C.lensaKepedulian.tier2Wajah].filter((x) => p.peduliPicks.includes(x.id)).map((x) => x.label),
     kenali,
     langkah: p.langkah,
-  }), [kenali]);
+    puncak,
+  }), [kenali, puncak]);
   const sekitar = useMemo(() => sekitarDari(d), [sekitarDari, d]);
 
   async function saran<H>(jenis: JenisSaran, tanya: (a: Alur, s: Sekitar) => Promise<JawabanAI<H>>, pakai: (h: H, bahan: JBData) => void) {

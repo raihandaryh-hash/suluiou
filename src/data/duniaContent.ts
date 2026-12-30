@@ -1,0 +1,23 @@
+// Teks dunia kampung. Percakapan antarpemain hanya dari daftar, supaya aman untuk anak; bicara bebasnya langsung di kelas.
+import type { Bahan, IdTugas } from "@/dunia/aturan";
+import type { Rupa } from "@/kampung/rupa";
+export const NAMA_BAHAN: Record<Bahan, string> = { kayu: "kayu", batu: "batu", buku: "buku", sayur: "sayur", sampah: "sampah", bibit: "bibit", tiang: "tiang lampu" };
+export const TEKS_TUGAS: Record<IdTugas, { judul: string; isi: string; jadi: string; dekat: string }> = {
+  jembatan: { judul: "Jembatan yang putus", isi: "Rumah Bu Lilis di seberang. Sejak jembatannya putus, nggak ada yang mampir.", jadi: "Jembatannya bisa dilewati lagi. Di seberang ternyata ada tumpukan batu.", dekat: "nyata, di dekat rumahmu, jalan mana yang bikin orang terputus?" },
+  sumur: { judul: "Sumur buat Ratih", isi: "Ratih mengambil air dua kali sebelum sekolah.", jadi: "Ratih punya waktu lagi. Dia mengeluarkan buku yang lama disimpannya.", dekat: "nyata, siapa yang tiap hari mengambil air atau mengantre air?" },
+  baca: { judul: "Rak buku di teras Pak Sastra", isi: "Dia dulu guru. Terasnya kosong.", jadi: "Sore ini ada enam anak di terasnya. Bapak-bapak ikut membawakan kayu.", dekat: "nyata, orang tua mana yang ceritanya belum pernah kamu dengar?" },
+  dapur: { judul: "Dapur bareng buat Naya", isi: "Naya belum makan yang ada sayurnya minggu ini.", jadi: "Naya makan bareng lima anak lain. Kader posyandu memberi bibit.", dekat: "nyata, anak kecil mana yang sering jajan karena di rumah belum ada makanan?" },
+  sungai: { judul: "Sungai yang tersangkut", isi: "Sampahnya berhenti di tikungan. Kalau hujan, kampung ini kena duluan.", jadi: "Airnya lewat lagi. Ada yang mulai menanam sayur di tepinya.", dekat: "nyata, sampah di selokan dekat rumahmu berhenti di mana?" },
+  lampu: { judul: "Lampu di jalan gelap", isi: "Tiangnya berat. Kamu butuh satu orang lagi.", jadi: "Raka yang memasang kabelnya. Ternyata dia bisa. Dia mau ikut kerja lagi.", dekat: "nyata, jalan mana yang dihindari orang kalau malam?" },
+  teduh: { judul: "Lereng Pak Karno", isi: "Tiap hujan besar, tanahnya turun sedikit.", jadi: "Akarnya belum kuat, tapi sudah ada yang menahan. Dahan tuanya bisa dipakai.", dekat: "nyata, tempat mana yang selalu kena waktu hujan besar?" },
+};
+export const NAMA_RUPA: Record<Rupa, string> = { saung: "Saung", mural: "Mural", bengkel: "Bengkel", lapak: "Lapak", papan: "Papan info", kelas: "Kelas terbuka", kebun: "Kebun", panggung: "Panggung", sumur: "Sumur", perahu: "Perahu", pohon: "Pohon", lampu: "Lampu surya", bacaan: "Rak bacaan", dapur: "Dapur", lapangan: "Lapangan", klinik: "Klinik" };
+export const JULUKAN = ["Elang", "Rusa", "Kancil", "Merpati", "Harimau", "Lumba", "Kunang", "Jalak", "Badak", "Penyu", "Cendrawasih", "Kijang", "Anoa", "Tupai", "Camar", "Gajah", "Berang", "Murai", "Kakatua", "Landak", "Bangau", "Komodo", "Kepodang", "Belibis"];
+export const UCAPAN = ["Sini, bantu aku", "Aku ambil kayunya", "Dia dulu yang ditolong", "Kenapa dia dulu?", "Aku setuju", "Aku punya usul lain", "Kita bagi tugas", "Makasih, ya"];
+export const DUNIA = {
+  petunjuk: "Geser di mana saja untuk berjalan, atau ketuk tujuannya.", ambil: (b: string) => `Ambil ${b}`, taruh: (b: string) => `Taruh ${b}`, beri: (b: string) => `Pakai ${b} di sini`, bicara: "Ngobrol", masuk: "Masuk", berdua: "Butuh berdua. Panggil temanmu ke sini.", ajak: "Ajak Raka mengangkat", bangun: "Bangun sesuatu", tidur: "Tidur, sampai besok",
+  hari: (n: number) => `Hari ke-${n}`, sisa: (b: string, n: number) => `kurang ${n} ${b}`, daftar: "Yang butuh tangan", pilih: "Bahannya belum cukup buat semua orang. Siapa dulu?", semua: "Semuanya sudah kebagian. Sekarang bangun kampungnya sesukamu.",
+  pilihBangun: "Tiga kayu sudah terkumpul. Mau jadi apa?", bangunIsi: "Berdirinya persis di tempat kamu berdiri sekarang.", penuh: "Di sini terlalu dekat dengan yang lain. Geser sedikit, ya.", belumKayu: "Kumpulkan tiga kayu di satu tempat, lalu kamu bisa membangun apa saja di situ.",
+  bareng: "Main bareng", barengIsi: "Yang memakai kode sama masuk ke kampung yang sama. Ngobrolnya langsung saja di kelas.", kode: "Kode kampung", gabung: "Masuk", buat: "Buat kode baru", sendiri: "Main sendiri lagi", tersambung: (n: number) => (n ? `${n + 1} orang di kampung ini` : "Kamu yang pertama datang"), gagal: "Belum tersambung. Kamu tetap bisa main sendiri.", menyambung: "Menyambung…", tampilan: "Tampilanmu", panggil: "Kamu dipanggil", acak: "Ganti",
+  layar: "Lihat semua", dekatLagi: "Kembali ke aku", nyata: "Yang", tolongNyata: "Aku tahu orangnya", lanjut: "Lanjut main", ikut: "Yang kamu pilih duluan", putus: "Jembatannya putus. Cari kayu dulu.",
+};

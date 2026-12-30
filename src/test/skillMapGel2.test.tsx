@@ -60,8 +60,8 @@ describe("isi gelombang 2", () => {
   });
 });
 
-// Simpul di tampilan Peta adalah tombol absolut berid node-<id>; redup = opacity 0.25.
-const redup = (id: string) => (document.getElementById(`node-${id}`) as HTMLElement | null)?.style.opacity === "0.25";
+// Simpul di tampilan Peta adalah tombol absolut berid node-<id>; redup = opacity 0.4.
+const redup = (id: string) => (document.getElementById(`node-${id}`) as HTMLElement | null)?.style.opacity === "0.4";
 
 describe("tautan dalam ke peta", () => {
   beforeEach(() => {

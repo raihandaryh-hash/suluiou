@@ -1,4 +1,6 @@
 import { Toaster } from "@/components/ui/toaster";
+import { PulangKeKampung } from "@/components/pendamping/PulangKeKampung";
+import { KepalaJalan } from "@/jalan/KepalaJalan";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -10,9 +12,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { AssessmentProvider } from "@/context/AssessmentContext";
 import { captureClassCodeFromUrl } from "@/lib/pendingClassCode";
 import Index from "./pages/Index";
-import Mukadimah from "./pages/Mukadimah";
 import BilaTidakBaikBaikSaja from "./pages/BilaTidakBaikBaikSaja";
-import IzinOrangTua from "./pages/IzinOrangTua";
 import AppLayout from "./components/AppLayout";
 // /join route is legacy and now redirects to /profile — JoinClass page is no longer rendered.
 import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
@@ -76,12 +76,24 @@ const AdminBridge = lazyAman(() => import("./pages/AdminBridge"));
 const LembarDibaca = lazyAman(() => import("./pages/LembarDibaca"));
 const Jawaban = lazyAman(() => import("./pages/Jawaban"));
 const GuruBK = lazyAman(() => import("./pages/GuruBK"));
+const Mukadimah = lazyAman(() => import("./pages/Mukadimah"));
+const IzinOrangTua = lazyAman(() => import("./pages/IzinOrangTua"));
 const Obor = lazyAman(() => import("./pages/Obor"));
 const Kisah = lazyAman(() => import("./pages/Kisah"));
 const Seratus = lazyAman(() => import("./pages/Seratus"));
 const PetaCahaya = lazyAman(() => import("./pages/PetaCahaya"));
 const Bangun = lazyAman(() => import("./pages/Bangun"));
 const Panggil = lazyAman(() => import("./pages/Panggil"));
+const Baca = lazyAman(() => import("./pages/Baca"));
+const Jendela = lazyAman(() => import("./pages/Jendela"));
+const Bengkel = lazyAman(() => import("./pages/Bengkel"));
+const Orangku = lazyAman(() => import("./pages/Orangku"));
+const Berkas = lazyAman(() => import("./pages/Berkas"));
+const Teduh = lazyAman(() => import("./pages/Teduh"));
+const Tangga = lazyAman(() => import("./pages/Tangga"));
+const Tumbuh = lazyAman(() => import("./pages/Tumbuh"));
+const Kakak = lazyAman(() => import("./pages/Kakak"));
+const Tirai = lazyAman(() => import("./pages/Tirai"));
 const OrangTua = lazyAman(() => import("./pages/OrangTua"));
 const Login = lazyAman(() => import("./pages/Login"));
 
@@ -149,6 +161,8 @@ const App = () => {
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <PulangKeKampung />
+          <KepalaJalan />
           <PenjagaGagalMuat>
           <Suspense fallback={<MemuatHalaman />}>
           <Routes>
@@ -177,6 +191,18 @@ const App = () => {
             <Route path="/seratus" element={<Seratus />} />
             <Route path="/cahaya" element={<PetaCahaya />} />
             <Route path="/kisah" element={<Kisah />} />
+            <Route path="/jendela" element={<Jendela />} />
+            <Route path="/jendela/:id" element={<Jendela />} />
+            <Route path="/bengkel" element={<Bengkel />} />
+            <Route path="/orangku" element={<Orangku />} />
+            <Route path="/baca" element={<Baca />} />
+            <Route path="/baca/:w" element={<Berkas />} />
+            <Route path="/tirai" element={<Tirai />} />
+            <Route path="/tirai/:id" element={<Tirai />} />
+            <Route path="/teduh" element={<Teduh />} />
+            <Route path="/tangga" element={<Tangga />} />
+            <Route path="/tumbuh" element={<Tumbuh />} />
+            <Route path="/kakak" element={<Kakak />} />
             <Route path="/panggil" element={<Panggil />} />
             <Route path="/orang-tua" element={<OrangTua />} />
             <Route element={<AppLayout />}>

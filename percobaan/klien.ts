@@ -55,6 +55,11 @@ export const supabase = {
     const C = baca<Array<Record<string, string>>>("percobaan.cahaya") ?? [], hari = new Date().toISOString().slice(0, 10);
     if (nama === "sulu_nyalakan" && isi) { if (!C.some((x) => x.kab === isi.p_kab && x.jenis === isi.p_jenis && x.apa === isi.p_apa && x.hari === hari)) tulis("percobaan.cahaya", [...C, { kab: isi.p_kab, jenis: isi.p_jenis, apa: isi.p_apa, hari }]); return { data: true, error: null }; }
     if (nama === "sulu_lihat_cahaya") { const m = new Map<string, Record<string, unknown> & { n: number }>(); for (const x of C) { const k = `${x.kab}|${x.jenis}|${x.apa}`, a = m.get(k); m.set(k, { kab: x.kab, jenis: x.jenis, apa: x.apa, n: (a?.n ?? 0) + 1, akhir: x.hari }); } return { data: [...m.values()].reverse(), error: null }; }
+    // Kampung bersama ditiru sama seperti drizzle/migrations/0015.
+    const B = baca<Array<Record<string, string>>>("percobaan.kampung") ?? [];
+    if (nama === "sulu_bangun" && isi) { if (!B.some((x) => x.kab === isi.p_kab && String(x.desa) === String(isi.p_desa) && x.orang === isi.p_orang && x.hari === hari && !x.contoh)) tulis("percobaan.kampung", [...B, { kab: isi.p_kab, desa: String(isi.p_desa), orang: isi.p_orang, rupa: isi.p_rupa, hari, ...(isi.p_kelas ? { kelas: isi.p_kelas } : {}) }]); return { data: true, error: null }; }
+    if (nama === "sulu_lihat_kelas" && isi) { const m = new Map<string, { orang: string; rupa: string; n: number; terakhir: string }>(); for (const x of B) if (x.contoh || x.kelas === isi.p_kelas) { const k = `${x.orang}|${x.rupa}`, a = m.get(k); m.set(k, { orang: x.orang, rupa: x.rupa, n: (a?.n ?? 0) + 1, terakhir: x.hari }); } return { data: [...m.values()], error: null }; }
+    if (nama === "sulu_lihat_kampung" && isi) { const m = new Map<string, { orang: string; rupa: string; n: number }>(); for (const x of B) if (x.contoh || (x.kab === isi.p_kab && String(x.desa) === String(isi.p_desa))) { const k = `${x.orang}|${x.rupa}`, a = m.get(k); m.set(k, { orang: x.orang, rupa: x.rupa, n: (a?.n ?? 0) + 1 }); } return { data: [...m.values()], error: null }; }
     return { data: nama.startsWith("boleh_simpan") ? boleh() : null, error: null };
   },
   functions: {

@@ -9,6 +9,7 @@ import { HADANG, LIHAT, TEKS_KISAH as K, TEKS_PANGGIL as T, type IdHadang } from
 import { alamatBagi } from "@/lib/alamat";
 import { kemasPanggilan } from "@/lib/kisah";
 import { idBaru } from "@/lib/lingkar";
+import { catatTanda } from "@/lib/menara";
 import { track } from "@/lib/track";
 
 export default function Panggil() {
@@ -23,7 +24,7 @@ export default function Panggil() {
     void kemasPanggilan({ v: 1, j: "panggil", id: idBaru(), s: s.trim(), n: n.trim(), l, c: c.trim(), t: t.trim(), r: r || "arah", ...(temani ? { m: 1 as const } : {}), ...(penutup?.trim() ? { y: penutup.trim() } : {}) }).then((x) => {
       const u = waBagi(`${T.wa(s.trim(), n.trim())}\n${alamatBagi("/kisah", x)}`);
       if (j) { j.opener = null; j.location.href = u; } else window.location.href = u;
-      setKabar(T.terkirim); track("panggilan_dikirim", { value: r || "arah" });
+      setKabar(T.terkirim); catatTanda("panggil"); track("panggilan_dikirim", { value: r || "arah" });
     });
   };
   return (

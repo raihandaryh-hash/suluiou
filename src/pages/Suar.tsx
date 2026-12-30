@@ -244,12 +244,8 @@ const Suar = () => {
                   key={i}
                   onClick={() => setCurrent(i)}
                   className={cn(
-                    'w-2 h-2 rounded-full transition-all',
-                    i === current
-                      ? 'bg-primary w-4'
-                      : isFullscreen
-                        ? 'bg-white/30 hover:bg-white/60'
-                        : 'bg-muted-foreground/30 hover:bg-muted-foreground/60',
+                    "h-6 w-6 before:mx-auto before:block before:h-2 before:w-2 before:rounded-full before:content-['']",
+                    i === current ? 'before:w-4 before:bg-primary' : isFullscreen ? 'before:bg-white/60' : 'before:bg-muted-foreground/60',
                   )}
                   aria-label={`Slide ${i + 1}`}
                 />
