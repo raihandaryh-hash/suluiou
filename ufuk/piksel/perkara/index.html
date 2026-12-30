@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sulu: Satu perkara</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070b18;color:#f4efe0;font:500 17px/1.55 ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif}
+#l{position:fixed;left:50%;top:50%;translate:-50% -50%;image-rendering:pixelated;touch-action:none;-webkit-user-select:none;user-select:none}
+#b{position:fixed;left:0;top:0;max-width:260px;padding:10px 14px;background:#fbf6e8;color:#26304a;border-radius:4px;box-shadow:0 3px 0 #26304a;pointer-events:none;opacity:0;transition:opacity .2s;font-size:16px;line-height:1.4}#b.ya{opacity:1}
+#p{position:fixed;top:max(16px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 1px 6px #060a18,0 0 3px #060a18;padding:0 18px;font-size:18px}
+#t{position:fixed;width:108px;height:108px;margin:-54px;border-radius:50%;border:2px solid #fff8;background:#0e173033;pointer-events:none;left:0;top:0}#t i{position:absolute;inset:33px;border-radius:50%;background:#fff9}
+#h{position:fixed;inset:0;background:#070b18;opacity:0;pointer-events:none;transition:opacity .9s;display:grid;place-items:center;text-align:center;padding:24px;font-size:21px}#h.ya{opacity:1}
+#k{position:fixed;left:50%;translate:-50% 0;bottom:max(14px,env(safe-area-inset-bottom));width:min(560px,calc(100vw - 20px));max-height:76vh;overflow:auto;background:#141d38f5;border-radius:8px;padding:18px 20px}
+#k p{margin:0 0 12px;white-space:pre-line}#k h2{font-size:20px;line-height:1.35;margin:0 0 12px;font-weight:700}
+button{font:inherit;color:#1c2440;background:#f3c25b;border:0;border-radius:5px;padding:10px 16px;min-height:46px;cursor:pointer;font-weight:700}button.a{display:block;width:100%;text-align:left;background:#26325a;color:#f4efe0;margin:0 0 8px;font-weight:500}button.a:hover{background:#33427a}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{font:inherit;width:100%;padding:11px 12px;border-radius:5px;border:1px solid #5a6aa5;background:#0d1530;color:inherit;margin:4px 0 12px;min-height:46px}label{display:block}
+ol{list-style:none;margin:0 0 14px;padding:0}li{padding:7px 0 7px 26px;position:relative}li:before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:#f3c25b;box-shadow:0 0 9px #f3c25b}li:not(:last-child):after{content:"";position:absolute;left:8px;top:26px;bottom:-13px;width:2px;background:#f3c25b66}li b{font-weight:700}
+.i{display:flex;gap:8px;margin-top:4px}.i input{margin:0;flex:1;min-width:0}.r{display:flex;gap:10px;flex-wrap:wrap}.s{background:#26325a;color:#f4efe0}small{display:block;color:#b9c2e0;font-size:14px;margin-top:12px;line-height:1.45}
+[hidden]{display:none!important}
+</style></head><body><canvas id="l" aria-label="Desa di malam hari"></canvas><p id="p" role="status"></p><div id="b" role="status"></div><div id="t" hidden><i></i></div><div id="k" hidden></div><div id="h" class="ya"></div>
+<script src="data.js"></script><script src="main.js"></script><script src="cerita.js"></script></body></html>
