@@ -6,6 +6,7 @@ import { barisAngin, barisEroh as barisUntuk } from "@/jendela/baris";
 import { ANGIN } from "@/data/jendelaContent";
 import { HURUF, lakuRimba, rimbaBaru, sepertiDilihat, type LakuR } from "@/jendela/rimba";
 import { SURAT_RIMBA } from "@/data/jendelaContent";
+import { LETAK_GAMBAR } from "@/jendela/lukis";
 import { datangDari } from "@/pages/Orangku";
 const jalankan = (S: Alur, ...L: Laku[]) => L.reduce(laku, S), ulang = (l: Laku, n: number) => Array.from({ length: n }, () => l);
 describe("Jendela: kisah Ma Eroh", () => {
@@ -40,5 +41,13 @@ describe("Cap jempol", () => {
     const J = (S = rimbaBaru(), ...L: LakuR[]) => L.reduce(lakuRimba, S), baca = (n: number) => sepertiDilihat(SURAT_RIMBA, n).filter((x) => x.ya && x.c !== " ").length;
     expect(baca(0)).toBe(0); for (let i = 1; i <= HURUF.length; i++) expect(baca(i)).toBeGreaterThan(baca(i - 1)); expect(sepertiDilihat(SURAT_RIMBA, HURUF.length).map((x) => x.c).join("")).toBe(SURAT_RIMBA);
     let S = J(rimbaBaru(), "timbang", "terima", "tolak"); expect(S.a).toBe("surat"); S = J(S, "cap", "lari", "datang"); expect(S.a).toBe("belajar"); S = J(S, ...HURUF.map((): LakuR => "tulis"), "datang", "tolak"); expect(S.a).toBe("peta"); expect(J(S, "patok", "patok", "patok", "patok", "hariini", "duduk").a).toBe("akhir");
+  });
+});
+
+describe("Jendela: gambar", () => {
+  it("setiap sikap yang dipanggil kisah ada di lembar gambarnya", () => {
+    const N: string[] = ["aku", "will_naik", "will_ulur", "rimba_tulis", "anak", "anak_diam", "anak_tanpa", "anak_tunduk", "anak_lambai", "dia_ambil", "dia_ulur", "dia_lelah", "suami", "guru", "guru_pensil", "toke", "toke_kertas", "teman_duduk", "pemuda0", "pemuda1", "ibu", "bapak", "mesin", "lentera", "jagung", "jagung2", "jagung_kering", "kelapa", "kelapa2"];
+    for (const t of ["dia", "will", "rimba", "aku"]) for (let i = 0; i < 8; i++) N.push(`${t}_j${i}`); for (let i = 0; i < 6; i++) { N.push(`dia_p${i}`, `w${i}`, `w${i}_silang`); for (let j = 0; j < 6; j++) N.push(`w${i}_p${j}`); for (let j = 0; j < 4; j++) N.push(`w${i}_j${j}`); } for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) N.push(`m${i}_j${j}`); for (let i = 0; i < 3; i++) { N.push(`r${i}_tulis`); for (let j = 0; j < 4; j++) N.push(`r${i}_j${j}`); } for (const b of BUTUH) N.push(`b_${b}`);
+    expect(N.filter((n) => !(n in LETAK_GAMBAR))).toEqual([]);
   });
 });
