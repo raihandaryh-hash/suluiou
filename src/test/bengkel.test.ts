@@ -1,0 +1,11 @@
+import { describe, expect, it } from "vitest";
+import { DALIL } from "@/data/dalilContent";
+import { BAGIAN, bereskan, berjalan, boleh, kalenderBengkel, kerjaan, kini, nyala, pencarian, pesanAhli, proyekBaru, putarLagi, WAJIB } from "@/lib/bengkel";
+const P = () => proyekBaru("a", "2026-12-30", { asal: "eroh", apa: "Saringan selokan", untuk: "Anak kelas 7", bentuk: "benda" });
+describe("Bengkel", () => {
+  it("satu bagian pada satu waktu, dan tidak bisa ditutup tanpa isinya", () => { let p = P(); expect(kini(p)).toBe("lihat"); expect(bereskan(p, "lihat", "2026-12-31")).toBe(p); for (const b of BAGIAN) { expect(kini(p)).toBe(b); p = { ...p, isi: { ...p.isi, ...Object.fromEntries(WAJIB[b].map((k) => [k, "ada"])) } }; expect(boleh(p, b)).toBe(true); p = bereskan(p, b, "2026-12-31"); } expect(kini(p)).toBeNull(); expect(berjalan([p])).toBe(p); const q = putarLagi({ ...p, isi: { ...p.isi, kata: "berat" } }, "2027-01-02"); expect([kini(q), q.putaran, q.isi.kata_1, q.isi.kata]).toEqual(["timbang", 2, "berat", ""]); });
+  it("apinya mengecil tetapi tidak pernah padam", () => { const p = P(); expect(nyala(p, "2026-12-30")).toBe(1); expect(nyala(p, "2027-01-09")).toBeLessThan(0.7); expect(nyala(p, "2030-01-01")).toBe(0.25); });
+  it("pengingat besok, dua minggu, dan setahun", () => { const k = kalenderBengkel(P(), "2026-12-30"); for (const t of ["20261231", "20270113", "20271230"]) expect(k).toContain(`DTSTART:${t}T160000`); });
+  it("pesan ke orang yang paham memuat yang sudah dikerjakan sendiri; pencarian kode hanya untuk yang digital", () => { const p = { ...P(), isi: { lihat: "Mampet tiap Selasa.", bingung: "Seberapa rapat?" } }, m = pesanAhli(p, "Pak Hendra"); expect(m).toContain("mampet tiap Selasa."); expect(m).toContain("seberapa rapat?"); expect(m).not.toContain(".."); expect(m).toContain("mencoba membuat saringan selokan"); expect(kerjaan({ apa: "Membaca kontrak kerja", bentuk: "ilmu" })).toBe("membaca kontrak kerja"); expect(pencarian(p).some((x) => x.id === "kode")).toBe(false); expect(pencarian({ ...p, bentuk: "digital" }).some((x) => x.id === "kode")).toBe(true); });
+  it("tiap dalil punya teks Arab, terjemahan, rujukan, dan tautan", () => { for (const d of Object.values(DALIL)) { expect(d.arab).toMatch(/[\u0600-\u06ff]/); expect(d.arti && d.rujuk).toBeTruthy(); expect(d.u).toMatch(/^https:/); } });
+});

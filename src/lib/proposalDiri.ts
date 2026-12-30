@@ -14,6 +14,7 @@ import { bacaObor, bekalObor, baris, KUNCI_OBOR, selesai, type Kebaikan } from "
 import { TEKS_OBOR } from "@/data/oborContent";
 import { bacaKisah, bekalKisah, KUNCI_KISAH, type Catatan } from "@/lib/kisah";
 import { hariIni } from "@/lib/penanggalan";
+import { bacaBengkel, KUNCI_BENGKEL } from "@/lib/bengkel";
 import { buktiRantai, type Isian } from "@/lib/rencana30";
 import { barisTangga, intiTangga } from "@/lib/tangga";
 import { TEKS_TANGGA } from "@/data/tanggaContent";
@@ -51,7 +52,7 @@ function bacaLokal(k: string): Rekam {
 }
 
 export async function muatPerjalanan(userId: string | null): Promise<MentahPerjalanan> {
-  const tambahan = { [KUNCI_JAWABAN]: await bacaJawaban(userId), [KUNCI_OBOR]: await bacaObor(userId), [KUNCI_KISAH]: await bacaKisah(userId) };
+  const tambahan = { [KUNCI_JAWABAN]: await bacaJawaban(userId), [KUNCI_OBOR]: await bacaObor(userId), [KUNCI_KISAH]: await bacaKisah(userId), [KUNCI_BENGKEL]: await bacaBengkel(userId) };
   if (!userId) return { a: bacaLokal(LS.a), b: bacaLokal(LS.b), j: bacaLokal(LS.j), r: { ...bacaLokal(LS.r), ...tambahan } };
   const [a, b, j, r] = await Promise.all([
     bacaFase("phase_2a_inventory", userId),

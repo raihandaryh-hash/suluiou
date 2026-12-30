@@ -4,6 +4,8 @@ import { alurBaru, HARI, laku, rapikanAlur, type Alur, type Laku } from "@/jende
 import { anginBaru, BUTUH, lakuAngin, rapikanAngin, type LakuA } from "@/jendela/angin";
 import { barisAngin, barisEroh as barisUntuk } from "@/jendela/baris";
 import { ANGIN } from "@/data/jendelaContent";
+import { HURUF, lakuRimba, rimbaBaru, sepertiDilihat, type LakuR } from "@/jendela/rimba";
+import { SURAT_RIMBA } from "@/data/jendelaContent";
 import { datangDari } from "@/pages/Orangku";
 const jalankan = (S: Alur, ...L: Laku[]) => L.reduce(laku, S), ulang = (l: Laku, n: number) => Array.from({ length: n }, () => l);
 describe("Jendela: kisah Ma Eroh", () => {
@@ -33,3 +35,10 @@ describe("Orang-orangku", () => it("satu orang satu kali, dan yang belum berhasi
   const k = (id: string, d: string, siapa: string, hasil?: "ringan" | "belum") => ({ id, d, siapa, berat: "tanya" as const, aksi: "tanya kabarnya", hasil });
   expect(datangDari([k("4", "2026-04", "Budi"), k("3", "2026-03", "ibu", "ringan"), k("2", "2026-02", "Raka", "belum"), k("1", "2026-01", "Ibu", "ringan")]).map((x) => x.siapa)).toEqual(["Ibu"]);
 }));
+describe("Cap jempol", () => {
+  it("surat baru terbaca utuh sesudah semua huruf dipelajari, dan baru saat itu ia bisa menolak", () => {
+    const J = (S = rimbaBaru(), ...L: LakuR[]) => L.reduce(lakuRimba, S), baca = (n: number) => sepertiDilihat(SURAT_RIMBA, n).filter((x) => x.ya && x.c !== " ").length;
+    expect(baca(0)).toBe(0); for (let i = 1; i <= HURUF.length; i++) expect(baca(i)).toBeGreaterThan(baca(i - 1)); expect(sepertiDilihat(SURAT_RIMBA, HURUF.length).map((x) => x.c).join("")).toBe(SURAT_RIMBA);
+    let S = J(rimbaBaru(), "timbang", "terima", "tolak"); expect(S.a).toBe("surat"); S = J(S, "cap", "lari", "datang"); expect(S.a).toBe("belajar"); S = J(S, ...HURUF.map((): LakuR => "tulis"), "datang", "tolak"); expect(S.a).toBe("peta"); expect(J(S, "patok", "patok", "patok", "patok", "hariini", "duduk").a).toBe("akhir");
+  });
+});

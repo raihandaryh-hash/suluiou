@@ -1,6 +1,6 @@
 // Satu langkah berikutnya, dibaca dari yang sudah dikerjakan siswa. Akar: INTENT_KANON butir 9 («he looks at the state of someone»; «what they need is a direction»).
 // Nadanya menagih janji sendiri tanpa menegur. Tidak ada hitungan absen. Larut malam, Sulu menyuruh tidur.
-export type IdLangkah = "hadang" | "obor" | "janji" | "balasan" | "hari" | "jatuh" | "bukti" | "tamat" | "hal" | "mulai30" | "tangga" | "bantu" | "bekal" | "diri" | "kampung" | "murid" | "kelas";
+export type IdLangkah = "hadang" | "obor" | "janji" | "balasan" | "hari" | "jatuh" | "bukti" | "tamat" | "hal" | "mulai30" | "tangga" | "bantu" | "bekal" | "diri" | "kampung" | "murid" | "kelas" | "bengkel";
 export interface TeksLangkah { sapa: string; kenapa: string; tombol: string; ke: string }
 export const LANGKAHKU: Record<IdLangkah, TeksLangkah> = {
   hadang: { sapa: "Satu tantangan masih menunggumu.", kenapa: "Kamu sendiri yang memilihnya. Berhasil atau belum, dua-duanya masuk ceritamu.", tombol: "Ceritakan hasilnya", ke: "/kisah" },
@@ -18,6 +18,7 @@ export const LANGKAHKU: Record<IdLangkah, TeksLangkah> = {
   bekal: { sapa: "Kamu sudah memilih yang mau dikuatkan.", kenapa: "Beri tanggal, supaya nggak tinggal niat.", tombol: "Jadikan tiga puluh hari", ke: "/rencana-aksi" },
   diri: { sapa: "Kamu sudah melihat orang-orang di sekitarmu.", kenapa: "Sekarang lihat ke dalam. Tiga pertanyaan saja.", tombol: "Kenali diriku", ke: "/kenali-dirimu" },
   kampung: { sapa: "Kampungmu masih menunggu.", kenapa: "Temui satu orang yang paling mengusikmu.", tombol: "Pulang ke kampung", ke: "/seratus" },
+  bengkel: { sapa: "Mesinmu masih menyala.", kenapa: "Satu bagian kecil hari ini cukup supaya baranya nggak dingin.", tombol: "Buka bengkel", ke: "/bengkel" },
   murid: { sapa: "Ada murid yang menunggu kabar Anda.", kenapa: "Satu pertanyaan pendek dari Anda sering jadi alasan ia meneruskan.", tombol: "Tanyakan kabarnya", ke: "/guru-bk#sesudah" },
   kelas: { sapa: "Kelas Anda siap untuk pertemuan berikutnya.", kenapa: "Bahan dan layarnya sudah tersusun.", tombol: "Siapkan pertemuan", ke: "/kakak" },
 };

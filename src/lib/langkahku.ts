@@ -2,6 +2,8 @@
 // Janji kepada orang lain didahulukan, lalu yang sedang berjalan, lalu yang belum dimulai. Yang belum punya jejak apa pun mendapat null dan melihat beranda biasa.
 import { PERTEMUAN } from "@/data/kakakContent";
 import { LANGKAHKU, TEKS_LANGKAHKU as T, type IdLangkah } from "@/data/langkahkuContent";
+import { BAGIAN_T } from "@/data/bengkelContent";
+import { kini as kiniB, KUNCI_BENGKEL, type Proyek } from "@/lib/bengkel";
 import type { Hal } from "@/lib/hal";
 import type { BukuKakak } from "@/lib/kakak";
 import { janji } from "@/lib/kampungku";
@@ -18,10 +20,11 @@ const teks = (x: unknown) => (typeof x === "string" ? x.trim() : ""), besar = (s
 const buat = (id: IdLangkah, apa = ""): Langkahku => ({ id, apa, ...LANGKAHKU[id] });
 export function bacaLangkah({ m, kini, hal, desa, guru, kakak }: Bahan): Bacaan | null {
   const f = m.r as Isian, K = (m.r.kisah ?? []) as Catatan[], O = (m.r.obor ?? []) as Kebaikan[], J = (m.r[KUNCI_JAWABAN] ?? []) as Jawaban[], alur = (m.j.alur ?? {}) as Rekam, o: Langkahku[] = [];
-  const h = aktif(K), b = O.find((x) => !x.hasil), p = janji(K, O), t = susunTangga(f, kini), k = keadaan30(f, kini), apa30 = besar(teks(f.r30_apa));
+  const h = aktif(K), b = O.find((x) => !x.hasil), p = janji(K, O), t = susunTangga(f, kini), g = ((m.r[KUNCI_BENGKEL] ?? []) as Proyek[]).find((x) => kiniB(x)), k = keadaan30(f, kini), apa30 = besar(teks(f.r30_apa));
   const ragu = J.filter((x) => !x.m && x.s !== "dukung" && x.d >= tambahHari(kini, -14)).at(-1);
   // Tantangan dan balasan orang tua tidak dikutip di beranda: HP-nya bisa dipakai bersama.
   if (h) o.push(buat("hadang"));
+  if (g) o.push(buat("bengkel", `${g.apa}: ${BAGIAN_T[kiniB(g)!].nama.toLowerCase()}`));
   if (b) o.push(buat("obor", b.siapa ? `${b.siapa}: ${b.aksi}` : b.aksi));
   if (p) o.push(buat("janji", p.k));
   if (ragu) o.push(buat("balasan"));

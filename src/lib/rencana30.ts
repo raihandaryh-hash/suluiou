@@ -36,9 +36,9 @@ export function buktiRantai(f: Isian, kini: string): string {
   const k = keadaan30(f, kini), apa = kecil(rapi(f.r30_apa)); if (!k?.jumlah || !apa) return "";
   return `${apa[0].toUpperCase()}${apa.slice(1)}: sudah ${k.jumlah} kali dalam ${k.ke} ${langkahRitme(f) === 7 ? "pekan" : "hari"}.`;
 }
-const ics = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+export const ics = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 /** Baris kalender dilipat tiap 73 bita, sesuai RFC 5545. */
-const lipat = (s: string) => { const o: string[] = []; let b = "", n = 0; for (const c of s) { const w = new TextEncoder().encode(c).length; if (n + w > 73) { o.push(b); b = " "; n = 1; } b += c; n += w; } return [...o, b].join("\r\n"); };
+export const lipat = (s: string) => { const o: string[] = []; let b = "", n = 0; for (const c of s) { const w = new TextEncoder().encode(c).length; if (n + w > 73) { o.push(b); b = " "; n = 1; } b += c; n += w; } return [...o, b].join("\r\n"); };
 export function kalender(f: Isian): string {
   if (!sah(f.r30_mulai) || !rapi(f.r30_apa)) return "";
   const j = /^\d{2}:\d{2}$/.test(f.r30_jam ?? "") ? f.r30_jam.replace(":", "") : "1900", d = f.r30_mulai.replace(/-/g, ""), n = langkahRitme(f), apa = rapi(f.r30_apa), akhir = tambahHari(f.r30_mulai, n === 7 ? 35 : 30).replace(/-/g, "");
