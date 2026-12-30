@@ -5,7 +5,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #muka{position:fixed;inset:0;pointer-events:none;color:#fff;transition:opacity .9s}#muka.pergi{opacity:0}#muka>*{pointer-events:auto}
 #muka header{position:absolute;left:var(--tepi);top:clamp(1.2rem,3.6vh,2.2rem);font:600 1.55rem/1 var(--judul);letter-spacing:-.01em}
 #muka p{text-shadow:0 0 1.2rem rgba(38,92,150,.5)}#muka section{position:absolute;left:var(--tepi);top:clamp(5rem,14.5vh,10rem);width:min(47rem,calc(100vw - 2*var(--tepi)))}
-h1{font:500 clamp(3.1rem,6.7vw,7rem)/.98 var(--judul);font-optical-sizing:auto;letter-spacing:-.034em;text-wrap:balance}
+h1{font:500 clamp(3.1rem,6.7vw,7rem)/.98 var(--judul);font-optical-sizing:auto;letter-spacing:-.034em;max-width:5.3em}
 #muka p{margin-top:clamp(1.1rem,2.6vh,1.9rem);max-width:29rem;font-size:clamp(1.08rem,1.32vw,1.28rem);line-height:1.5;text-wrap:pretty}
 .utama,.kedua{text-shadow:none}.utama{min-height:3.4rem;padding:0 1.9rem;background:var(--biru);color:#fff;font-weight:600;font-size:1.06rem;border-radius:2px;transition:background .15s}.utama:hover{background:#0d39b4}.utama:active{background:#0a2d91}#mulai{margin-top:clamp(1.4rem,3.6vh,2.4rem)}
 #atas{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:1rem;padding:max(1rem,env(safe-area-inset-top)) clamp(1rem,2.6vw,2.2rem);color:#fff;pointer-events:none;transition:opacity .8s;text-shadow:0 1px 10px rgba(20,28,60,.55)}#atas.sepi{opacity:0}
