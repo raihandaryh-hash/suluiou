@@ -1,1 +1,2 @@
-import { defineConfig } from "vite"; export default defineConfig({ base: "./", resolve: { alias: { "@": new URL("../src", import.meta.url).pathname } }, build: { target: "es2020", assetsInlineLimit: 0, chunkSizeWarningLimit: 2000 } });
+import { defineConfig } from "vite";
+export default defineConfig({ base: "./", build: { target: "es2020", assetsInlineLimit: 0, chunkSizeWarningLimit: 1200 } });
