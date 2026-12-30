@@ -27,6 +27,6 @@ def susun(S, nama, W):
         L[n] = [x, y, w, h, ox, oy]; x += w + 1; t = max(t, h)
     A = np.full((y + t, W), 255, np.uint8)
     for n, d, *_ in G: a = L[n]; A[a[1]:a[1] + a[3], a[0]:a[0] + a[2]] = d
-    A[A == 255] = len(PALET); im = Image.fromarray(A, "P"); im.putpalette([v for c in P for v in c] + [0, 0, 0]); out = AKAR / "src/jalan"; out.mkdir(exist_ok=True); im.save(out / f"{nama}.png", optimize=True, transparency=len(PALET), bits=5)
+    A[A == 255] = len(PALET); im = Image.fromarray(A, "P"); im.putpalette([v for c in P for v in c] + [0, 0, 0]); out = AKAR / "src"; (out / nama).parent.mkdir(exist_ok=True); im.save(out / f"{nama}.png", optimize=True, transparency=len(PALET), bits=5)
     (out / f"{nama}.json").write_text(json.dumps(L, separators=(",", ":"))); print(im.size, len(L), (out / f"{nama}.png").stat().st_size, (out / f"{nama}.json").stat().st_size)
-A, B = asyncio.run(ambil()); susun(A, "gambar", 1024); susun(B, "dunia", 1024)
+A, B, C = asyncio.run(ambil()); susun(A, "jalan/gambar", 1024); susun(B, "dunia/dunia", 1024); susun(C, "jendela/kisah", 512)
