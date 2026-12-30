@@ -1,0 +1,10 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sulu: Ufuk</title><link rel="icon" href="data:,"></head><body>
+<main id="ufuk"><picture id="latar"><source media="(orientation:portrait)" srcset="a/latar-p.webp"><img src="a/latar-l.webp" alt="Danau luas di kaki gunung api, awan raksasa, dan seorang anak beransel merah yang berdiri di ujung jalan setapak."></picture><canvas id="padang" aria-hidden="true"></canvas>
+<header>Sulu</header><section><h1>Duniamu lebih luas dari yang kamu lihat hari ini</h1><p>Jalani kisah orang yang pernah berdiri di tempatmu. Lalu temukan jalanmu sendiri.</p><button id="mulai" type="button">Mulai berjalan</button></section></main>
+<div id="kabut" aria-hidden="true"></div>
+<div id="papan" hidden><div id="layar"></div>
+<div id="atas"><button id="pulang" type="button" aria-label="Kembali ke ufuk"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><p id="hari"></p><button id="bunyi" type="button" aria-label="Bunyi" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="g" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/></svg></button></div>
+<p id="petunjuk" role="status"></p><button id="timbun" type="button" hidden>Timbun satu petak</button>
+<div id="bicara" hidden><img id="potret" alt=""><div><p id="nama"></p><p id="kata" aria-live="polite"></p></div><span id="lanjut" aria-hidden="true"></span></div>
+<div id="tamat" hidden><h2></h2><p class="isi"></p><p class="tanya"></p><div><button type="button" id="lagi">Coba jalur lain</button><button type="button" id="keufuk">Kembali ke ufuk</button></div></div></div>
+<script type="module" src="./src/main.ts"></script></body></html>
