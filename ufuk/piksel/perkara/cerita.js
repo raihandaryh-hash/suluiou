@@ -1,112 +1,167 @@
-"use strict";(async()=>{
-const $=s=>document.querySelector(s),J=ms=>new Promise(r=>setTimeout(r,ms));while(!window.PIKSEL)await J(50);const {ST,kamu,tg,blok}=PIKSEL,k=$("#k"),h=$("#h"),p=$("#p"),u=$("#u"),w=$("#w"),pn=$("#a"),K=KATA,esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
-const LS="sulu_obor_v1",baca=()=>{try{return JSON.parse(localStorage.getItem(LS))}catch{return null}},tulis=d=>{try{localStorage.setItem(LS,JSON.stringify(d));return true}catch{return false}};
-let P,judul="",pesan="",rantai=[],D={diri:{},skill:"",pintu:null,kalimat:""};
-const papan=(html)=>new Promise(r=>{ST.kunci=1;k.innerHTML=html;k.hidden=false;const f=k.querySelector("[data-f]");f&&f.focus({preventScroll:true});k.onclick=e=>{const b=e.target.closest("button[data-v]");if(!b)return;const i=k.querySelector("input:not([type=range]),textarea");if(b.dataset.v=="isi"){const v=i.value.trim();if(v.length<3){i.focus();i.placeholder="Tulis dulu beberapa kata";return}r(v)}else r(b.dataset.v)};k.onkeydown=e=>{if(e.key=="Enter"&&e.target.tagName=="INPUT"){const b=k.querySelector('[data-v="isi"]');b&&b.click()}}}).then(v=>{k.hidden=true;k.onclick=null;document.activeElement&&document.activeElement.blur();ST.kunci=0;return v});
-const kata=t=>p.textContent=t,layar=async(t,ms=2600)=>{h.innerHTML="<div>"+t+"</div>";h.classList.add("ya");await J(ms)},buka=async()=>{h.classList.remove("ya");await J(900)},naik=async(o,n,ke,ms)=>{const a=o[n],t=performance.now();for(;;){const q=Math.min(1,(performance.now()-t)/ms);o[n]=a+(ke-a)*q;if(q>=1)return;await J(16)}},tunggu=async f=>{while(!f())await J(80)};
-const garis=()=>"<ol>"+rantai.map(r=>`<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join("")+"</ol>";
-const dekat=(x,z)=>{for(let r=16;r<70;r+=6)for(let a=0;a<8;a++){const q=x+Math.cos(a*.785)*r,w=z+Math.sin(a*.785)*r*.7;if(!blok(q,w)&&Math.abs(tg(q,w)-tg(x,z))<8&&!ST.orang.some(o=>Math.hypot(o.x-q,o.z-w)<15)&&Math.hypot(kamu.x-q,kamu.z-w)>14)return{x:Math.round(q),z:Math.round(w)}}return{x:Math.round(x+18),z:Math.round(z)}};
+"use strict";
+// Cerita perjumpaan. N = Nisa, E = Nenek, A = anak kecil, "" = suara cerita.
+(async()=>{
+const K=KATA,kosongD=()=>({nama:"",cita:"",jam:5,lihat:0,pesan:"",pegang:"",hanyut:"",orang:"",perkara:"",siapa:"",kapan:"",jejak:[],bab:0});
+let D=kosongD();const N=t=>bilang("N",t),E=t=>bilang("E",t),A=t=>bilang("A",t),_=(t,q)=>bilang("",t,q),kutip=s=>"“"+(/[?!…]$/.test(s)?s:s.replace(/[.\s]+$/,"")+".")+"”",besar=s=>s&&s[0].toUpperCase()+s.slice(1),simpanBab=n=>{D.bab=n;simpan(D)};
 
-// layar besar: satu kalimat, diketuk untuk lanjut
-const pukul=(b,s="",src="",o={})=>new Promise(r=>{ST.kunci=1;u.className=o.gelap?"t":"";u.innerHTML=`<h1 class="${o.kecil?"kc":""}">${b}</h1>${s?`<p>${s}</p>`:""}${src?`<small>${esc(src)}</small>`:""}<button>${o.tombol||"Lanjut"}</button>`;u.hidden=false;const t=performance.now();const f=e=>{if(performance.now()-t<450)return;removeEventListener("keydown",g);u.onclick=null;u.hidden=true;ST.kunci=0;r()},g=e=>{if(e.key==" "||e.key=="Enter"){e.preventDefault();f()}};u.onclick=f;addEventListener("keydown",g)});
-// panah ke tujuan
-let tuju=null,ak="",jl=null;const GW=260,GH=225,sel=(x,z)=>Math.max(0,Math.min(GH-1,z>>2))*GW+Math.max(0,Math.min(GW-1,x>>2)),bk=new Uint8Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)bk[j*GW+i]=blok(i*4+2,j*4+2)?1:0;
-// jarak jalan dari tujuan ke seluruh desa, supaya panah mengikuti jalan dan tidak menembus rumah
-const sebar=T=>{const d=new Int16Array(GW*GH).fill(-1),q=new Int32Array(GW*GH);let a=0,b=0;const s=sel(T.x,T.z);d[s]=0;q[b++]=s;while(a<b){const c=q[a++],x=c%GW;for(const n of[x?c-1:-1,x<GW-1?c+1:-1,c-GW,c+GW])if(n>=0&&n<d.length&&d[n]<0&&!bk[n]){d[n]=d[c]+1;q[b++]=n}}return d};
-const langkah=T=>{const c=T.x+","+T.z;if(c!=ak){ak=c;jl=sebar(T)}let k0=sel(kamu.x|0,kamu.z|0);if(jl[k0]<0){let t=-1;for(let r=1;r<5&&t<0;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const n=k0+j*GW+i;if(jl[n]>=0&&(t<0||jl[n]<jl[t]))t=n}if(t<0)return T;k0=t}if(jl[k0]<5)return T;for(let i=0;i<7;i++){const n=[k0-1,k0+1,k0-GW,k0+GW,k0-GW-1,k0-GW+1,k0+GW-1,k0+GW+1].filter(n=>jl[n]>=0);k0=n.reduce((a,b)=>jl[b]<jl[a]?b:a,k0)}return{x:k0%GW*4+2,z:(k0/GW|0)*4+2,antara:1}};
-setInterval(()=>{const T0=typeof tuju=="function"?tuju():tuju;if(!T0||ST.kunci){pn.setAttribute("hidden","");return}const T=langkah(T0),[x,y]=PIKSEL.layar(T.x,T.z);if(!T.antara)pn.style.transform=`translate(${x}px,${Math.max(96,y-58)+4*Math.sin(performance.now()/220)}px) rotate(180deg)`;else{const[a,b]=PIKSEL.layar(kamu.x,kamu.z),s=Math.atan2(y-b,x-a),r=62+4*Math.sin(performance.now()/220);pn.style.transform=`translate(${a+Math.cos(s)*r}px,${b+Math.sin(s)*r}px) rotate(${s*57.3+90}deg)`}pn.removeAttribute("hidden")},40);
-const jarak=o=>Math.hypot(o.x-kamu.x,(o.z-kamu.z)*1.2),terdekat=l=>l.length?l.reduce((a,b)=>jarak(a)<jarak(b)?a:b):null,ganti=l=>{ST.warga.splice(0,ST.warga.length,...l)};
-const kosongkan=()=>{ST.orang=[];ST.lampu=[];ganti([]);ST.dengar=null;ST.kamera=null;ST.sembunyi=0;tuju=null;kata("")};
-const acak=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(41),lapang=(x0,x1,z0,z1)=>{for(let i=0;i<200;i++){const x=x0+acak()*(x1-x0),z=z0+acak()*(z1-z0);if(!blok(x,z)&&!blok(x+6,z)&&!ST.orang.some(o=>Math.hypot(o.x-x,o.z-z)<14))return{x:Math.round(x),z:Math.round(z)}}return{x:x0,z:z0}};
+// ---------- 1. Sebuah cahaya
+async function jumpa(){
+ panggung({kamera:{x:520,z:60},sembunyi:1,gelap:.5,jauh:0});ST.kunci=1;const n=tokoh("n",512,690,{api:.42});hadir(n);await buka(300);
+ await kameraKe(500,190,1700);await kameraKe(560,330,1600);await kameraKe(430,480,1900);await kameraKe(525,700,2300);n.lihat={x:560,z:760};await J(700);
+ const nm=await tanya("N","Siapa di sana?",{contoh:"Namamu",tombol:"Jawab",maks:24});D.nama=besar(nm.replace(/^(aku|saya|namaku|nama saya|ini)?\s*(kak|kakak)?\s+/i,"").replace(/[.!]+$/,""))||"Teman";
+ kamu.x=560;kamu.z=728;kamu.b=0;kamu.a=0;ST.sembunyi=0;n.lihat=0;n.b=1;n.lihat=undefined;await naik(n,"api",.6,600);
+ await N(`Oh, Kak ${D.nama}. Kirain siapa.`);
+ await _("Nisa, tetanggamu. Umurnya delapan. Baru pulang mengaji.");
+ await N("Lampu jalannya mati lagi, Kak. Rumah Nenek masih jauh.");
+ if(await pilih("N","Temani aku, ya?",["Ayo","Kamu dari tadi berani sendirian?"],{sama:1})){await N("Nggak.");await N("Tapi kalau bilang takut, nanti tambah takut.")}
+ ST.kamera=null;simpanBab(1);await sekolah(n)}
+async function sekolah(n){
+ await ikuti(n,628,822,"Ikuti Nisa. (Tombol panah, atau geser layar)");
+ await N("Ini sekolahku. Kalau malam jelek, ya.");
+ await N("Aku kalau besar mau jadi guru gambar. Di sini belum ada guru gambar.");
+ D.cita=await tanya("N","Waktu Kakak seumur aku, Kakak mau jadi apa?",{contoh:"Dulu aku mau jadi …",lewat:"Rahasia",maks:90});
+ D.cita=D.cita.replace(/^(dulu\s+)?(aku|saya|gue|gw)?\s*(mau|ingin|pengen|pengin|kepingin)?\s*(jadi|menjadi)\s+/i,"");
+ if(D.cita){await _(`${kutip(besar(D.cita))} Nisa mengulangnya pelan, supaya tidak lupa.`);await N("Nanti kalau sudah jadi, Kakak aku gambar.")}else{await N("Ya sudah. Tapi nanti kasih tahu aku duluan.")}
+ await J(500);await _("HP-mu bergetar.");
+ const i=await pilih("N","Itu bunyi terus ya, Kak. Sehari, Kakak lihat itu berapa lama?",["Sebentar, kok","Tiga jam","Lima jam","Delapan jam, mungkin"],{sama:1});D.jam=[2,3,5,8][i];
+ await N(i?"Lama juga.":"Oh.");
+ D.lihat=await pilih("","Bergetar lagi.",["Lihat sebentar","Matikan"],{sama:1})?0:1;simpanBab(2);
+ if(D.lihat)await layarHP(n);else{await N("Yang lain biasanya lihat dulu.");await gelap();await _("Kamu mematikannya. Di rumah-rumah lain, layarnya menyala sampai pagi.",{tengah:1});await _("Besoknya juga. Besoknya lagi juga.",{tengah:1})}
+ await suar()}
 
-async function babSuar(){
- kosongkan();PIKSEL.wk=1;ST.rumah=7;ST.gelap=1.15;ST.obor=0;ST.suar=0;ST.jauh=0;kamu.x=560;kamu.z=735;
- const T=[[590,712],[528,752],[500,700],[470,752]].map(([x,z],i)=>({n:"k"+(i%2?26:44),x,z,b:i%2,w:[2,5,1,7][i],t:K.sore[i]}));ganti(T);
- for(let i=0;i<13;i++)ST.orang.push({n:["k44","k26","k44","k8"][i%4],...lapang(410,730,600,800),b:i%2,w:1+i%9});
- await buka();kata("Sore biasa. Jalan-jalanlah, dengarkan mereka. (Tombol panah, atau geser layar)");let n=0;ST.dengar=()=>n++;tuju=()=>terdekat(T.filter(o=>!o.sudah));await tunggu(()=>n>=3);tuju=null;ST.dengar=null;await J(2300);kata("Kelihatannya baik-baik saja, kan?");await J(2600);kata("");
- // kilat suar
- ST.kunci=1;w.style.transition="opacity .07s";w.style.opacity=1;await J(700);
- kosongkan();ST.kunci=1;ST.sembunyi=1;PIKSEL.wk=2;ST.gelap=1.25;ST.rumah=0;ST.suar=1;ST.kamera={x:540,z:innerHeight>innerWidth?790:798};PIKSEL.langsung();
- const B=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++)B.push({n:"k44",x:492+c*19+(r%2)*6,z:706+r*16,w:1+(r*6+c)%9,b:(r+c)%2,d:0});ST.orang=B;ST.lampu=[{x:540,z:740,r:190,i:1.5}];
- w.style.transition="opacity 1.5s";w.style.opacity=0;await J(1300);
- await pukul("Ini 30 anak muda Indonesia.","Umur 15 sampai 24.");
- ST.kunci=1;for(const i of[2,9,13,16,23,27]){naik(B[i],"d",.93,500);await J(420)}
- await pukul("Enam di antaranya","tidak sekolah, tidak bekerja, dan tidak ikut pelatihan apa pun.","BPS, Sakernas 2025, usia 15–24 tahun: 19,44 persen");
- await pukul('<span class="m">8,6 juta</span>',"anak muda. Paling banyak se-ASEAN, sekitar empat kali lipat negara di bawah kita.","BPS, Sakernas 2025; perbandingan ASEAN dihitung dari data Bank Dunia (ILO)");
- await pukul(K.lama[0],K.lama[1],K.lama[2],{kecil:0});
- // giliranmu
- u.hidden=true;let jam=5;await new Promise(r=>{ST.kunci=1;k.innerHTML=`<h2>Kamu bagaimana?</h2><p>Sehari, kamu pegang HP berapa jam?</p><p class="j"><span id="jj">5</span> jam</p><input id="jr" type="range" min="0" max="16" value="5" aria-label="Jam per hari"><button>Hitung</button>`;k.hidden=false;const s=$("#jr");s.oninput=()=>{jam=+s.value;$("#jj").textContent=jam};k.querySelector("button").onclick=r});k.hidden=true;
- if(jam>2){await pukul(`<span class="m">${Math.round(jam*365/24)} hari</span>`,"Segitu lamanya kamu pegang HP dalam setahun. Siang malam, tanpa tidur.");await pukul("Coba ingat satu video yang kamu tonton tiga hari lalu.","Satu saja. Susah, ya?","",{kecil:1});await pukul("Ada orang yang digaji supaya kamu susah berhenti scroll.","Kerjaan mereka berhasil. Perhatianmu dijual, dan bukan kamu yang dibayar.","",{kecil:1})}else await pukul("Kamu jarang pegang HP. Keren.","Berarti waktumu masih milikmu. Lihat siapa yang tidak seberuntung itu.","",{kecil:1});
- // lingkaran setan
- h.innerHTML="<div>Kalau tidak ada yang bergerak, ini yang terjadi.</div>";h.classList.add("ya");await J(1900);ST.orang=[{n:"k44",x:556,z:738,w:4,d:.35}];ST.lampu=[{x:556,z:738,r:70,i:.75}];ST.suar=0;ST.gelap=.6;ST.kamera={x:560,z:790};PIKSEL.langsung();await buka();
- await pukul("Dia berhenti sekolah.","Bapaknya dulu juga begitu.","",{kecil:1});await layar("Dua puluh tahun kemudian.",1900);ST.orang=[{n:"w36",x:548,z:736,d:.35},{n:"w34",x:568,z:740,d:.25}];ST.lampu[0].i=.6;await buka();await pukul("Sekarang dia yang jadi bapak.","Anaknya berdiri di tempat yang sama.","",{kecil:1});await layar("Dua puluh tahun lagi.",1900);ST.orang=[{n:"w33",x:536,z:734,d:.6},{n:"w36",x:552,z:736,d:.45},{n:"w34",x:570,z:740,d:.35}];ST.lampu[0].i=.42;await buka();await pukul("Lalu anaknya lagi.","","",{kecil:1});
- h.innerHTML="";h.classList.add("ya");await J(900);await pukul("Kalau bukan kamu yang memutusnya, siapa?","","",{gelap:1});await J(700);await pukul("Itu belum terjadi.","Kamu masih di sini, dan hari ini belum habis.","",{gelap:1,tombol:"Bangun"});
-}
-async function babSulu(){
- kosongkan();ST.kunci=1;PIKSEL.wk=2;ST.gelap=.4;ST.rumah=0;ST.suar=0;ST.jauh=0;ST.obor=0;kamu.x=560;kamu.z=728;PIKSEL.langsung();await buka();kata("Suar itu sudah padam. Memang begitu tugasnya: menyilaukan sebentar, supaya kamu bangun.");await J(4600);naik(ST,"obor",.42,1600);kata("Yang di tanganmu ini namanya sulu. Kecil, tapi bisa dibawa jalan.");await J(4200);kata("");
- for(;;){const v=await papan(`<h2>“Tapi ini bukan salah kita kan, Kak?”</h2><p>Ada benarnya. Biaya kuliah naik, lapangan kerja menyempit, dan yang diajarkan sering bukan yang dibutuhkan. Itu bukan karena kamu malas.\n\nTapi selalu ada bagian yang masih di genggamanmu. Kita mulai dari situ.</p><div class="r"><button data-v="y" data-f>Mulai dari mana?</button><button class="s" data-v="b">Ini terasa berat buatku</button></div>`);if(v=="y")break;await papan(`<h2>Berhenti dulu juga boleh.</h2><p>Ceritakan ke satu orang yang kamu percaya: orang tua, guru, atau Guru BK. Tidak perlu rapi.\n\nKalau mau bicara dengan konselor, hubungi 119 ekstensi 8 dari HP-mu. Gratis, dari Kementerian Kesehatan.</p><button data-v="y" data-f>Kembali</button>`)}
- await papan(`<h2>Dari yang sudah ada.</h2><p>${K.syukur.tr}<br><small>${K.syukur.r}</small></p><p>Tiap kali kamu ingat satu nikmat, sulumu membesar.</p><button data-v="y" data-f>Aku coba</button>`);
- const L=K.diri.map(q=>({...q,sisa:1})),tanda=L.map(q=>({n:"O1",x:q.x,z:q.z}));ST.orang.push(...tanda);L.forEach(q=>ST.lampu.push(q.l={x:q.x,z:q.z,r:50,i:.8}));tuju=()=>terdekat(L.filter(q=>q.sisa));
- for(let n=0;n<3;n++){kata(["Ada tiga obor kecil di desa ini. Datangi satu.","Sulumu lebih terang. Dua lagi.","Tinggal satu."][n]);let q;await tunggu(()=>q=L.find(q=>q.sisa&&jarak(q)<26));q.sisa=0;const v=await papan(`<h2>${esc(q.h)}</h2><textarea maxlength="180" placeholder="${esc(q.c)}" aria-label="Jawabanmu"></textarea><div class="r"><button data-v="isi">Ini jawabanku</button><button class="s" data-v="">Lewati dulu</button></div>`);if(v){D.diri[q.k]=v;naik(ST,"obor",ST.obor+.24,1300);naik(ST,"gelap",ST.gelap+.09,1300);naik(q.l,"r",84,1300)}else q.l.i=.3;await J(900)}
- tuju=null;kata("");await papan(`<p class="ar" lang="ar">${K.tambang.ar}</p><p>${K.tambang.tr}<br><small>${K.tambang.r}</small></p><p>${Object.keys(D.diri).length?"Ada yang digali, ada yang dibiarkan. Kamu baru mulai menggali.":"Punyamu masih di dalam tanah. Tidak apa-apa. Kamu bisa kembali menggalinya."}</p><button data-v="y" data-f>Lanjut</button>`);
-}
-async function babPintu(){
- await layar("Paginya.",1500);kosongkan();ST.kunci=1;PIKSEL.wk=0;ST.gelap=1;ST.rumah=0;ST.suar=0;ST.obor=.4;kamu.x=600;kamu.z=700;
- for(let i=0;i<21;i++){const x=790-i*13,z=732+Math.round(3*Math.sin(i*1.7));if(!blok(x,z))ST.orang.push({n:i%3?"k35":"k44",x,z,b:1,w:1+i%9})}
- ST.kamera={x:700,z:722};PIKSEL.langsung();await buka();await pukul(K.antre[0],K.antre[1],"",{kecil:1});ST.kunci=1;kata("Sementara itu, pintu lain sepi.");
- const L=K.pintu.map(q=>({...q})),tanda=L.map(q=>({n:"O1",x:q.x+(q.k=="baru"?0:14),z:q.z,q}));ST.orang.push(...tanda);for(const q of[L[1],L[3],L[2],L[0]]){ST.kamera={x:q.x,z:q.z};await J(1500)}ST.kamera=null;ST.kunci=0;await J(500);
- let lihat=0;const buka2=q=>!q.sudah&&(q.k!="baru"||lihat>1);tuju=()=>terdekat(L.filter(buka2));kata("Datangi pintu yang sepi. Yang mana memanggilmu?");
- while(!D.pintu){let q;await tunggu(()=>q=L.find(q=>buka2(q)&&jarak(q)<24));q.sudah=1;lihat++;const v=await papan(`<h2>${q.t}</h2><p class="j">${q.j}</p><p>${q.i}</p><p>${q.a}</p>${q.s?`<small style="margin:0 0 12px">${q.s}</small>`:""}<div class="r"><button data-v="y">Ini memanggilku</button>${L.some(o=>!o.sudah)?'<button class="s" data-v="n">Lihat yang lain dulu</button>':""}</div>`);if(v=="y")D.pintu=q;else kata("Lihat yang lain. Kamu selalu bisa kembali.");if(!D.pintu&&L.every(o=>o.sudah))L.forEach(o=>o.sudah=0)}
- tuju=null;kata("");
- D.skill=await papan(`<h2>Apa pun pintunya, lima bekal ini dicari di mana-mana.</h2><p>Mana yang mau kamu kuatkan dulu?</p>${K.skill.map(s=>`<button class="a" data-v="${s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join("")}<small>Disusun dari World Economic Forum, Future of Jobs Report 2025</small>`);
- const d=D.diri,b=(a,c)=>c?`<dt>${a}</dt><dd>${esc(c)}</dd>`:"";const usul=D.pintu.k=="baru"?`Aku ingin mengerjakan sesuatu yang belum ada namanya, dan mulai dengan belajar ${D.skill}.`:`Aku ingin membantu ${D.pintu.isi}, dan mulai dengan belajar ${D.skill}.`;
- D.kalimat=await papan(`<h2>Titik temu</h2><dl>${b("Yang orang lihat padamu",d.orang)}${b("Yang bikin kamu lupa waktu",d.hanyut)}${b("Yang menahanmu",d.pegang)}${b("Yang dunia butuhkan",D.pintu.isi[0].toUpperCase()+D.pintu.isi.slice(1))}</dl><label>Kalau dijadikan satu kalimat. Ubah sesukamu:<textarea maxlength="200">${esc(usul)}</textarea></label><button data-v="isi">Ini kalimatku</button><small>Ini titik awal. Boleh berubah kapan saja.</small>`);
-}
-async function babPerkara(){
- await layar("Pintu sebesar itu dimasuki dari yang dekat.",2500);kosongkan();ST.kunci=1;ganti([{n:"w34",x:532,z:768},{n:"w36",x:512,z:730},{n:"e44",x:470,z:572}]);ST.obor=.7;ST.gelap=.5;ST.rumah=0;ST.suar=0;ST.jauh=0;PIKSEL.wk=2;kamu.x=560;kamu.z=722;PIKSEL.langsung();await buka();rantai=[];
-const v=await papan(`<h2>Apa yang semua orang di sekitarmu keluhkan, tapi belum ada yang mengurus?</h2>${Object.entries(K.perkara).filter(e=>e[0]!="lain").map(([a,b])=>`<button class="a" data-v="${a}">${b.t}</button>`).join("")}<div class="i"><input maxlength="70" aria-label="Yang lain" placeholder="Yang lain: tulis sendiri"><button data-v="isi">Pilih</button></div>`);
-P=K.perkara[v]||K.perkara.lain;judul=K.perkara[v]?K.perkara[v].t:v;
-ST.gerak=0;kata("Jalan ke tempatnya. Pakai tombol panah, atau geser layar.");await tunggu(()=>ST.gerak>1.1);kata("");
-await papan(`<h2>${esc(judul)}</h2><p>Di sini tempatnya?</p><button data-v="y" data-f>Tandai</button>`);
-const T={x:Math.round(kamu.x),z:Math.round(kamu.z),r:20,i:1.1};ST.lampu.push(T);naik(T,"r",104,1600);naik(ST,"gelap",.66,1600);rantai.push(["Kamu","melihatnya."]);await J(1500);kata("Sekarang ini tercatat. Kamu orang pertama.");await J(3600);
-// mendengar
-let n=0;ST.warga.forEach((o,i)=>o.t=P.d[i]);const ls=[];ST.warga.forEach(o=>{const q={x:o.x,z:o.z+4,r:10,i:.0};ls.push(q);ST.lampu.push(q);naik(q,"i",.45,1200);naik(q,"r",46,1200)});kata("Tanya tiga orang.");tuju=()=>terdekat(ST.warga.filter(o=>!o.sudah));
-ST.dengar=o=>{n++;const q=ls[ST.warga.indexOf(o)];naik(q,"i",1,900);naik(q,"r",84,900);naik(ST,"gelap",.66+n*.05,900);kata(n<3?`${n} dari 3 orang`:"Kamu sudah mendengar ketiganya.")};await tunggu(()=>n>=3);await J(4200);ST.dengar=null;tuju=null;rantai.push(["Kamu","mendengar tiga orang."]);
-const w=await papan(`<p>Pekan depan ujian. Sesudah itu kamu lulus.</p><h2>Apa pesanmu untuk yang meneruskan?</h2><button class="a" data-v="Yang paling tahu itu yang paling tua di gang ini. Datangi dulu.">Yang paling tahu itu yang paling tua di gang ini. Datangi dulu.</button><button class="a" data-v="Jangan janji apa-apa. Dengar saja dulu.">Jangan janji apa-apa. Dengar saja dulu.</button><button class="a" data-v="Aku belum berani ke kantor desa. Coba kamu.">Aku belum berani ke kantor desa. Coba kamu.</button><div class="i"><input maxlength="110" aria-label="Pesanmu sendiri" placeholder="Atau tulis pesanmu"><button data-v="isi">Titipkan</button></div>`);pesan=w;
-kata("");await layar("Enam bulan kemudian.",2600);ST.warga.forEach(o=>o.t="");kamu.x=T.x;kamu.z=T.z;ST.obor=.4;const q=dekat(T.x,T.z);ST.orang.push({n:"k44",...q,w:3,b:q.x<T.x?1:0});ST.rumah=2;await buka();
-await papan(`<h2>Ini Nisa, adik kelasmu. Kalian belum pernah bertemu.</h2><p>Ia membuka catatanmu. Kalimat pertama yang ia baca:</p><p><b>“${esc(pesan)}”</b></p><p>Lalu ia ${esc(P.l[0])}</p><button data-v="y" data-f>Lalu?</button>`);rantai.push(["Nisa",P.l[0]]);
-naik(ST,"rumah",4,2200);naik(ST,"gelap",.92,2200);await J(1700);await layar("Tahun berikutnya.",2200);{const o=dekat(T.x,T.z);ST.orang.push({n:"w32",...o})}await buka();
-await papan(`<h2>Bagas, mahasiswa. Jam pengabdiannya ia pakai di sini.</h2><p>Ia ${esc(P.l[1])}</p><p>${esc(P.l[2])}</p><button data-v="y" data-f>Lihat rantainya</button>`);rantai.push(["Bagas",P.l[1]]);
-naik(ST,"rumah",7,2600);naik(ST,"gelap",1,2600);naik(T,"r",128,2600);await J(2800);
-await papan(`<h2>${esc(judul)}</h2>${garis()}<p>Kamu cuma melihat, bertanya, dan menitipkan. Tanpa itu, yang lain tidak pernah mulai.</p><button data-v="y" data-f>Teruskan</button>`);
+// ---------- 2. Sebentar
+async function layarHP(n){
+ ST.kunci=1;const th=new Date().getFullYear(),Z=["20.14","20.16","20.41","22.30","01.12","Selasa","Juli",String(th+3)],S={2:"Kak?",4:"Kak, obornya kecil lagi.",6:"Aku duluan, ya."};hpE.innerHTML='<div class="z"><span id="zt"></span><span id="zb"></span></div><div class="g">Ketuk untuk lanjut</div>';hpE.hidden=false;naik(n,"api",.12,9000);
+ for(let i=0;i<K.hp.length;i++){const q=document.createElement("div");q.className="q";q.style.background=K.hp[i][0];q.textContent=K.hp[i][1];q.style.transform="translateY(100%)";hpE.append(q);q.offsetWidth;q.style.transform="none";$("#zt").textContent=Z[i];$("#zb").textContent=Math.max(1,64-i*9)+"%";if(S[i]){sv.textContent=S[i];sv.style.opacity=[0,0,.95,0,.75,0,.5][i];if(i==6)n.ke={x:400,z:806}}else sv.style.opacity=0;if(i==1)hpE.querySelector(".g").textContent="";
+  await J(260);await new Promise(r=>{const f=()=>{hpE.onclick=null;removeEventListener("keydown",g);r()},g=e=>{if(e.key==" "||e.key=="Enter"||e.key=="ArrowUp"||e.key=="ArrowDown"){e.preventDefault();f()}};hpE.onclick=f;addEventListener("keydown",g)})}
+ h.style.transition="none";h.classList.add("ya");hpE.hidden=true;sv.style.opacity=0;h.offsetWidth;h.style.transition="";await J(1500);
+ const L={2:"Sepuluh bulan",3:"Satu tahun tiga bulan",5:"Dua tahun lebih",8:"Tiga tahun lebih"}[D.jam];
+ await _(`${{2:"Dua",3:"Tiga",5:"Lima",8:"Delapan"}[D.jam]} jam sehari, selama sepuluh tahun.`,{tengah:1});await _(`${L} kamu menunduk. Siang malam, tanpa tidur.`,{tengah:1})}
 
-}
-const kartu=()=>{const d=D.diri,b=(a,c)=>c?`<dt>${a}</dt><dd>${esc(c)}</dd>`:"";return`<h2>${esc(D.kalimat||"Oborku")}</h2><dl>${b("Yang orang lihat padaku",d.orang)}${b("Yang bikin aku lupa waktu",d.hanyut)}${b("Yang menahanku",d.pegang)}${b("Bekal yang kukuatkan",D.skill)}</dl>`};
-async function babEstafet(){
- ST.kunci=0;kata("Naiklah ke puncak. Ikuti jalan setapak.");tuju={x:505,z:44};await tunggu(()=>kamu.z<54);tuju=null;kata("");ST.kunci=1;naik(ST,"suar",1,1800);await J(2300);kata("Suar yang tadi menyilaukanmu. Sekarang kalian yang menyalakannya.");await J(4300);naik(ST,"jauh",1,8000);kata("Lihat ke bawah sana.");await J(5000);kata("Tiap cahaya itu satu desa, yang sedang mengurus satu perkara.");await J(4300);kata("Yang berkedip di sebelah kiri memakai catatanmu. "+P.j);await J(5000);
- const G=K.obor.map(o=>({...o})),aku={x:322,z:38,aku:1},T=[...G,aku];T.forEach(o=>{ST.orang.push(o.o={n:o.mati||o.aku?"O0":"O1",x:o.x,z:o.z});if(!o.mati&&!o.aku)ST.lampu.push({x:o.x,z:o.z+2,r:62,i:.95})});
- ST.kunci=0;kata("Di sebelah kiri ada jalan obor. Orang-orang sungguhan yang pernah membawanya.");tuju=()=>terdekat(T.filter(o=>!o.sudah&&(!o.aku||G.every(g=>g.sudah))));
- for(;;){let o;await tunggu(()=>o=T.find(o=>!o.sudah&&jarak(o)<17&&(!o.aku||G.every(g=>g.sudah))));o.sudah=1;kata("");if(o.aku)break;await papan(`<h2>${o.n}</h2><p>${o.i}</p><p><b>${o.e}</b></p><small style="margin:0 0 12px">${o.s}</small><button data-v="y" data-f>${o.mati?"Obor ini padam":"Teruskan"}</button>`)}
- tuju=null;let a=await papan(`<h2>Yang ini belum menyala.</h2><p>Tiang ini punyamu. Kalau nanti ada yang datang ke sini, inilah yang mereka baca:</p>${kartu()}<p>Perkaranya: ${esc(judul)}</p><button data-v="y" data-f>Sekarang yang sungguhan</button>`);
- aku.o.n="O1";const la={x:322,z:40,r:14,i:1.1};ST.lampu.push(la);naik(la,"r",80,1500);await J(1500);
- await papan(`<h2>Jujur dulu.</h2><p>Nisa dan Bagas itu rekaan. Cahaya di bawah juga belum ada satu pun.\n\nTapi yang kamu tulis tadi milikmu. Perkaramu juga ada.</p><button data-v="y" data-f>Aku mulai dari satu orang</button>`);await nyata()}
-async function nyata(){
- ST.kunci=1;k.innerHTML=`<h2>Perkaraku</h2><label>Yang kulihat<input id="a1" maxlength="90" value="${esc(judul)}"></label><label>Orang pertama yang akan kutanya<input id="d1" maxlength="50" placeholder="Misalnya: Bu Yati, warung depan"></label><label>Kapan<input id="e1" maxlength="40" placeholder="Misalnya: besok sore"></label><button id="s1">Nyalakan</button>`;k.hidden=false;const x={};await new Promise(r=>$("#s1").onclick=()=>{for(const q of["a1","d1","e1"])x[q]=$("#"+q).value.trim();const q=["a1","d1","e1"].find(q=>!x[q]);if(q){$("#"+q).placeholder="Isi ini dulu";$("#"+q).focus()}else r()});
- const s={D:{...D,pintu:D.pintu&&{isi:D.pintu.isi,k:D.pintu.k}},perkara:x.a1,tanya:x.d1,kapan:x.e1,rantai:[["Aku","melihatnya."]],dibuat:Date.now()};const ok=tulis(s);await kirim(s,ok)}
-async function kirim(s,ok){const tx=`${s.D.kalimat?s.D.kalimat+"\n\n":""}Perkaraku: ${s.perkara}.\n${s.kapan[0].toUpperCase()+s.kapan.slice(1)}, aku mau tanya ${s.tanya}.\nTanyakan kabarnya ke aku, ya.`;k.innerHTML=`<h2>Kirim ke satu orang yang akan menanyakan kabarmu.</h2><p id="x">${esc(tx)}</p><div class="r"><button id="wa">Kirim lewat WhatsApp</button><button class="s" id="sa">Salin</button><button class="s" id="ul">Selesai</button></div><small>${ok?"Obormu tersimpan di perangkat ini saja. Buka lagi halaman ini sesudah kamu bertanya.":"Peramban ini tidak mengizinkan penyimpanan, jadi salin dulu tulisanmu."}</small>`;k.hidden=false;$("#wa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(tx),"_blank","noopener");$("#sa").onclick=async e=>{try{await navigator.clipboard.writeText(tx);e.target.textContent="Tersalin"}catch{const r=document.createRange();r.selectNodeContents($("#x"));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent="Sudah dipilih, tinggal salin"}};await new Promise(r=>$("#ul").onclick=r);k.hidden=true}
-// yang kembali
-async function pulang(s){D=s.D;judul=s.perkara;rantai=s.rantai;kosongkan();ST.kunci=1;PIKSEL.wk=2;ST.gelap=.8;ST.rumah=3;ST.suar=1;ST.obor=.6;ST.orang=[{n:"O1",x:470,z:42}];ST.lampu=[{x:470,z:44,r:86,i:1.1}];kamu.x=488;kamu.z=50;PIKSEL.langsung();await buka();
- const v=await papan(`<h2>Obormu masih menyala.</h2><p>Waktu itu kamu menulis: ${esc(s.kapan)}, mau tanya ${esc(s.tanya)} soal “${esc(s.perkara)}”.</p><div class="r"><button data-v="y">Sudah kutanya</button><button class="s" data-v="n">Belum</button><button class="s" data-v="l">Lihat oborku</button></div>`);
- if(v=="y"){const c=await papan(`<h2>Apa kata ${esc(s.tanya)}?</h2><textarea maxlength="200" aria-label="Catatan"></textarea><button data-v="isi">Tambahkan ke rantai</button>`);s.rantai.push(["Aku",`bertanya kepada ${s.tanya}: “${c}”`]);rantai=s.rantai;tulis(s);const n=await papan(`${kartu()}<p>${esc(s.perkara)}</p>${garis()}<div class="r"><button data-v="y">Tanya orang berikutnya</button><button class="s" data-v="n">Cukup untuk hari ini</button></div>`);if(n=="y"){judul=s.perkara;return lagi(s)}}
- else if(v=="n"){await papan(`<h2>Tidak apa-apa.</h2><p>Mulainya memang yang paling berat. Kapan mau dicoba lagi?</p><input maxlength="40" placeholder="Misalnya: Sabtu pagi" aria-label="Kapan"><button data-v="isi">Simpan</button>`).then(t=>{s.kapan=t;tulis(s)});await kirim(s,true)}
- else await papan(`${kartu()}<p>${esc(s.perkara)}</p>${garis()}<button data-v="y" data-f>Tutup</button>`);
- return awal()}
-async function lagi(s){const t=await papan(`<h2>Siapa berikutnya?</h2><input maxlength="50" placeholder="Nama atau tempatnya" aria-label="Siapa"><button data-v="isi">Lanjut</button>`);const q=await papan(`<h2>Kapan?</h2><input maxlength="40" placeholder="Misalnya: besok sore" aria-label="Kapan"><button data-v="isi">Simpan</button>`);s.tanya=t;s.kapan=q;tulis(s);await kirim(s,true);return awal()}
-const contoh=n=>{if(n>2&&!D.pintu){D.pintu=K.pintu[1];D.skill=K.skill[4];D.kalimat="Aku ingin membantu kesehatan jiwa, dan mulai dengan belajar memimpin orang."}};
-async function awal(){
- kosongkan();u.hidden=true;const s=baca();ST.kunci=1;ST.sembunyi=1;PIKSEL.wk=2;ST.gelap=1;ST.rumah=0;ST.suar=1;ST.jauh=.6;kamu.x=s?488:520;kamu.z=innerHeight>innerWidth?70:110;PIKSEL.langsung();await buka();
- const v=await papan(`<h2 style="font-size:46px;font-weight:900;margin:0">Sulu</h2><p>Dari diri, untuk umat.</p><div class="r"><button data-v="0" data-f>${s?"Mulai dari awal":"Mulai"}</button>${s?'<button data-v="p">Obormu masih menyala</button>':""}</div><small>Sekitar sepuluh menit. Langsung ke bagian:</small><div class="r" style="margin-top:8px">${["Suar","Sulu","Pintu","Perkara","Estafet"].map((t,i)=>`<button class="s" data-v="${i}">${t}</button>`).join("")}</div>`);
- if(v=="p")return pulang(s);D={diri:{},skill:"",pintu:null,kalimat:""};h.innerHTML="";h.classList.add("ya");await J(700);let n=+v;if(n<1)await babSuar();if(n<2)await babSulu();if(n<3)await babPintu();contoh(n);if(n<4)await babPerkara();else{judul=K.perkara.air.t;P=K.perkara.air;rantai=[["Kamu","melihatnya."],["Kamu","mendengar tiga orang."],["Nisa",P.l[0]],["Bagas",P.l[1]]];kosongkan();PIKSEL.wk=2;ST.gelap=1;ST.rumah=7;ST.obor=.6;kamu.x=520;kamu.z=170;PIKSEL.langsung();await buka()}
- await babEstafet();return awal()}
-window.SULU={langkah,get tuju(){return typeof tuju=='function'?tuju():tuju}};
-awal()})();
+// ---------- 3. Suar
+async function suar(){
+ await gelap(500);panggung({kamera:{x:540,z:innerHeight>innerWidth?790:800},sembunyi:1,gelap:1.25,suar:1});ST.kunci=1;
+ const B=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++)B.push({n:"k44",x:492+c*19+(r%2)*6,z:706+r*16,w:1+(r*6+c)%9,b:(r+c)%2,d:0});fokus=false;const X=[2,9,13,16,23,27],m=B[16];m.n="m44";m.w=0;ST.orang.push(...B);ST.lampu.push({x:540,z:740,r:200,i:1.5});
+ w.style.transition="opacity .06s";w.style.opacity=1;await J(650);h.classList.remove("ya");w.style.transition="opacity 1.7s";w.style.opacity=0;await J(1900);
+ await _("Sepuluh tahun kemudian. Tiga puluh anak dari kampung-kampung sini, sudah besar.");
+ ST.kunci=1;for(const i of X){naik(B[i],"d",i==16?.72:.94,600);await J(520)}await J(300);
+ await _("Enam tidak sekolah, tidak bekerja, dan tidak ikut pelatihan apa pun.",{src:K.neet});
+ ST.kunci=1;for(let i=0;i<30;i++)if(i!=16)naik(B[i],"d",1,1500);naik(ST,"gelap",.5,1800);naik(ST.lampu[1],"r",60,1800);naik(ST.lampu[1],"x",m.x,1800);naik(ST.lampu[1],"z",m.z,1800);await kameraKe(m.x,m.z+46,1900);ST.orang=ST.orang.filter(q=>!B.includes(q)||q==m);naik(m,"d",.3,1200);await J(700);fokus=m;
+ await _("Kamu kenal kerudung kuning itu.");
+ NAMA.N="Nisa, delapan belas";
+ await bilang("N",`Kak ${D.nama}?`,{jeda:400});
+ await N(D.lihat?"Ini Nisa. Yang malam itu pulang duluan.":"Ini Nisa. Yang dulu Kakak temani lewat sekolah.");
+ await N("Sekolahku sampai kelas sembilan saja. Nggak apa-apa, Kak. Di sini banyak yang begitu.");
+ await N("Dulu aku pernah mau jadi sesuatu. Apa, ya. Lupa.");
+ if(D.cita){await N(`Kalau Kakak, aku masih ingat. ${kutip(besar(D.cita))}`);const j=await pilih("N","Jadi, nggak?",["Jadi","Belum","Aku juga hampir lupa"],{sama:1});await bilang("N",["Alhamdulillah. Satu orang jadi.","Oh.","Sama, ya, kita."][j],{jeda:700})}
+ else await bilang("N","Kakak dulu nggak pernah cerita mau jadi apa. Sekarang sudah boleh tahu, belum?",{jeda:700});
+ ST.kunci=1;naik(ST.lampu[1],"i",0,1800);await naik(ST,"gelap",.08,1900);await gelap();NAMA.N="Nisa";
+ await _("Tidak ada yang jahat malam itu. Semua orang cuma sibuk sebentar.",{tengah:1,jeda:500});
+ await bilang("","Itu belum terjadi.",{tengah:1,jeda:500,laju:60});simpanBab(3);await sulu()}
+
+// ---------- 4. Sulu
+async function sulu(){
+ h.classList.add("ya");panggung({gelap:.36,kamu:[612,826]});const n=tokoh("n",638,820,{api:.3});hadir(n);await buka(1300);
+ await N("Kak?");await N(`Kak ${D.nama}? Kok diam?`);
+ await _("Nisa masih delapan tahun. Obornya masih menyala.");
+ D.pesan=await tanya("","Apa yang mau kamu bilang ke dia?",{contoh:"Nis, …",lewat:"Aku tidak tahu harus bilang apa",maks:160});
+ if(D.pesan){await N("Kakak kenapa, sih?");await _("Tapi ia tersenyum.");await N("Iya. Aku ingat-ingat.")}else{D.pesan="";await N("Nggak apa-apa. Aku juga suka begitu.")}
+ await N("Gelapnya bukan salah Kakak, kok. Waktu aku lahir juga sudah gelap.");
+ await tahan("N","Tapi aku pegal. Gantian, ya?","Tahan untuk memegang obornya",q=>{n.api=.3*(1-q);pegang=.34*q;ST.gelap=.36+.04*q});
+ await N("Nenek bilangnya ‘suluh’. Aku dulu belum bisa bilang ‘h’. Jadi sulu.");simpanBab(4);
+ n.v=78;await ikuti(n,686,672,"");await rani(n)}
+const tambah=async()=>{naik(ST,"gelap",ST.gelap+.09,1600);await naik(null||{get v(){return pegang},set v(x){pegang=x}},"v",pegang+.2,1500)};
+async function rani(n){
+ await bilang("N","Ini rumah Kak Rani. Dia yang ngajarin aku naik sepeda.");await N("Sekarang nggak pernah keluar kamar. Kata orang, jangan ditanya.");
+ await _("Satu dari tiga remaja Indonesia menanggung masalah kesehatan mental. Yang pernah dapat layanan: 2,6 persen.",{src:K.jiwa});
+ D.pegang=await tanya("N","Kak, kalau lagi capek banget, apa yang bikin Kakak tetap jalan?",{contoh:"Yang bikin aku tetap jalan …",lewat:"Aku belum mau cerita",berat:1,terus:"Kenapa itu?",maks:150});
+ const l={x:690,z:660,r:54,i:0};ST.lampu.push(l);
+ if(D.pegang){await _("Nisa mengulang jawabanmu di depan pintu Kak Rani, pelan-pelan, seperti menaruh makanan.");tambah();naik(l,"i",.8,2200);await J(900);await N("Siapa tahu dia dengar.");await _("Lampu di dalam menyala sedikit.")}
+ else{await N("Nggak apa-apa. Kita ketuk saja, ya.");naik(l,"i",.45,2200);await _("Tidak ada yang menjawab. Tapi lampu di dalam menyala sedikit.")}
+ simpanBab(5);await ikuti(n,400,806);await balai(n)}
+async function balai(n){
+ await N("Balai desa. Kata Bapak, anak pintar pasti nanti ke kota.");await N("Terus yang di sini siapa, Kak?");
+ await _("Di Indonesia, 56,4 persen kepala desa dan lurah tamatan SMA.",{src:K.desa});
+ await N("Aku kalau gambar sampai lupa mandi.");
+ D.hanyut=await tanya("N","Kakak kalau ngapain sampai lupa waktu?",{contoh:"Kalau aku lagi …",lewat:"Belum ketemu",terus:"Terus, bagian mana yang paling seru?",maks:150});
+ if(D.hanyut){tambah();await N("Suara Kakak beda kalau cerita itu.");D.orang=await tanya("N","Siapa yang pertama bilang Kakak bagus? Bilangnya gimana?",{contoh:"Dulu … pernah bilang …",lewat:"Belum pernah ada",maks:150})}
+ else{await N("Aku juga dulu belum ketemu. Terus Ibu beli kapur.");D.orang=await tanya("N","Pernah nggak, ada yang bilang Kakak bagus dalam sesuatu? Bilangnya gimana?",{contoh:"Dulu … pernah bilang …",lewat:"Belum pernah ada",maks:150})}
+ if(D.orang){tambah();await N("Kalau aku, Bu Guru. Katanya gambarku hidup.");await N("Bilangnya cuma sekali. Tapi aku ingat terus.")}
+ else{await N("Ya sudah, aku saja.");await N("Kakak bagus nemenin orang jalan.");tambah()}
+ simpanBab(6);await ikuti(n,336,686);await nenek(n)}
+
+// ---------- 5. Rumah Nenek
+async function nenek(n){
+ const e={n:"w38",x:352,z:676,b:0};ST.orang.push(e);const l={x:340,z:672,r:80,i:0};ST.lampu.push(l);await naik(l,"i",1,900);
+ await E("Nisa? Malam sekali. Itu siapa?");await N(`Kak ${D.nama}, Nek. Kakak yang pegang sulunya.`);await E("Kok bisa sebesar itu apinya.");
+ await N(D.pegang||D.hanyut||D.orang?"Dari tadi Kakak cerita yang baik-baik, Nek.":"Dari tadi Kakak nemenin aku, Nek.");await E("Pantas.");
+ await bilang("E",K.syukur.tr,{ar:K.syukur.ar,src:K.syukur.r});
+ await E("Jalan itu gelap sudah lama. Semua orang tahu. Semua orang kira sudah ada yang mengurus.");
+ await N("Di tempat lain juga ada yang begitu, Nek?");
+ D.perkara=await tanya("E",`Tanya ${D.nama}. Di sekitar rumahnya, apa yang semua orang tahu, tapi tidak ada yang mengurus?`,{contoh:"Di tempatku …",lewat:"Aku belum tahu",maks:110});
+ if(D.perkara){await E("Nah. Sejak kapan begitu?");await _("Kamu sadar, kamu tidak tahu.");D.siapa=await tanya("E","Siapa yang paling tahu?",{contoh:"Seseorang yang bisa kamu temui",maks:50});await E("Tanya dia dulu. Jangan bawa jawaban.")}
+ else{await E("Kalau belum tahu, berarti belum dilihat. Tidak apa-apa.");D.siapa=await tanya("E","Siapa yang paling lama tinggal di sekitar rumahmu?",{contoh:"Seseorang yang bisa kamu temui",maks:50});await E("Tanya dia: dulu di sini bagaimana? Nanti kelihatan sendiri.")}
+ D.kapan=await tanya("E","Kapan?",{contoh:"Besok sore",maks:40});
+ await tahan("N","Janji, Kak?","Tahan: insyaallah, aku tanya",q=>{l.r=80+q*50});
+ await N("Sulunya bawa saja. Besok bawa lagi ke sini.");simpanBab(7);await tahun()}
+
+// ---------- 6. Tahun-tahun
+const gambar=async(q,t,o)=>{await gelap(700);panggung(q);if(q.isi)q.isi();await buka(900);await _(t,o)};
+async function tahun(){
+ const sp=innerHeight>innerWidth?40:30,C={x:560,z:730+sp};
+ await gambar({kamu:[560,732],kamera:C,gelap:.45,rumah:0,pegang:.6},`${besar(D.kapan)||"Besoknya"}, kamu bertanya. ${besar(D.siapa)||"Orang itu"} bercerita lebih lama daripada dugaanmu.`);
+ await _("Kamu mencatat semuanya.");ST.kunci=1;naik(ST,"rumah",1,1400);await J(1500);
+ const o=[[534,740],[588,744]].map(([x,z],i)=>({n:"k44",x,z,w:3+i*3,b:i}));ST.orang.push(o[0]);await _("Satu orang ikut. Lalu satu lagi.");ST.orang.push(o[1]);naik(ST,"rumah",2,1200);await J(1300);
+ ST.kunci=1;ST.orang=ST.orang.filter(q=>!o.includes(q));naik(ST,"rumah",0,2200);const v={get v(){return pegang},set v(x){pegang=x}};naik(v,"v",.12,2400);await naik(ST,"gelap",.26,2400);
+ await _("Lalu macet. Ada yang menertawakan. Ada yang janji datang, dan tidak datang.");await _("Suatu malam kamu berdiri di sini dan mau berhenti.");
+ if(D.pegang){await _("Kamu teringat ucapanmu sendiri.");await bilang("",kutip(besar(D.pegang)),{jeda:500})}
+ const n=tokoh("n",512,662);hadir(n);n.v=60;n.ke={x:540,z:728};ST.kunci=1;await tunggu(()=>n.tiba);await _("Nisa lewat membawa teh. Ia tidak bilang apa-apa. Ia berdiri saja di situ, menemani.");
+ ST.kunci=1;naik(v,"v",.8,2200);naik(ST,"rumah",5,4200);await naik(ST,"gelap",.75,2600);
+ await _("Paginya kamu berdiri lagi. Rumah demi rumah.");
+ // berangkat
+ await gelap(900);panggung({kamu:[486,764],kamera:{x:500,z:770+sp},wk:1,gelap:.95,rumah:5,pegang:.8});NAMA.N="Nisa, dua belas";const m=tokoh("n",512,756);hadir(m);await buka(1000);
+ await N("Kakak jadi berangkat?");await N("Belum semua rumah nyala, Kak.");
+ await tahan("N","Kalau Kakak pergi, siapa yang pegang ini?","Tahan untuk memberikannya",q=>{pegang=.8*(1-q);m.api=.8*q});
+ await N("Berat, ya.");await N("Catatan Kakak aku simpan. Biar nggak mulai dari awal.");NAMA.N="Nisa";simpanBab(8);await lagi()}
+
+// ---------- 7. Siapa di sana
+async function lagi(){
+ await gelap(1000);await bilang("","Sepuluh tahun sesudah malam itu.",{tengah:1,jeda:300});
+ panggung({kamera:{x:530,z:712},sembunyi:1,gelap:.5,rumah:4});const m=tokoh("m",438,562,{api:.75});m.v=70;hadir(m);const a={n:"w34",x:566,z:732,b:0};ST.orang.push(a);m.lihat=a;fokus={x:549,z:724};ST.kamera={x:470,z:610};PIKSEL.langsung();await buka(900);
+ m.ke={x:532,z:716};kameraKe(545,745,3600);await tunggu(()=>m.tiba);await J(500);NAMA.N="Nisa, delapan belas";
+ await bilang("N","Siapa di sana?",{jeda:500});await A("Aku, Kak. Aku nggak berani pulang.");await N("Ayo, Kakak temani.");
+ await A("Kakak nggak takut gelap?");await N("Dulu takut. Terus ada yang nemenin aku, di jalan ini.");await A("Siapa?");
+ await bilang("N",`Namanya ${D.nama}.`,{jeda:400});
+ if(D.pesan){await A("Dia bilang apa?");await bilang("N",kutip(D.pesan),{jeda:900})}else await bilang("N","Dia nggak bilang apa-apa. Dia cuma nggak pergi.",{jeda:700});
+ await N("Sekarang Kakak guru gambar. Satu-satunya di sini.");await A("Boleh aku yang pegang obornya?");
+ ST.kunci=1;const la={x:a.x-6,z:a.z,r:60,i:0},ta={n:"T0",x:a.x-7,z:a.z+1,y:8};ST.orang.push(ta);ST.lampu.push(la);naik(la,"r",120,1500);naik(m,"api",0,1500);await naik(la,"i",1.2,1500);await J(900);
+ naik(ST,"rumah",7,5000);naik(ST,"gelap",.9,5000);await kameraKe(440,520,2300);await kameraKe(560,320,2300);await kameraKe(515,80,2600);fokus=false;await naik(ST,"suar",1,1500);naik(ST,"jauh",1,6500);await J(3400);
+ await _("Tiap cahaya di bawah itu satu orang yang pernah ditemani jalan.");
+ await bilang("",K.buih.tr,{ar:K.buih.ar,src:K.buih.r,laju:20});
+ await gelap(1200);NAMA.N="Nisa";
+ await bilang("","Nisa tidak pernah ada.",{tengah:1,jeda:700,laju:50});await bilang("","Kamu ada.",{tengah:1,jeda:500,laju:70});
+ if(D.siapa)await bilang("",`${besar(D.siapa)} juga ada. ${besar(D.kapan)||"Besok"}, insyaallah.`,{tengah:1,jeda:400});
+ D.tamat=Date.now();simpanBab(9);await jalanObor()}
+
+// ---------- Rumah sesudah cerita: jalan obor
+const kartu=()=>{const b=(a,c)=>c?`<dt>${a}</dt><dd>${esc(besar(c))}</dd>`:"";return`<h2>${esc(D.nama||"Kamu")}</h2><dl>${b("Dulu mau jadi",D.cita)}${b("Lupa waktu kalau",D.hanyut)}${b("Kata orang",D.orang)}${b("Yang membuatnya tetap jalan",D.pegang)}${b("Yang ia lihat",D.perkara)}</dl>${D.jejak.length?`<dl>${D.jejak.map(j=>`<dt>${esc(j.siapa)} bercerita</dt><dd>${esc(besar(j.kata))}</dd>`).join("")}</dl>`:""}`};
+const pesanWA=()=>`${D.perkara?`Di sekitarku: ${D.perkara}.\n`:""}${besar(D.kapan)||"Besok"}, insyaallah aku mau tanya ${D.siapa||"seseorang"}.\nTanyakan kabarnya ke aku, ya.`;
+async function kirim(){const t=pesanWA();ST.kunci=1;k.innerHTML=`<h2>Beri tahu satu orang, supaya ada yang menagih.</h2><p id="x">${esc(t)}</p><div class="r"><button id="wa">Kirim lewat WhatsApp</button><button class="s" id="sa">Salin</button><button class="s" id="ul">Nanti saja</button></div>`;k.hidden=false;$("#wa").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");$("#sa").onclick=async e=>{try{await navigator.clipboard.writeText(t);e.target.textContent="Tersalin"}catch{const r=document.createRange();r.selectNodeContents($("#x"));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent="Sudah dipilih, tinggal salin"}};await new Promise(r=>$("#ul").onclick=r);k.hidden=true;ST.kunci=0}
+async function jalanObor(){
+ panggung({kamu:[488,50],gelap:.95,rumah:7,suar:1,jauh:1});ST.kunci=0;const T=K.obor.map(q=>({...q}));T.push({x:470,z:40,aku:1});T.forEach(q=>{ST.orang.push({n:q.mati?"O0":"O1",x:q.x,z:q.z});if(!q.mati)ST.lampu.push({x:q.x,z:q.z+2,r:q.aku?84:62,i:.95})});await buka();
+ const v=await papan(`${kartu()}<p>Ini obormu. Isinya bertambah hanya kalau ada yang benar-benar kamu lakukan, dan ada orang yang melihatnya.</p><div class="r">${D.siapa?`<button data-v="s">Aku sudah tanya ${esc(D.siapa)}</button>`:""}<button class="s" data-v="k">Beri tahu satu orang</button><button class="s" data-v="l">Lihat obor orang lain</button></div>`);
+ if(v=="k"){await kirim();return jalanObor()}
+ if(v=="s"){const c=await tanya("","Apa katanya?",{contoh:"Katanya …",lewat:"Belum jadi kutanya",terus:"Terus?",maks:220});if(!c){D.kapan=await tanya("","Tidak apa-apa. Kapan mau dicoba lagi?",{contoh:"Sabtu pagi",maks:40});simpan(D);return jalanObor()}D.jejak.push({siapa:besar(D.siapa),kata:c,saksi:D.siapa,sah:0,pada:Date.now()});await _("Satu orang sudah kamu dengar.");D.siapa=await tanya("","Siapa lagi yang perlu kamu dengar?",{contoh:"Orang berikutnya",maks:50});D.kapan=await tanya("","Kapan?",{contoh:"Besok sore",maks:40});simpan(D);return jalanObor()}
+ kata("Jalan obor ada di sebelah kiri. Mereka sungguhan.");const L=T.filter(q=>!q.aku);while(L.some(q=>!q.sudah)){const S=L.filter(q=>!q.sudah);tuju=S.reduce((a,b)=>jarak(a,kamu)<jarak(b,kamu)?a:b);let q;await tunggu(()=>q=S.find(q=>jarak(q,kamu)<17));q.sudah=1;kata("");await papan(`<h2>${q.n}</h2><p>${q.i}</p><p><b>${q.e}</b></p><small>${q.s}</small><button data-v="y">${q.mati?"Obor ini padam":"Terus"}</button>`)}
+ tuju=null;return jalanObor()}
+
+// ---------- Pembuka
+const BAB=[["Dari awal",jumpa],["Sekolah",async()=>{const n=mulaiDi(560,728,540,716);await buka();return sekolah(n)}],["Suar",suar],["Sulu",sulu],["Rumah Kak Rani",async()=>{const n=mulaiDi(664,690,686,672,.34);await buka();return rani(n)}],["Balai desa",async()=>{const n=mulaiDi(424,812,400,806,.54);await buka();return balai(n)}],["Rumah Nenek",async()=>{const n=mulaiDi(316,690,336,686,.8);await buka();return nenek(n)}],["Tahun-tahun",tahun],["Siapa di sana",lagi],["Jalan obor",jalanObor]];
+const mulaiDi=(x,z,a,b,pg=0)=>{panggung({kamu:[x,z],gelap:.4+pg*.3,pegang:pg});const n=tokoh("n",a,b,{api:pg?0:.6});n.v=78;hadir(n);return n};
+async function pembuka(){
+ const s=baca();panggung({kamera:{x:520,z:innerHeight>innerWidth?62:60},sembunyi:1,gelap:.72,jauh:0});const n=tokoh("n",505,40,{api:.55});n.v=4;n.ke={x:500,z:95};hadir(n);await buka(1600);
+ const lanjut=s&&s.nama;o.innerHTML=`<h1>Sulu</h1><p>Dari diri, untuk umat.</p><div class="bw"><div class="r"><button data-v="${lanjut?s.bab:0}">${lanjut?(s.bab>8?"Pulang ke obormu":"Lanjutkan perjalananmu"):"Masuk"}</button>${lanjut?'<button class="s" data-v="0">Dari awal</button>':""}</div><small>Purwarupa. Tulisanmu hanya tersimpan di perangkat ini.</small><details><summary>Lompat ke bagian</summary><div class="r" style="padding:6px 0">${BAB.map((b,i)=>`<button class="s" data-v="${i}">${b[0]}</button>`).join("")}</div></details></div>`;o.style.opacity=1;o.hidden=false;
+ const v=await new Promise(r=>o.onclick=e=>{const b=e.target.closest("button[data-v]");if(b)r(+b.dataset.v)});o.style.opacity=0;await J(900);o.hidden=true;
+ D=lanjut&&v?{...kosongD(),...s}:kosongD();if(v&&!D.nama)D={...D,nama:"Teman",cita:"pembuat peta",pesan:"Nis, kamu tidak sendirian",pegang:"Doa Ibu",hanyut:"Membongkar kipas rusak",orang:"Nenek bilang aku sabar",perkara:"Keran mati tiap sore",siapa:"Bu Yati",kapan:"besok sore"};
+ if(v)await gelap();await BAB[v][1]()}
+window.SULU.D=()=>D;await pembuka()})();

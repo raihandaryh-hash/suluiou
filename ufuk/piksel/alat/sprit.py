@@ -45,8 +45,13 @@ def jadi(c,A,tepi=.56,r=5.,amb=.5):
   return np.dstack([q,m*255]).astype('u1'),np.dstack([nr*.5+.5]).clip(0,1)
 sprit={}
 def tambah(n,c,A,**k): sprit[n]=jadi(c,A,**k)
-def orang(f,kol,bar,nm,sel=None,tinggi=47):
-  a=muat(f);cw,ch=a.shape[1]//kol,a.shape[0]//bar
+def KUNING(a):# kerudung biru -> kuning, supaya Nisa selalu dikenali
+  c=a[...,:3];L=c.mean(2);bl=(c[...,2]>c[...,0]*1.18)&(c[...,2]>60)
+  g=np.clip(L/150,0,1.35)[...,None]*np.array([246,196,74]);a[...,:3]=np.where(bl[...,None],np.clip(g,0,255),c);return a
+def orang(f,kol,bar,nm,sel=None,tinggi=47,olah=None):
+  a=muat(f)
+  if olah:a=olah(a)
+  cw,ch=a.shape[1]//kol,a.shape[0]//bar
   for i in range(kol*bar):
     if sel is not None and i not in sel:continue
     r,k=divmod(i,kol);b=a[r*ch:(r+1)*ch,k*cw:(k+1)*cw]
@@ -66,6 +71,7 @@ def orang(f,kol,bar,nm,sel=None,tinggi=47):
       aa=aa*e[...,None];o[y0:y1,x0:x0+kb.shape[1],:3]=d[...,:3]*(1-aa)+kb[...,:3]*aa;o[y0:y1,x0:x0+kb.shape[1],3:]=np.maximum(d[...,3:],aa*255);b=o
     c,A=kecil(b,h=tinggi);tambah(f'{nm}{i}',c,A,r=4.)
 orang('kamu.webp',9,6,'k',sel=range(45));orang('eroh.webp',9,6,'e',sel=range(45));orang('warga.webp',8,5,'w',sel=list(range(32,40))+[0,1,2,3,4,5,8,9,10,11,12,13])
+orang('eroh.webp',9,6,'n',sel=range(45),tinggi=33,olah=KUNING);orang('eroh.webp',9,6,'m',sel=range(45),tinggi=46,olah=KUNING)
 def benda(f,kol,bar,nm,ts,**k):
   a=muat(f);cw,ch=a.shape[1]//kol,a.shape[0]//bar
   for i,t in ts.items():
@@ -89,7 +95,10 @@ gambar('A1',['....a..', '..a.a..', '..aba..', '.abbb..', '.abcba.', 'abcccb.', '
 gambar('A2',['..a....', '..ab.a.', '..abba.', '..bbba.', '.abccb.', '.bcccba', 'abccccb', 'abcccb.', '..ccca.'],{'a':(236,104,44),'b':(252,172,64),'c':(255,238,170)})
 gambar('O0',['...kk...', '..kttk..', '...tt...', '...tt...', '...tt...', '...td...', '...td...', '...td...', '...td...', '...td...', '...td...', '..dtdd..'],{'k':(60,52,60),'t':(126,90,60),'d':(84,58,46)})
 gambar('O1',['....a...', '...ab...', '..abba..', '..bccb..', '..bccb..', '...kk...', '..kttk..', '...tt...', '...tt...', '...tt...', '...td...', '...td...', '...td...', '...td...', '...td...', '...td...', '..dtdd..'],{'k':(60,52,60),'t':(126,90,60),'d':(84,58,46),'a':(236,104,44),'b':(252,172,64),'c':(255,238,170)})
+gambar('T0',['...a..', '..ab..', '.abba.', '.bccb.', '.bccb.', '..kk..', '..tt..', '..tt..', '..td..', '..td..'],{'k':(60,52,60),'t':(126,90,60),'d':(84,58,46),'a':(236,104,44),'b':(252,172,64),'c':(255,238,170)})
+gambar('T1',['..a...', '..ab..', '..bba.', '.abcb.', '.bccb.', '..kk..', '..tt..', '..tt..', '..td..', '..td..'],{'k':(60,52,60),'t':(126,90,60),'d':(84,58,46),'a':(236,104,44),'b':(252,172,64),'c':(255,238,170)})
 def NYALA(n,q):
+  if n in('T0','T1'):q[:5,:,2]=255
   if n=='O1':q[:5,:,2]=255
   if n[0]=='A':q[...,2]=255
   h,w=q.shape[:2]
