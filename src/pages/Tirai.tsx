@@ -26,7 +26,7 @@ function Satu({ id }: { id: IdTirai }) {
   const [kutip, saran] = x.ortu.split(/” ?/);
   const kelas = [x.nama, "", T.kelasAturan, "", ...x.adegan, "", ...x.kelas.map((k, n) => `${n + 1}. ${k}`), "", alamatSitus(`/tirai/${id}`)].join("\n");
   const salin = async () => { try { await navigator.clipboard.writeText(kelas); setKabar(T.tersalin); } catch { setKabar(kelas); } };
-  return <main className="min-h-screen overflow-x-clip bg-[#f3f8f7] pb-24 text-[#22304a]">
+  return <main className="min-h-screen overflow-x-clip latar-kain pb-24 text-[#22304a]">
     <header className={cn("relative overflow-hidden bg-[#16213c] text-white transition-[min-height] duration-[1400ms] motion-reduce:transition-none", buka ? "min-h-0" : "min-h-[100svh]")}>
       <div className={cn("mx-auto max-w-3xl px-8 pb-10 pt-20 transition-opacity delay-300 duration-1000 md:px-5", buka ? "opacity-100" : "opacity-0")} aria-hidden={!buka}><h1 ref={isi} tabIndex={-1} className={cn(tegas, "text-[2.7rem] leading-[0.98] [text-wrap:balance] focus:outline-none md:text-7xl")}>{x.nama}</h1>
         <p className="mt-6 text-base">{T.sekolah}</p><p className="font-tulis text-[1.7rem] font-bold leading-tight md:text-3xl">“{x.sekolah}”</p><p className="mt-5 text-base">{T.kosong}</p><p className="max-w-[56ch] text-xl leading-snug md:text-2xl">{x.kosong}</p></div>
@@ -55,7 +55,7 @@ function BukuTrik({ trik }: { trik: IdTrik[] }) {
 }
 function Daftar() {
   const [trik] = useState(bacaTrik);
-  return <main className="min-h-screen bg-[#f3f8f7] pb-24 text-[#22304a]">
+  return <main className="min-h-screen latar-kain pb-24 text-[#22304a]">
     <header className="kain-kepala relative border-b-[3px] border-[#22304a] text-white"><div className="mx-auto max-w-5xl px-5 pb-12 pt-4"><Link to="/seratus" aria-label="Ke kampung" className={cn(kecil, "inline-grid w-11 place-items-center px-0")}><ArrowLeft aria-hidden className="h-5 w-5" /></Link><h1 className={cn(tegas, "mt-8 text-[3.4rem] leading-[0.92] md:text-8xl")}>{T.judul}</h1><p className="mt-5 max-w-[30ch] font-tulis text-[1.7rem] font-bold leading-[1.18] md:text-[2.2rem]">{T.buka}</p></div></header>
     <div className="mx-auto max-w-5xl space-y-16 px-5 pt-9">
       <figure className="max-w-3xl"><p dir="rtl" lang="ar" className="text-right text-[1.75rem] leading-[2.1] [font-family:Amiri,serif] md:text-[2.2rem]">{H.arab}</p><blockquote className="mt-4 text-xl leading-snug md:text-2xl">“{H.arti}”</blockquote><figcaption className="mt-2 text-base">{H.siapa}. <a href={H.u} target="_blank" rel="noopener noreferrer" className={garis}>{H.rujuk}</a>. <a href={H.ut} target="_blank" rel="noopener noreferrer" className={garis}>{H.terjemah}</a></figcaption></figure>
@@ -71,7 +71,7 @@ function Lingkaran() {
   return <section><h2 className={h2}>{T.lingkar}</h2><p className="mt-2 max-w-[60ch] text-lg leading-snug">{T.lingkarIsi}</p>
     <ol className="relative mt-6 max-w-2xl">{LINGKAR.map((l, i) => { const ini = p === i, lewat = p !== null && i > p; return <li key={l.k} className="relative pb-3 pl-10"><span aria-hidden className={cn("absolute bottom-0 left-[13px] top-0 w-[6px] transition-colors duration-500", ini || lewat ? "bg-[#66b48a]/40" : "bg-[#e8513a]", !i && "top-6 rounded-t-full")} /><span aria-hidden className={cn("absolute left-1 top-4 grid h-6 w-6 place-items-center rounded-full border-2 border-[#22304a]", ini ? "bg-[#66b48a]" : lewat ? "bg-white" : "bg-[#e8513a]")}>{ini && <Scissors className="h-3.5 w-3.5" />}</span>
       <button type="button" aria-expanded={ini} onClick={() => setP(ini ? null : i)} className={cn("min-h-14 w-full py-2.5 text-left text-xl font-bold leading-tight transition-opacity duration-500 hover:underline md:text-2xl", lewat && "opacity-35")}>{l.k}</button>
-      {ini && <div className={cn(tinta, "mb-2 rounded-[20px] border-2 bg-[#dff3ea] p-4 duration-300 animate-in fade-in motion-reduce:animate-none")}><p className="text-base font-semibold">{T.putus}</p><p className="mt-1 text-lg leading-snug">{l.potong}</p>{l.ke && <Link to={l.ke} className={cn(kecil, "mt-3 inline-flex items-center")}>{T.kerjakan}</Link>}</div>}
+      {ini && <div className={cn(tinta, "mb-2 rounded-[20px] border-2 bg-[#f3e2b8] p-4 duration-300 animate-in fade-in motion-reduce:animate-none")}><p className="text-base font-semibold">{T.putus}</p><p className="mt-1 text-lg leading-snug">{l.potong}</p>{l.ke && <Link to={l.ke} className={cn(kecil, "mt-3 inline-flex items-center")}>{T.kerjakan}</Link>}</div>}
       {l.angka && <p className={cn("text-base leading-snug transition-opacity", lewat && "opacity-35")}>{l.angka.isi} <a href={l.angka.u} target="_blank" rel="noopener noreferrer" className={garis}>{l.angka.s}</a></p>}</li>; })}</ol>
     <p aria-live="polite" className="mt-1 max-w-2xl pl-10 font-tulis text-[1.5rem] font-bold leading-tight">{p === null ? T.ulang : T.ulangPutus}</p></section>;
 }

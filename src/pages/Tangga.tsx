@@ -57,7 +57,7 @@ export default function Tangga() {
   const jejak = M ? [...selesai((M.r.obor ?? []) as Kebaikan[]).filter((x) => x.hasil !== "belum").map((x) => baris(x).slice(0, 160)), buktiRantai(f, d)].filter((x, i, a) => x && a.indexOf(x) === i && ![0, 1, 2, 3, 4].some((n) => f[`t_bukti${n}`] === x)).slice(0, 3) : [];
   const P = t?.id ? PUNCAK[t.id] : null, B = t ? BIDANG[t.bidang] : null;
 
-  return <main className="min-h-screen bg-[#e4f5ec] pb-24 text-[#22304a]">
+  return <main className="min-h-screen latar-kain pb-24 text-[#22304a]">
     {ubah || !t ? <div className="mx-auto max-w-3xl space-y-10 px-4 pt-4">
       <Link to={asal} className={cn(kecil, "inline-grid w-11 place-items-center px-0")} aria-label={asal === "/seratus" ? "Pulang ke kampung" : "Ke Jalan Bakti"}><ArrowLeft aria-hidden className="h-5 w-5" /></Link>
       <header><h1 className={cn(tegas, "text-[2.9rem] leading-[0.95] md:text-7xl")}>{T.judul}</h1><p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{T.isi}</p></header>
@@ -84,7 +84,7 @@ export default function Tangga() {
               {sulitDari(f).length > 0 && <div className="mt-5 border-t-2 border-[#22304a]/25 pt-4"><p className="text-base font-semibold">{T.akal}</p><ul className="mt-1.5 space-y-2 text-lg leading-snug">{sulitDari(f).map((k) => <li key={k}><b className="font-semibold">{SULIT[k].label}.</b> {SULIT[k].akal}</li>)}</ul></div>}
               <div className="mt-6 flex flex-wrap gap-3"><button type="button" className={cn(utama, "bg-[#22304a] text-white hover:bg-[#33466b]")} onClick={async () => { await simpan(); ke("/rencana-aksi"); }}>{T.hari}</button><button type="button" className={kecil} onClick={() => naik(x.ke + 1)}>{T.sampai}</button></div><p className="mt-3 text-base leading-snug">{T.hariIsi(x.ulang)}</p>
               {x.ke > 0 && <button type="button" className={garis} onClick={() => naik(x.ke - 1)}>{T.turun}</button>}</article>
-          : x.keadaan === "sudah" ? <article className={cn(tinta, "flex gap-3 rounded-[22px] bg-[#dff3ea] px-5 py-4")}><Check aria-hidden className="mt-0.5 h-6 w-6 shrink-0" strokeWidth={3} /><div><h2 className={cn(tegas, "text-xl leading-tight")}>{A.judul}</h2><p className="mt-0.5 text-base leading-snug">{x.bukti || x.bangun}</p></div></article>
+          : x.keadaan === "sudah" ? <article className={cn(tinta, "flex gap-3 rounded-[22px] bg-[#f3e2b8] px-5 py-4")}><Check aria-hidden className="mt-0.5 h-6 w-6 shrink-0" strokeWidth={3} /><div><h2 className={cn(tegas, "text-xl leading-tight")}>{A.judul}</h2><p className="mt-0.5 text-base leading-snug">{x.bukti || x.bangun}</p></div></article>
           : <article className="rounded-[22px] border-2 border-white/70 bg-[#16233f] px-5 py-4 text-white"><div className="flex flex-wrap items-baseline justify-between gap-x-4"><h2 className={cn(tegas, "text-xl leading-tight md:text-2xl")}>{A.judul}</h2><p className="text-base text-white/85">{x.kapan.nama}</p></div><p className="mt-1 text-base leading-snug md:text-lg">{x.bangun}</p></article>}</li>; })}</ol>
         {tahap === 5 && <article id="kini" className={cn(tinta, "mt-4 rounded-[28px] bg-[#ffc22e] p-5 md:p-8")}><p className={cn(tegas, "text-3xl leading-tight")}>{T.penuh}</p><div className="mt-4 flex flex-wrap items-center gap-4"><Link to="/obor" className={cn(utama, "inline-flex items-center bg-white")}>Teruskan obornya</Link><button type="button" className={garis} onClick={() => naik(4)}>{T.turun}</button></div></article>}
       </div></section>

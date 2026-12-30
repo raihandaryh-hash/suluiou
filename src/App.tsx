@@ -1,5 +1,6 @@
 import { Toaster } from "@/components/ui/toaster";
 import { PulangKeKampung } from "@/components/pendamping/PulangKeKampung";
+import { KepalaJalan } from "@/jalan/KepalaJalan";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -158,6 +159,7 @@ const App = () => {
         <BrowserRouter>
           <ScrollToTop />
           <PulangKeKampung />
+          <KepalaJalan />
           <PenjagaGagalMuat>
           <Suspense fallback={<MemuatHalaman />}>
           <Routes>

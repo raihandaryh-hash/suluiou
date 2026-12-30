@@ -29,13 +29,16 @@ const garis = "border-white/20", tautan = "min-h-11 text-left text-base text-whi
 type Tahap = "tempat" | "turun" | "kampung" | "hitung" | "pilih" | "rasa" | "suka" | "hasil";
 const besar = "font-tegas text-[2.2rem] font-extrabold leading-[1.04] tracking-[-0.01em] [font-stretch:82%] [text-wrap:balance] md:text-5xl";
 
+/** Baru keluar dari salah satu bangunan: langsung ke jalan, tanpa ditanya tinggal di mana lagi. */
+const baruKeluar = () => { try { return Boolean(sessionStorage.getItem("sulu_jalan_di")); } catch { return false; } };
+
 export default function Seratus() {
   // Tautan dari pendamping membawa kode kelasnya.
   useState(() => { const k = kodeSah(new URLSearchParams(window.location.search).get("kelas")); if (k) simpanKelas(k); return k; });
   const diam = useReducedMotion(), [q] = useSearchParams(), { user } = useAuth(), pindah = useNavigate();
   const dariLuar = q.get("w") as IdWajah | null, sLuar = q.get("s") as IdSuka | null;
   const [D, setD] = useState<Data | null>(null), [gagal, setGagal] = useState(false);
-  const [t, setT] = useState<Tempat | null>(bacaTempat), [tahap, setTahap] = useState<Tahap>(dariLuar && dariLuar in WAJAH ? "kampung" : bacaTempat() ? "kampung" : "tempat"), [kenal] = useState(() => Boolean(bacaTempat()));
+  const [t, setT] = useState<Tempat | null>(bacaTempat), [tahap, setTahap] = useState<Tahap>(dariLuar && dariLuar in WAJAH ? "kampung" : bacaTempat() || baruKeluar() ? "kampung" : "tempat"), [kenal] = useState(() => Boolean(bacaTempat()) || baruKeluar());
   const [i, setI] = useState(0), [w, setW] = useState<IdWajah | "lain">(dariLuar && dariLuar in WAJAH ? dariLuar : "uang"), [o, setO] = useState("");
   const [s, setS] = useState<IdSuka | "">(sLuar && sLuar in SUKA ? sLuar : ""), [catatan, setCatatan] = useState<Peduli | null>(null);
   const bahaya = periksaDistress(o);

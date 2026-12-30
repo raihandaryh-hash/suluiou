@@ -264,7 +264,7 @@ export default function KenaliDirimu() {
         <div className="mt-3 flex items-baseline justify-between gap-4"><p className="text-base font-semibold">{x.bab}</p><p className="shrink-0 text-base tabular-nums">{i + 1} dari {U.length}</p></div>
         <div key={x.id} className="mt-6 flex-1 duration-300 animate-in fade-in motion-reduce:animate-none">
           {pengantar && <p className="mb-5 text-base leading-relaxed">{pengantar}</p>}
-          {x.cermin && <div className={cn(tinta, "mb-7 rounded-[22px] border-2 bg-[#dff3ea] p-5")}><p className="text-lg leading-relaxed">{C.zaid.body} <b>{C.zaid.ask}</b></p><MintaCermin /></div>}
+          {x.cermin && <div className={cn(tinta, "mb-7 rounded-[22px] border-2 bg-[#f3e2b8] p-5")}><p className="text-lg leading-relaxed">{C.zaid.body} <b>{C.zaid.ask}</b></p><MintaCermin /></div>}
           <label htmlFor={`kd-${x.id}`} className={cn(tegas, "block text-[1.65rem] leading-[1.15] md:text-4xl")}>{SINGKAT[x.id] ?? x.tanya}</label>{SINGKAT[x.id] && <p className="mt-3 text-base leading-snug">{x.tanya}</p>}
           {x.bantu && <p className="mt-2 text-base leading-snug">{x.bantu}</p>}
           {x.awal && !terisi(x.id) && <button type="button" onClick={() => pakaiAwal(x)} className="mt-3 min-h-11 text-left text-base leading-snug underline underline-offset-4">{C.langkah.awal} “{x.awal}”</button>}

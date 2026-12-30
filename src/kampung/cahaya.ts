@@ -24,7 +24,7 @@ float awanLewat(vec2 p){if(uMalam>.5||uHemat>1.5)return 0.;vec2 q=p*.052+vec2(uT
 float jatuh(vec3 w,vec3 n){vec3 c=(uMb*vec4(w+n*.05,1.)).xyz*.5+.5;if(c.x<.002||c.y<.002||c.x>.998||c.y>.998)return 0.;float z=c.z-.0012,s=0.;if(uHemat>.5)return step(texture2D(uPeta,c.xy).r,z);
  for(int i=0;i<4;i++){vec2 d=vec2(i<2?-.7:.7,(i==0||i==2)?-.7:.7)*uTitik;s+=step(texture2D(uPeta,c.xy+d).r,z);}return s*.25;}
 vec3 rumput(vec2 p){float a=derau(p*.42),b=derau(p*1.9+7.);vec3 c=mix(uR1,uR2,smoothstep(.42,.6,a+b*.16));return mix(c,uR3,smoothstep(.6,.72,derau(p*.31+19.)+b*.12)*.75);}
-/** Cara mewarnai seluruh dunia: 0 sekarang, 1 batik tulis, 2 sungging lukisan kaca, 3 cat air, 4 cetak saring. */
+/** Cara mewarnai seluruh dunia: 0 cat polos, 5 batik pesisir. */
 vec3 sr(float r,float g,float b){return pow(vec3(r,g,b),vec3(2.2));}
 /** Lebih dari nol: tempat ini sudah ditolong, warnanya kembali. */
 float hidupDi(vec3 w){float h=-9.;if(uRupa>.5&&uRupa<1.5||uRupa>4.5){float g=derau(w.xz*1.7)*.7;for(int i=0;i<16;i++){if(uHidup[i].z>.01)h=max(h,uHidup[i].z-distance(w.xz,uHidup[i].xy)-g);}}return h;}
@@ -45,17 +45,7 @@ vec3 warnai(vec3 c,float b,vec3 w,vec3 n,float p){
   float isen=p>2.5&&p<3.5?cecek:max(cecek*step(b,.6),sawut*step(.6,b));float k=mix(b*.34,isen*(.12+.75*b),dekat);
   if(p>2.5&&p<3.5)k=max(k,b*.42);
   return mix(mix(d,t,k),sr(.98,.74,.20),smoothstep(-.12,-.08,hidup));}
- if(uRupa<2.5){
-  float u=clamp(.62+.3*dot(n,uArah)-b*.62+(derau(q*.62+n.xz*9.)-.5)*.62,0.,.999)*6.,f=floor(u),m=fract(u),l=fwidth(u);
-  vec3 tua=pow(c,vec3(1.45))*vec3(.42,.46,.62),muda=mix(c,vec3(1.),.62);c=pow(c,vec3(1.12));vec3 h=f<3.?mix(tua,c,f/3.):mix(c,muda,(f-3.)/2.4);
-  return mix(mix(h,vec3(1.,.97,.86),.55),h,smoothstep(.03,.06+l*1.4,m));}
- if(uRupa<3.5){
-  float a=derau(q*.8),e=derau(q*2.7+5.),g=acak(floor(gl_FragCoord.xy*.7));vec3 a1=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.74);a1=mix(a1,vec3(1.,.96,.88),.16+.2*a);
-  a1*=mix(vec3(1.),vec3(.60,.63,.84),smoothstep(.15,.85,b+(e-.5)*.35));float tepi=1.-smoothstep(0.,.045,abs(a*.7+e*.3-.5));return a1*(1.-tepi*.1)*(.95+.07*g);}
- vec3 kertas=sr(.97,.93,.84),merah=sr(.90,.31,.19),toska=sr(.05,.36,.40),kuning=sr(.98,.75,.22),lumut=sr(.36,.60,.33);
- vec3 d=p>2.5&&p<3.5?mix(kertas,kuning,.0):pudar>.5?(L>.5?kertas:toska):hijau>.5?(c.b>c.r*1.25?mix(toska,kertas,.35):lumut):(c.g>c.r*.45?kuning:merah);
- vec2 g=mat2(.707,-.707,.707,.707)*gl_FragCoord.xy/6.;float tt=length(fract(g)-.5),tik=1.-smoothstep(b*.5-.06,b*.5+.06,tt);if(p>2.5&&p<3.5)d=mix(d,lumut,1.-smoothstep(.16,.24,length(fract(g*.5+.25)-.5)));
- return mix(d,toska,tik*step(.05,b));}
+ return asli;}
 vec3 kabuti(vec3 c,vec3 w){float r=length(w.xz);c=mix(c,uKabut,smoothstep(26.,82.,r)*.94);if(r<36.)return c;
  // Tepi dunia: awan mega mendung khas Cirebon, tujuh gradasi, lengkungnya bertemu lancip.
  float a=atan(w.z,w.x)+uT*.0016,k=(r-49.+abs(sin(a*7.+.6))*6.4+abs(sin(a*17.+1.9))*2.6*abs(sin(a*7.+.6)))/2.5;if(k<0.)return c;

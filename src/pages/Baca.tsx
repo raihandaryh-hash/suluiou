@@ -19,7 +19,7 @@ export default function Baca() {
   useEffect(() => { void muatData().then(setD).catch(() => setD(null)); track("rumah_baca", {}); }, []);
   // Tautan dari pencarian membuka angka yang dituju.
   useEffect(() => { if (!hash) return; const id = decodeURIComponent(hash.slice(1)); setQ(""); setTema(""); const j = window.setTimeout(() => { const e = document.getElementById(id); if (e instanceof HTMLDetailsElement) e.open = true; e?.scrollIntoView({ block: "start" }); }, 80); return () => window.clearTimeout(j); }, [hash, D]);
-  return <main className="min-h-screen bg-[#f3f8f7] pb-24 text-[#22304a]">
+  return <main className="min-h-screen latar-kain pb-24 text-[#22304a]">
     <header className="border-b-[2.5px] border-[#22304a] bg-[#74cfc4]"><div className="mx-auto max-w-5xl px-5 pb-9 pt-4"><Link to="/seratus" className={cn(kecil, "inline-grid w-11 place-items-center px-0")} aria-label="Ke kampung"><ArrowLeft aria-hidden className="h-5 w-5" /></Link>
       <h1 className={cn(tegas, "mt-6 text-[3.2rem] leading-[0.95] md:text-8xl")}>{B.judul}</h1><p className="mt-3 max-w-[56ch] text-lg leading-snug md:text-xl">{B.isi}</p>
       <label className="relative mt-6 block max-w-2xl"><span className="sr-only">{B.cari}</span><Search aria-hidden className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2" /><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={B.cariContoh} className={cn(isian, "pl-12")} /></label></div></header>

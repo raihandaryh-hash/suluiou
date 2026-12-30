@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const KELAS = [4, 5, 6, 7, 8, 9] as const, LEBAR = ["w-[46%]", "w-[54%]", "w-[63%]", "w-[73%]", "w-[85%]", "w-full"], HURUF = ["text-lg", "text-xl", "text-[1.4rem]", "text-2xl", "text-[1.75rem]", "text-[2.1rem]"];
 export default function Tumbuh() {
   const [k, setK] = useState<KelasTumbuh>(4), x = TUMBUH[k], h2 = cn(tegas, "text-3xl leading-none md:text-4xl"), kepala = "text-base font-semibold";
-  return <main className="min-h-screen bg-[#e4f5ec] pb-20 text-[#22304a] print:bg-white print:pb-0">
+  return <main className="min-h-screen latar-kain pb-20 text-[#22304a] print:bg-white print:pb-0">
     <div className="mx-auto max-w-3xl space-y-12 px-4 pt-4 print:hidden">
       <div><Link to="/guru-bk" aria-label={T.kembali} className={cn(kecil, "inline-grid w-11 place-items-center px-0")}><ArrowLeft aria-hidden className="h-5 w-5" /></Link>
         <h1 className={cn(tegas, "mt-6 text-[2.7rem] leading-[0.96] md:text-7xl")}>{T.judul}</h1><p className="mt-4 max-w-xl text-lg leading-snug md:text-xl">{T.isi}</p></div>
