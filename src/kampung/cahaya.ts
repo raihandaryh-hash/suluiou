@@ -24,7 +24,11 @@ float awanLewat(vec2 p){if(uMalam>.5||uHemat>1.5)return 0.;vec2 q=p*.052+vec2(uT
 float jatuh(vec3 w,vec3 n){vec3 c=(uMb*vec4(w+n*.05,1.)).xyz*.5+.5;if(c.x<.002||c.y<.002||c.x>.998||c.y>.998)return 0.;float z=c.z-.0012,s=0.;if(uHemat>.5)return step(texture2D(uPeta,c.xy).r,z);
  for(int i=0;i<4;i++){vec2 d=vec2(i<2?-.7:.7,(i==0||i==2)?-.7:.7)*uTitik;s+=step(texture2D(uPeta,c.xy+d).r,z);}return s*.25;}
 vec3 rumput(vec2 p){float a=derau(p*.42),b=derau(p*1.9+7.);vec3 c=mix(uR1,uR2,smoothstep(.42,.6,a+b*.16));return mix(c,uR3,smoothstep(.6,.72,derau(p*.31+19.)+b*.12)*.75);}
-vec3 kabuti(vec3 c,vec3 w){float r=length(w.xz);return mix(c,uKabut,smoothstep(26.,82.,r)*.94);}
+vec3 kabuti(vec3 c,vec3 w){float r=length(w.xz);c=mix(c,uKabut,smoothstep(26.,82.,r)*.94);if(r<36.)return c;
+ // Tepi dunia: awan mega mendung khas Cirebon, tujuh gradasi, lengkungnya bertemu lancip.
+ float a=atan(w.z,w.x)+uT*.0016,k=(r-49.+abs(sin(a*7.+.6))*6.4+abs(sin(a*17.+1.9))*2.6*abs(sin(a*7.+.6)))/2.5;if(k<0.)return c;
+ float t=min(floor(k),6.),f=fract(k),l=fwidth(k);vec3 q=mix(mix(uLangit,vec3(1.),.7*(1.-uMalam)),uLangit*mix(vec3(.30,.55,.84),vec3(.10,.13,.34),uMalam),t/6.);
+ return mix(mix(vec3(1.),uLangit*.6,uMalam),q,k>7.?1.:smoothstep(.08,.09+l*1.2,f));}
 vec3 bukakan(vec3 c,vec3 w){if(uBuka>900.)return c;float d=length(w.xz-uPusat)+derau(w.xz*.7)*2.2+w.y*.3,k=uBuka-d;if(k>1.2)return c;float l=dot(c,vec3(.3,.55,.15));vec3 q=uKertas*mix(.82,1.,smoothstep(.0,.45,l));return mix(mix(q,c,step(0.,k)),vec3(1.,.72,.16),(1.-smoothstep(.0,1.2,abs(k)))*.9);}
 `;
 const POLA = /* glsl */ `

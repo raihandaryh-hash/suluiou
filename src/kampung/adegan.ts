@@ -5,6 +5,8 @@ import { Jaring, type Untai } from "./benang";
 import { Api, MENARA, menara } from "./menara";
 import { bahan, Matahari, U } from "./cahaya";
 import { airMengalir, bumi, bungaan, daunan, kejauhan, LUAR, rumputan, type Titik, tinggi, Udara } from "./sekitar";
+import { HAL, type IdHal, URUTAN_HAL } from "@/data/terlewatContent";
+import { bendaHal, LETAK_HAL } from "./terlewat";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { IdWajah } from "@/data/seratusContent";
 import { balai, dermaga, kota, pasir, perahu, rumahDaerah, rupa, tambak, tanaman } from "./daerah";
@@ -58,7 +60,7 @@ export class Kampung {
     this.r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, powerPreference: "high-performance" }); this.hemat = Math.min(window.innerWidth, window.innerHeight) < 600; U.uHemat.value = this.hemat ? 1 : 0; U.uBuka.value = 999; this.matahari = new Matahari(this.hemat ? 1024 : 2048); this.r.setPixelRatio(Math.min(this.hemat ? 1.6 : 2, window.devicePixelRatio || 1)); this.r.setClearColor(0, 0);
     this.o = new OrbitControls(this.k, c); Object.assign(this.o, { enableDamping: true, dampingFactor: 0.07, minPolarAngle: 0.5, maxPolarAngle: 1.28, minDistance: 13, maxDistance: 92, zoomSpeed: 0.8, rotateSpeed: 0.55, enablePan: true, screenSpacePanning: false });
     this.o.addEventListener("start", () => { this.tujuan = null; });
-    this.bangun(); this.warga(); this.hijaukan(); this.isiNyata(p.nyata, p.skill); this.gantiWaktu(p.waktu); this.ukur(); this.pulang(true);
+    this.bangun(); this.warga(); this.terlewat(); this.hijaukan(); this.isiNyata(p.nyata, p.skill); this.gantiWaktu(p.waktu); this.ukur(); this.pulang(true);
     const ro = new ResizeObserver(() => this.ukur()); ro.observe(c.parentElement ?? c);
     const lihat = () => { cancelAnimationFrame(this.raf); if (!document.hidden) this.raf = requestAnimationFrame(this.gerak); }; document.addEventListener("visibilitychange", lihat);
     let tx = 0, ty = 0; const turun = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY; }, naik = (e: PointerEvent) => { if (Math.hypot(e.clientX - tx, e.clientY - ty) < 7) this.ketuk(e); }; c.addEventListener("pointerdown", turun); c.addEventListener("pointerup", naik);
@@ -109,6 +111,23 @@ export class Kampung {
   }
   /** Kampung mula-mula hanya garis tinta di kertas, lalu warnanya menyebar dari rumah siswa. */
   private warnaiPeta(ms: number, diam: boolean) { if (diam) { U.uBuka.value = 999; return; } if (this.sisa > 1) return; this.awalMs ||= ms; this.sisa = (ms - this.awalMs - 500) / 3600; const u = Math.max(0, Math.min(1, this.sisa)); U.uBuka.value = this.sisa > 1 ? 999 : u * u * u * 96 + u * 7; }
+  private hal = new Map<IdHal, [number, number]>();
+  /** Hal kecil tanpa tanda, di tanah kosong terdekat dari tempat yang wajar. */
+  private terlewat() {
+    const T = new Tukang(), J = this.jalur.flatMap((k) => k.getPoints(60)), arah = new THREE.Vector3(Math.sin(0.42) * 0.72, 0.62, Math.cos(0.42) * 0.72).normalize();
+    // Tidak tertutup atap atau daun dari sudut pandang biasa: kecil boleh, tersembunyi jangan.
+    const terlihat = (x: number, z: number) => [[0, 0], [0.35, 0], [-0.35, 0]].every(([a, b]) => { this.sinar.set(new THREE.Vector3(x + a, 0.3, z + b), arah); this.sinar.far = 40; return !this.sinar.intersectObject(this.benda, false).length; });
+    for (const id of URUTAN_HAL) {
+      let x = 0, z = 0; if (id === "sampah") { const p = this.sungai.getPoint(0.4); x = p.x + 0.35; z = p.z + 0.35; }
+      else { const [a, b] = LETAK_HAL[id]; for (let i = 0; i < 420; i++) { const s = i * 2.399, r = Math.sqrt(i) * 0.26; x = a + Math.cos(s) * r; z = b + Math.sin(s) * r; if (this.lapang(x, z) && (id === "jemur" ? [[0.95, 0], [-0.95, 0], [0, 0.7], [0, -0.7]] : [[0.45, 0], [-0.45, 0]]).every(([p, q]) => this.lapang(x + p, z + q)) && J.every((p) => Math.hypot(p.x - x, p.z - z) > 1.2) && this.W.every((q) => Math.hypot(q.x - x, q.z - z) > (id === "jemur" ? 1.15 : 0.85)) && [...this.hal.values()].every(([p, q]) => Math.hypot(p - x, q - z) > 2) && Math.hypot(x - ANGKOT[0], z - ANGKOT[1]) > 3 && terlihat(x, z)) break; } }
+      this.hal.set(id, [x, z]); const t = new Tukang(); bendaHal(t, id); T.gabung(t, taruh(x, id === "sampah" ? 0.04 : 0, z, id === "jemur" ? 0.3 : 0.1));
+    }
+    this.pasang(T);
+  }
+  /** Mendekat ke satu hal; `samar` berarti hanya ke sekitarnya, supaya siswa tetap mencarinya sendiri. */
+  keHal(id: IdHal, samar = false) { const [x, z] = this.hal.get(id)!; this.kini = null; if (samar) this.sudut(x + 0.8, z - 0.5, 0.15, 0.8, 15); else this.sudut(x, z, 0.15, HAL[id] && id === "lampu" ? 1.6 : 0.4, id === "lampu" ? 13 : 9.5); }
+  /** Duduk di tepi sungai, menghadap gunung. */
+  duduk(ya: boolean) { this.kini = null; if (!ya) { this.o.maxPolarAngle = 1.28; this.pulang(); return; } this.o.maxPolarAngle = 1.5; const l = this.lebar < this.tinggi; this.tujuan = { t: new THREE.Vector3(l ? -7 : -3, l ? 6.5 : 5.2, -10), p: new THREE.Vector3(l ? -1.5 : 1, l ? 13 : 9.5, l ? 33 : 27) }; }
   /** Rumput dan bunga di tanah kosong, daun di tajuk pohon. */
   private hijaukan() {
     U.uPusat.value.set(RUMAHKU[0], RUMAHKU[1]); let h = 41; const a = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }, J = this.jalur.flatMap((k) => k.getPoints(60)), G = 0.5, petak = new Map<string, boolean>(), bebas = (x: number, z: number) => { const k = `${Math.round(x / G)},${Math.round(z / G)}`; let v = petak.get(k); if (v === undefined) petak.set(k, (v = this.lapang(Math.round(x / G) * G, Math.round(z / G) * G) && J.every((p) => Math.hypot(p.x - x, p.z - z) > 1.25))); return v; };
@@ -214,7 +233,7 @@ export class Kampung {
     this.sinar.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), this.k); this.sinar.far = 300; const q = this.sinar.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3()); if (!q || !this.lapang(q.x, q.z)) return;
     const a = this.W[this.W.length - 1]; a.ke = [q.x, q.z]; this.tanda.position.set(q.x, 0.05, q.z); this.tanda.visible = true; this.tandaMs = this.tadi; this.c.dispatchEvent(new CustomEvent("melangkah"));
   }
-  private ketuk(e: PointerEvent) { const b = this.c.getBoundingClientRect(); let k = THREE.MathUtils.clamp(900 / this.k.position.distanceTo(this.o.target), 13, 30), s: Warga | null = null; for (let i = 0; i < this.p.skill.length; i++) { const [x, z] = petakKebun(i); this.v.set(x, 0.4, z).project(this.k); if (Math.hypot((this.v.x * 0.5 + 0.5) * b.width - (e.clientX - b.left), (-this.v.y * 0.5 + 0.5) * b.height - (e.clientY - b.top)) < 20) { this.c.dispatchEvent(new CustomEvent("tanaman", { detail: i })); return; } } for (const w of this.W) { if (w.aku || !w.s) continue; this.v.set(w.x, 0.8 * w.s, w.z).project(this.k); const d = Math.hypot((this.v.x * 0.5 + 0.5) * b.width - (e.clientX - b.left), (-this.v.y * 0.5 + 0.5) * b.height - (e.clientY - b.top)); if (d < k) { k = d; s = w; } } if (!s) {
+  private ketuk(e: PointerEvent) { const b = this.c.getBoundingClientRect(); let k = THREE.MathUtils.clamp(900 / this.k.position.distanceTo(this.o.target), 13, 30), s: Warga | null = null; for (let i = 0; i < this.p.skill.length; i++) { const [x, z] = petakKebun(i); this.v.set(x, 0.4, z).project(this.k); if (Math.hypot((this.v.x * 0.5 + 0.5) * b.width - (e.clientX - b.left), (-this.v.y * 0.5 + 0.5) * b.height - (e.clientY - b.top)) < 20) { this.c.dispatchEvent(new CustomEvent("tanaman", { detail: i })); return; } } for (const w of this.W) { if (w.aku || !w.s) continue; this.v.set(w.x, 0.8 * w.s, w.z).project(this.k); const d = Math.hypot((this.v.x * 0.5 + 0.5) * b.width - (e.clientX - b.left), (-this.v.y * 0.5 + 0.5) * b.height - (e.clientY - b.top)); if (d < k) { k = d; s = w; } } { let hd = Math.min(k, 26), hi: IdHal | null = null; for (const [id, [x, z]] of this.hal) { this.v.set(x, id === "lampu" ? 1.5 : 0.35, z).project(this.k); const d = Math.hypot((this.v.x * 0.5 + 0.5) * b.width - (e.clientX - b.left), (-this.v.y * 0.5 + 0.5) * b.height - (e.clientY - b.top)); if (d < hd) { hd = d; hi = id; } } if (hi) { this.c.dispatchEvent(new CustomEvent("hal", { detail: hi })); return; } } if (!s) {
       // Bangunan mana yang diketuk: titik yang kena sinar, lalu tempat terdekat darinya.
       this.sinar.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), this.k); this.sinar.far = 300; const kena = this.sinar.intersectObject(this.benda, false)[0]?.point;
       const u = this.sinar.ray.distanceToPoint(new THREE.Vector3(LOKASI.penunjuk[0], 1.3, LOKASI.penunjuk[1])) < 0.9 ? "penunjuk" as IdLokasi : kena && (Object.keys(LOKASI) as IdLokasi[]).find((l) => Math.hypot(LOKASI[l][0] - kena.x, LOKASI[l][1] - kena.z) < (l === "sekolah" ? 3.3 : l === "masjid" ? 3.2 : l === "menara" ? 2.3 : 1.9));
