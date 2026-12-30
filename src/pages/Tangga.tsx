@@ -20,6 +20,7 @@ import { buktiRantai, type Isian } from "@/lib/rencana30";
 import { peduli, type Catatan } from "@/lib/kisah";
 import { pendek } from "@/lib/seratus";
 import { bidangSuka, kelasKini, sulitDari, sulitDariBakti, susunTangga, usulBidang } from "@/lib/tangga";
+import { LS_BIKIN } from "@/data/jendelaContent";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +42,7 @@ export default function Tangga() {
     void (async () => {
       try { let x: Isian = {};
         if (uid) { const r = await bacaFase("phase_5_action_plan", uid); if (r.error) throw r.error; x = (r.data?.data ?? {}) as Isian; } else x = JSON.parse(localStorage.getItem(LS) ?? "{}") as Isian;
-        if (hidup) { setF(x); setUbah(!susunTangga(x, hariIni())); setMuat("siap"); }
+        if (hidup) { try { const b = sessionStorage.getItem(LS_BIKIN); if (b) { sessionStorage.removeItem(LS_BIKIN); if (!x.t_puncak && !x.t_lain) x = { ...x, t_lain: b.slice(0, 120) }; } } catch { /* tanpa titipan */ } setF(x); setUbah(!susunTangga(x, hariIni())); setMuat("siap"); }
       } catch (e) { console.error(e); if (hidup) setMuat("gagal"); }
     })();
     void muatPerjalanan(uid).then((m) => { if (!hidup) return; setM(m); const a = (m.j.alur ?? {}) as { punya?: unknown; punyaLain?: unknown; lembar?: { kubangun?: unknown } }; const P = peduli((m.r.kisah ?? []) as Catatan[]).slice(-3).reverse(); setUsul([...new Set([...bidangSuka(P.map((x) => x.s)), ...usulBidang([...(Array.isArray(a.punya) ? a.punya.map(String) : []), String(a.punyaLain ?? ""), ...[...Object.values(m.a), ...Object.values(m.b)].filter((x): x is string => typeof x === "string")])])].slice(0, 3)); setPunya(typeof a.lembar?.kubangun === "string" ? a.lembar.kubangun.trim() : ""); }).catch(() => undefined);

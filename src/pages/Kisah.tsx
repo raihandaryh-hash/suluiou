@@ -1,4 +1,5 @@
 // Kisahku: siswa pelaku utamanya. Satu langkah sulit pada satu waktu, dan buku yang terisi dari semua yang ia kerjakan di Sulu.
+import { ORANGKU as OK } from "@/data/jendelaContent";
 import { TEKS_CERITA } from "@/data/ceritaContent";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -126,7 +127,7 @@ function Buku({ B, n, lanjut, jeda, onBuka, uid, K, ubah, onUbah, onHapus }: { K
   const buka = (id: IdBab, isi: React.ReactNode, kelas: string) => TUJUAN[id] ? <Link to={TUJUAN[id]!} className={kelas}>{isi}</Link> : <button type="button" className={kelas} onClick={() => onBuka(id as Layar)}>{isi}</button>;
   return (
     <div className={cn(jeda && "border-t border-[hsl(var(--garis))] pt-10")}>
-      {jeda ? <H2>{T.buku}</H2> : <H1>{T.buku}</H1>}<p className="mt-3 text-lg text-[hsl(var(--ink-deep))]/80">{T.bukti(n)}</p>
+      {jeda ? <H2>{T.buku}</H2> : <H1>{T.buku}</H1>}<p className="mt-3 text-lg text-[hsl(var(--ink-deep))]/80">{T.bukti(n)}</p>{B.some((x) => x.id === "obor") && <Link to="/orangku" className="mt-4 block rounded-2xl bg-[#22304a] p-4 text-white hover:bg-[#31425f]"><span className="block font-tegas text-2xl font-bold leading-tight">{OK.ajak}</span><span className="block text-base">{OK.ajakIsi}</span></Link>}
       <ol className="mt-8 border-l-2 border-[hsl(var(--tepi))]/70 pb-8 pl-5 md:pl-7" style={barisGaris}>
         {B.map((b, i) => <motion.li key={b.id} className="relative pt-8 first:pt-0" initial={diam ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.1 }}>
           <h2 className="font-tegas text-xl font-bold leading-8 [font-stretch:88%]">{i + 1}. {T.bab[b.id]}</h2><ul>{b.baris.map((x) => { const [cetak, tulis] = x.includes("\n") ? x.split("\n") : ["", x]; return <li key={x} className="leading-8">{cetak && <span className="block">{cetak}</span>}<span className="block font-tulis text-[19px] leading-8 text-[hsl(var(--pena))]">{tulis}</span></li>; })}</ul></motion.li>)}

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { EROH, SUMBER_EROH } from "@/data/jendelaContent";
 import { alurBaru, HARI, laku, rapikanAlur, type Alur, type Laku } from "@/jendela/alur";
-import { barisUntuk } from "@/pages/Jendela";
+import { anginBaru, BUTUH, lakuAngin, rapikanAngin, type LakuA } from "@/jendela/angin";
+import { barisAngin, barisEroh as barisUntuk } from "@/jendela/baris";
+import { ANGIN } from "@/data/jendelaContent";
+import { datangDari } from "@/pages/Orangku";
 const jalankan = (S: Alur, ...L: Laku[]) => L.reduce(laku, S), ulang = (l: Laku, n: number) => Array.from({ length: n }, () => l);
 describe("Jendela: kisah Ma Eroh", () => {
   it("bisa dijalani sampai tamat, dan gelangnya hanya sekali diminta", () => {
@@ -17,3 +20,16 @@ describe("Jendela: kisah Ma Eroh", () => {
     expect(barisUntuk({ ...alurBaru(), a: "tebing", hari: 21 }, "ketuk")?.t).toBe(EROH.tebing[21].t);
   });
 });
+describe("Jendela: William Kamkwamba", () => {
+  const J = (S = anginBaru(), ...L: LakuA[]) => L.reduce(lakuAngin, S);
+  it("dijalani sampai tamat; benda yang salah tidak menghukum dan tidak menghentikan", () => {
+    let S = J(anginBaru(), "pustaka"); expect(S.a).toBe("rumah"); S = J(S, "makan", "sekolah", "pustaka", "bawa"); expect(S.a).toBe("rak"); S = J(S, "buku2", "bawa"); expect(S.a).toBe("barang");
+    S = J(S, "coba_ban"); expect([S.dapat, S.salah]).toEqual([0, "ban"]); expect(barisAngin(S, "coba_ban")?.t).toBe(ANGIN.salah.ban); S = J(S, ...BUTUH.map((b): LakuA => `coba_${b}`)); expect(S.a).toBe("menara"); expect(lakuAngin(S, "sambung")).toBe(S);
+    expect(J(S, "pasang", "pasang", "pasang", "pasang", "pasang", "sambung", "pagi", "hariini", "hp").a).toBe("akhir"); expect(rapikanAngin({ a: 1 })).toBeNull();
+  });
+  it("tiap tindakan punya nama tombol", () => { for (const b of [...BUTUH, "ban", "panci", "radio"]) expect(ANGIN.aksi[`coba_${b}`] && ANGIN.salah[b]).toBeTruthy(); expect(ANGIN.butuh.length).toBe(BUTUH.length); });
+});
+describe("Orang-orangku", () => it("satu orang satu kali, dan yang belum berhasil tidak dihitung", () => {
+  const k = (id: string, d: string, siapa: string, hasil?: "ringan" | "belum") => ({ id, d, siapa, berat: "tanya" as const, aksi: "tanya kabarnya", hasil });
+  expect(datangDari([k("4", "2026-04", "Budi"), k("3", "2026-03", "ibu", "ringan"), k("2", "2026-02", "Raka", "belum"), k("1", "2026-01", "Ibu", "ringan")]).map((x) => x.siapa)).toEqual(["Ibu"]);
+}));
