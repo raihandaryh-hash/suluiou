@@ -14,26 +14,26 @@ export function tinggi(x: number, z: number) {
   y += kiri * 7.5 + kanan * 4.6 + ss(-150, TEBING, z) * 3.2 * (1 - ss(10, 44, Math.abs(x - 4)) * .55); // punuk di ujung tebing
   y -= ss(TEBING - 4, TEBING - 16, z) * 42 + ss(26, 60, z) * 3; return y - ss(1.7, .2, j) * .10;
 }
-export const U = { waktu: { value: 0 }, fajar: { value: 0 }, gel: { value: -1 }, pusat: { value: new T.Vector3(4, 0, -168) }, lampu: { value: Array.from({ length: 5 }, () => new T.Vector4(0, -999, 0, 0)) }, kabut: { value: new T.Vector2(70, 420) } };
-const UMUM = /* glsl */`
-uniform float waktu,fajar,gel;uniform vec3 pusat;uniform vec4 lampu[5];
+export const U = { waktu: { value: 0 }, fajar: { value: 0 }, gel: { value: -1 }, pusat: { value: new T.Vector3(4, 0, -168) }, lampu: { value: Array.from({ length: 5 }, () => new T.Vector4(0, -999, 0, 0)) }, kabut: { value: new T.Vector2(70, 420) }, malam: { value: 0 }, kering: { value: 0 }, banjir: { value: -99 }, tumbuh: { value: -99 }, masak: { value: 0 } };
+export const UMUM = /* glsl */`
+uniform float waktu,fajar,gel,malam,kering,banjir,tumbuh,masak;uniform vec3 pusat;uniform vec4 lampu[5];
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float pagi(vec3 w){float d=distance(w.xz,pusat.xz);return fajar*smoothstep(gel-26.,gel,d);}
 vec3 warnai(vec3 c,vec3 w,float tgh){float f=pagi(w);float aw=smoothstep(.42,.72,vn(w.xz*.021+vec2(waktu*.018,waktu*.006)));c*=mix(1.05,.80,aw*(1.-f));
  vec3 g=c*vec3(.50,.47,.70);g+=vec3(.95,.50,.24)*dot(c,vec3(.3,.6,.1))*(.16+.42*tgh);vec3 n=mix(c,g,f);
  for(int i=0;i<5;i++){float d=distance(w,lampu[i].xyz);n+=c*vec3(1.35,.80,.34)*lampu[i].w*exp(-d*d*.045)*(.35+.65*f);}
- float r=distance(w.xz,pusat.xz);n+=vec3(1.,.72,.34)*.55*fajar*exp(-pow((r-gel+13.)*.075,2.))*step(0.,gel);return n;}
-vec3 kabuti(vec3 c,vec3 w,float d){float k=1.-exp(-pow(max(0.,d-30.)*.0052,1.5));return mix(c,mix(vec3(.80,.885,.94),vec3(.80,.62,.64),pagi(w)),k*.62);}`;
+ float r=distance(w.xz,pusat.xz);n+=vec3(1.,.72,.34)*.55*fajar*exp(-pow((r-gel+13.)*.075,2.))*step(0.,gel);n=mix(n,(c*.55+dot(c,vec3(.3,.6,.1))*.45)*vec3(.30,.40,.72),malam*.84);return n;}
+vec3 kabuti(vec3 c,vec3 w,float d){float k=1.-exp(-pow(max(0.,d-30.)*.0052,1.5));return mix(c,mix(vec3(.80,.885,.94),vec3(.80,.62,.64),pagi(w))*mix(vec3(1.),vec3(.22,.32,.58),malam)*mix(vec3(1.),vec3(1.06,1.,.88),kering*(1.-malam)),k*.62);}`;
 const V0 = "0.0,1.0,0.0";
-export function langit(siang: T.Texture, fajar: T.Texture, topeng: T.Texture) {
+export function langit(siang: T.Texture, fajar: T.Texture, topeng: T.Texture, cerah = 0) {
   const r = 900, a = 50 * Math.PI / 180, v0 = -.32, v1 = 1.12, nx = 72, g = new T.BufferGeometry(), p: number[] = [], uv: number[] = [], ix: number[] = [];
-  for (let j = 0; j < 2; j++) for (let i = 0; i <= nx; i++) { const q = -a + 2 * a * i / nx; p.push(Math.sin(q) * r, (j ? v1 : v0) * r, -Math.cos(q) * r); uv.push(i / nx, j); }
-  for (let i = 0; i < nx; i++) ix.push(i, i + 1, i + nx + 1, i + 1, i + nx + 2, i + nx + 1);
+  for (let j = 0; j < 3; j++) for (let i = 0; i <= nx; i++) { const q = -a + 2 * a * i / nx; p.push(Math.sin(q) * r, [-1.8, v0, v1][j] * r, -Math.cos(q) * r); uv.push(i / nx, [(-1.8 - v0) / (v1 - v0), 0, 1][j]); }
+  for (let j = 0; j < 2; j++) for (let i = 0; i < nx; i++) { const b = j * (nx + 1) + i; ix.push(b, b + 1, b + nx + 1, b + 1, b + nx + 2, b + nx + 1); }
   g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
-  const m = new T.ShaderMaterial({ side: T.DoubleSide, depthWrite: false, depthTest: false, uniforms: { ...U, siang: { value: siang }, subuh: { value: fajar }, topeng: { value: topeng }, buka: { value: 0 } },
+  const m = new T.ShaderMaterial({ side: T.DoubleSide, depthWrite: false, depthTest: false, uniforms: { ...U, siang: { value: siang }, subuh: { value: fajar }, topeng: { value: topeng }, buka: { value: 0 }, cerah: { value: cerah } },
     vertexShader: "varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    fragmentShader: `varying vec2 u;uniform sampler2D siang,subuh,topeng;uniform float buka;${UMUM}
+    fragmentShader: `varying vec2 u;uniform sampler2D siang,subuh,topeng;uniform float buka,cerah;${UMUM}
 void main(){vec2 q=u;vec3 m=texture2D(topeng,u).rgb;float darat=m.r,air=m.g,uf=.2222;
  float dek=max(0.,uf-u.y);float yy=log(dek+.004)*34.,sx=1./(dek*7.+.05);
  vec2 r=vec2(vn(vec2(u.x*26.*sx*.5,yy-waktu*.42))-.5,vn(vec2(u.x*17.*sx*.5+9.,yy*.7+waktu*.33))-.5);
@@ -45,6 +45,8 @@ void main(){vec2 q=u;vec3 m=texture2D(topeng,u).rgb;float darat=m.r,air=m.g,uf=.
  float f=fajar*(1.-smoothstep(-.25,.25,buka*1.7-distance(u,vec2(.50,uf))*1.05-.25));
  vec3 c=mix(a,b,f);float tepi=smoothstep(.28,0.,abs(buka*1.7-distance(u,vec2(.50,uf))*1.05-.25))*fajar*step(.001,buka)*step(buka,.999);c+=vec3(.55,.36,.16)*tepi*.55;
  float kl=air*pow(vn(vec2(u.x*90.*sx*.5,yy*2.6+waktu*.8)),15.)*smoothstep(.0,.03,dek)*smoothstep(.45,.7,vn(vec2(u.x*22.,yy*.3)));c+=mix(vec3(.9),vec3(1.,.7,.45),f)*kl*.55;
+ float ker=kering*step(.35,m.r)*(1.-step(.5,m.g))*smoothstep(uf+.10,uf-.02,u.y);float lm=dot(c,vec3(.3,.6,.1));c=mix(c,vec3(lm)*vec3(1.42,1.16,.78)+vec3(.05,.03,.0),ker*.62);c=mix(c,c*vec3(1.03,.99,.90)+vec3(.05,.035,.0),kering*.5*(1.-malam));
+ c=mix(c,mix(vec3(.38,.53,.44),vec3(.42,.36,.42),fajar)*(.9+.2*vn(u*vec2(60.,40.))),smoothstep(.01,-.16,u.y)*.92);c*=mix(1.,1.16,fajar*step(.5,cerah));if(malam>.001){vec3 nn=(c*.5+dot(c,vec3(.3,.6,.1))*.5)*vec3(.27,.38,.74)+vec3(.014,.026,.07);vec2 sp=vec2(u.x*340.,u.y*280.);vec2 si=floor(sp);float sh=hs(si);vec2 sf=fract(sp)-.5-(vec2(hs(si+3.),hs(si+7.))-.5)*.6;float st=step(.955,sh)*smoothstep(.20,.02,length(sf))*(.55+.45*sin(waktu*(1.+sh*3.)+sh*90.))*lg*smoothstep(.62,.35,dot(b,vec3(.33))+max(0.,b.r-b.b)*1.5);nn+=st*vec3(1.,.97,.88);c=mix(c,nn,malam);}
  gl_FragColor=vec4(c,1.);}` });
   const o = new T.Mesh(g, m); o.renderOrder = -10; o.frustumCulled = false; return o;
 }
@@ -63,7 +65,7 @@ void main(){vec3 N=normalize(n);vec3 a=texture2D(rumput,w.xz*.16).rgb,a2=texture
 }
 /* Sekelompok gambar tegak: satu gambar per benda, satu panggilan lukis. */
 export interface Isi { x: number; z: number; s: number; sel: number; b?: boolean; rona?: number; y?: number }
-export function tanam(tek: T.Texture, isi: Isi[], kol: number, bar: number, rasio = 1, goyang = 1) {
+export function tanam(tek: T.Texture, isi: Isi[], kol: number, bar: number, rasio = 1, goyang = 1, dekatBuang = 1) {
   const q = new T.InstancedBufferGeometry(); q.setIndex([0, 1, 2, 2, 1, 3]); q.setAttribute("position", new T.Float32BufferAttribute([-.5, 0, 0, .5, 0, 0, -.5, 1, 0, .5, 1, 0], 3));
   const a = new Float32Array(isi.length * 4), c = new Float32Array(isi.length * 4);
   isi.forEach((o, i) => { a.set([o.x, o.y ?? tinggi(o.x, o.z), o.z, o.s], i * 4); c.set([o.sel % kol, bar - 1 - Math.floor(o.sel / kol), o.b ? -1 : 1, o.rona ?? 1], i * 4); });
@@ -75,7 +77,7 @@ void main(){vec3 o=letak.xyz;float s=letak.w;at=position.y;vec2 g=vec2(vn(o.xz*.
  vec3 p=o;p.x+=(position.x*${rasio.toFixed(3)}+lt)*s;p.y+=position.y*s*(1.-abs(lt)*.22)-.05*s;w=p;w.y=o.y+position.y*s;
  u=vec2((sel.x+.5+position.x*sel.z*.985)*kr.x,(sel.y+.004+position.y*.99)*kr.y);ro=sel.w;vec4 e=modelViewMatrix*vec4(p,1.);d=-e.z;gl_Position=projectionMatrix*e;}`,
     fragmentShader: `uniform sampler2D tek;varying vec2 u;varying vec3 w;varying float d,ro,at;${UMUM}
-void main(){vec4 t=texture2D(tek,u);float a=t.a*(1.+clamp(d*.018,0.,1.6));float dekat=smoothstep(1.0,2.6,d);a*=dekat;if(a<.32)discard;vec3 c=t.rgb*ro*mix(.72,1.06,smoothstep(0.,.55,at));gl_FragColor=vec4(kabuti(warnai(c,w,at*.55),w,d),smoothstep(.32,.62,a));}` });
+void main(){vec4 t=texture2D(tek,u);float a=t.a*(1.+clamp(d*.018,0.,1.6));float dekat=smoothstep(${dekatBuang.toFixed(1)},${(dekatBuang * 2.6).toFixed(1)},d);a*=dekat;if(a<.32)discard;vec3 c=t.rgb*ro*mix(.72,1.06,smoothstep(0.,.55,at));c=mix(c,dot(c,vec3(.3,.6,.1))*vec3(1.30,1.10,.70)+.03,kering*.34);gl_FragColor=vec4(kabuti(warnai(c,w,at*.55),w,d),smoothstep(.32,.62,a));}` });
   const o = new T.Mesh(q, m); o.frustumCulled = false; return o;
 }
 export function bunga(tek: T.Texture) {

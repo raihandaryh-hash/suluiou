@@ -1,0 +1,10 @@
+// Suara alam saja: angin, air, batu. Tanpa musik dan tanpa nada (Raihan 30 Des 2026).
+let AC: AudioContext | null = null, gA: GainNode, gW: GainNode, derau: AudioBuffer, hidup = false, air_ = 0;
+function siapkan() { AC = new AudioContext(); derau = AC.createBuffer(1, AC.sampleRate * 6, AC.sampleRate); const d = derau.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.min(1, i / 9000, (d.length - i) / 9000);
+  const jalur = (f: number, t: BiquadFilterType, q = .7) => { const s = AC!.createBufferSource(); s.buffer = derau; s.loop = true; s.playbackRate.value = .6 + Math.random() * .3; const b = AC!.createBiquadFilter(); b.type = t; b.frequency.value = f; b.Q.value = q; const g = AC!.createGain(); g.gain.value = 0; s.connect(b).connect(g).connect(AC!.destination); s.start(); return [g, b] as const; };
+  const [a, b] = jalur(380, "lowpass"), o = AC.createOscillator(), og = AC.createGain(); o.frequency.value = .09; og.gain.value = 170; o.connect(og).connect(b.frequency); o.start(); gA = a; [gW] = jalur(1500, "bandpass", .45); }
+export function nyalakan(n: boolean) { hidup = n; if (n && !AC) siapkan(); if (!AC) return; void AC.resume(); angin(n ? 1 : 0); air(air_); }
+export function angin(k: number) { if (AC) gA.gain.linearRampToValueAtTime(hidup ? k * .16 : 0, AC.currentTime + 1.2); }
+export function air(k: number) { air_ = k; if (AC) gW.gain.linearRampToValueAtTime(hidup ? k * .085 : 0, AC.currentTime + 1.4); }
+/** Pahat bertemu batu: dua ledakan derau pendek. */
+export function ketuk() { if (!AC || !hidup) return; const t = AC.currentTime; for (const [f, g, l, ty] of [[3400, .30, .05, "bandpass"], [210, .55, .12, "lowpass"], [1600, .10, .34, "highpass"]] as Array<[number, number, number, BiquadFilterType]>) { const s = AC.createBufferSource(); s.buffer = derau; const b = AC.createBiquadFilter(); b.type = ty; b.frequency.value = f * (.9 + Math.random() * .2); const q = AC.createGain(); q.gain.setValueAtTime(g, t); q.gain.exponentialRampToValueAtTime(.001, t + l); s.connect(b).connect(q).connect(AC.destination); s.start(t, 1 + Math.random() * 3, l + .05); } }

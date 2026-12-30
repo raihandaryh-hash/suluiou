@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.2",
+    "@fontsource/amiri": "^6.0.0",
     "@types/three": "^0.188.0",
     "three": "^0.188.0",
     "typescript": "^7.1.2",

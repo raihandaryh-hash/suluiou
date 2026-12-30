@@ -1,6 +1,6 @@
 # Tokoh dan benda kisah: tinta dan cat air, proporsi manusia, tanpa wajah, kepala terpisah dari badan.
 import re
-src=open('seni/flora.py').read().split('SEL=[')[0];exec(src)
+src=open('/home/claude/agung/seni/flora.py').read().split('SEL=[')[0];exec(src)
 def bentuk(c,P,atas,bawah,w=2.6,kaca=True):
     p=skia.Path();p.moveTo(*P[0])
     for q in P[1:]:

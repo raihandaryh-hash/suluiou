@@ -1,5 +1,5 @@
 import re
-src=open('seni/flora.py').read().split('SEL=[')[0];exec(src)
+src=open('/home/claude/agung/seni/flora.py').read().split('SEL=[')[0];exec(src)
 def ubin(W,f):
     s=skia.Surface(W,W);c=s.getCanvas()
     f(c,W);a=s.toarray(colorType=skia.kRGBA_8888_ColorType);return Image.fromarray(a[...,:3])
