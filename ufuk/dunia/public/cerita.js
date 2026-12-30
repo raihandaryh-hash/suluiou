@@ -6,16 +6,17 @@ let D=kosongD();const N=t=>bilang("N",t),E=t=>bilang("E",t),A=t=>bilang("A",t),_
 
 // ---------- 1. Sebuah cahaya
 async function jumpa(){
- // satu gerak kamera tanpa putus: dari seberang laut, turun ke jalan desa, sementara hari menjadi malam
- ST.kunci=1;ST.laju=.42;PIKSEL.waktu=2;const n=pelaku[0]||tokoh("n",505,560,{api:.42});if(!pelaku.length)hadir(n);n.v=62;n.ke={x:525,z:706};naik(n,"api",.42,800);
- tween({zoom:1.02,sudut:0,geser:0,lensa:0},7600);await kameraKe(545,712,7600);await tunggu(()=>n.tiba);n.ke=null;n.v=72;ST.laju=1.5;ST.kunciYaw=null;n.lihat={x:570,z:790};await J(500);
+ // hari masih terang; makin jauh berjalan, makin senja, dan satu api kecil kelihatan di depan
+ const X=PIKSEL.UF.jalanX;if(!ST.ufuk)padang();UK.nisa={x:X(-62)+.9,z:-62,arah:4};UK.jauh=1.6;ST.kunci=0;kata("Jalan terus ke depan. (Tombol panah, atau geser layar)");
+ let g=UK.gerak;await tunggu(()=>{if(UK.gerak-g>1.2)kata("");const q=Math.max(0,Math.min(1,(-14-UK.z)/34)),e=q*q*(3-2*q);UK.fajar=Math.max(UK.fajar,e);UK.malam=Math.max(UK.malam,e*.5);return UK.z<-52});
+ kata("");ST.kunci=1;UK.jauh=1;const n0=UK.nisa;n0.ke=[X(UK.z-.5)+.95,UK.z-.5];n0.v=4;naik(UK,"x",X(UK.z)-.95,1200);const pt=innerHeight>innerWidth;Object.assign(UK,{tj:pt?10:8.5,tn:2.1});await tunggu(()=>!n0.ke);n0.arah=4;n0.balik=1;await J(900);
  const nm=await tanya("N","Siapa di sana?",{contoh:"Namamu",tombol:"Jawab",maks:24});D.nama=besar(nm.replace(/^(aku|saya|namaku|nama saya|ini)?\s*(kak|kakak)?\s+/i,"").replace(/[.!]+$/,""))||"Teman";
- kamu.x=560;kamu.z=728;kamu.b=0;kamu.a=0;ST.sembunyi=0;n.lihat=0;n.b=1;n.lihat=undefined;await naik(n,"api",.6,600);
  await N(`Oh, Kak ${D.nama}. Kirain siapa.`);
  await _("Nisa, tetanggamu. Umurnya delapan. Baru pulang mengaji.");
- await N("Lampu jalannya mati lagi, Kak. Rumah Nenek masih jauh.");
+ await N("Sebentar lagi gelap, Kak. Lampu jalan di kampung mati lagi. Rumah Nenek masih jauh.");
  if(await pilih("N","Temani aku, ya?",["Ayo","Kamu dari tadi berani sendirian?"],{sama:1})){await N("Nggak.");await N("Tapi kalau bilang takut, nanti tambah takut.")}
- ST.kamera=null;ST.zoom=1;simpanBab(1);await sekolah(n)}
+ ST.kunci=1;n0.ke=[X(-74),-74];n0.v=3.4;Object.assign(UK,{tj:26,tn:4.2});naik(UK,"malam",.8,2600);await J(2300);await gelap(1100);const n=mulaiDi(560,728,540,716);await buka(1200);
+ simpanBab(1);await sekolah(n)}
 async function sekolah(n){
  await ikuti(n,628,822,"Ikuti Nisa. (Tombol panah, atau geser layar)");
  await N("Ini sekolahku. Kalau malam jelek, ya.");
@@ -136,13 +137,16 @@ async function lagi(){
  if(D.pesan){await A("Dia bilang apa?");await bilang("N",kutip(D.pesan),{jeda:900})}else await bilang("N","Dia nggak bilang apa-apa. Dia cuma nggak pergi.",{jeda:700});
  await N("Sekarang Kakak guru gambar. Satu-satunya di sini.");await A("Boleh aku yang pegang obornya?");
  ST.kunci=1;const la={x:a.x-6,z:a.z,r:60,i:0},ta={n:"T0",x:a.x-7,z:a.z+1,y:8};ST.orang.push(ta);ST.lampu.push(la);naik(la,"r",120,1500);naik(m,"api",0,1500);await naik(la,"i",1.2,1500);await J(900);
- fokus=false;ST.dekat=null;ST.dialog=0;ST.kamera={x:549,z:724};naik(ST,"rumah",7,4000);naik(ST,"gelap",1,4000);await kameraKe(440,520,2300);await kameraKe(560,320,2300);await kameraKe(515,70,2600);await naik(ST,"suar",1,1500);naik(ST,"jauh",1,5200);await J(3000);
- await _("Tiap cahaya di seberang itu satu orang yang pernah ditemani jalan.");ST.kunci=1;naik(ST,"fajar",1,6500);await J(5200);
+ fokus=false;ST.dekat=null;ST.dialog=0;ST.kamera={x:549,z:724};naik(ST,"rumah",7,3600);naik(ST,"gelap",.9,3600);tween({zoom:1.7,sudut:-.1},4200);await kameraKe(500,640,4200);await gelap(1100);
+ // kembali ke padang yang sama, menjelang fajar: suar dinyalakan bersama
+ padang({x:3,z:-143,fajar:1,malam:.62,obor:2,dewasa:{x:4.8,z:-146,v:2.6,ke:[5.6,-162]},anak:{x:6.2,z:-146.4}});const jl=setInterval(()=>{const q=UK.dewasa;if(q&&UK.anak){UK.anak.x=q.x+1.3;UK.anak.z=q.z-.3}},16);await buka(1600);await tunggu(()=>!UK.dewasa.ke);await J(500);
+ await naik(UK,"suar",1,1600);UK.obor=0;clearInterval(jl);await J(700);await _("Apinya kelihatan sampai ke kampung seberang.");
+ ST.kunci=1;UK.gel=0;const t0=performance.now();for(;;){const q=Math.min(1,(performance.now()-t0)/7500);UK.gel=q;if(q>=1)break;await J(16)}Object.assign(UK,{fajar:0,malam:0,gel:-1});await J(900);
  await bilang("",K.buih.tr,{ar:K.buih.ar,src:K.buih.r,laju:20});
- await gelap(1200);NAMA.N="Nisa";
+ ST.kunci=1;await gelap(900);NAMA.N="Nisa";padang({x:3,z:-143,suar:1});await buka(1400);
  await bilang("","Nisa tidak pernah ada.",{tengah:1,jeda:700,laju:50});await bilang("","Kamu ada.",{tengah:1,jeda:500,laju:70});
- if(D.siapa)await bilang("",`${besar(D.siapa)} juga ada. ${besar(D.kapan)||"Besok"}, insyaallah.`,{tengah:1,jeda:400});
- D.tamat=Date.now();simpanBab(9);await kampung()}
+ if(D.siapa)await bilang("",`${besar(D.siapa)} juga ada. ${besar(D.kapan)||"Besok"}, insyaallah.`,{tengah:1,jeda:400});await gelap();
+  D.tamat=Date.now();simpanBab(9);await kampung()}
 
 // ---------- Rumah sesudah cerita: jalan obor
 const kartu=()=>{const b=(a,c)=>c?`<dt>${a}</dt><dd>${esc(besar(c))}</dd>`:"";return`<h2>${esc(D.nama||"Kamu")}</h2><dl>${b("Dulu mau jadi",D.cita)}${b("Lupa waktu kalau",D.hanyut)}${b("Kata orang",D.orang)}${b("Yang membuatnya tetap jalan",D.pegang)}${b("Yang ia lihat",D.perkara)}</dl>${D.jejak.length?`<dl>${D.jejak.map(j=>`<dt>${esc(j.siapa)} bercerita</dt><dd>${esc(besar(j.kata))}</dd>`).join("")}</dl>`:""}`};
@@ -180,8 +184,8 @@ async function obor(){const T=K.obor.map(q=>({...q}));T.forEach(q=>{ST.orang.pus
 const BAB=[["Dari awal",jumpa],["Sekolah",async()=>{const n=mulaiDi(560,728,540,716);await buka();return sekolah(n)}],["Suar",suar],["Sulu",sulu],["Rumah Kak Rani",async()=>{const n=mulaiDi(664,690,686,672,.34);await buka();return rani(n)}],["Balai desa",async()=>{const n=mulaiDi(424,812,400,806,.54);await buka();return balai(n)}],["Rumah Nenek",async()=>{const n=mulaiDi(316,690,336,686,.8);await buka();return nenek(n)}],["Tahun-tahun",tahun],["Siapa di sana",lagi],["Kampungmu",kampung]];
 const mulaiDi=(x,z,a,b,pg=0)=>{panggung({kamu:[x,z],gelap:.4+pg*.3,pegang:pg});const n=tokoh("n",a,b,{api:pg?0:.6});n.v=78;hadir(n);return n};
 async function pembuka(){const tg0=$("#tg0");if(tg0)tg0.remove();
- const s=baca(),pt=innerHeight>innerWidth;panggung({kamera:{x:pt?520:470,z:640},sembunyi:1,wk:1,gelap:1,yaw:0});Object.assign(ST,{zoom:pt?2.5:2.7,sudut:-.5,geser:pt?.30:.42,lensa:pt?6:14});PIKSEL.langsung();const n=tokoh("n",505,250,{api:.9});n.v=6;n.ke={x:470,z:400};hadir(n);await buka(1600);
- const lanjut=s&&s.nama;o.innerHTML=`<h1>Sulu</h1><p>Dari diri, untuk umat.</p><div class="bw"><div class="r"><button data-v="${lanjut?s.bab:0}">${lanjut?(s.bab>8?"Pulang ke obormu":"Lanjutkan perjalananmu"):"Masuk"}</button>${lanjut?'<button class="s" data-v="0">Dari awal</button>':""}</div><small>Purwarupa. Tulisanmu hanya tersimpan di perangkat ini.</small><details><summary>Lompat ke bagian</summary><div class="r" style="padding:6px 0">${BAB.map((b,i)=>`<button class="s" data-v="${i}">${b[0]}</button>`).join("")}</div></details></div>`;o.style.opacity=1;o.hidden=false;
+ const s=baca();padang();await J(400);await buka(1400);h.style.cssText="";document.body.style.background="";
+ const lanjut=s&&s.nama;o.innerHTML=`<header>Sulu</header><section><h1>Berjalanlah ke ufukmu</h1><p>Sebentar lagi hari gelap. Di jalan ini ada anak kecil yang sedang mencari teman pulang.</p><div class="r"><button data-v="${lanjut?s.bab:0}">${lanjut?(s.bab>8?"Pulang ke kampungmu":"Lanjutkan"):"Mulai berjalan"}</button>${lanjut?'<button class="s" data-v="0">Dari awal</button>':""}</div></section><details><summary>Lompat ke bagian</summary><div class="r">${BAB.map((b,i)=>`<button class="s" data-v="${i}">${b[0]}</button>`).join("")}</div><small>Purwarupa. Tulisanmu hanya tersimpan di perangkat ini.</small></details>`;o.style.opacity=1;o.hidden=false;
  const v=await new Promise(r=>o.onclick=e=>{const b=e.target.closest("button[data-v]");if(b)r(+b.dataset.v)});o.style.opacity=0;await J(900);o.hidden=true;
  D=lanjut&&v?{...kosongD(),...s}:kosongD();if(v&&!D.nama)D={...D,nama:"Teman",cita:"pembuat peta",pesan:"Nis, kamu tidak sendirian",pegang:"Doa Ibu",hanyut:"Membongkar kipas rusak",orang:"Nenek bilang aku sabar",perkara:"Keran mati tiap sore",siapa:"Bu Yati",kapan:"besok sore"};
  if(v){await gelap();ST.kunciYaw=null}await BAB[v][1]()}
