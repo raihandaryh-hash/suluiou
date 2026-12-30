@@ -6,7 +6,7 @@ import { BABAK, bagiRegu, SEKALI as T, type CaraHP } from "@/data/sekaliDatangCo
 import { BISA } from "@/data/terlewatContent";
 import { WAJAH } from "@/data/seratusContent";
 import { WARGA } from "@/data/wargaContent";
-import Sosok from "@/jalan/Sosok";
+import Sosok from "@/dunia/Gambar";
 import { simpanKelas } from "@/lib/kampungBersama";
 import { cn } from "@/lib/utils";
 import { kecil, tegas, tinta, utama } from "./gayaKampung";

@@ -10,7 +10,7 @@ import { TOKOH, type IdTokoh } from "@/kampung/adegan";
 import { URUTAN_HAL } from "@/data/terlewatContent";
 import type { Gaya } from "@/kampung/gaya";
 void alas;
-const PX = 34, SUDUT = 0.2;
+const PX = 34; let SUDUT = 0.2;
 const r = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setClearColor(0, 0);
 const badan = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexColors: true, vertexShader: "varying vec3 vN,vC;void main(){vN=normal;vC=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
   fragmentShader: "varying vec3 vN,vC;void main(){float d=dot(normalize(vN),normalize(vec3(-.55,.75,.6)));float g=mod(gl_FragCoord.x+gl_FragCoord.y,2.);float t=d+ (g-.5)*.16;vec3 c=pow(vC,vec3(.4545));c*=t>.62?1.1:t>.18?1.:t>-.2?.8:.62;gl_FragColor=vec4(c,1.);}" });
@@ -60,4 +60,21 @@ export function semua(): Gambar[] {
   const BJ = [0xe8794f, 0x2f8f83, 0x5ab0c4, 0x7a8fd6, 0xf3f0e4, 0xc77dba, 0x66b48a, 0xd94a3d], KR = [0xf6d27a, 0xffffff, 0xf0b6d8, 0x9fd6d0], TT: Tutup[] = ["kerudung", "rambut", "peci", "caping"]; for (let i = 0; i < 14; i++) { const t = TT[[0, 1, 0, 2, 1, 0, 3, 1, 0, 2, 1, 0, 1, 1][i]]; G.push(potret(`warga${i}`, orang(BJ[(i * 3) % 8], [0xc98d62, 0xb87a50, 0xdca57a, 0xa86b46][i % 4], t, t === "kerudung" ? KR[i % 4] : t === "peci" ? 0x2c3550 : t === "caping" ? 0xe3b96b : 0x2b2830, [1, 0.95, 0.98, 1, 0.62, 0.66, 1, 1.02, 0.6, 1, 0.94, 1, 0.58, 0.97][i], { samping: i % 2 ? 0.6 : -0.5 }))); }
   return [...new Map(G.map((g) => [g.nama, g])).values()];
 }
-(window as unknown as { SEMUA: Gambar[] }).SEMUA = semua(); document.title = "siap";
+/** Gambar untuk dunia yang dijelajahi ke segala arah: sudut pandang RPG klasik, pemain menghadap empat arah. */
+export function dunia(): Gambar[] {
+  SUDUT = 0.78; const G = semua().filter((g) => !/^(aku|warga|pagar|bangku|jembatan|bayi|penjaga)/.test(g.nama)), B = (n: string, f: (T: Tukang) => void) => { const T = new Tukang(); f(T); G.push(potret(n, T)); };
+  const BAJU = [0xffc22e, 0xe8513a, 0x3f86b3, 0x2f8f6a, 0xa9669a, 0xf3f0e4], KEP: Array<[Tutup, number]> = [["rambut", 0x2b2830], ["kerudung", 0xfff6de], ["peci", 0x22304a]], AR = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
+  BAJU.forEach((b, i) => KEP.forEach(([t, a], j) => AR.forEach((r, k) => [0, 1].forEach((l) => G.push(potret(`main${i}${j}${k}${l}`, orang(b, [0xc98d62, 0xdca57a, 0xb87a50][(i + j) % 3], t, j === 1 && i === 5 ? 0x9fd6d0 : a, 1, { ayun: l, samping: r })))))));
+  const BJ = [0xe8794f, 0x2f8f83, 0x5ab0c4, 0x7a8fd6, 0xf3f0e4, 0xc77dba, 0x66b48a, 0xd94a3d], KR = [0xf6d27a, 0xffffff, 0xf0b6d8, 0x9fd6d0], TT: Tutup[] = ["kerudung", "rambut", "kerudung", "peci", "rambut", "kerudung", "caping", "rambut"]; TT.forEach((t, i) => AR.forEach((r, k) => G.push(potret(`warga${i}${k}`, orang(BJ[(i * 3) % 8], [0xc98d62, 0xb87a50, 0xdca57a, 0xa86b46][i % 4], t, t === "kerudung" ? KR[i % 4] : t === "peci" ? 0x2c3550 : t === "caping" ? 0xe3b96b : 0x2b2830, [1, 0.95, 0.98, 1, 0.66, 0.62, 1, 1.02][i], { samping: r })))));
+  G.push(potret("penjaga", orang(0xf3f0e4, 0xb87a50, "peci", 0x7a4a34, 0.95, { bungkuk: 0.22, samping: 0.3 }))); B("pagar", (T) => { for (let i = 0; i < 6; i++) T.kotak(0.1, 0.5, 0.06, 0xfffaf0, i * 0.24, 0, 0, 0, 0.022); T.kotak(1.35, 0.07, 0.04, 0xfffaf0, 0.6, 0.28, -0.02, 0, 0.02); });
+  // Bahan yang bisa dibawa.
+  const balok = (T: Tukang, x: number, y: number, z: number, w: number) => T.tambah(new THREE.CylinderGeometry(0.11, 0.11, 0.95, 8), w, miring(x, y, z, 0, 0.12, Math.PI / 2), 0.03);
+  B("b_kayu", (T) => { balok(T, 0, 0.12, 0.13, 0xb98654); balok(T, 0.03, 0.12, -0.13, 0x9a6d43); balok(T, -0.02, 0.32, 0, 0xc99a62); }); B("b_batu", (T) => { for (const [x, z, s, w] of [[-0.16, 0.05, 0.24, 0xb9b2a5], [0.2, 0, 0.2, 0xc9c4b6], [0.02, 0.2, 0.17, 0x8d8f98]] as const) T.tambah(new THREE.IcosahedronGeometry(s, 0), w, taruh(x, s * 0.8, z, x * 5), 0.03, false, 0.05); });
+  B("b_buku", (T) => [0xd94a3d, 0x3f86b3, 0xf2b93b].forEach((w, i) => T.kotak(0.5 - i * 0.05, 0.13, 0.36, w, 0, i * 0.14, 0, i * 0.3, 0.025))); B("b_sayur", (T) => { T.tambah(new THREE.CylinderGeometry(0.33, 0.24, 0.24, 10), 0xc99a62, taruh(0, 0.12, 0), 0.03); for (const [x, z, w] of [[-0.14, 0, 0x5aa552], [0.13, 0.06, 0xe8513a], [0, -0.13, 0xf29a4a], [0.02, 0.12, 0x79c266]] as const) T.tambah(new THREE.IcosahedronGeometry(0.14, 0), w, taruh(x, 0.32, z), 0.02); });
+  B("b_sampah", (T) => { for (const [x, z, w, r] of [[0, 0, 0x7fc4e8, 0.4], [0.24, 0.1, 0xe8513a, 1.2], [-0.22, 0.12, 0xf6f3ea, 2.1], [0.05, -0.18, 0x59b27a, 0.9]] as const) T.kotak(0.3, 0.13, 0.15, w, x, 0.02, z, r, 0.022); }); B("b_bibit", (T) => { T.tambah(new THREE.CylinderGeometry(0.15, 0.11, 0.2, 9), 0xb8553f, taruh(0, 0.1, 0), 0.025); T.kotak(0.04, 0.3, 0.04, 0x8a6547, 0, 0.2, 0, 0, 0.012); T.tambah(new THREE.IcosahedronGeometry(0.17, 1), 0x79c266, taruh(0, 0.55, 0), 0.025, true, 0.04); });
+  B("b_tiang", (T) => { T.tambah(new THREE.CylinderGeometry(0.07, 0.07, 2.2, 7), 0x6b6f7d, miring(0, 0.1, 0, 0, 0.1, Math.PI / 2), 0.03); T.kotak(0.4, 0.2, 0.3, 0xffc22e, 1.1, 0, 0.1, 0.1, 0.03); });
+  for (const [n, k] of [["jembatan", 9], ["putus", 3]] as const) B(n, (J) => { for (let i = 0; i < 9; i++) if (i < k - (k === 3 ? 1 : 0) || i > 9 - (k === 3 ? 2 : 0)) J.kotak(1.7, 0.1, 0.5, i % 2 ? 0xc99a62 : 0xb98654, 0, 0.05, -2 + i * 0.5, 0, 0.03); for (const q of [-0.82, 0.82]) for (let i = 0; i < 5; i++) if (k === 9 || i < 1 || i > 3) J.kotak(0.1, 0.55, 0.1, 0x9a6d43, q, 0.05, -1.95 + i, 0, 0.025); });
+  B("tong", (T) => { T.tambah(new THREE.CylinderGeometry(0.34, 0.28, 0.62, 10), 0x2f8f6a, taruh(0, 0.31, 0), 0.03); T.tambah(new THREE.CylinderGeometry(0.38, 0.38, 0.09, 10), 0x1d4d44, taruh(0, 0.64, 0), 0.03); }); B("lampu", (T) => { T.kotak(0.12, 2.5, 0.12, 0x6b6f7d, 0, 0, 0, 0, 0.025); T.kotak(0.55, 0.1, 0.1, 0x6b6f7d, 0.22, 2.4, 0, 0, 0.02); T.kotak(0.3, 0.16, 0.24, 0xffc22e, 0.45, 2.24, 0, 0, 0.025); });
+  return [...new Map(G.map((g) => [g.nama, g])).values()];
+}
+(window as unknown as { SEMUA: Gambar[][] }).SEMUA = [semua(), dunia()]; document.title = "siap";

@@ -1,3 +1,4 @@
+import "./ruang";
 import "./simpanan";
 import { createRoot } from "react-dom/client";
 import { db, siapkanContoh, simpanDb } from "./server";

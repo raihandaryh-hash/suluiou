@@ -19,7 +19,7 @@ export const SETAHUN: Record<IdSuka, string> = {
 };
 export const SAPA = ["Assalamu'alaikum!", "Eh, mau ke mana?", "Pagi!", "Sudah makan?", "Lagi nyari siapa?", "Anak mana, ya?", "Hati-hati licin", "Mari…"];
 export const KAMPUNG = {
-  susuri: "Geser untuk berjalan. Ketuk orangnya untuk mendengar.", naik: "Lihat dari atas", turun: "Turun ke jalan", kain: (n: number) => (n ? `${n} ragi di kain kampung ini sudah terisi.` : "Kain kampung ini masih polos. Janji yang dikerjakan akan mengisinya."),
+  tentang: "Tentang kampung ini",
   buka: (n: string, p: string) => ({ besar: n, isi: `${p} orang tinggal di sini. Kalau cuma ada 100 orang, begini kampungnya.` }),
   lansia: (a: string) => ({ besar: `${a} sudah 60 tahun ke atas`, isi: "Dulu mereka yang menjaga orang tuamu." }),
   uang: (a: string) => ({ besar: `${a} uangnya nggak cukup`, isi: "Buat makan dan kebutuhan paling dasar. Yang hidupnya pas-pasan belum ikut dihitung." }),
